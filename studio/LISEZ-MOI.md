@@ -176,6 +176,22 @@ démonstration, avec ses images :
   novembre au 18 décembre) et **4 lives**, avec les images d'exemple du site.
   Ces images ne viennent pas de Minimum (voir `LISEZ-MOI.md` à la racine) :
   **à remplacer avant toute mise en ligne**.
+
+Mise à jour du 4 décembre 2026, avec le vrai programme :
+
+- La semaine du 2 au 8 décembre : les 14 séances sont celles du programme
+  (Orwell: 2+2 = 5, Islande, un jour sans femmes, Enjoy Your Stay, Mr. Nobody
+  Against Putin, Nicole Nicole). Garance, Dentro et Ingeborg Bachmann sont
+  « Terminé » ; Entre les plantes est « Prochainement » (sortie le 6 janvier
+  2027) ; Une usine en Catalogne a sa séance en présence de la réalisatrice
+  le 10 décembre.
+- **South Garden** (artiste, collectif de Neuchâtel) et son **live du
+  vendredi 18 décembre**, 18 h – 21 h : le vernissage du Minimum Club et de
+  la radio, avec l'image du cactus. Les lignes du flyer (accroche, « DJ
+  collective / Neuchâtel », « Set+stream », « Entrée libre ») sont des champs
+  nouveaux de « Live de la radio » : elles se remplissent une fois le Studio
+  redéployé (`npm run deploy`), le projet refusant tant que le schéma en
+  ligne ne les connaît pas.
 - **Réglages du cinéma** et **Membership** : ce ne sont pas des exemples, mais
   les vraies infos de la page Infos du site (adresse, téléphones, e-mail,
   tarifs, remerciements, carte de membre, IBAN). Le nombre de places et la

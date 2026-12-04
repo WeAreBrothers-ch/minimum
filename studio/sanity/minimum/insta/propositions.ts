@@ -3,6 +3,7 @@
    contenu saisi : rien n'est inventé, un champ vide ne produit aucune ligne. */
 
 import { aujourdhui, jourEnLettres } from "../dates";
+import { heureFlyer } from "./rendu";
 import type { ImageVisuel, Visuel } from "./rendu";
 
 export interface Proposition {
@@ -89,8 +90,19 @@ export interface FilmLu {
 /** Un live de la radio, sur YouTube. */
 export interface EmissionLue {
   title?: string | null;
+  /** En très grand à la place du nom : « #southgardenlovesyou ». */
+  accroche?: string | null;
+  /** Qui, d'où : « DJ collective », « Neuchâtel ». */
+  presentation?: string[] | null;
+  /** « Set+stream » : écrite en rose sous le jour. */
+  formule?: string | null;
+  /** « Entrée libre ». */
+  entree?: string | null;
+  /** L'image garde ses couleurs (sinon : noir et blanc). */
+  couleur?: boolean | null;
   date?: string | null;
   heure?: string | null;
+  duree?: number | null;
   description?: string | null;
   video?: string | null;
   visuel?: ImageLue | null;
@@ -376,7 +388,17 @@ export function propositionsFilm(film: FilmLu, reglages: Reglages): Proposition[
 
 /* ------------------------------ Live YouTube (radio) ------------------------------ */
 
-/** Le flyer d'un live, tel que le site le compose : portrait en noir et blanc, « LIVE YOUTUBE », le nom, la date, l'heure. */
+/** « 18:00 » et 180 minutes → « 21:00 » ; null sans durée. */
+export function heureDeFin(heure: unknown, duree: unknown): string | null {
+  const debut = texte(heure);
+  if (!debut || typeof duree !== "number" || duree <= 0) return null;
+  const [h = 0, m = 0] = debut.split(":").map(Number);
+  const fin = (h * 60 + m + duree) % (24 * 60);
+  return `${String(Math.floor(fin / 60)).padStart(2, "0")}:${String(fin % 60).padStart(2, "0")}`;
+}
+
+/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : l'image, le nom ou l'accroche en très grand,
+    puis qui et d'où, « @Minimum », le jour, la formule et les heures en rose, le prix. */
 export function propositionsEmission(live: EmissionLue, reglages: Reglages): Proposition[] {
   const artiste = live.artiste ?? {};
   const titre = texte(live.title) ?? texte(artiste.nom) ?? "Live";
@@ -384,7 +406,12 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
   const radio = texte(reglages.nomRadio) ?? "Minimum Radio";
   const passe = typeof live.date === "string" && live.date < aujourdhui();
   const aRevoir = passe && texte(live.video) !== null;
-  const visuel = portrait(live.visuel) ?? portrait(artiste.photo);
+  const formule = texte(live.formule);
+  const entree = texte(live.entree);
+  const fin = heureDeFin(live.heure, live.duree);
+  const heures = texte(live.heure) ? [heureFlyer(live.heure as string), fin ? heureFlyer(fin) : null].filter(Boolean).join("–") : null;
+  /* Comme sur le site : un portrait en noir et blanc ; une image de l'artiste (« couleur ») garde ses couleurs. */
+  const visuel = live.visuel?.url ? image(live.visuel, "couvrir", !live.couleur) : portrait(artiste.photo);
   const conseils: string[] = [];
   if (!visuel) conseils.push("Sans portrait, le flyer est typographique, tout rose : ajoutez le portrait de l'artiste.");
   if (!jour) conseils.push("Le live n'a pas encore de date.");
@@ -398,21 +425,37 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
       conseils,
       visuel: {
         gabarit: "flyer",
-        etiquette: { texte: aRevoir ? "À revoir" : "Live YouTube", teinte: "musique" },
+        /* Une formule (« Set+stream ») se lit en rose sous le jour : pas d'étiquette en plus, comme sur le site. */
+        etiquette: aRevoir ? { texte: "À revoir", teinte: "musique" } : formule ? null : { texte: "Live YouTube", teinte: "musique" },
         image: visuel,
-        titre,
+        titre: texte(live.accroche) ?? titre,
         sousTitre: null,
         lignes: [],
-        quand: quand(live.date, live.heure),
+        quand: null,
+        blocs: {
+          qui: [...(live.presentation ?? []).map(texte).filter((l): l is string => l !== null), "@Minimum"],
+          quand: [live.date ? `${jour} ${live.date.slice(0, 4)}` : null, formule, heures].filter((l): l is string => l !== null && l !== ""),
+          entree,
+        },
         pied: pied(reglages),
       },
       legende: legende(
         [
-          `${titre.toLocaleUpperCase("fr")} · Live YouTube`,
+          `${titre.toLocaleUpperCase("fr")} · ${formule ?? "Live YouTube"}`,
+          [...(live.presentation ?? []).map(texte).filter(Boolean)].join(", ") || null,
           aRevoir
             ? `À revoir sur la chaîne YouTube de ${radio}`
-            : [majuscule(jour), texte(live.heure) ? `à ${live.heure}` : null, `en direct sur la chaîne YouTube de ${radio}`].filter(Boolean).join(", "),
-        ].join("\n"),
+            : [
+                majuscule(jour),
+                texte(live.heure) ? (fin ? `de ${live.heure} à ${fin}` : `à ${live.heure}`) : null,
+                formule ? `à Minimum et en direct sur la chaîne YouTube de ${radio}` : `en direct sur la chaîne YouTube de ${radio}`,
+              ]
+                .filter(Boolean)
+                .join(", "),
+          aRevoir ? null : entree,
+        ]
+          .filter(Boolean)
+          .join("\n"),
         texte(live.description) ?? texte(artiste.bio),
         compte(artiste.instagram),
         aRevoir && texte(live.video) ? `À revoir : ${live.video}` : "Lien de la chaîne en bio",

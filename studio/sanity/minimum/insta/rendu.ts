@@ -44,6 +44,9 @@ export interface Visuel {
   reperes?: Array<{ nom: string; valeur: string }>;
   /** Flyer : la date (AAAA-MM-JJ) et l'heure (HH:MM), écrites « 24.12.26 » et « 19H00 ». */
   quand: { date: string; heure: string | null } | null;
+  /** Flyer d'un live : les lignes sous le nom, comme sur le site (js/flyer.js) : qui et d'où,
+      puis le jour, la formule et les heures en rose, puis le prix. Un groupe vide ne s'écrit pas. */
+  blocs?: { qui: string[]; quand: string[]; entree: string | null } | null;
   /** À droite du nom du lieu, en bas : le compte Instagram ou le lieu. */
   pied: string;
 }
@@ -75,6 +78,10 @@ const GRAS = 900;
 const TRAIT = 6;
 /** La marge d'un flyer : 5 % de sa largeur (5cqi). */
 const MARGE = 54;
+/** Les lignes d'un live sous le nom (--flyer-ligne du site) : capitales grasses, serrées. */
+const TAILLE_BLOC = 46;
+const INTERLIGNE_BLOC = Math.round(TAILLE_BLOC * 1.05);
+const ECART_BLOC = 18;
 
 let polices: Promise<void> | null = null;
 
@@ -270,8 +277,27 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
   const interligne = Math.round(nom.taille * 0.92);
   const hauteurNom = nom.lignes.length * interligne;
   const tailleQuand = 97;
+  /* Les lignes d'un live, en trois groupes : blanc, rose, blanc. */
+  const groupes = visuel.blocs
+    ? [
+        { lignes: visuel.blocs.qui, couleur: encre },
+        { lignes: visuel.blocs.quand, couleur: accent },
+        { lignes: visuel.blocs.entree ? [visuel.blocs.entree] : [], couleur: encre },
+      ].filter((groupe) => groupe.lignes.length > 0)
+    : [];
+  const hauteurBlocs = groupes.reduce((somme, groupe) => somme + ECART_BLOC + groupe.lignes.length * INTERLIGNE_BLOC, 0);
   const hauteurBande =
-    MARGE + hauteurNom + (visuel.sousTitre ? 24 + 40 : 0) + (visuel.quand ? 30 + tailleQuand * 0.78 : 0) + 34 + TRAIT + 22 + 40 + MARGE + bas;
+    MARGE +
+    hauteurNom +
+    (visuel.sousTitre ? 24 + 40 : 0) +
+    (visuel.quand ? 30 + tailleQuand * 0.78 : 0) +
+    hauteurBlocs +
+    34 +
+    TRAIT +
+    22 +
+    40 +
+    MARGE +
+    bas;
   const yBande = hauteur - hauteurBande;
 
   if (image && visuel.image) {
@@ -314,6 +340,16 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
       ctx.textAlign = "left";
     }
     y += tailleQuand * 0.78;
+  }
+
+  police(ctx, GRAS, TAILLE_BLOC, TAILLE_BLOC * 0.02);
+  for (const groupe of groupes) {
+    y += ECART_BLOC;
+    ctx.fillStyle = groupe.couleur;
+    for (const ligne of groupe.lignes) {
+      ctx.fillText(tenir(ctx, capitales(ligne), utile), MARGE - 2, y + TAILLE_BLOC * 0.8);
+      y += INTERLIGNE_BLOC;
+    }
   }
 
   y += 34;
