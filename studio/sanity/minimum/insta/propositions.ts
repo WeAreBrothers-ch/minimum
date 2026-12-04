@@ -146,9 +146,9 @@ function image(lue: ImageLue | null | undefined, cadrage: ImageVisuel["cadrage"]
 const portrait = (lue: ImageLue | null | undefined) => image(lue, "couvrir", true);
 
 /** La date et l'heure d'un flyer ; null tant que la date manque. */
-function quand(date: unknown, heure: unknown): Visuel["quand"] {
+function quand(date: unknown, heure: unknown, fin?: unknown): Visuel["quand"] {
   const jour = texte(date);
-  return jour ? { date: jour, heure: texte(heure) } : null;
+  return jour ? { date: jour, heure: texte(heure), fin: texte(heure) ? texte(fin) : null } : null;
 }
 
 /** « @nom.du.compte », quelle que soit la façon dont il a été saisi. */
@@ -231,7 +231,7 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
         titre,
         sousTitre: noms.length > 0 ? noms.join(" · ") : null,
         lignes: [],
-        quand: quand(soiree.date, soiree.ouverture),
+        quand: quand(soiree.date, soiree.ouverture, soiree.fin),
         pied: pied(reglages),
       },
       legende: legende(
@@ -447,7 +447,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
             ? `À revoir sur la chaîne YouTube de ${radio}`
             : [
                 majuscule(jour),
-                texte(live.heure) ? (fin ? `de ${live.heure} à ${fin}` : `à ${live.heure}`) : null,
+                heures ? (fin ? heures.toLocaleLowerCase("fr") : `à ${live.heure}`) : null,
                 formule ? `à Minimum et en direct sur la chaîne YouTube de ${radio}` : `en direct sur la chaîne YouTube de ${radio}`,
               ]
                 .filter(Boolean)

@@ -6,7 +6,7 @@
      flyers du site (js/flyer.js, css/flyer.css, croquis du client du
      26.11.2026). La photo en plein, une étiquette rose en haut, puis sur
      une bande noire le nom en très grand, la date et l'heure en rose
-     (« 24.12.26 19H00 »). Le portrait d'un artiste est en noir et blanc,
+     (« 24.12.26 23H00–04H00 »). Le portrait d'un artiste est en noir et blanc,
      l'affiche d'une soirée en couleur. Sans image : un flyer tout rose.
 
    - « fiche », pour le cinéma et les événements : fond blanc, l'affiche
@@ -42,8 +42,8 @@ export interface Visuel {
   lignes: string[];
   /** Fiche d'un film : les repères (Durée, Version, Âge…), en cases à côté de l'affiche, comme sur le site. */
   reperes?: Array<{ nom: string; valeur: string }>;
-  /** Flyer : la date (AAAA-MM-JJ) et l'heure (HH:MM), écrites « 24.12.26 » et « 19H00 ». */
-  quand: { date: string; heure: string | null } | null;
+  /** Flyer : la date (AAAA-MM-JJ), l'heure de début et celle de fin (HH:MM), écrites « 24.12.26 » et « 23H00–04H00 ». */
+  quand: { date: string; heure: string | null; fin?: string | null } | null;
   /** Flyer d'un live : les lignes sous le nom, comme sur le site (js/flyer.js) : qui et d'où,
       puis le jour, la formule et les heures en rose, puis le prix. Un groupe vide ne s'écrit pas. */
   blocs?: { qui: string[]; quand: string[]; entree: string | null } | null;
@@ -276,7 +276,20 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
   const nom = ajusterTitre(ctx, capitales(visuel.titre), utile, typo ? 190 : 130, typo ? 5 : 3);
   const interligne = Math.round(nom.taille * 0.92);
   const hauteurNom = nom.lignes.length * interligne;
-  const tailleQuand = 97;
+  /* La date à gauche, les heures à droite, en rose, sur une ligne : début et fin, quand la fin est connue
+     (« 23H00–04H00 »). Les deux rapetissent ensemble pour tenir dans la largeur. */
+  const heures = visuel.quand?.heure
+    ? visuel.quand.fin
+      ? `${heureFlyer(visuel.quand.heure)}–${heureFlyer(visuel.quand.fin)}`
+      : heureFlyer(visuel.quand.heure)
+    : null;
+  let tailleQuand = 97;
+  if (visuel.quand) {
+    police(ctx, GRAS, tailleQuand, 0);
+    const largeurQuand = ctx.measureText(dateFlyer(visuel.quand.date)).width + (heures ? ctx.measureText(heures).width : 0);
+    const place = utile - (heures ? 40 : 0);
+    if (largeurQuand > place) tailleQuand = Math.floor((tailleQuand * place) / largeurQuand);
+  }
   /* Les lignes d'un live, en trois groupes : blanc, rose, blanc. */
   const groupes = visuel.blocs
     ? [
@@ -334,9 +347,9 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
     ctx.fillStyle = accent;
     const base = y + tailleQuand * 0.74;
     ctx.fillText(dateFlyer(visuel.quand.date), MARGE - 4, base);
-    if (visuel.quand.heure) {
+    if (heures) {
       ctx.textAlign = "right";
-      ctx.fillText(heureFlyer(visuel.quand.heure), largeur - MARGE, base);
+      ctx.fillText(heures, largeur - MARGE, base);
       ctx.textAlign = "left";
     }
     y += tailleQuand * 0.78;
