@@ -2,8 +2,8 @@
    Musique à gauche sur fond noir, Cinéma à droite sur fond blanc (D1).
 
    Pas de barre de menu (demande du client, 26.11.2026) : les murs prennent
-   tout l'écran, et les rubriques sont des cases du mur, qui défilent avec
-   les affiches, deux fois moins hautes qu'elles (carte.css, accueil.js) :
+   tout l'écran, et les rubriques sont des carrés du mur, qui défilent avec
+   les affiches (carte.css, accueil.js) :
    Musique et Radio à gauche, Cinéma à droite, l'Agenda, les Infos et le
    nom MINIMUM des deux côtés. Rien n'est posé par-dessus. */
 

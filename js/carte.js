@@ -123,8 +123,9 @@ export function carteHTML(carte, racine, accessible, prioritaire, hauteur) {
 }
 
 /**
- * Une rubrique dans le mur : une case de sa couleur, moins haute qu’une
- * affiche, son nom en grand.
+ * Une rubrique dans le mur : un carré de sa couleur, rien dessus, pas de
+ * flèche (revu le 04.12.2026). Son nom n’est là que pour les lecteurs
+ * d’écran.
  * @param {Carte} carte
  * @param {string} racine
  * @param {string} cache     Attributs en plus (copie cachée, hauteur dans le mur).
@@ -132,11 +133,9 @@ export function carteHTML(carte, racine, accessible, prioritaire, hauteur) {
  */
 function rubriqueHTML(carte, racine, cache) {
   const classes = `carte carte--rubrique carte--${carte.teinte ?? "cinema"}`;
-  const nom = `<span class="carte__rubrique">${echapper(carte.titre)}</span>`;
-  const ligne = carte.ligne ? `<span class="carte__ligne">${echapper(carte.ligne)}</span>` : "";
   return (
-    `<a class="${classes}" href="${echapper(racine + carte.lien)}"${cache}>${nom}` +
-    `<span class="carte__suite">${ligne}<span class="fleche" aria-hidden="true"></span></span></a>`
+    `<a class="${classes}" href="${echapper(racine + carte.lien)}"${cache}>` +
+    `<span class="visuellement-cache">${echapper(carte.titre)}</span></a>`
   );
 }
 

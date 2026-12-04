@@ -94,6 +94,12 @@
  * @property {boolean} enDirect
  * @property {string | null} video   Adresse YouTube du live (youtube.com/live/…, watch?v=…) ; null si pas encore en ligne.
  * @property {Image | null} visuel  Le portrait de l’artiste : le site en fait le flyer du live.
+ * @property {boolean} [couleur]     Le visuel garde ses couleurs (une image de l’artiste, pas un portrait).
+ * @property {string} [accroche]     Ce que le flyer écrit en grand, si ce n’est pas le nom (« #southgardenlovesyou »).
+ * @property {string[]} [presentation]  Les lignes sous le nom (« DJ collective », « Neuchâtel »).
+ * @property {string} [formule]      Ce qu’on vient voir, si ce n’est pas un simple live YouTube (« Set+stream »).
+ * @property {string} [fin]          HH:MM, la fin.
+ * @property {string} [entree]       Le prix, s’il est dit : « Entrée libre ».
  */
 
 /**

@@ -1,12 +1,14 @@
 /* Minimum : le flyer d'un live (machine à flyers, js/flyer.js).
-   Le format d'une affiche ; le portrait de l'artiste en noir et blanc, en
-   plein ; en haut, « LIVE YOUTUBE » sur le rose de la musique ; en bas,
-   sur une bande noire, le nom en très grand, puis la date et l'heure en
-   rose. Une seule étiquette en haut : « LIVE YOUTUBE », ou « EN DIRECT »
-   avec le point qui clignote pendant le live. Les soirées, sur la page
-   Musique, ont le même format, leur affiche en couleur et sans étiquette.
-   Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans
-   une colonne du mur et dans la grille de la page Musique. */
+   Le format d'une affiche ; le portrait de l'artiste en noir et blanc (ou
+   son image en couleur), en plein ; en haut, « LIVE YOUTUBE » sur le rose
+   de la musique ; en bas, sur une bande noire, le texte du flyer dans
+   l'ordre du client (04.12.2026) : le nom en grand, qui et où en blanc,
+   quand et quoi en rose, le prix en blanc. Une seule étiquette en haut :
+   « LIVE YOUTUBE », ou « EN DIRECT » avec le point qui clignote pendant
+   le live. Les soirées, sur la page Musique, ont le même format, leur
+   affiche en couleur et sans étiquette. Les tailles suivent la largeur du
+   flyer (cqi) : il se lit pareil dans une colonne du mur et dans la
+   grille de la page Musique. */
 
 .flyer {
   position: relative;
@@ -86,9 +88,13 @@
 }
 
 /* Les tailles suivent la largeur du flyer ; un flyer deux fois plus large
-   (page Musique, les prochaines dates) les règle à sa mesure. */
+   (page Musique, les prochaines dates) les règle à sa mesure.
+   Le nom prend toute la largeur de la bande, jusqu'à --flyer-nom : sa
+   taille est cette largeur divisée par celle de son plus long mot, en
+   cadratins (data-em, calculé par js/flyer.js). Un mot n'est jamais coupé. */
 .flyer__nom {
-  font-size: var(--flyer-nom, 12cqi);
+  --nom-em: 7;
+  font-size: min(var(--flyer-nom, 12cqi), calc((100cqi - 2 * var(--flyer-marge, 5cqi)) / var(--nom-em)));
   font-weight: var(--graisse-nom);
   line-height: 0.92;
   text-transform: uppercase;
@@ -96,14 +102,42 @@
   overflow-wrap: break-word;
 }
 
-.flyer__quand {
-  display: flex;
-  justify-content: space-between;
-  gap: 4cqi;
-  font-size: var(--flyer-quand, 9cqi);
+.flyer__nom[data-em="8"] { --nom-em: 8; }
+.flyer__nom[data-em="9"] { --nom-em: 9; }
+.flyer__nom[data-em="10"] { --nom-em: 10; }
+.flyer__nom[data-em="11"] { --nom-em: 11; }
+.flyer__nom[data-em="12"] { --nom-em: 12; }
+.flyer__nom[data-em="13"] { --nom-em: 13; }
+.flyer__nom[data-em="14"] { --nom-em: 14; }
+.flyer__nom[data-em="15"] { --nom-em: 15; }
+.flyer__nom[data-em="16"] { --nom-em: 16; }
+.flyer__nom[data-em="17"] { --nom-em: 17; }
+.flyer__nom[data-em="18"] { --nom-em: 18; }
+.flyer__nom[data-em="19"] { --nom-em: 19; }
+.flyer__nom[data-em="20"] { --nom-em: 20; }
+.flyer__nom[data-em="21"] { --nom-em: 21; }
+.flyer__nom[data-em="22"] { --nom-em: 22; }
+.flyer__nom[data-em="23"] { --nom-em: 23; }
+.flyer__nom[data-em="24"] { --nom-em: 24; }
+
+/* Les lignes sous le nom : qui et où, quand et quoi (en rose), le prix.
+   Une seule taille pour toutes : « VENDREDI 18 DÉCEMBRE 2026 » tient sur
+   une ligne. */
+.flyer__qui,
+.flyer__quand,
+.flyer__entree {
+  display: grid;
+  /* Jamais moins de 10 px : sur téléphone, une colonne du mur est étroite. */
+  font-size: max(0.625rem, var(--flyer-ligne, 4.6cqi));
   font-weight: var(--graisse-nom);
-  line-height: 1;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-capitales);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.flyer__quand {
   color: var(--pastille-musique);
 }
 

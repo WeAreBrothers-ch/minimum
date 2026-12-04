@@ -36,6 +36,18 @@ import { lienFilm } from "./film-commun.js";
 const NOMS = { cinema: "Cinéma", musique: "Musique" };
 
 /**
+ * La ligne d’un live à venir : « Set+stream, 18 h – 21 h, Entrée libre »
+ * quand le flyer les donne, sinon « Live sur YouTube ».
+ * @param {import("../types.js").Emission} e
+ * @returns {string}
+ */
+function sousLive(e) {
+  const heures = e.fin ? `${heureCourte(e.heure)} – ${heureCourte(e.fin)}` : null;
+  const parties = [e.formule ?? "Live sur YouTube", heures, e.entree ?? null].filter(Boolean);
+  return parties.join(", ");
+}
+
+/**
  * Tous les rendez-vous à partir d’aujourd’hui, dans l’ordre.
  * @param {Programme} programme
  * @returns {Rendez[]}
@@ -72,7 +84,7 @@ function rendezVous(programme) {
       date: e.date,
       heure: e.heure,
       titre: e.titre,
-      sous: e.enDirect ? "En direct sur YouTube" : "Live sur YouTube",
+      sous: e.enDirect ? "En direct sur YouTube" : sousLive(e),
       lien: `musique/#${e.id}`,
       monde: "musique",
     });

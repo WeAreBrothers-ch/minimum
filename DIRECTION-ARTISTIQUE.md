@@ -21,7 +21,7 @@ Même famille que Zinéma (Lausanne) : mêmes exploitants, même catalogue de fi
 | D1 | Logo M / INIMUM : un très grand M noir au-dessus de « INIMUM », grotesque grasse, noir pur sur blanc | Le noir et le blanc du site, le nom écrit en capitales grasses |
 | D2 | Programme actuel (cineminimum.ch, en ligne depuis 2009) : texte en capitales grasses, lignes de tirets `--------` tapées au clavier entre les blocs | La ligne de tirets comme séparateur et comme barre du lecteur radio |
 | D3 | Les affiches des films, communes avec Zinéma (Sanity) | Le contenu du mur, côté Cinéma |
-| D4 | Le programme réel : semaine du mercredi au mardi, 19 h et 21 h, fiches de film complètes | Les données de démonstration (semaine du 11 au 17 novembre 2026) |
+| D4 | Le programme réel : semaine du mercredi au mardi, 19 h et 21 h, fiches de film complètes | Les données de démonstration (semaine du 2 au 8 décembre 2026) |
 | D5 | Tarifs, paiement, projections privées, contacts, remerciements, crédits | La page Infos, mot pour mot |
 
 **À FOURNIR par le client**
@@ -111,38 +111,43 @@ supprimée sur tout le site. On circule par :
   sur téléphone, Agenda puis Musique dans le mur gauche, Cinéma puis Infos
   dans le droit, **une affiche entre les deux** (jamais un bloc). **Tirés
   au sort à chaque arrivée** (revu le 26.11.2026 : « pas symétrique », puis
-  « tout le temps aléatoire ») : la hauteur de chaque onglet, la hauteur où il
+  « tout le temps aléatoire ») : la hauteur où chaque onglet
   arrive et l'ordre des affiches changent à chaque visite
   (`tirerOrdinateur`, `tirerTelephone` dans `js/accueil.js`). Le hasard a
   ses règles : chaque onglet entre en entier dans l'écran à l'arrivée, sans
   coller au bord du haut, n'importe où du haut jusqu'en bas de l'écran (revu le
   27.11.2026 : l'aléatoire ne se voyait pas assez) ; deux onglets voisins ne commencent ni ne finissent
-  à la même hauteur et n'ont pas la même taille (jamais de rangée ni de
-  symétrie) ; un onglet va d'un peu plus d'une demi-largeur de colonne à une
-  largeur et un tiers (une largeur au plus sur téléphone).
+  à la même hauteur (jamais de rangée ni de symétrie).
   Sur téléphone aussi (revu le 27.11.2026 : « plus aléatoire ») : l'ordre
   des deux onglets d'une colonne est tiré au sort (Musique peut passer
   au-dessus d'Agenda, Infos au-dessus de Cinéma), une ou deux affiches les
-  séparent (deux une fois sur trois, si l'écran est assez haut), et les
-  tailles vont d'un peu plus d'une demi-largeur à une largeur. Le premier
+  séparent (deux une fois sur trois, si l'écran est assez haut). Le premier
   onglet de chaque colonne est entier dans l'écran ; le second commence au
   moins dans l'écran. Si l'écran est trop bas pour tout respecter, les écarts se
   relâchent, jamais la règle « tout dans l'écran ». Une fois tirés, ils
-  reviennent à la même place à chaque tour de la colonne. Une case d'onglet est moins haute qu'une
-  affiche : le nom en très grand et la flèche, **pas de petits mots**
-  (revu le 26.11.2026) ; au survol, elle garde sa couleur, son nom se
-  souligne et la flèche avance. Pas de case MINIMUM, pas de case Radio : la
-  radio fait partie de Musique ;
+  reviennent à la même place à chaque tour de la colonne. **Un onglet est un
+  carré de couleur, tout à fait carré, sans rien dessus et sans flèche**
+  (revu le 04.12.2026 : « juste des carrés », après « le nom et la flèche,
+  pas de petits mots » le 26.11.2026) : son nom n'est lu que par les
+  lecteurs d'écran, et la couleur dit la rubrique. Pas de case MINIMUM, pas
+  de case Radio : la radio fait partie de Musique ;
 - **la machine à flyers** (croquis du client) : chaque live de la radio a
   son flyer, composé par le site (`js/flyer.js`, `css/flyer.css`) à partir du
-  portrait de l'artiste : la photo en noir et blanc, une seule étiquette rose
-  en haut, « LIVE YOUTUBE », ou « EN DIRECT » avec un point noir qui clignote
-  pendant le live, puis sur une bande noire le nom en très grand, la date et
-  l'heure en rose (« 24.12.26 19H00 »). Sans portrait, un flyer tout rose.
+  portrait de l'artiste : la photo en noir et blanc (une image fournie par
+  l'artiste garde ses couleurs), une seule étiquette rose en haut, « LIVE
+  YOUTUBE » (rien quand le live a sa formule, « SET+STREAM »…), ou « EN
+  DIRECT » avec un point noir qui clignote pendant le live, puis sur une
+  bande noire le texte du flyer, dans l'ordre du texte donné par le client
+  pour South Garden (04.12.2026) : le nom ou l'accroche en grand
+  (« #SOUTHGARDENLOVESYOU », aussi large que la bande sans couper de mot),
+  qui et d'où (« DJ COLLECTIVE », « NEUCHÂTEL »), « @MINIMUM », puis en rose
+  le jour (« VENDREDI 18 DÉCEMBRE 2026 »), la formule et les heures
+  (« 18H00–21H00 »), enfin le prix (« ENTRÉE LIBRE »). Sans portrait, un
+  flyer tout rose.
   Les flyers du live en cours et des lives à venir montent sur le mur
   Musique, entre les soirées, et mènent à la page Musique. Sur la page
   Musique, les soirées ont le même format : leur affiche en couleur, sans
-  étiquette, le nom et la date sur la bande noire ;
+  étiquette, le nom, le jour et les heures sur la bande noire ;
 - **la case du titre** de chaque rubrique : pleine de sa couleur, avec en haut
   « ← MINIMUM » qui ramène à l'accueil ;
 - **le pied de page** : une rangée de quatre cases, une par rubrique, dans

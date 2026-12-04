@@ -86,20 +86,15 @@
 }
 
 /* ---------- Une rubrique dans le mur (demande du client, 26.11.2026) ----------
-   Pas de menu : les rubriques défilent avec les affiches, dans des cases
-   deux fois moins hautes qu'elles, pleines de leur couleur (jetons.css).
-   Le nom en très grand (sa taille suit la largeur de la colonne), ce que
-   contient la rubrique en petit, et la flèche. */
+   Pas de menu : les rubriques défilent avec les affiches, dans des carrés
+   pleins de leur couleur (jetons.css), sans rien dessus ni flèche (revu le
+   04.12.2026 : « juste des carrés »). Leur nom n'est lu que par les
+   lecteurs d'écran. */
 .carte--rubrique {
   --rubrique-fond: var(--blanc);
   --rubrique-texte: var(--noir);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--espace-2);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   margin: 0;
-  padding: var(--espace-3);
   color: var(--rubrique-texte);
   background: var(--rubrique-fond);
 }
@@ -114,34 +109,8 @@
 .carte--agenda { --rubrique-fond: var(--pastille-agenda); --rubrique-texte: var(--texte-agenda); }
 .carte--infos { --rubrique-fond: var(--pastille-infos); --rubrique-texte: var(--texte-infos); }
 
-.carte__rubrique {
-  font-size: clamp(1rem, 13cqi, 4rem);
-  font-weight: var(--graisse-nom);
-  line-height: 0.95;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  overflow-wrap: break-word;
-}
-
-.carte__suite {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--espace-2);
-}
-
-.carte--rubrique .carte__ligne {
-  font-size: clamp(0.6875rem, 4.2cqi, 0.875rem);
-  font-weight: var(--graisse-nom);
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-}
-
-.carte--rubrique .fleche {
-  margin: 0;
-  font-size: clamp(1rem, 8cqi, 2rem);
-}
-
+/* Au clavier, le contour prend la couleur du texte de la rubrique : il se
+   voit sur le carré. */
 .carte--rubrique:focus-visible {
   outline-color: var(--rubrique-texte);
 }
@@ -149,16 +118,6 @@
 .carte--rubrique:active {
   scale: 0.98;
   transition: scale var(--duree-pression) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  /* Au survol, la case garde sa couleur : son nom se souligne et la
-     flèche avance (animations.css). */
-  .carte--rubrique:hover .carte__rubrique {
-    text-decoration: underline;
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.12em;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

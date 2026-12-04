@@ -1,5 +1,6 @@
 // @ts-check
-/* Minimum : les soirées et émissions d’exemple, en attendant les vraies.
+/* Minimum : les soirées et émissions d’exemple, en attendant les vraies,
+   et le premier vrai live (South Garden, 18.12.2026).
    Les affiches sont des images choisies par Eliott (16.11.2026) pour montrer
    le mur Nuit : elles ne viennent pas de Minimum et doivent être remplacées
    avant toute mise en ligne (droits d’auteur). Les noms d’artistes restent
@@ -61,12 +62,38 @@ function portrait(n, largeur, hauteur, description) {
   return { url: `assets/img/exemples/soiree-exemple-${n}.webp`, alt: `Portrait : ${description}`, largeur, hauteur };
 }
 
+/** Le premier vrai live, pas un essai : le vernissage du club et de la
+    radio, le vendredi 18 décembre 2026, avec le collectif de DJ
+    neuchâtelois South Garden (message du client, 04.12.2026). Le texte
+    est celui que le client a donné pour le flyer ; la machine le compose.
+    Le visuel sera le flyer au cactus tordu du compte Instagram du
+    collectif (@southgardenlovesyou), en couleur : tant qu’il n’est pas
+    enregistré avec le site, le flyer est typographique, sur le rose.
+    @type {Emission} */
+const SOUTH_GARDEN = {
+  id: "live-2026-12-18-south-garden",
+  titre: "South Garden",
+  accroche: "#southgardenlovesyou",
+  presentation: ["DJ collective", "Neuchâtel"],
+  formule: "Set+stream",
+  date: "2026-12-18",
+  heure: "18:00",
+  fin: "21:00",
+  entree: "Entrée libre",
+  enDirect: false,
+  video: null,
+  visuel: null,
+  couleur: true,
+};
+
 /** Des lives d’essai : un en cours, deux à venir, deux passés. Le titre
     d’un live est le nom de l’artiste ; son visuel, le portrait dont le
     site tire le flyer (« machine à flyers », croquis du client, 26.11.2026).
-    Pas encore de vidéo : la page Radio le dit. @type {Emission[]} */
+    Pas encore de vidéo : la page Radio le dit. Le live en cours est daté
+    du jour de la démonstration (config.js). @type {Emission[]} */
 export const EMISSIONS_DEMO = [
-  { id: "live-2026-11-11", titre: "DJ à annoncer", date: "2026-11-11", heure: "18:00", enDirect: true, video: null, visuel: portrait(6, 640, 360, "un DJ en sweat blanc aux platines") },
+  SOUTH_GARDEN,
+  { id: "live-2026-12-02", titre: "DJ à annoncer", date: "2026-12-02", heure: "18:00", enDirect: true, video: null, visuel: portrait(6, 640, 360, "un DJ en sweat blanc aux platines") },
   { id: "live-2026-11-19", titre: "DJ à annoncer", date: "2026-11-19", heure: "20:00", enDirect: false, video: null, visuel: portrait(3, 900, 1200, "un homme à lunettes éclairé en vert") },
   { id: "live-2026-12-24", titre: "DJ à annoncer", date: "2026-12-24", heure: "19:00", enDirect: false, video: null, visuel: portrait(7, 640, 360, "deux personnes derrière des platines") },
   { id: "live-2026-11-07", titre: "DJ à annoncer", date: "2026-11-07", heure: "20:00", enDirect: false, video: null, visuel: null },

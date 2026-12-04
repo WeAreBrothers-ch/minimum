@@ -5,7 +5,7 @@
    tient vers la copie du milieu ; quand le défilement s’arrête trop loin,
    on revient d’un nombre entier de cycles. Le contenu étant identique
    d’une copie à l’autre, le saut ne se voit pas. Les cases ont une hauteur
-   entière en pixels (une affiche, ou une rubrique, deux fois moins haute) :
+   entière en pixels (une affiche, ou une rubrique, un carré) :
    le cycle tombe juste et le saut n’accumule aucun décalage.
 
    Vingt et une copies : dix cycles de chaque côté du milieu, des dizaines
@@ -21,8 +21,8 @@ import { carteHTML } from "./carte.js";
 const COPIES = 21;
 const CENTRE = 10;
 const PROPORTION = 1.5;
-/** Une rubrique dans le mur, par défaut : la moitié de la hauteur d’une affiche. */
-const PROPORTION_RUBRIQUE = 0.75;
+/** Une rubrique dans le mur, par défaut : un carré. */
+const PROPORTION_RUBRIQUE = 1;
 const ATTENTE_ARRET = 120;
 
 /**

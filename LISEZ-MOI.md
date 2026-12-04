@@ -70,9 +70,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   d'affiche, puis les lives à revoir. Chaque live a son nom d'artiste
   (`titre`), son portrait (`visuel`) et son adresse YouTube (`video`).
   `radio/` renvoie vers `musique/`.
-- Machine à flyers : `js/flyer.js` compose le flyer d'un live (portrait, nom,
-  date, heure) et celui d'une soirée, pour le mur de l'accueil et la page
-  Musique.
+- Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
+  accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
+  celui d'une soirée, pour le mur de l'accueil et la page Musique.
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.
@@ -80,8 +80,13 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 ## État : démonstration
 
 `js/config.js`, `DEMONSTRATION = true` :
-- **Cinéma** : programme réel de la semaine du 11 au 17 novembre 2026, repris de
-  cineminimum.ch, complété par le catalogue Sanity de Minimum (titre original, presse).
+- **Cinéma** : programme réel de la semaine du 2 au 8 décembre 2026, repris de
+  cineminimum.ch le 4 décembre, complété par le catalogue Sanity de Minimum
+  (titre original, presse).
+- **Le premier vrai live** : South Garden, vernissage du club et de la radio,
+  vendredi 18 décembre 2026, 18 h – 21 h (`js/demo/musique.js`). Son visuel,
+  le flyer au cactus tordu de leur Instagram (@southgardenlovesyou), reste à
+  enregistrer avec le site : en attendant, son flyer est typographique.
 - **Musique et Radio** : soirées et lives d'essai, sans mention « exemple » à
   l'écran (choix d'Eliott, 16.11.2026). Les affiches de soirée viennent d'images
   du Bureau d'Eliott, pas de Minimum : **à remplacer avant la mise en ligne**

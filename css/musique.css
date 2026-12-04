@@ -123,7 +123,7 @@
 .flyers > .flyers__grand-tel {
   grid-column: span 2;
   --flyer-nom: 9cqi;
-  --flyer-quand: 6.5cqi;
+  --flyer-ligne: 3.4cqi;
   --flyer-etiquette: 3cqi;
   --flyer-marge: 3.5cqi;
   --flyer-joint: 1.25cqi;
@@ -228,7 +228,7 @@
   .flyers > .flyers__grand-tel {
     grid-column: auto;
     --flyer-nom: initial;
-    --flyer-quand: initial;
+    --flyer-ligne: initial;
     --flyer-etiquette: initial;
     --flyer-marge: initial;
     --flyer-joint: initial;
@@ -237,7 +237,7 @@
   .flyers > .flyers__grand {
     grid-column: span 2;
     --flyer-nom: 9cqi;
-    --flyer-quand: 6.5cqi;
+    --flyer-ligne: 3.4cqi;
     --flyer-etiquette: 3cqi;
     --flyer-marge: 3.5cqi;
     --flyer-joint: 1.25cqi;
@@ -246,8 +246,8 @@
   /* Une seule date au programme : elle prend toute la rangée. */
   .flyers > .flyers__seul {
     grid-column: 1 / -1;
-    --flyer-nom: 6cqi;
-    --flyer-quand: 4.5cqi;
+    --flyer-nom: 4.2cqi;
+    --flyer-ligne: 2.2cqi;
     --flyer-etiquette: 2cqi;
     --flyer-marge: 2.5cqi;
     --flyer-joint: 1cqi;

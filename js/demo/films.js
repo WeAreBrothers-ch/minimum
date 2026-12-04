@@ -1,7 +1,7 @@
 // @ts-check
-/* Minimum : le vrai programme de la semaine du 11 au 17 novembre 2026,
-   repris de cineminimum.ch (résumés reformulés, liens et bandes-annonces
-   tels que publiés). Les affiches sont celles du programme de cineminimum.ch,
+/* Minimum : le vrai programme de la semaine du 2 au 8 décembre 2026,
+   repris de cineminimum.ch le 4 décembre (résumés reformulés, liens et
+   bandes-annonces tels que publiés). Les affiches sont celles du programme de cineminimum.ch,
    enregistrées avec le site (assets/img/affiches/) : elles s’affichent même
    quand le catalogue (Sanity) ne répond pas. */
 
@@ -39,6 +39,29 @@ function film(film) {
 /** @type {Film[]} */
 const FILMS = [
   film({
+    id: "orwell-2-2-5", titre: "Orwell 2+2=5", realisation: "Raoul Peck", pays: "États-Unis",
+    annee: 2025, duree: 119, version: "VOSTFR", age: "14/16 ans", genre: "Documentaire",
+    resume: "À la fin de sa vie, George Orwell achève 1984. Raoul Peck explore les idées de ce roman visionnaire, double discours, novlangue, Big Brother, et montre combien elles résonnent aujourd’hui.",
+    bandeAnnonce: "https://www.youtube.com/watch?v=iF05ALukec8",
+    liens: [{ genre: "Critique", source: "La Presse", url: "https://www.lapresse.ca/cinema/critiques/2025-10-10/orwell-2-2-5/une-epoque-a-la-derive.php" }],
+  }),
+  film({
+    id: "islande-un-jour-sans-femmes", titre: "Islande, un jour sans femmes",
+    realisation: "Pamela Hogan et Hrafnhildur Gunnarsdóttir", pays: "Islande",
+    annee: 2024, duree: 77, version: "VOSTFR", age: "10/12 ans", genre: "Documentaire",
+    resume: "Un matin d’automne 1975, 90\u00a0% des Islandaises cessent de travailler, de cuisiner et de s’occuper des enfants. Le pays est paralysé, et l’Islande devient « le meilleur endroit au monde pour être une femme ».",
+    bandeAnnonce: "https://www.youtube.com/watch?v=E3BLwtd1Z0k",
+    liens: [{ genre: "Critique", source: "Télérama", url: "https://www.telerama.fr/television/islande-un-jour-sans-femmes-notre-critique_cri-7041034.php" }],
+  }),
+  film({
+    id: "enjoy-your-stay", titre: "Enjoy Your Stay",
+    realisation: "Dominique Locher et Mary Honeylyn Joy Alipo", pays: "Suisse",
+    annee: 2026, duree: 99, version: "VOSTFR", age: "16/16 ans", genre: "Fiction",
+    resume: "Une femme de ménage philippine sans papiers travaille au noir à Verbier. Pour rentrer à Manille et défendre la garde de sa fille, elle doit réunir d’urgence une grosse somme.",
+    bandeAnnonce: "https://www.youtube.com/watch?v=ZVooUpk6XS0",
+    liens: [{ genre: "Distribution", source: "Cineworx", url: "https://cineworx.ch/movie/enjoy-your-stay-2/" }],
+  }),
+  film({
     id: "mr-nobody-against-putin", titre: "Mr. Nobody Against Putin",
     realisation: "David Borenstein et Pavel Ilyich Talankin", pays: "Danemark, Tchéquie, Allemagne",
     annee: 2025, duree: 90, version: "VOSTFR", age: "16/16 ans", genre: "Documentaire",
@@ -48,13 +71,6 @@ const FILMS = [
     liens: [{ genre: "Distribution", source: "Let’s Doc", url: "https://letsdoc.ch/fr/pro/films/mr-nobody-against-putin" }],
   }),
   film({
-    id: "garance", titre: "Garance", realisation: "Jeanne Herry", pays: "France",
-    annee: 2026, duree: 105, version: "VF", age: "10/10 ans", genre: "Fiction",
-    resume: "Sur huit ans, une jeune actrice alcoolique traverse déménagements, travail, rencontres et épreuves : un parcours de libération intime, amicale et sexuelle, entre excès et destruction.",
-    bandeAnnonce: "https://www.youtube.com/watch?v=kgG4W6-RZyQ",
-    liens: [{ genre: "Article", source: "Cineuropa", url: "https://cineuropa.org/fr/newsdetail/491552/" }],
-  }),
-  film({
     id: "nicole-nicole", titre: "Nicole Nicole", realisation: "Lauren Dällenbach", pays: "Suisse",
     annee: 2026, duree: 94, version: "VOSTFR", age: "16/16 ans", genre: "Documentaire",
     resume: "Nicole vit depuis plus de cinquante ans avec sa mère, dans la maison familiale. Sa nièce Lauren la filme et accompagne son émancipation.",
@@ -62,31 +78,9 @@ const FILMS = [
     liens: [{ genre: "Article", source: "RTS", url: "https://www.rts.ch/info/culture/cinema/2026/article/nicole-nicole-le-film-de-lauren-dallenbach-sur-sa-tante-atypique-29399567.html" }],
   }),
   film({
-    id: "dentro", titre: "Dentro", realisation: "Elsa Amiel", pays: "France",
-    annee: 2026, duree: 94, version: "VOSTFR", age: "16/16 ans", genre: "Documentaire",
-    resume: "À la prison de Volterra, en Toscane, Armando Punzo monte depuis trente ans des spectacles avec des détenus. Le film mêle théâtre et cinéma, et fait de ce lieu une expérience paradoxale de liberté.",
-    bandeAnnonce: "https://www.youtube.com/watch?v=Me118VCUlcI",
-    liens: [{ genre: "Critique", source: "Film Fest Report", url: "https://film-fest-report.com/visions-du-reel-2026-dentro-real-elsa-amiel-critique/" }],
-  }),
-  film({
-    id: "ingeborg-bachmann", titre: "Ingeborg Bachmann", realisation: "Regina Schilling",
-    avec: "Sandra Hüller", pays: "Allemagne",
-    annee: 2026, duree: 97, version: "VOSTFR", age: "6/12 ans", genre: "Documentaire",
-    resume: "Une quête poétique sur les traces de la poétesse autrichienne, de son enfance en Carinthie à ses derniers jours à Rome, entre improvisations, archives et textes.",
-    bandeAnnonce: "https://youtu.be/R7YEath41k8",
-    liens: [{ genre: "Critique", source: "Le Polyester", url: "https://lepolyester.com/critique-ingeborg-bachmann-someone-who-was-once-me/" }],
-  }),
-  film({
-    id: "enjoy-your-stay", titre: "Enjoy Your Stay",
-    realisation: "Dominique Locher et Mary Honeylyn Joy Alipo", pays: "Suisse",
-    annee: 2026, duree: 99, version: "VOSTFR", age: "16/16 ans", genre: "Fiction", sortie: "2026-11-18",
-    resume: "Une femme de ménage philippine sans papiers travaille au noir à Verbier. Pour rentrer à Manille et défendre la garde de sa fille, elle doit réunir d’urgence une grosse somme.",
-    bandeAnnonce: "https://www.youtube.com/watch?v=ZVooUpk6XS0",
-    liens: [{ genre: "Distribution", source: "Cineworx", url: "https://cineworx.ch/movie/enjoy-your-stay-2/" }],
-  }),
-  film({
     id: "une-usine-en-catalogne", titre: "Une usine en Catalogne", realisation: "Helena Dali", pays: "Suisse",
     annee: 2025, duree: 65, version: "VOSTFR", age: "16/16 ans", genre: "Documentaire", sortie: "2026-12-09",
+    presence: "la réalisatrice Helena Dali", presenceJour: "2026-12-10",
     resume: "La vie de César Dubler, émigré suisse devenu entrepreneur à Barcelone, entre révolution, expropriation, guerre civile et franquisme. À partir des souvenirs de famille et des archives, la réalisatrice lutte contre l’oubli.",
     bandeAnnonce: "https://vimeo.com/1185454429",
     liens: [{ genre: "Fiche", source: "Swiss Films", url: "https://www.swissfilms.ch/fr/movie/eine-fabrik-in-katalonien/fa2991584cd846739348ac5ba63e6604" }],
@@ -99,19 +93,26 @@ const FILMS = [
     bandeAnnonce: "https://www.youtube.com/watch?v=G7_Oe-COhZ4",
     liens: [{ genre: "Distribution", source: "Xenix Film", url: "https://www.xenixfilm.ch/de/film_info.php?ID=12100" }],
   }),
+  film({
+    id: "entre-les-plantes", titre: "Entre les plantes", realisation: "Antshi von Moos", pays: "Suisse",
+    annee: 2025, duree: 66, version: "VOSTFR", age: "6/16 ans", genre: "Documentaire", sortie: "2027-01-06",
+    resume: "À Zurich, une équipe de recherche dirigée par une femme tente de percer la chimie secrète qui fait fleurir les plantes. Le film explore les liens entre plantes, insectes et humains dans un monde instable.",
+    bandeAnnonce: "https://www.youtube.com/watch?v=sO5hJXRwQmA",
+    liens: [{ genre: "Site du film", source: "Unter Pflanzen", url: "https://unterpflanzen.ch/fr/" }],
+  }),
 ];
 
 /** Largeur et hauteur de chaque affiche, en pixels.
     @type {Record<string, [number, number]>} */
 const TAILLES_AFFICHES = {
-  "mr-nobody-against-putin": [603, 905],
-  "garance": [605, 863],
-  "nicole-nicole": [400, 570],
-  "dentro": [607, 865],
-  "ingeborg-bachmann": [607, 864],
+  "orwell-2-2-5": [607, 864],
+  "islande-un-jour-sans-femmes": [605, 863],
   "enjoy-your-stay": [720, 900],
+  "mr-nobody-against-putin": [603, 905],
+  "nicole-nicole": [400, 570],
   "une-usine-en-catalogne": [606, 866],
   "mit-einem-tiger-schlafen": [606, 864],
+  "entre-les-plantes": [605, 853],
 };
 
 /** @type {Film[]} */
@@ -134,20 +135,22 @@ function seance(filmId, date, heure) {
   return { id: `${filmId}-${date}-${heure.replace(":", "")}`, filmId, date, heure };
 }
 
-/** @type {Seance[]} */
+/** La semaine 49, telle que publiée (le « dimanche 6 novembre » du
+    programme est le dimanche 6 décembre).
+    @type {Seance[]} */
 export const SEANCES_DEMO = [
-  seance("mr-nobody-against-putin", "2026-11-11", "19:00"),
-  seance("garance", "2026-11-11", "21:00"),
-  seance("dentro", "2026-11-12", "19:00"),
-  seance("nicole-nicole", "2026-11-12", "21:00"),
-  seance("garance", "2026-11-13", "19:00"),
-  seance("dentro", "2026-11-13", "21:00"),
-  seance("nicole-nicole", "2026-11-14", "19:00"),
-  seance("mr-nobody-against-putin", "2026-11-14", "21:00"),
-  seance("ingeborg-bachmann", "2026-11-15", "17:00"),
-  seance("dentro", "2026-11-15", "19:00"),
-  seance("ingeborg-bachmann", "2026-11-16", "19:00"),
-  seance("nicole-nicole", "2026-11-16", "21:00"),
-  seance("mr-nobody-against-putin", "2026-11-17", "19:00"),
-  seance("garance", "2026-11-17", "21:00"),
+  seance("orwell-2-2-5", "2026-12-02", "19:00"),
+  seance("nicole-nicole", "2026-12-02", "21:00"),
+  seance("mr-nobody-against-putin", "2026-12-03", "19:00"),
+  seance("orwell-2-2-5", "2026-12-03", "21:00"),
+  seance("enjoy-your-stay", "2026-12-04", "19:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-04", "21:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-05", "19:00"),
+  seance("nicole-nicole", "2026-12-05", "21:00"),
+  seance("enjoy-your-stay", "2026-12-06", "17:00"),
+  seance("mr-nobody-against-putin", "2026-12-06", "19:00"),
+  seance("orwell-2-2-5", "2026-12-07", "19:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-07", "21:00"),
+  seance("nicole-nicole", "2026-12-08", "19:00"),
+  seance("orwell-2-2-5", "2026-12-08", "21:00"),
 ];
