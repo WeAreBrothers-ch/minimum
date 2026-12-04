@@ -84,9 +84,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   cineminimum.ch le 4 décembre, complété par le catalogue Sanity de Minimum
   (titre original, presse).
 - **Le premier vrai live** : South Garden, vernissage du club et de la radio,
-  vendredi 18 décembre 2026, 18 h – 21 h (`js/demo/musique.js`). Son visuel,
-  le flyer au cactus tordu de leur Instagram (@southgardenlovesyou), reste à
-  enregistrer avec le site : en attendant, son flyer est typographique.
+  vendredi 18 décembre 2026, 18 h – 21 h (`js/demo/musique.js`). Son visuel
+  est le flyer au cactus tordu de leur Instagram (@southgardenlovesyou),
+  `assets/img/musique/south-garden.jpg`, en couleur.
 - **Musique et Radio** : soirées et lives d'essai, sans mention « exemple » à
   l'écran (choix d'Eliott, 16.11.2026). Les affiches de soirée viennent d'images
   du Bureau d'Eliott, pas de Minimum : **à remplacer avant la mise en ligne**

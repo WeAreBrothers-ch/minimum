@@ -1,6 +1,6 @@
 /* Minimum : le flyer d'un live (machine à flyers, js/flyer.js).
    Le format d'une affiche ; le portrait de l'artiste en noir et blanc (ou
-   son image en couleur), en plein ; en haut, « LIVE YOUTUBE » sur le rose
+   son image en couleur), au-dessus de la bande du texte ; en haut, « LIVE YOUTUBE » sur le rose
    de la musique ; en bas, sur une bande noire, le texte du flyer dans
    l'ordre du client (04.12.2026) : le nom en grand, qui et où en blanc,
    quand et quoi en rose, le prix en blanc. Une seule étiquette en haut :
@@ -12,9 +12,11 @@
 
 .flyer {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  /* L'image au-dessus de la bande, pas derrière : rien d'elle n'est caché
+     (le pot du cactus de South Garden, 04.12.2026). */
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
   aspect-ratio: var(--proportion-affiche);
   overflow: hidden;
@@ -30,10 +32,10 @@
 }
 
 .flyer__portrait {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
   filter: grayscale(1) contrast(1.1);
 }
@@ -43,6 +45,8 @@
 }
 
 .flyer__haut {
+  grid-area: 1 / 1;
+  align-self: start;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -79,8 +83,9 @@
 
 .flyer__bas {
   position: relative;
-  /* Toujours en bas, même sans étiquette en haut (les soirées). */
-  margin-top: auto;
+  /* Toujours en bas, sous l'image, même sans étiquette en haut (les soirées). */
+  grid-row: 2;
+  grid-column: 1;
   display: grid;
   gap: var(--flyer-joint, 2cqi);
   padding: var(--flyer-marge, 5cqi);

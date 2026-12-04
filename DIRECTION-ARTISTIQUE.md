@@ -136,8 +136,9 @@ supprimée sur tout le site. On circule par :
   portrait de l'artiste : la photo en noir et blanc (une image fournie par
   l'artiste garde ses couleurs), une seule étiquette rose en haut, « LIVE
   YOUTUBE » (rien quand le live a sa formule, « SET+STREAM »…), ou « EN
-  DIRECT » avec un point noir qui clignote pendant le live, puis sur une
-  bande noire le texte du flyer, dans l'ordre du texte donné par le client
+  DIRECT » avec un point noir qui clignote pendant le live, puis, sous
+  l'image (jamais par-dessus : rien d'elle n'est caché), sur une bande
+  noire, le texte du flyer, dans l'ordre du texte donné par le client
   pour South Garden (04.12.2026) : le nom ou l'accroche en grand
   (« #SOUTHGARDENLOVESYOU », aussi large que la bande sans couper de mot),
   qui et d'où (« DJ COLLECTIVE », « NEUCHÂTEL »), « @MINIMUM », puis en rose

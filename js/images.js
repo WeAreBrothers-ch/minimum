@@ -25,7 +25,7 @@ const LARGEURS_LOCALES = [360, 720];
  * @returns {string | null}
  */
 function baseDesVariantes(url) {
-  const m = url.match(/^(assets\/img\/(?:affiches|exemples)\/[^/]+?)\.(?:jpe?g|png|webp)$/);
+  const m = url.match(/^(assets\/img\/(?:affiches|exemples|musique)\/[^/]+?)\.(?:jpe?g|png|webp)$/);
   return m?.[1] ?? null;
 }
 

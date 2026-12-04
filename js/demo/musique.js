@@ -66,9 +66,9 @@ function portrait(n, largeur, hauteur, description) {
     radio, le vendredi 18 décembre 2026, avec le collectif de DJ
     neuchâtelois South Garden (message du client, 04.12.2026). Le texte
     est celui que le client a donné pour le flyer ; la machine le compose.
-    Le visuel sera le flyer au cactus tordu du compte Instagram du
-    collectif (@southgardenlovesyou), en couleur : tant qu’il n’est pas
-    enregistré avec le site, le flyer est typographique, sur le rose.
+    Le visuel est le flyer au cactus tordu du compte Instagram du
+    collectif (@southgardenlovesyou, publication du 20.02.2019), en
+    couleur, choisi par le client pour ce premier essai de la machine.
     @type {Emission} */
 const SOUTH_GARDEN = {
   id: "live-2026-12-18-south-garden",
@@ -82,7 +82,12 @@ const SOUTH_GARDEN = {
   entree: "Entrée libre",
   enDirect: false,
   video: null,
-  visuel: null,
+  visuel: {
+    url: "assets/img/musique/south-garden.jpg",
+    alt: "Flyer de South Garden : un cactus tordu dans son pot, en bleu de cyanotype sur fond blanc",
+    largeur: 1179,
+    hauteur: 1179,
+  },
   couleur: true,
 };
 
