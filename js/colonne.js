@@ -4,42 +4,53 @@
    La colonne empile plusieurs copies d’un même cycle d’affiches. On se
    tient vers la copie du milieu ; quand le défilement s’arrête trop loin,
    on revient d’un nombre entier de cycles. Le contenu étant identique
-   d’une copie à l’autre, le saut ne se voit pas. Les cases ont une hauteur
-   entière en pixels (une affiche, ou une rubrique, un carré) :
-   le cycle tombe juste et le saut n’accumule aucun décalage.
+   d’une copie à l’autre, le saut ne se voit pas. Chaque case a une hauteur
+   entière en pixels, selon sa forme (data-format : un carré, une affiche
+   2:3, un flyer en 4:5 ou en 3:4) : le cycle tombe juste et le saut
+   n’accumule aucun décalage.
 
    Vingt et une copies : dix cycles de chaque côté du milieu, des dizaines
    de milliers de pixels. Même lancée très fort, plusieurs fois de suite,
    la colonne n’atteint jamais son bout (sur iPhone, le bout rebondit et
    laisse voir le fond noir). Les affiches sont les mêmes d’une copie à
-   l’autre : chacune n’est téléchargée qu’une fois (carte.js). */
+   l’autre : chacune n’est téléchargée qu’une fois (carte.js).
 
-import { carteHTML } from "./carte.js";
+   Les cadres des flyers (demande du client, 09.12.2026) : une couleur à
+   gauche, une autre à droite. Sur ordinateur, chaque colonne a la sienne ;
+   sur téléphone, un mur n’a qu’une colonne, et ses flyers prennent l’une
+   puis l’autre.
+
+   La fenêtre YouTube (même jour) : un seul lecteur par colonne, posé sur
+   la case YouTube en vue. Un lecteur dans chaque copie chargerait autant
+   de vidéos, et le son de l’une continuerait hors de vue. Quand la colonne
+   revient d’un cycle, le lecteur suit : déplacé, il ne se recharge pas. */
+
+import { carteHTML, estUnFlyer } from "./carte.js";
 
 /** @typedef {import("./types.js").Carte} Carte */
+/** @typedef {import("./types.js").FormatCase} FormatCase */
 
 const COPIES = 21;
 const CENTRE = 10;
-const PROPORTION = 1.5;
-/** Une rubrique dans le mur, par défaut : un carré. */
-const PROPORTION_RUBRIQUE = 1;
 const ATTENTE_ARRET = 120;
+
+/** La hauteur d’une case, en largeurs de colonne, selon sa forme.
+    @type {Readonly<Record<FormatCase, number>>} */
+export const PROPORTIONS = Object.freeze({ carre: 1, "45": 1.25, "34": 4 / 3, "23": 1.5 });
 
 /**
  * @typedef {Object} OptionsColonne
- * @property {Carte[]} cartes
- * @property {number[]} ordre       L’ordre des affiches dans le cycle (rangs dans `cartes`).
+ * @property {Carte[]} cartes       Les cases d’un tour de colonne, dans l’ordre.
  * @property {string} racine
  * @property {boolean} accessible   Vrai pour la colonne que lisent le clavier et les lecteurs d’écran.
- * @property {number} rubrique      Hauteur des cases de rubrique de cette colonne, en largeurs de colonne.
- * @property {number} depart        Où la colonne commence, en fraction d’affiche (0 : la première case
- *                                  tout en haut ; −0,5 : elle arrive une demi-affiche plus bas).
+ * @property {number} depart        Où la colonne commence, en largeurs de colonne (0 : la première case
+ *                                  tout en haut ; −0,5 : elle arrive une demi-largeur plus bas).
+ * @property {"gauche" | "droite" | "alterne"} cadre  La couleur des cadres de ses flyers.
  */
 
 /**
  * @typedef {Object} Geometrie
  * @property {number} cycle     Hauteur d’un cycle, en pixels (0 : colonne sans largeur).
- * @property {number} pas       Une affiche et son joint, en pixels.
  * @property {number} largeur   Largeur de la colonne au moment du calcul.
  */
 
@@ -51,7 +62,9 @@ const ATTENTE_ARRET = 120;
  */
 export function monterColonne(colonne, options) {
   let geometrie = construire(colonne, options);
-  colonne.scrollTop = CENTRE * geometrie.cycle + Math.round(options.depart * geometrie.pas);
+  colonne.scrollTop = CENTRE * geometrie.cycle + Math.round(options.depart * geometrie.largeur);
+  /** @type {HTMLIFrameElement | null} */
+  let lecteur = poserLecteur(colonne, null);
 
   let minuterie = 0;
   let enAttente = false;
@@ -63,9 +76,14 @@ export function monterColonne(colonne, options) {
     colonne.scrollTop = CENTRE * cycle + (((y % cycle) + cycle) % cycle);
   };
 
+  const alArret = () => {
+    recentrer();
+    lecteur = poserLecteur(colonne, lecteur);
+  };
+
   const auDefilement = () => {
     window.clearTimeout(minuterie);
-    minuterie = window.setTimeout(recentrer, ATTENTE_ARRET);
+    minuterie = window.setTimeout(alArret, ATTENTE_ARRET);
     if (enAttente) return;
     enAttente = true;
     window.requestAnimationFrame(() => {
@@ -82,6 +100,7 @@ export function monterColonne(colonne, options) {
     const fraction = geometrie.cycle ? (colonne.scrollTop % geometrie.cycle) / geometrie.cycle : 0;
     geometrie = construire(colonne, options);
     colonne.scrollTop = (CENTRE + fraction) * geometrie.cycle;
+    lecteur = poserLecteur(colonne, null);
   });
 
   colonne.addEventListener("scroll", auDefilement, { passive: true });
@@ -104,59 +123,133 @@ function construire(colonne, options) {
   const largeur = colonne.clientWidth;
   if (largeur < 1 || options.cartes.length === 0) {
     colonne.innerHTML = "";
-    return { cycle: 0, pas: 0, largeur };
+    return { cycle: 0, largeur };
   }
   const joint = parseFloat(getComputedStyle(colonne).rowGap) || 0;
-  const hauteurCase = Math.round(largeur * PROPORTION);
-  const hauteurRubrique = Math.round(largeur * (options.rubrique || PROPORTION_RUBRIQUE));
-  const pas = hauteurCase + joint;
-  /* Chaque rubrique peut avoir sa propre hauteur (carte.hauteur) : en
-     pixels entiers elle aussi, pour que le cycle tombe juste. */
-  /** @type {Map<string, number>} */
-  const rubriques = new Map();
-  for (const carte of options.cartes) {
-    if (carte.genre === "rubrique" && carte.hauteur) rubriques.set(carte.id, Math.round(largeur * carte.hauteur));
+  /** @type {Record<FormatCase, number>} */
+  const hauteurs = { carre: 0, "45": 0, "34": 0, "23": 0 };
+  for (const format of /** @type {FormatCase[]} */ (Object.keys(PROPORTIONS))) {
+    hauteurs[format] = Math.round(largeur * PROPORTIONS[format]);
+    colonne.style.setProperty(`--hauteur-${format}`, `${hauteurs[format]}px`);
   }
-  /** @param {Carte | undefined} carte */
-  const hauteurDe = (carte) => (carte?.genre === "rubrique" ? (rubriques.get(carte.id) ?? hauteurRubrique) : hauteurCase);
-  let serie = 0;
-  for (let place = 0; place < options.cartes.length; place++) {
-    serie += hauteurDe(options.cartes[options.ordre[place % options.ordre.length] ?? 0]) + joint;
-  }
+  const serie = options.cartes.reduce((somme, carte) => somme + hauteurs[carte.format] + joint, 0);
 
-  /* Assez de cases par cycle pour qu’un cycle dépasse l’écran. */
+  /* Assez de tours par cycle pour qu’un cycle dépasse l’écran. Quand les
+     cadres alternent, un nombre pair de flyers par cycle : chaque cadre
+     garde sa couleur d’un cycle à l’autre (le saut ne se voit pas), et deux
+     flyers qui se suivent n’ont jamais la même. */
   const ecran = colonne.clientHeight || window.innerHeight;
-  const repetitions = Math.max(1, Math.ceil((ecran * 1.5) / serie));
-  const casesParCycle = options.cartes.length * repetitions;
+  let tours = Math.max(1, Math.ceil((ecran * 1.5) / serie));
+  const flyers = options.cartes.filter(estUnFlyer).length;
+  if (options.cadre === "alterne" && flyers % 2 === 1 && tours % 2 === 1) tours += 1;
 
-  colonne.style.setProperty("--hauteur-case", `${hauteurCase}px`);
-  colonne.style.setProperty("--hauteur-rubrique", `${hauteurRubrique}px`);
-  colonne.innerHTML = casesHTML(options, casesParCycle, pas, ecran, rubriques);
-  return { cycle: serie * repetitions, pas, largeur };
+  const cycle = serie * tours;
+  const debut = Math.round(options.depart * largeur);
+  colonne.innerHTML = casesHTML(options, { tours, hauteurs, joint, cycle, ecran, debut });
+  return { cycle, largeur };
 }
+
+/**
+ * @typedef {Object} Mesures
+ * @property {number} tours     Combien de fois la liste des cases dans un cycle.
+ * @property {Record<FormatCase, number>} hauteurs  En pixels.
+ * @property {number} joint
+ * @property {number} cycle
+ * @property {number} ecran
+ * @property {number} debut     Le haut de l’écran à l’arrivée, depuis le début du cycle du milieu.
+ */
 
 /**
  * Toutes les copies du cycle, de haut en bas.
  * @param {OptionsColonne} options
- * @param {number} casesParCycle
- * @param {number} pas
- * @param {number} ecran
- * @param {Map<string, number>} rubriques  Hauteur en pixels des rubriques qui ont la leur.
+ * @param {Mesures} mesures
  * @returns {string}
  */
-function casesHTML({ cartes, ordre, racine, accessible, depart }, casesParCycle, pas, ecran, rubriques) {
+function casesHTML({ cartes, racine, accessible, cadre }, { tours, hauteurs, joint, cycle, ecran, debut }) {
+  const parCycle = cartes.length * tours;
   let html = "";
-  for (let rang = 0; rang < COPIES * casesParCycle; rang++) {
-    const copie = Math.floor(rang / casesParCycle);
-    const place = rang % casesParCycle;
-    const carte = cartes[ordre[place % ordre.length] ?? 0];
-    if (!carte) continue;
-    /* Une seule fois chaque affiche pour les lecteurs d’écran et le clavier :
-       la première série de la copie du milieu, dans la colonne accessible.
-       La case d’une rubrique, elle, est lue dans chaque colonne. */
-    const lisible = copie === CENTRE && place < cartes.length && (accessible || carte.genre === "rubrique");
-    const prioritaire = copie === CENTRE && (place - depart) * pas < ecran;
-    html += carteHTML(carte, racine, lisible, prioritaire, rubriques.get(carte.id));
+  for (let copie = 0; copie < COPIES; copie++) {
+    let y = 0;
+    let flyer = 0;
+    for (let place = 0; place < parCycle; place++) {
+      const carte = cartes[place % cartes.length];
+      if (!carte) continue;
+      const hauteur = hauteurs[carte.format];
+      /* Une seule fois chaque affiche pour les lecteurs d’écran et le clavier :
+         la première série de la copie du milieu, dans la colonne accessible.
+         La case d’une rubrique, elle, est lue dans chaque colonne. */
+      const lisible = copie === CENTRE && place < cartes.length && (accessible || carte.genre === "rubrique");
+      /* À l’arrivée, on voit le haut de la copie du milieu, et parfois le bas
+         de celle d’avant. */
+      const prioritaire =
+        (copie === CENTRE && y < ecran + debut) || (copie === CENTRE - 1 && y + hauteur > cycle + debut);
+      /** @type {"gauche" | "droite"} */
+      let cote = cadre === "droite" ? "droite" : "gauche";
+      if (estUnFlyer(carte)) {
+        if (cadre === "alterne" && flyer % 2 === 1) cote = "droite";
+        flyer += 1;
+      }
+      html += carteHTML(carte, racine, lisible, prioritaire, cote);
+      y += hauteur + joint;
+    }
   }
   return html;
+}
+
+/**
+ * Pose le lecteur du live sur la fenêtre YouTube la plus proche du milieu
+ * de l’écran, s’il n’est pas déjà sur une fenêtre en vue. Il est créé la
+ * première fois, puis seulement déplacé. Pas de fenêtre (pas de live en
+ * cours, ou ni chaîne ni vidéo) : pas de lecteur.
+ * @param {HTMLElement} colonne
+ * @param {HTMLIFrameElement | null} lecteur
+ * @returns {HTMLIFrameElement | null}
+ */
+function poserLecteur(colonne, lecteur) {
+  const fenetres = [...colonne.querySelectorAll("[data-lecteur]")].filter((el) => el instanceof HTMLElement);
+  if (fenetres.length === 0) {
+    lecteur?.remove();
+    return null;
+  }
+  const haut = colonne.scrollTop;
+  const bas = haut + colonne.clientHeight;
+  if (lecteur?.isConnected) {
+    const y = parseFloat(lecteur.style.top) || 0;
+    const h = parseFloat(lecteur.style.height) || 0;
+    if (y + h > haut && y < bas) return lecteur;
+  }
+
+  const boite = colonne.getBoundingClientRect();
+  /** @param {HTMLElement} el */
+  const place = (el) => {
+    const r = el.getBoundingClientRect();
+    return {
+      y: r.top - boite.top - colonne.clientTop + colonne.scrollTop,
+      x: r.left - boite.left - colonne.clientLeft,
+      largeur: r.width,
+      hauteur: r.height,
+    };
+  };
+  const milieu = (haut + bas) / 2;
+  const [fenetre] = fenetres
+    .map((el) => ({ el, ...place(/** @type {HTMLElement} */ (el)) }))
+    .sort((a, b) => Math.abs(a.y + a.hauteur / 2 - milieu) - Math.abs(b.y + b.hauteur / 2 - milieu));
+  if (!fenetre) return lecteur;
+
+  let iframe = lecteur;
+  if (!iframe?.isConnected) {
+    iframe = document.createElement("iframe");
+    iframe.className = "mur__lecteur";
+    iframe.src = /** @type {HTMLElement} */ (fenetre.el).dataset.lecteur ?? "";
+    iframe.title = "Le live en cours, sur YouTube";
+    iframe.allow = "fullscreen; picture-in-picture; encrypted-media";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    colonne.append(iframe);
+  }
+  iframe.style.top = `${fenetre.y}px`;
+  iframe.style.left = `${fenetre.x}px`;
+  iframe.style.width = `${fenetre.largeur}px`;
+  iframe.style.height = `${fenetre.hauteur}px`;
+  return iframe;
 }

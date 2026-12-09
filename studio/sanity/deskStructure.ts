@@ -9,6 +9,7 @@ import {
   ImageIcon,
   InsertAboveIcon,
   MoonIcon,
+  PinIcon,
   PlayIcon,
   RemoveCircleIcon,
   SparklesIcon,
@@ -34,9 +35,11 @@ import { FILTRE_PROJECTION_A_VENIR } from "./plugins/planification/utils/project
       apparaît — Films, Agenda, Musique, Événements, Location,
       Histoire, Membership, Infos. Aucun mot inventé.
 
-   C'est le menu du Studio de Zinéma, dans le même ordre, avec une
-   entrée de plus : Musique (les soirées du club, les lives de la
-   radio, les artistes), qui n'existe qu'à Minimum.
+   C'est le menu du Studio de Zinéma, dans le même ordre, avec deux
+   entrées de plus, qui n'existent qu'à Minimum : Musique (les
+   soirées du club, les lives de la radio, les artistes) et Pubs
+   permanentes (les affiches sans date de l'accueil ; le nom est
+   celui du client, 09.12.2026).
 
    2. Une chose, un seul endroit. Pas de liste qui répète une autre
       liste, pas de raccourci qui rouvre une fiche déjà accessible
@@ -263,6 +266,25 @@ export const deskStructure: StructureResolver = (S) =>
                     .params({ today: aujourdhuiLocal() })
                     .defaultOrdering([{ field: "releaseDate", direction: "asc" }])
                 ),
+            ])
+        ),
+
+      /* ---------------- Pubs permanentes (propre à Minimum) ----------------
+         Le nom que le client a donné (09.12.2026 : « il faudrait un
+         onglet pub permanente »). Une pub passée par les Événements
+         gardait le jour de sa publication ; celle-ci n'a pas de date :
+         elle reste sur le mur de l'accueil tant qu'elle est cochée
+         « Sur le site ». Celles qui sont en ligne d'abord. */
+      S.listItem()
+        .id("pubs")
+        .title("Pubs permanentes")
+        .icon(PinIcon)
+        .child(
+          S.documentTypeList("pub")
+            .title("Pubs permanentes")
+            .defaultOrdering([
+              { field: "enLigne", direction: "desc" },
+              { field: "titre", direction: "asc" },
             ])
         ),
 

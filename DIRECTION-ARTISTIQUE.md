@@ -80,6 +80,60 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
+### Magasin de posters : cadres, machine à flyers, réseaux, pubs (demande du client, 09.12.2026)
+Cette section remplace ce qui la contredit plus bas (texte du flyer « jamais
+par-dessus » l'image, flèches, soulignements). Le client : « il faut que le
+site ressemble à un magasin de posters ».
+
+**Un cadre strict autour de chaque flyer.** « S'il n'y a pas de cadre strict
+on ne voit pas au premier coup d'œil que l'affiche est liée au texte qui est
+en dessous quand on scrolle. » Chaque flyer (soirée, live, pub) est cerné
+d'un cadre de couleur, en retrait du bord de sa case, sur le noir : une
+affiche accrochée au mur. **Une couleur à gauche, une autre à droite** :
+rose (`--cadre-gauche`) dans la colonne de gauche de chaque mur, jaune
+(`--cadre-droite`) dans celle de droite ; sur téléphone (une colonne par
+mur), et sur la page Musique, rose et jaune alternent d'un flyer à l'autre.
+**Le texte du flyer est de la couleur de son cadre** (rose 9,5:1, jaune
+14,8:1 sur le noir). Les affiches des films restent telles que les
+distributeurs les font, sans cadre.
+
+**La machine à flyers, selon l'image** (`formatImage`, `formatDuFlyer` dans
+`js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le texte,
+et le flyer est en ligne :
+- **en hauteur** (portrait) : le texte est écrit sur l'image, sur des
+  rubans noirs ; le flyer prend la proportion de l'image (2:3, 3:4 ou 4:5) ;
+- **carrée** : une bande sous l'image porte le texte (flyer 2:3) ;
+- **en largeur** (paysage) : le site en fait un flyer carré, la bande du
+  texte en bas ; l'image n'est recoupée que si le texte ne tient pas ;
+- **sans image** : un flyer typographique.
+La bande est noire et le texte de la couleur du cadre : le client a écrit
+« une bande de couleur » ; à lui de dire s'il la veut pleine de la couleur
+du cadre.
+
+**Les réseaux, en cases permanentes sur l'accueil.** YouTube **rouge**
+(`--rouge-youtube`, #e60000, texte blanc 4,8:1) : la fenêtre du live, avec
+l'image du prochain live, et pendant le direct le lecteur YouTube posé sur
+la case (`js/youtube.js`, `poserLecteur` dans `js/colonne.js`). Instagram
+**orange** (`--orange-instagram`, #f58529, texte noir 8,3:1) et Facebook
+**bleu** (`--bleu-facebook`, #0866ff, texte blanc 4,8:1) : de simples liens
+vers les comptes (`RESEAUX` dans `js/config.js`). YouTube et Instagram sur le
+mur Musique, Facebook sur le mur Cinéma, chacun dans sa colonne, carrés comme
+les onglets, glissés entre les affiches (jamais en tête ni en queue).
+
+**Les pubs permanentes** (« un onglet pub permanente » : passée par les
+Événements, une pub gardait le jour de sa publication). Une affiche sans date
+ni heure, qui reste sur le mur de l'accueil tant qu'elle est cochée « Sur le
+site » (rubrique « Pubs permanentes » du Studio : titre, lignes, image, côté
+de l'accueil, lien). Même machine à flyers, même cadre ; elle se mêle aux
+affiches de son mur, dont l'ordre est tiré au sort à chaque visite.
+
+**Ni flèche ni soulignement** (« tout ce qui est souligné et fléché tu peux
+enlever ») : plus aucune flèche dessinée (`--fleche`, `.fleche` retirés) ni
+aucun lien souligné, au repos comme au survol. Au survol, un lien s'inverse :
+une case-lien se remplit de noir, un mot prend un pavé de la couleur du
+texte. Un lien dans le texte se reconnaît à sa graisse. L'agenda change de
+semaine avec « Avant » et « Après ».
+
 ### Navigation, couleurs et radio (demande du client, 26.11.2026)
 Cette section remplace ce qui la contredit plus bas (menu, trois rouges, bureau
 de la radio, lecteur dans la barre du haut).
@@ -150,7 +204,7 @@ supprimée sur tout le site. On circule par :
   Musique, les soirées ont le même format : leur affiche en couleur, sans
   étiquette, le nom, le jour et les heures sur la bande noire ;
 - **la case du titre** de chaque rubrique : pleine de sa couleur, avec en haut
-  « ← MINIMUM » qui ramène à l'accueil ;
+  « MINIMUM » qui ramène à l'accueil (sans flèche depuis le 09.12.2026) ;
 - **le pied de page** : une rangée de quatre cases, une par rubrique, dans
   l'ordre de l'accueil (Agenda, Musique, Cinéma, Infos), en noir et
   blanc, sans couleur (revu le 26.11.2026 : « on voit rien à cause des
@@ -167,9 +221,9 @@ Rien d'autre : pas de bouton menu, pas de liens en plus dans les pages.
 **L'agenda, tout simple** (revu le 26.11.2026 : « trop de couleurs », puis
 « le client aime les choses simples », puis « une semaine chargée ferait une
 page énorme, et sur mobile ce n'est pas lisible ») :
-- **une semaine à la fois** : « Cette semaine » et ses dates, une flèche de
-  chaque côté pour la précédente et la suivante ; les semaines vides sont
-  sautées ;
+- **une semaine à la fois** : « Cette semaine » et ses dates, « Avant » et
+  « Après » de chaque côté pour la précédente et la suivante (des flèches
+  jusqu'au 09.12.2026) ; les semaines vides sont sautées ;
 - **sur ordinateur**, toute la semaine, jour par jour : le jour dans une
   colonne à gauche (aujourd'hui sur le jaune de l'agenda), qui reste en haut
   de l'écran pendant qu'on lit ses rendez-vous ;
@@ -177,9 +231,8 @@ page énorme, et sur mobile ce n'est pas lisible ») :
   cases (le jour choisi en jaune, un jour sans rien en gris clair), le jour
   choisi dessous, et en bas le jour suivant, sur toute la largeur ;
 - une ligne par rendez-vous : l'heure, le titre et sa ligne en gris, un
-  petit carré de la couleur de son monde, la flèche (pas de flèche sur
-  téléphone, pour laisser la place au titre). Toute la ligne mène à la
-  fiche, sans mot d'action ;
+  petit carré de la couleur de son monde. Toute la ligne mène à la fiche,
+  sans mot d'action ni flèche ; au survol, elle s'inverse ;
 - trois filtres : Tout, Cinéma, Musique (les lives en font partie) ; le
   filtre choisi est écrit en noir, les autres en gris, le carré de couleur
   sert de légende.
@@ -527,6 +580,9 @@ bouton Payer restent en vue quand la caisse défile. Toujours blanche, même
 sur la fiche d'une soirée (fond noir).
 
 ### Les flèches (revu le 18.11.2026 : « des plus trendy »)
+**Retirées le 09.12.2026** (demande du client : « tout ce qui est souligné et
+fléché tu peux enlever ») : voir « Magasin de posters » plus haut. Ce qui
+suit est l'historique.
 Plus de caractère « → » de la police (fin, pâle à côté d'Archivo 900) : deux
 flèches dessinées en SVG (`--fleche`, `--fleche-sortie` dans `jetons.css`),
 posées en masque pour prendre la couleur du texte (`.fleche` dans `base.css`).

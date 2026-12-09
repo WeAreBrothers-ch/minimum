@@ -53,8 +53,8 @@ export function reperesHTML(film, classe = "") {
 /**
  * Les liens vers la presse ou le distributeur : une case chacun, comme
  * « Ouvrir le plan » sur la page Infos. Le genre en capitales (Presse,
- * Distribution), la source, la flèche ↗ calée à droite. Ils s’ouvrent à
- * côté, pour que la radio continue sur Minimum.
+ * Distribution), la source ; ni flèche ni soulignement (demande du client,
+ * 09.12.2026). Ils s’ouvrent à côté, pour que la radio continue sur Minimum.
  * @param {Lien[]} liens
  * @returns {string}
  */
@@ -66,7 +66,7 @@ export function liensHTML(liens) {
         `<li><a class="lien-sortie" href="${echapper(l.url)}" target="_blank" rel="noopener">` +
         `<span class="lien-sortie__genre">${echapper(l.genre)}</span>` +
         `<span class="lien-sortie__source">${echapper(l.source)}</span>` +
-        `<span class="fleche fleche--sortie" aria-hidden="true"></span><span class="visuellement-cache"> (nouvel onglet)</span></a></li>`
+        `<span class="visuellement-cache"> (nouvel onglet)</span></a></li>`
     )
     .join("")}</ul>`;
 }

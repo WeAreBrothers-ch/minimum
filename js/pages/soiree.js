@@ -63,8 +63,7 @@ function reperesHTML(soiree) {
   return (
     `<div class="soiree__reperes"><dl class="soiree__faits">${cases}</dl>` +
     `<a class="soiree__lieu" href="${PLAN}" rel="noopener"><span class="soiree__lieu-terme">Adresse</span>` +
-    `<span class="soiree__lieu-valeur">Quai Philippe&#8209;Godet&nbsp;20, 2000&nbsp;Neuchâtel</span>` +
-    `<span class="fleche fleche--sortie" aria-hidden="true"></span></a></div>`
+    `<span class="soiree__lieu-valeur">Quai Philippe&#8209;Godet&nbsp;20, 2000&nbsp;Neuchâtel</span></a></div>`
   );
 }
 

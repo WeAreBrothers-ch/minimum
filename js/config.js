@@ -18,6 +18,19 @@ export const SANITY = Object.freeze({
     @type {string | null} */
 export const CHAINE_YOUTUBE = null;
 
+/** Les réseaux de Minimum, en cases permanentes sur le mur de l’accueil
+    (demande du client, 09.12.2026) : Instagram (orange) et Facebook
+    (bleu), de simples liens. L’adresse complète du compte
+    (https://www.instagram.com/…), et le nom du compte tel qu’il s’écrit
+    dans la case, arobase comprise. null tant que le client ne les a pas
+    donnés : la case est là, mais ne mène nulle part.
+    La case YouTube, elle, est la fenêtre du live (CHAINE_YOUTUBE).
+    @type {Readonly<Record<"instagram" | "facebook", { adresse: string | null, compte: string | null }>>} */
+export const RESEAUX = Object.freeze({
+  instagram: { adresse: null, compte: null },
+  facebook: { adresse: null, compte: null },
+});
+
 /** Tant que Minimum n’a pas ses séances dans Sanity, le site montre le
     programme réel de la semaine du 2 au 8 décembre 2026, repris de
     cineminimum.ch, le live de South Garden (vernissage du 18 décembre) et

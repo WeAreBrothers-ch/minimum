@@ -85,55 +85,30 @@
   text-decoration: none;
 }
 
-/* ---------- Au programme : soirées et lives, au même format ---------- */
-/* Deux par rangée sur téléphone, quatre sur ordinateur, chaque affiche
-   cernée d'un trait. Les prochaines dates sont en grand, sur deux colonnes :
-   autant qu'il en faut pour que la dernière rangée soit pleine (musique.js,
-   affichesEnGrand). Jamais de grand carré noir en fin de programme.
-
-   Toutes les rangées ont la hauteur d'une affiche (une colonne et demie),
-   calculée sur la largeur du programme : une rangée faite seulement de
-   grandes affiches a la même hauteur que les autres. */
-.programme {
-  container-type: inline-size;
-}
-
+/* ---------- Au programme : soirées et lives, chacun dans son cadre ---------- */
+/* Deux flyers par rangée sur téléphone, quatre sur ordinateur, accrochés
+   comme dans un magasin de posters (revu le 09.12.2026) : chacun à sa forme
+   (portrait, carré…), alignés par le haut, une rangée incomplète centrée.
+   Le cadre de chaque flyer le délimite : plus de trait entre les cases. */
 .flyers {
   --colonnes: 2;
-  display: grid;
-  grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
-  grid-auto-rows: calc((100cqi - (var(--colonnes) - 1) * var(--trait)) / var(--colonnes) * 1.5);
-  gap: var(--trait);
-  padding-bottom: var(--trait);
-  background: var(--fond);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: var(--espace-3);
 }
 
 .flyers > li {
+  flex: 0 0 calc(100% / var(--colonnes));
   min-width: 0;
-  outline: var(--trait) solid var(--encre);
   scroll-margin: var(--espace-4);
 }
 
-.flyers .flyer {
-  height: 100%;
-  aspect-ratio: auto;
-}
-
-/* Une grande affiche : deux colonnes de large, le texte à sa mesure. */
-.flyers > .flyers__grand-tel {
-  grid-column: span 2;
-  --flyer-nom: 9cqi;
-  --flyer-ligne: 3.4cqi;
-  --flyer-etiquette: 3cqi;
-  --flyer-marge: 3.5cqi;
-  --flyer-joint: 1.25cqi;
-}
-
-/* Arrivé sur un live depuis l'accueil ou l'agenda : il est cerné de rose. */
+/* Arrivé sur un live depuis l'accueil ou l'agenda : un trait blanc autour. */
 .flyers > li:target {
-  outline-color: var(--pastille-musique);
-  outline-width: calc(var(--trait) * 3);
-  z-index: 1;
+  outline: var(--trait) solid var(--blanc);
+  outline-offset: calc(var(--trait) * -1);
 }
 
 /* ---------- À revoir : une ligne par live ---------- */
@@ -143,7 +118,7 @@
 
 .ligne-live {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: center;
   gap: var(--espace-3);
   width: 100%;
@@ -180,17 +155,21 @@
   outline-offset: calc(var(--trait) * -2);
 }
 
+/* Au survol, ni soulignement ni flèche (demande du client, 09.12.2026) :
+   la ligne passe au rose de la musique, le lien de la chaîne aussi. */
 @media (hover: hover) and (pointer: fine) {
-  .ligne-live:hover .ligne-live__titre,
+  .ligne-live:hover {
+    color: var(--texte-musique);
+    background: var(--pastille-musique);
+  }
+
   .live__chaine:hover {
-    text-decoration: underline;
-    text-decoration-thickness: var(--trait);
-    text-underline-offset: 0.2em;
+    color: var(--pastille-musique);
   }
 }
 
 /* Ordinateur : le lecteur sur trois quarts, sa case sur le dernier quart ;
-   quatre affiches par rangée. */
+   quatre flyers par rangée. */
 @media (min-width: 56rem) {
   .live {
     grid-template-columns: 3fr 1fr;
@@ -223,37 +202,7 @@
     --colonnes: 4;
   }
 
-  /* Sur quatre colonnes, ce ne sont pas les mêmes affiches qui passent en
-     grand : on remet d'abord celles du téléphone à leur taille. */
-  .flyers > .flyers__grand-tel {
-    grid-column: auto;
-    --flyer-nom: initial;
-    --flyer-ligne: initial;
-    --flyer-etiquette: initial;
-    --flyer-marge: initial;
-    --flyer-joint: initial;
-  }
-
-  .flyers > .flyers__grand {
-    grid-column: span 2;
-    --flyer-nom: 9cqi;
-    --flyer-ligne: 3.4cqi;
-    --flyer-etiquette: 3cqi;
-    --flyer-marge: 3.5cqi;
-    --flyer-joint: 1.25cqi;
-  }
-
-  /* Une seule date au programme : elle prend toute la rangée. */
-  .flyers > .flyers__seul {
-    grid-column: 1 / -1;
-    --flyer-nom: 4.2cqi;
-    --flyer-ligne: 2.2cqi;
-    --flyer-etiquette: 2cqi;
-    --flyer-marge: 2.5cqi;
-    --flyer-joint: 1cqi;
-  }
-
   .ligne-live {
-    grid-template-columns: 12rem minmax(0, 1fr) auto;
+    grid-template-columns: 12rem minmax(0, 1fr);
   }
 }

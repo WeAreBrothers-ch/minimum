@@ -158,25 +158,17 @@
   flex-direction: column;
 }
 
-.fiche__action {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--cible);
+/* Un lien dans le texte courant : ni souligné ni fléché (demande du
+   client, 09.12.2026). Il se distingue par sa graisse, et s'inverse au
+   survol ; une case-lien (film, rendez-vous, action) a son propre survol. */
+.page a:not([class]) {
   font-weight: var(--graisse-nom);
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  text-decoration: underline;
-  text-decoration-thickness: var(--trait);
-  text-underline-offset: 0.25em;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Seulement les liens dans le texte courant : une case-lien (film, rendez-
-     vous, action) a son propre survol, jamais tout son texte souligné. */
   .page a:not([class]):hover {
-    text-decoration: underline;
-    text-decoration-thickness: var(--trait);
-    text-underline-offset: 0.25em;
+    color: var(--fond);
+    background: var(--encre);
   }
 }
 

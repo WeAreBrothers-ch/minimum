@@ -5,7 +5,7 @@
    Une grille de cases jointes d’un trait, alignée sur celle du site.
    Téléphone :                      Ordinateur (quatre colonnes) :
      ┌───────────────┐                ┌─────────────────────┬────────┐
-     │ ← Tous films  │                │ ← Tous les films     │BILLETS │
+     │ Tous films    │                │ Tous les films       │BILLETS │
      ├───────────────┤                ├─────────────────────┤ (vert) │
      │ TITRE         │                │ TITRE                │        │
      ├───────────────┤                ├──────┬──────────────┼────────┤

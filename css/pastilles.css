@@ -105,14 +105,6 @@
   background: var(--pastille-probleme);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pastille--action:not(:disabled):hover {
-    text-decoration: underline;
-    text-decoration-thickness: var(--trait);
-    text-underline-offset: 0.2em;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pastille--action:active:not(:disabled) {
     transform: none;

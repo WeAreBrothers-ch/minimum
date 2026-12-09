@@ -5,52 +5,29 @@
 
    - En direct : quand un live passe, le lecteur YouTube tout en haut, en
      grand, et à côté ce qu’il montre et le lien vers la chaîne.
-   - Au programme : soirées et lives ensemble, dans l’ordre des dates, au
-     même format d’affiche (js/flyer.js). Une soirée mène à sa fiche
-     (line-up, billets), un live à la chaîne YouTube. Les prochaines dates
-     sont en grand : autant qu’il en faut pour que la dernière rangée soit
-     pleine, jamais de grand carré noir (revu le 27.11.2026).
+   - Au programme : soirées et lives ensemble, dans l’ordre des dates,
+     chacun en flyer dans son cadre (js/flyer.js), comme sur le mur de
+     l’accueil : un rose, un jaune. Une soirée mène à sa fiche (line-up,
+     billets), un live à la chaîne YouTube. Les flyers sont accrochés côte
+     à côte, chacun à sa forme (revu le 09.12.2026 : « un magasin de
+     posters ») ; une rangée incomplète est centrée.
    - À revoir : les lives passés dont la vidéo est en ligne ; un toucher sur
      la ligne la met dans le lecteur, en haut.
 
    Le lecteur YouTube est celui « sans cookie » ; le son ne part jamais
    tout seul. */
 
-import { CHAINE_YOUTUBE } from "../config.js";
 import { chargerProgramme } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
 import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
 import { sourcesImage } from "../images.js";
-import { lireVideo } from "./bande-annonce.js";
+import { lecteurDe, lecteurDuDirect, lienChaine } from "../youtube.js";
 import { afficherErreur, zoneAremplir } from "./commun.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
 /** @typedef {import("../types.js").Programme} Programme */
 /** @typedef {import("../types.js").Soiree} Soiree */
-
-/** L’identifiant d’une chaîne YouTube : « UC » et 22 caractères. */
-const ID_CHAINE = /^UC[A-Za-z0-9_-]{22}$/;
-
-/** @returns {string | null} */
-function chaine() {
-  return CHAINE_YOUTUBE && ID_CHAINE.test(CHAINE_YOUTUBE) ? CHAINE_YOUTUBE : null;
-}
-
-/** @returns {string | null} */
-function lienChaine() {
-  const id = chaine();
-  return id ? `https://www.youtube.com/channel/${id}` : null;
-}
-
-/**
- * Le lecteur d’un live mis en ligne, ou null.
- * @param {Emission} e
- * @returns {string | null}
- */
-function lecteurDe(e) {
-  const video = e.video ? lireVideo(e.video) : null;
-  return video && video.fournisseur === "YouTube" ? video.lecteur : null;
-}
+/** @typedef {import("../flyer.js").ReglagesFlyer} ReglagesFlyer */
 
 /**
  * Ce que montre le lecteur.
@@ -66,9 +43,7 @@ function lecteurDe(e) {
  * @returns {Ecran}
  */
 function ecranDirect(live) {
-  const id = chaine();
-  const source = id ? `https://www.youtube.com/embed/live_stream?channel=${id}&playsinline=1` : lecteurDe(live);
-  return { live, direct: true, source };
+  return { live, direct: true, source: lecteurDuDirect(live) };
 }
 
 /**
@@ -109,10 +84,7 @@ function infosHTML(ecran) {
     `<span class="live__etat${ecran.direct ? " en-direct" : ""}">${ecran.direct ? "En direct" : "À revoir"}</span>` +
     `<p class="live__titre">${echapper(live.titre)}</p>` +
     `<p class="live__quand">${echapper(jourLongMajuscule(live.date))}, ${heureCourte(live.heure)}</p>` +
-    (lien
-      ? `<a class="live__chaine" href="${echapper(lien)}" rel="noopener">La chaîne YouTube ` +
-        `<span class="fleche fleche--sortie" aria-hidden="true"></span></a>`
-      : "")
+    (lien ? `<a class="live__chaine" href="${echapper(lien)}" rel="noopener">La chaîne YouTube</a>` : "")
   );
 }
 
@@ -129,55 +101,42 @@ function lecteurHTML(ecran) {
   );
 }
 
-/**
- * Combien d’affiches passent en grand (deux colonnes de large) pour que la
- * dernière rangée soit pleine : jamais de grand carré vide en fin de
- * programme. Ce sont les premières, donc les prochaines dates.
- * Neuf dates sur quatre colonnes : trois en grand, et trois rangées pleines.
- * @param {number} nombre    Le nombre d’affiches.
- * @param {number} colonnes  Deux sur téléphone, quatre sur ordinateur.
- * @returns {number}
- */
-export function affichesEnGrand(nombre, colonnes) {
-  return Math.min(nombre, (colonnes - (nombre % colonnes)) % colonnes);
-}
+/** La largeur d’un flyer : une colonne sur quatre, ou sur deux (musique.css). */
+const TAILLES = "(min-width: 56rem) 25vw, 50vw";
 
 /**
- * Au programme : soirées et lives, dans l’ordre des dates, au même format.
- * Les prochaines dates sont en grand, autant qu’il en faut pour que la
- * dernière rangée soit pleine (affichesEnGrand).
+ * Au programme : soirées et lives, dans l’ordre des dates, chacun en flyer
+ * dans son cadre. Le cadre est rose, puis jaune, puis rose… : sur deux ou
+ * quatre colonnes, une couleur à gauche, l’autre à droite, comme sur le
+ * mur de l’accueil.
  * @param {Soiree[]} soirees
  * @param {Emission[]} lives
  * @param {string} racine
  * @returns {string}
  */
 function programmeHTML(soirees, lives, racine) {
-  /** @type {Array<{ cle: string, id: string, html: (prioritaire: boolean, tailles: string) => string }>} */
+  /** @type {Array<{ cle: string, id: string, html: (reglages: Omit<ReglagesFlyer, "lien">) => string }>} */
   const cases = [];
   const chaineYT = lienChaine();
   for (const s of soirees) {
     const lien = `${racine}soiree/?id=${encodeURIComponent(s.id)}`;
-    cases.push({ cle: s.date + s.heure, id: s.id, html: (prioritaire, tailles) => flyerSoireeHTML(s, racine, { lien, prioritaire, tailles }) });
+    cases.push({ cle: s.date + s.heure, id: s.id, html: (reglages) => flyerSoireeHTML(s, racine, { lien, ...reglages }) });
   }
   for (const e of lives) {
     const lien = chaineYT ?? `#${e.id}`;
-    cases.push({ cle: e.date + e.heure, id: e.id, html: (prioritaire, tailles) => flyerHTML(e, racine, { lien, prioritaire, tailles }) });
+    cases.push({ cle: e.date + e.heure, id: e.id, html: (reglages) => flyerHTML(e, racine, { lien, ...reglages }) });
   }
   if (cases.length === 0) return `<p class="page__vide">Aucune date annoncée pour l’instant.</p>`;
   cases.sort((a, b) => a.cle.localeCompare(b.cle));
-  const grandesTelephone = affichesEnGrand(cases.length, 2);
-  const grandesOrdinateur = affichesEnGrand(cases.length, 4);
   return (
     `<section class="programme" aria-labelledby="au-programme"><h2 class="rubrique" id="au-programme">Au programme</h2>` +
     `<ul class="flyers">${cases
-      .map((c, i) => {
-        const classes = [];
-        if (i < grandesTelephone) classes.push("flyers__grand-tel");
-        if (i < grandesOrdinateur) classes.push("flyers__grand");
-        if (cases.length === 1) classes.push("flyers__seul");
-        const tailles = `(min-width: 56rem) ${i < grandesOrdinateur ? "50vw" : "25vw"}, ${i < grandesTelephone ? "100vw" : "50vw"}`;
-        return `<li id="${echapper(c.id)}"${classes.length ? ` class="${classes.join(" ")}"` : ""}>${c.html(i < 4, tailles)}</li>`;
-      })
+      .map(
+        (c, i) =>
+          `<li id="${echapper(c.id)}">` +
+          c.html({ prioritaire: i < 4, tailles: TAILLES, cote: i % 2 === 0 ? "gauche" : "droite" }) +
+          `</li>`
+      )
       .join("")}</ul></section>`
   );
 }
@@ -194,8 +153,7 @@ function revoirHTML(liste) {
       (e) =>
         `<li id="${echapper(e.id)}"><button type="button" class="ligne-live" data-live="${echapper(e.id)}">` +
         `<span class="ligne-live__quand">${echapper(jourCourt(e.date))}</span>` +
-        `<span class="ligne-live__titre">${echapper(e.titre)}</span>` +
-        `<span class="fleche" aria-hidden="true"></span></button></li>`
+        `<span class="ligne-live__titre">${echapper(e.titre)}</span></button></li>`
     )
     .join("");
   return (

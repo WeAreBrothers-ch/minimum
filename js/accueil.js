@@ -1,8 +1,10 @@
 // @ts-check
 /* Minimum : l’accueil, deux murs (Musique et Cinéma) dont chaque colonne défile seule. */
 
-import { cartesCinema, cartesMusique } from "./carte.js";
+import { cartesCinema, cartesMusique, cartesReseaux } from "./carte.js";
+import { PROPORTIONS } from "./colonne.js";
 import { chargerProgramme } from "./donnees.js";
+import { isoLocal } from "./format.js";
 import { decaler, monterMur } from "./mur.js";
 
 /** @typedef {import("./types.js").Carte} Carte */
@@ -29,7 +31,7 @@ function remplir(moitie, colonnesDe, racine) {
  * @returns {Carte}
  */
 function rubrique(teinte, titre, lien) {
-  return { genre: "rubrique", id: `rubrique-${teinte}`, titre, lien, image: null, ligne: "", etat: "", teinte };
+  return { genre: "rubrique", id: `rubrique-${teinte}`, titre, lien, image: null, ligne: "", etat: "", format: "carre", teinte };
 }
 
 /**
@@ -58,12 +60,12 @@ function onglets() {
    - chaque onglet entre en entier dans l’écran à l’arrivée ;
    - deux onglets voisins ne commencent pas à la même hauteur : jamais de
      rangée, jamais de symétrie.
-   Les mesures sont en largeurs de colonne ; une affiche fait 1,5, un
-   onglet 1 : un carré (revu le 04.12.2026). */
+   Les mesures sont en largeurs de colonne ; une affiche de film fait 1,5,
+   un onglet 1 : un carré (revu le 04.12.2026) ; un flyer, selon son image
+   (colonne.js, PROPORTIONS). */
 
-const AFFICHE = 1.5;
 /** Un onglet est un carré : aussi haut que la colonne est large. */
-const CARRE = 1;
+const CARRE = PROPORTIONS.carre;
 /** Sur téléphone, ce qu’on voit au moins du second onglet d’une colonne. */
 const ENTAME = 0.3;
 /** Écart minimal entre les hauts de deux onglets voisins. */
@@ -165,29 +167,59 @@ function tirerOrdinateur(ecran) {
  * l’écran ; le second commence au moins dans l’écran (revu le 27.11.2026 :
  * « plus aléatoire » sur téléphone aussi).
  * @param {number} ecran
+ * @param {Array<[number, number]>} premieres  Par colonne : la hauteur des deux
+ *   premières affiches, celles qui peuvent passer entre les onglets.
  * @returns {Array<{ haut: number, inverse: boolean, entre: number }>}
  */
-function tirerTelephone(ecran) {
-  /** @type {Array<{ haut: number, inverse: boolean, entre: number }>} */
+function tirerTelephone(ecran, premieres) {
+  /** @type {Array<{ haut: number, inverse: boolean, entre: number, ecart: number }>} */
   let tirage = [];
   for (let essai = 0; essai < ESSAIS; essai++) {
     const souplesse = souplesseDe(essai);
-    tirage = [0, 1].map(() => {
+    tirage = premieres.map(([une, deux]) => {
       /* Deux affiches entre les onglets une fois sur trois, si l’écran le permet. */
-      const deux = Math.random() < 1 / 3 && ecran - 0.05 - 2 * AFFICHE - ENTAME - CARRE > 0.3;
-      const nombre = deux ? 2 : 1;
+      const nombre = Math.random() < 1 / 3 && ecran - 0.05 - (une + deux) - ENTAME - CARRE > 0.3 ? 2 : 1;
       /* Le second onglet doit commencer dans l’écran (entamé d’ENTAME) ;
          s’il n’y a qu’une affiche entre les deux, il y tient en entier. */
-      const reste = nombre === 1 ? ecran - 0.05 - AFFICHE - CARRE : ecran - 0.05 - 2 * AFFICHE - ENTAME;
+      const reste = nombre === 1 ? ecran - 0.05 - une - CARRE : ecran - 0.05 - (une + deux) - ENTAME;
       const { haut } = tirerOnglet(reste);
-      return { haut, inverse: Math.random() < 0.5, entre: nombre };
+      return { haut, inverse: Math.random() < 0.5, entre: nombre, ecart: nombre === 1 ? une : une + deux };
     });
     /* Les quatre onglets, colonne par colonne. */
-    const [gauche, droite] = tirage.map(({ haut, entre: n }) => [{ haut }, { haut: haut + CARRE + n * AFFICHE }]);
+    const [gauche, droite] = tirage.map(({ haut, ecart }) => [{ haut }, { haut: haut + CARRE + ecart }]);
     if (!gauche || !droite) break;
     if (gauche.every((g, i) => differents(g, /** @type {Tirage} */ (droite[i]), souplesse))) return tirage;
   }
   return tirage;
+}
+
+/**
+ * Glisse des cases (les réseaux) parmi les affiches, à peu près également
+ * espacées, un peu au hasard ; jamais en tête ni en queue, où elles
+ * toucheraient l’onglet qui ouvre chaque tour de la colonne.
+ * @param {Carte[]} affiches
+ * @param {Carte[]} cases
+ * @returns {Carte[]}
+ */
+function glisser(affiches, cases) {
+  if (affiches.length < 2) return [...affiches, ...cases];
+  const pas = affiches.length / (cases.length + 1);
+  /** @type {number[]} */
+  const places = [];
+  cases.forEach((_, i) => {
+    const voulue = Math.round(pas * (i + 1) + entre(-pas, pas) / 3);
+    const apres = (places[i - 1] ?? 0) + 1;
+    places.push(Math.min(affiches.length - 1, Math.max(apres, voulue)));
+  });
+  /** @type {Carte[]} */
+  const liste = [];
+  affiches.forEach((affiche, i) => {
+    cases.forEach((c, j) => {
+      if (places[j] === i) liste.push(c);
+    });
+    liste.push(affiche);
+  });
+  return liste;
 }
 
 /**
@@ -224,12 +256,18 @@ export function initAccueil() {
 
   /**
    * Les quatre (ou deux) colonnes de l’accueil, tirées au sort une fois.
+   * Les réseaux (demande du client, 09.12.2026) : YouTube et Instagram sur
+   * le mur Musique, Facebook sur le mur Cinéma ; chacun dans une seule
+   * colonne, il n’y a qu’une fenêtre YouTube.
+   * Les cadres des flyers : rose dans la colonne de gauche d’un mur, jaune
+   * dans celle de droite ; sur téléphone, l’un puis l’autre.
    * @param {Carte[]} musique
    * @param {Carte[]} cinema
+   * @param {ReturnType<typeof cartesReseaux>} reseaux
    * @param {boolean} ordinateur
    * @returns {Colonne[]}
    */
-  const colonnes = (musique, cinema, ordinateur) => {
+  const colonnes = (musique, cinema, reseaux, ordinateur) => {
     const deja = tirages.get(ordinateur);
     if (deja) return deja;
     const o = onglets();
@@ -243,54 +281,64 @@ export function initAccueil() {
     if (ordinateur) {
       const tirage = tirerOrdinateur(ecran);
       const cases = [
-        [o.agenda, ...m],
-        [o.musique, ...decaler(m)],
-        [o.cinema, ...c],
+        [o.agenda, ...glisser(m, [reseaux.youtube])],
+        [o.musique, ...glisser(decaler(m), [reseaux.instagram])],
+        [o.cinema, ...glisser(c, [reseaux.facebook])],
         [o.infos, ...decaler(c)],
       ];
-      liste = cases.map((cartes, i) => {
-        const { haut = 0 } = tirage[i] ?? {};
-        const [onglet, ...reste] = cartes;
-        return { cartes: onglet ? [{ ...onglet, hauteur: CARRE }, ...reste] : reste, depart: -haut / AFFICHE, rubrique: CARRE };
-      });
+      liste = cases.map((cartes, i) => ({
+        cartes,
+        depart: -(tirage[i]?.haut ?? 0),
+        cadre: i % 2 === 0 ? "gauche" : "droite",
+      }));
     } else {
-      const tirage = tirerTelephone(ecran);
+      const gauche = glisser(m, [reseaux.youtube, reseaux.instagram]);
+      const droite = glisser(c, [reseaux.facebook]);
+      /** @param {Carte | undefined} carte */
+      const hauteur = (carte) => (carte ? PROPORTIONS[carte.format] : 0);
+      const tirage = tirerTelephone(ecran, [
+        [hauteur(gauche[0]), hauteur(gauche[1])],
+        [hauteur(droite[0]), hauteur(droite[1])],
+      ]);
       const paires = [
-        [o.agenda, o.musique, m],
-        [o.cinema, o.infos, c],
+        { premier: o.agenda, second: o.musique, affiches: gauche },
+        { premier: o.cinema, second: o.infos, affiches: droite },
       ];
-      liste = paires.map(([premier, second, affiches], i) => {
+      liste = paires.map(({ premier, second, affiches }, i) => {
         const { haut = 0, inverse = false, entre: n = 1 } = tirage[i] ?? {};
         const [a, b] = inverse ? [second, premier] : [premier, second];
-        const cartes = deuxOnglets(
-          { .../** @type {Carte} */ (a), hauteur: CARRE },
-          { .../** @type {Carte} */ (b), hauteur: CARRE },
-          /** @type {Carte[]} */ (affiches),
-          n
-        );
-        return { cartes, depart: -haut / AFFICHE, rubrique: CARRE };
+        return { cartes: deuxOnglets(a, b, affiches, n), depart: -haut, cadre: "alterne" };
       });
     }
     tirages.set(ordinateur, liste);
     return liste;
   };
 
-  /** @param {Carte[]} musique @param {Carte[]} cinema */
-  const monter = (musique, cinema) => {
+  /**
+   * @param {Carte[]} musique
+   * @param {Carte[]} cinema
+   * @param {ReturnType<typeof cartesReseaux>} reseaux
+   */
+  const monter = (musique, cinema, reseaux) => {
     demontages.push(
-      remplir(moitieMusique, (ordinateur) => colonnes(musique, cinema, ordinateur).slice(0, ordinateur ? 2 : 1), racine)
+      remplir(moitieMusique, (ordinateur) => colonnes(musique, cinema, reseaux, ordinateur).slice(0, ordinateur ? 2 : 1), racine)
     );
-    demontages.push(remplir(moitieCinema, (ordinateur) => colonnes(musique, cinema, ordinateur).slice(ordinateur ? 2 : 1), racine));
+    demontages.push(
+      remplir(moitieCinema, (ordinateur) => colonnes(musique, cinema, reseaux, ordinateur).slice(ordinateur ? 2 : 1), racine)
+    );
   };
 
   chargerProgramme()
     .then((programme) => {
-      if (actif) monter(cartesMusique(programme), cartesCinema(programme));
+      if (actif) {
+        monter(cartesMusique(programme), cartesCinema(programme), cartesReseaux(programme.emissions, programme.aujourdhui));
+      }
     })
     .catch((/** @type {unknown} */ erreur) => {
-      /* Sans programme, les onglets restent : on peut toujours aller ailleurs. */
+      /* Sans programme, les onglets et les réseaux restent : on peut
+         toujours aller ailleurs. */
       console.warn("Minimum : programme indisponible.", erreur);
-      if (actif) monter([], []);
+      if (actif) monter([], [], cartesReseaux([], isoLocal()));
     });
 
   return () => {

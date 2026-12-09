@@ -1,38 +1,51 @@
 // @ts-check
 /* Minimum : la machine à flyers (croquis du client, 26.11.2026 ; texte du
-   flyer revu le 04.12.2026 avec celui de South Garden).
+   flyer revu le 04.12.2026 avec celui de South Garden ; cadres et format
+   de l’image revus le 09.12.2026, d’après le « modèle analogique » du
+   client : un cadre de scotch posé autour d’un flyer, sur l’écran).
 
-   Chaque live de la radio a son flyer, composé par le site à partir de
-   l’image de l’artiste : l’image en plein, puis, en bas sur une bande
-   noire, le texte dans l’ordre du client :
+   On entre dans Sanity une image et le texte : le site compose le flyer.
+
+   - Le cadre. Chaque flyer est enfermé dans un cadre de couleur : quand on
+     fait défiler le mur, on voit au premier coup d’œil que l’image et le
+     texte vont ensemble. Une couleur de cadre à gauche (le rose), une autre
+     à droite (le jaune) ; le texte du flyer est de la couleur de son cadre.
+   - Le format de l’image décide de la mise en page :
+       portrait  le texte s’écrit sur l’image, chaque ligne sur un ruban noir ;
+       carrée    l’image, puis une bande noire avec le texte dessous ;
+       paysage   l’image en entier, et une bande en bas qui en fait un carré.
+     Sans image, le flyer n’est que du texte, sur le noir.
+
+   Le texte, dans l’ordre du client (South Garden, 04.12.2026) :
 
      #SOUTHGARDENLOVESYOU        le nom (ou l’accroche), en grand
      DJ COLLECTIVE               qui c’est, d’où
      NEUCHÂTEL
      @MINIMUM                    où
-     VENDREDI 18 DÉCEMBRE 2026   quand, et quoi (en rose)
+     VENDREDI 18 DÉCEMBRE 2026   quand, et quoi
      SET+STREAM
      18H00–21H00
      ENTRÉE LIBRE                le prix
 
-   Il suffit de saisir ces lignes, le jour, les heures et l’image : rien à
-   dessiner à la main. Le nom prend toute la largeur qu’il peut, jusqu’à
-   une taille maximale, sans se couper au milieu d’un mot (taillePourLeNom). En haut,
-   « LIVE YOUTUBE » pour un live sans formule, « EN DIRECT » pendant le
-   live. Le portrait d’un live est en noir et blanc ; une image de
-   l’artiste garde ses couleurs. Sans image, le flyer est typographique,
-   sur le rose de la musique.
+   Le nom prend toute la largeur qu’il peut, jusqu’à une taille maximale,
+   sans se couper au milieu d’un mot (taillePourLeNom). En haut, « LIVE
+   YOUTUBE » pour un live sans formule, « EN DIRECT » pendant le live. Le
+   portrait d’un live est en noir et blanc ; une image de l’artiste garde
+   ses couleurs.
 
-   Les soirées du club ont le même format : leur affiche en couleur, sans
-   étiquette. Toute la musique se lit d’un coup d’œil, soirées et lives
-   ensemble. Le même flyer sert sur le mur de l’accueil et sur la page
-   Musique. */
+   Les soirées du club ont le même flyer, leur affiche en couleur, sans
+   étiquette ; une pub permanente aussi, sans date ni heure (elle reste
+   affichée tant qu’on ne la retire pas). Le même flyer sert sur le mur de
+   l’accueil et sur la page Musique. */
 
 import { echapper, jourLong } from "./format.js";
 import { sourcesImage } from "./images.js";
 
 /** @typedef {import("./types.js").Emission} Emission */
 /** @typedef {import("./types.js").Image} Image */
+/** @typedef {import("./types.js").Pub} Pub */
+/** @typedef {import("./types.js").Soiree} Soiree */
+/** @typedef {import("./types.js").FormatCase} FormatCase */
 
 /** Où tout se passe : la ligne « @MINIMUM » de chaque flyer. */
 const LIEU = "@Minimum";
@@ -75,6 +88,48 @@ export function heuresFlyer(heure, fin) {
   return fin ? `${heureFlyer(heure)}–${heureFlyer(fin)}` : heureFlyer(heure);
 }
 
+/* ---------- Le format de l’image (demande du client, 09.12.2026) ---------- */
+
+/** Au-delà, une image est en hauteur ; en deçà de l’inverse, en largeur. */
+const SEUIL_PORTRAIT = 1.15;
+const SEUIL_PAYSAGE = 0.87;
+
+/**
+ * Comment le flyer se compose, selon l’image : texte sur l’image (portrait),
+ * bande sous l’image (carrée), bande qui fait un carré (paysage), ou texte
+ * seul (pas d’image). Une image dont on ne connaît pas les mesures reçoit la
+ * bande : le texte n’y cache jamais rien.
+ * @param {Image | null} image
+ * @returns {"portrait" | "carre" | "paysage" | "texte"}
+ */
+export function formatImage(image) {
+  if (!image) return "texte";
+  const { largeur, hauteur } = image;
+  if (!largeur || !hauteur) return "carre";
+  const rapport = hauteur / largeur;
+  if (rapport >= SEUIL_PORTRAIT) return "portrait";
+  if (rapport <= SEUIL_PAYSAGE) return "paysage";
+  return "carre";
+}
+
+/**
+ * La place du flyer dans une colonne du mur : un carré pour une image en
+ * largeur (la bande en bas fait le carré), la proportion de l’image pour un
+ * portrait (4:5, 3:4 ou 2:3, la plus proche), le format d’une affiche (2:3)
+ * pour une image carrée et sa bande, ou pour un flyer sans image.
+ * @param {Image | null} image
+ * @returns {FormatCase}
+ */
+export function formatDuFlyer(image) {
+  const format = formatImage(image);
+  if (format === "paysage") return "carre";
+  if (format !== "portrait" || !image?.largeur || !image.hauteur) return "23";
+  const rapport = image.hauteur / image.largeur;
+  if (rapport < 1.29) return "45";
+  if (rapport < 1.42) return "34";
+  return "23";
+}
+
 /* La chasse des capitales d’Archivo (graisse 900, interlettrage compris),
    en cadratins, mesurée dans le navigateur le 04.12.2026. Une lettre
    absente de la liste compte pour 0,8. */
@@ -105,7 +160,8 @@ function largeurDuMot(mot) {
  * La largeur du plus long mot du nom, en cadratins entiers (arrondie au-dessus) :
  * le nom prend toute la largeur du flyer sans couper ce mot (css/flyer.css,
  * data-em). Un attribut et non un style : la politique de sécurité du site
- * (.htaccess) refuse les attributs style.
+ * (.htaccess) refuse les attributs style. Sert aussi au nom d’un réseau,
+ * sur sa case du mur (carte.js).
  * @param {string} nom
  * @returns {number}
  */
@@ -119,6 +175,7 @@ export function taillePourLeNom(nom) {
  * @property {string} [attributs] Attributs en plus (aria-hidden pour les copies du mur).
  * @property {boolean} [prioritaire]  Image à charger en priorité.
  * @property {string} [tailles]   Attribut sizes de l’image.
+ * @property {"gauche" | "droite"} [cote]  Où le flyer est accroché : il en prend la couleur de cadre.
  */
 
 /**
@@ -130,9 +187,9 @@ export function taillePourLeNom(nom) {
  * @property {boolean} direct        L’étiquette clignote (le point du direct).
  * @property {string} nom            En grand.
  * @property {string[]} presentation Sous le nom : qui, d’où.
- * @property {string} date           AAAA-MM-JJ
+ * @property {string | null} date    AAAA-MM-JJ ; null pour une pub, qui n’a pas de date.
  * @property {string | null} formule
- * @property {string} heure          HH:MM
+ * @property {string | null} heure   HH:MM
  * @property {string | null} fin     HH:MM
  * @property {string | null} entree
  * @property {string} description    Pour les lecteurs d’écran.
@@ -158,6 +215,7 @@ function bloc(classe, lignes) {
  * @returns {string}
  */
 function composer(contenu, racine, reglages) {
+  const format = formatImage(contenu.image);
   let image = "";
   if (contenu.image) {
     const { src, srcset, sizes } = sourcesImage(
@@ -167,28 +225,34 @@ function composer(contenu, racine, reglages) {
       reglages.tailles ?? "(min-width: 56rem) 25vw, 50vw"
     );
     const variantes = srcset ? ` srcset="${echapper(srcset)}" sizes="${echapper(sizes)}"` : "";
+    const largeur = contenu.image.largeur ?? 480;
+    const hauteur = contenu.image.hauteur ?? 720;
     image =
-      `<img class="flyer__portrait" src="${echapper(src)}"${variantes} width="480" height="720" alt="" decoding="async"` +
+      `<img class="flyer__image" src="${echapper(src)}"${variantes} width="${largeur}" height="${hauteur}" alt="" decoding="async"` +
       `${reglages.prioritaire ? ' fetchpriority="high"' : ""}>`;
   }
-  const classes = ["flyer"];
-  if (!contenu.image) classes.push("flyer--typo");
-  if (contenu.image && !contenu.noirEtBlanc) classes.push("flyer--couleur");
+  const classes = ["flyer", `flyer--${format}`];
+  if (reglages.cote === "droite") classes.push("flyer--droite");
+  if (contenu.image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   const etiquette = contenu.etiquette
     ? `<span class="flyer__haut" aria-hidden="true"><span class="flyer__live${contenu.direct ? " en-direct" : ""}">` +
       `${echapper(contenu.etiquette)}</span></span>`
     : "";
+  const quand = contenu.date
+    ? [dateLongueFlyer(contenu.date), contenu.formule, contenu.heure ? heuresFlyer(contenu.heure, contenu.fin) : null]
+    : [contenu.formule];
   return (
-    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}"` +
+    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${formatDuFlyer(contenu.image)}"` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
+    `<span class="flyer__cadre">` +
     image +
     etiquette +
-    `<span class="flyer__bas" aria-hidden="true">` +
-    `<span class="flyer__nom" data-em="${taillePourLeNom(contenu.nom)}">${echapper(contenu.nom)}</span>` +
-    bloc("flyer__qui", [...contenu.presentation, LIEU]) +
-    bloc("flyer__quand", [dateLongueFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)]) +
-    bloc("flyer__entree", [contenu.entree]) +
-    `</span></a>`
+    `<span class="flyer__texte" aria-hidden="true">` +
+    `<span class="flyer__nom" data-em="${taillePourLeNom(contenu.nom)}"><span>${echapper(contenu.nom)}</span></span>` +
+    bloc("flyer__lignes", [...contenu.presentation, LIEU]) +
+    bloc("flyer__lignes", quand) +
+    bloc("flyer__lignes", [contenu.entree]) +
+    `</span></span></a>`
   );
 }
 
@@ -250,7 +314,7 @@ export function flyerHTML(live, racine, reglages) {
 
 /**
  * Le flyer d’une soirée du club : son affiche en couleur, sans étiquette.
- * @param {import("./types.js").Soiree} soiree
+ * @param {Soiree} soiree
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
  * @returns {string}
@@ -270,6 +334,36 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
       fin: soiree.fin,
       entree: null,
       description: `${soiree.titre}, ${dateLongueFlyer(soiree.date)}, ${heuresLues(soiree.heure, soiree.fin)}`,
+    },
+    racine,
+    reglages
+  );
+}
+
+/**
+ * Le flyer d’une pub permanente (demande du client, 09.12.2026) : son
+ * image en couleur, le nom et ses lignes, sans date ni heure. Une pub
+ * passée par les événements gardait le jour de sa publication.
+ * @param {Pub} pub
+ * @param {string} racine
+ * @param {ReglagesFlyer} reglages
+ * @returns {string}
+ */
+export function flyerPubHTML(pub, racine, reglages) {
+  return composer(
+    {
+      image: pub.image,
+      noirEtBlanc: false,
+      etiquette: "",
+      direct: false,
+      nom: pub.titre,
+      presentation: pub.lignes,
+      date: null,
+      formule: null,
+      heure: null,
+      fin: null,
+      entree: null,
+      description: [pub.titre, ...pub.lignes].join(", "),
     },
     racine,
     reglages

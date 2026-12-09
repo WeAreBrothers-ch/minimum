@@ -267,7 +267,8 @@ export const siteSettings = defineType({
       title: "Réseaux sociaux",
       type: "array",
       group: "reseaux",
-      description: "Affichés dans le pied de page de toutes les pages.",
+      description:
+        "Instagram et Facebook ont chacun leur case sur l'accueil, orange et bleue : un simple lien vers le compte. YouTube, c'est la case rouge du live de la radio.",
       of: [
         {
           type: "object",

@@ -71,8 +71,18 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   (`titre`), son portrait (`visuel`) et son adresse YouTube (`video`).
   `radio/` renvoie vers `musique/`.
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
-  accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
-  celui d'une soirée, pour le mur de l'accueil et la page Musique.
+  accroche, présentation, « @MINIMUM », jour, formule, heures, entrée), celui
+  d'une soirée et celui d'une pub permanente, pour le mur de l'accueil et la
+  page Musique. Chaque flyer a son cadre de couleur (rose à gauche, jaune à
+  droite) et son texte de la couleur du cadre ; il s'adapte à l'image : texte
+  sur l'image en hauteur, bande sous l'image carrée, flyer carré avec bande en
+  bas pour une image en largeur (`css/flyer.css`, demande du client du
+  09.12.2026).
+- Pubs permanentes : des affiches sans date sur les murs de l'accueil
+  (`js/demo/pubs.js` ; rubrique « Pubs permanentes » du Studio).
+- Réseaux : sur l'accueil, la case rouge YouTube (le prochain live, le direct
+  dans un lecteur posé sur la case, `js/youtube.js`), les cases Instagram
+  (orange) et Facebook (bleue), de simples liens (`RESEAUX` dans `js/config.js`).
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.
@@ -85,8 +95,11 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   (titre original, presse).
 - **Le premier vrai live** : South Garden, vernissage du club et de la radio,
   vendredi 18 décembre 2026, 18 h – 21 h (`js/demo/musique.js`). Son visuel
-  est le flyer au cactus tordu de leur Instagram (@southgardenlovesyou),
-  `assets/img/musique/south-garden.jpg`, en couleur.
+  est la photo du collectif envoyée par le client le 9 décembre,
+  `assets/img/musique/south-garden-collectif.jpg`, en couleur (tirée d'une
+  capture WhatsApp, 578 px : à remplacer par le fichier d'origine).
+- **Pub permanente** : celle des étudiant.e.s (10.– la place), sur le mur
+  Cinéma (`js/demo/pubs.js`).
 - **Musique et Radio** : soirées et lives d'essai, sans mention « exemple » à
   l'écran (choix d'Eliott, 16.11.2026). Les affiches de soirée viennent d'images
   du Bureau d'Eliott, pas de Minimum : **à remplacer avant la mise en ligne**
@@ -107,8 +120,15 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    l'ouvrir : compte SumUp au nom de Minimum, champs Sanity, e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
-   « UC… ») et l'adresse YouTube de chaque live.
-5. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
-6. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées
+   « UC… ») et l'adresse YouTube de chaque live. Adresses et noms des comptes
+   Instagram et Facebook de Minimum (`RESEAUX` dans `config.js`, et dans le
+   Studio : Réglages du cinéma → Réseaux sociaux).
+5. Redéployer le Studio (`cd studio && npm ci && npm run deploy`) : la
+   rubrique « Pubs permanentes » et les champs du flyer d'un live (accroche,
+   présentation, couleurs, formule, prix) n'existent dans le Studio en ligne
+   qu'après ce déploiement ; Sanity refuse de les remplir avant.
+6. Paiement par carte : à faire par Eliott (voir `BILLETTERIE.md`).
+7. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
+8. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées
    (CORS) du projet Sanity, sinon le contenu ne se charge pas ; favicon à partir
    du logo vectoriel.

@@ -134,10 +134,6 @@
   background: var(--encre);
 }
 
-.brique--lien .fleche {
-  margin-inline-start: 0.25em;
-}
-
 /* ---------- Les remerciements : une boucle sans fin qu'on lance ---------- */
 /* La case grenat MERCI, puis les noms, à la même taille que MERCI, séparés
    d'un simple trait noir (revu le 27.11.2026). Le bandeau est une boucle :

@@ -11,7 +11,7 @@
 
      en hauteur (une affiche)              en largeur (une photo)
      ┌──────────────┬──────────────┐       ┌─────────────────────────────┐
-     │              │ ← retour     │       │ ← retour                    │
+     │              │ retour       │       │ retour                      │
      │              ├──────────────┤       ├─────────────────────┬───────┤
      │   AFFICHE    │ TITRE (rose) │       │ TITRE (rose)        │BILLETS│
      │              ├──────────────┤       ├──────────────┬──────┴───────┤
@@ -19,7 +19,7 @@
      │              ├────┬────┬────┤       ├────┬────┬────┤              │
      │              │ 23H│ 04H│ 18 │       │ 23H│ 04H│ 18 │              │
      │              ├────┴────┴────┤       ├────┴────┴────┤              │
-     │              │ LINE-UP      │       │ adresse ↗    │              │
+     │              │ LINE-UP      │       │ adresse      │              │
      └──────────────┴──────────────┘       └──────────────┴──────────────┘
 
    Les sélecteurs portent « .detail.detail--soiree » : ils passent devant
@@ -121,8 +121,8 @@
 /* L'adresse : une case qu'on presse, elle ouvre le plan. */
 .soiree__lieu {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   gap: var(--espace-1) var(--espace-3);
   min-height: 4.5rem;
   padding: var(--espace-2) var(--marge-case);

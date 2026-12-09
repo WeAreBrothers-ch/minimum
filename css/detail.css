@@ -292,11 +292,12 @@ button.seance:focus-visible {
 
 /* Un lien qui sort du site : une case entière. Le genre en capitales
    grasses dans une colonne fixe (les sources s'alignent d'une ligne à
-   l'autre), la source, la flèche ↗ calée à droite. Pas de soulignement :
-   au survol, la case se remplit de noir, comme « Ouvrir le plan ». */
+   l'autre), puis la source. Ni flèche ni soulignement (demande du client,
+   09.12.2026) : au survol, la case se remplit de noir, comme « Ouvrir le
+   plan ». */
 .lien-sortie {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   align-items: center;
   column-gap: var(--espace-3);
   min-height: 3.5rem;
@@ -319,10 +320,6 @@ button.seance:focus-visible {
 
 .lien-sortie__source {
   font-weight: var(--graisse-moyenne);
-}
-
-.lien-sortie .fleche {
-  margin: 0;
 }
 
 .lien-sortie:focus-visible {

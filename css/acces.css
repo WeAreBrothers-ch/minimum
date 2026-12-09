@@ -10,12 +10,17 @@
    l'agenda, grenat les infos). */
 
 /* ---------- La case du titre, sur chaque page ---------- */
-/* Le nom MINIMUM en haut de la case : le chemin du retour à l'accueil. */
+/* Le nom MINIMUM en haut de la case : le chemin du retour à l'accueil.
+   Ni flèche ni soulignement (demande du client, 09.12.2026) : au survol,
+   le mot s'inverse, la couleur de la rubrique sur un pavé de la couleur
+   du texte. Le pavé déborde un peu à gauche : le mot ne bouge pas. */
 .page__accueil {
   display: inline-flex;
   align-items: center;
   min-height: var(--cible);
   margin-bottom: var(--espace-3);
+  margin-inline-start: calc(var(--espace-1) * -1);
+  padding-inline: var(--espace-1);
   font-size: var(--taille-texte);
   font-weight: var(--graisse-nom);
   text-transform: uppercase;
@@ -24,15 +29,10 @@
   color: inherit;
 }
 
-.page__accueil .fleche {
-  margin: 0 0.4em 0 0;
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .page__accueil:hover {
-    text-decoration: underline;
-    text-decoration-thickness: var(--trait);
-    text-underline-offset: 0.2em;
+  .page__tete[class*="page__tete--"] .page__accueil:hover {
+    color: var(--tete-fond);
+    background: var(--tete-texte);
   }
 }
 

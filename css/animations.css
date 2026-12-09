@@ -63,14 +63,6 @@
       outline-offset 200ms var(--ease-out);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    /* Les flèches traversent leur case au survol : elles sortent d'un côté
-       et reviennent de l'autre (↗ en diagonale, ← par la gauche). */
-    :is(a, button):hover .fleche::before {
-      animation: 560ms var(--ease-entree) fleche-traverse;
-    }
-  }
-
   /* ---------- L'accueil : les deux murs s'ouvrent ---------- */
   .moitie {
     animation: 900ms var(--ease-entree) both mur-ouvre;
@@ -113,20 +105,6 @@
 
   to {
     clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes fleche-traverse {
-  45% {
-    translate: var(--sortie-x) var(--sortie-y);
-  }
-
-  45.01% {
-    translate: calc(var(--sortie-x) * -1) calc(var(--sortie-y) * -1);
-  }
-
-  100% {
-    translate: 0 0;
   }
 }
 

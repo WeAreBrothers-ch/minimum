@@ -44,6 +44,7 @@
 /* Le joint entre deux cases est un trait noir, des deux côtés : jamais de
    filet blanc entre une affiche et la suivante. */
 .moitie__colonne {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
@@ -64,4 +65,33 @@
 
 .moitie__colonne::-webkit-scrollbar {
   display: none;
+}
+
+/* Dans le mur, chaque case a une hauteur entière en pixels, selon sa forme
+   (data-format, colonne.js) : une affiche de film en 2:3, un flyer à la
+   forme de son image, un onglet ou un réseau en carré. Le défilement sans
+   fin tombe juste. */
+.moitie__colonne [data-format] {
+  height: var(--hauteur-23, auto);
+}
+
+.moitie__colonne [data-format="carre"] {
+  height: var(--hauteur-carre, auto);
+}
+
+.moitie__colonne [data-format="45"] {
+  height: var(--hauteur-45, auto);
+}
+
+.moitie__colonne [data-format="34"] {
+  height: var(--hauteur-34, auto);
+}
+
+/* Le lecteur du live, posé sur la fenêtre de la case YouTube en vue : un
+   seul par colonne, il suit le défilement (colonne.js). */
+.mur__lecteur {
+  position: absolute;
+  z-index: 1;
+  border: 0;
+  background: var(--noir);
 }

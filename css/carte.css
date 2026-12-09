@@ -1,4 +1,6 @@
-/* Minimum : une case du mur d'accueil (affiche, ou affiche typographique). */
+/* Minimum : une case du mur d'accueil : l'affiche d'un film (ou son
+   affiche typographique), une rubrique, un réseau. Les flyers ont leur
+   feuille (flyer.css) ; la hauteur de chaque case dans le mur, mur.css. */
 
 /* Une case du mur. */
 .carte {
@@ -11,11 +13,6 @@
   text-decoration: none;
   color: var(--encre);
   background: var(--fond);
-}
-
-/* Dans le mur, la hauteur est fixée en pixels entiers par mur.js. */
-.moitie__colonne .carte {
-  height: var(--hauteur-case, auto);
 }
 
 .carte__image {
@@ -99,10 +96,6 @@
   background: var(--rubrique-fond);
 }
 
-.moitie__colonne .carte--rubrique {
-  height: var(--hauteur-rubrique, auto);
-}
-
 .carte--cinema { --rubrique-fond: var(--pastille-cinema); --rubrique-texte: var(--texte-cinema); }
 .carte--musique { --rubrique-fond: var(--pastille-musique); --rubrique-texte: var(--texte-musique); }
 .carte--radio { --rubrique-fond: var(--pastille-radio); --rubrique-texte: var(--texte-radio); }
@@ -124,4 +117,121 @@
   .carte--rubrique:active {
     scale: none;
   }
+}
+
+/* ---------- Les réseaux (demande du client, 09.12.2026) ----------
+   Des carrés à leur couleur (jetons.css) : YouTube en rouge, avec la
+   fenêtre du live ; Instagram en orange et Facebook en bleu, de simples
+   liens vers les comptes de Minimum. Le nom du réseau en grand, sur toute
+   la largeur (data-em, comme le nom d'un flyer) ; pas de logo. */
+.reseau {
+  --reseau-fond: var(--rouge-youtube);
+  --reseau-texte: var(--blanc);
+  --air: 6cqi;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3cqi;
+  aspect-ratio: 1;
+  padding: var(--air);
+  color: var(--reseau-texte);
+  background: var(--reseau-fond);
+}
+
+.reseau--instagram {
+  --reseau-fond: var(--orange-instagram);
+  --reseau-texte: var(--noir);
+}
+
+.reseau--facebook {
+  --reseau-fond: var(--bleu-facebook);
+  --reseau-texte: var(--blanc);
+}
+
+.reseau__nom,
+.reseau__titre {
+  font-size: min(var(--reseau-nom, 16cqi), calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25)));
+  font-weight: var(--graisse-nom);
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-capitales);
+}
+
+.reseau__compte {
+  font-size: max(0.75rem, 6cqi);
+  font-weight: var(--graisse-nom);
+  line-height: 1.05;
+  letter-spacing: var(--interlettre-capitales);
+  overflow-wrap: break-word;
+}
+
+/* Le jour du live tient sur une ligne, même dans une colonne de téléphone. */
+.reseau__quand {
+  font-size: max(0.5625rem, 4.4cqi);
+  font-weight: var(--graisse-nom);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-capitales);
+  overflow-wrap: break-word;
+}
+
+/* YouTube : le nom, la fenêtre du live (16:9), puis le live, calé en bas. */
+.reseau--youtube {
+  justify-content: flex-start;
+}
+
+.reseau__fenetre {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--noir);
+}
+
+/* Tant que le lecteur n'est pas là : l'image du live, en noir et blanc
+   comme le portrait d'un flyer, ou en couleur si c'est son image. */
+.reseau__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+}
+
+.reseau__image--couleur {
+  filter: none;
+}
+
+.reseau__etat {
+  position: absolute;
+  top: 3cqi;
+  left: 3cqi;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3em 0.55em;
+  font-size: max(0.625rem, 4cqi);
+  white-space: nowrap;
+  font-weight: var(--graisse-nom);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-capitales);
+  color: var(--noir);
+  background: var(--blanc);
+}
+
+.reseau__live {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqi;
+  margin-top: auto;
+}
+
+.reseau__titre {
+  --reseau-nom: 8cqi;
+}
+
+.reseau:focus-visible {
+  outline-color: var(--reseau-texte);
 }

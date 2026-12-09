@@ -17,6 +17,8 @@ import { emission } from "../minimum/schema/emission";
 import { tarif } from "../minimum/schema/tarif";
 import { passage } from "../minimum/schema/passage";
 import { journalBanque } from "../minimum/schema/journal-banque";
+/* Les pubs permanentes de l'accueil, sans date (demande du client, 09.12.2026). */
+import { pub } from "../minimum/schema/pub";
 
 export const schemaTypes = [
   // Brique réutilisée par toutes les images du site
@@ -35,6 +37,9 @@ export const schemaTypes = [
   artiste,
   tarif,
   passage,
+
+  // Les pubs permanentes de l'accueil : une affiche sans date
+  pub,
 
   // Documents uniques (une seule fiche pour tout le site)
   siteSettings,

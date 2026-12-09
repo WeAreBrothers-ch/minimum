@@ -3,8 +3,8 @@
    26.11.2026 : « le client aime les choses simples »).
 
    Une semaine à la fois (une semaine chargée ferait sinon une page sans
-   fin) : « Cette semaine », puis les flèches pour la suivante et la
-   précédente ; les semaines vides sont sautées. Dans la semaine, une liste
+   fin) : « Cette semaine », puis « Avant » et « Après » pour la précédente
+   et la suivante ; les semaines vides sont sautées. Dans la semaine, une liste
    jour par jour : le jour en titre, puis une ligne par rendez-vous (l’heure,
    le titre, un petit carré de la couleur de son monde). Toute la ligne mène
    à la fiche. Sur téléphone, un jour à la fois : les sept jours de la
@@ -106,8 +106,7 @@ function ligneHTML(r, racine) {
     `<span class="rdv__heure">${heureCourte(r.heure).replace(" ", "\u00a0")}</span>` +
     `<span class="rdv__texte"><span class="rdv__titre">${echapper(r.titre)}</span>` +
     `<span class="rdv__sous">${echapper(r.sous)}</span></span>` +
-    `<span class="rdv__monde" title="${NOMS[r.monde]}"><span class="visuellement-cache">${NOMS[r.monde]}</span></span>` +
-    `<span class="fleche" aria-hidden="true"></span></a></li>`
+    `<span class="rdv__monde" title="${NOMS[r.monde]}"><span class="visuellement-cache">${NOMS[r.monde]}</span></span></a></li>`
   );
 }
 
@@ -162,15 +161,17 @@ function semaineHTML(rang, avant, apres, aujourdhui) {
   const debut = decalerDate(aujourdhui, rang * 7);
   const fin = decalerDate(debut, 6);
   const nom = rang === 0 ? "Cette semaine" : rang === 1 ? "Semaine prochaine" : `Dans ${rang} semaines`;
-  /** @param {number | undefined} cible @param {string} sens @param {string} etiquette */
-  const bouton = (cible, sens, etiquette) =>
-    `<button type="button" class="semaine__pas" data-semaine="${cible ?? ""}" aria-label="${etiquette}"${cible === undefined ? " disabled" : ""}>` +
-    `<span class="fleche${sens === "avant" ? " fleche--retour" : ""}" aria-hidden="true"></span></button>`;
+  /* Des mots, pas de flèches (demande du client, 09.12.2026). « data-pas »
+     retrouve le même bouton une fois la semaine redessinée. */
+  /** @param {number | undefined} cible @param {"avant" | "apres"} pas @param {string} mot @param {string} precision */
+  const bouton = (cible, pas, mot, precision) =>
+    `<button type="button" class="semaine__pas" data-pas="${pas}" data-semaine="${cible ?? ""}"${cible === undefined ? " disabled" : ""}>` +
+    `${mot}<span class="visuellement-cache"> (${precision})</span></button>`;
   return (
     `<div class="semaine">` +
-    bouton(avant, "avant", "Semaine précédente") +
+    bouton(avant, "avant", "Avant", "semaine précédente") +
     `<p class="semaine__nom" aria-live="polite"><b>${nom}</b><span>${echapper(`${jourMois(debut)} – ${jourMois(fin)}`)}</span></p>` +
-    bouton(apres, "apres", "Semaine suivante") +
+    bouton(apres, "apres", "Après", "semaine suivante") +
     `</div>`
   );
 }
@@ -212,8 +213,8 @@ function suivantHTML(suivant, aujourdhui) {
   if (!suivant) return "";
   const nom = suivant === aujourdhui ? "Aujourd’hui" : jourLongMajuscule(suivant);
   return (
-    `<button type="button" class="jour-suivant" data-jour="${suivant}">${echapper(nom)}` +
-    ` <span class="fleche" aria-hidden="true"></span></button>`
+    `<button type="button" class="jour-suivant" data-jour="${suivant}">` +
+    `<span class="jour-suivant__terme">Jour suivant</span><span>${echapper(nom)}</span></button>`
   );
 }
 
@@ -290,15 +291,15 @@ export function initAgenda() {
           selecteur = `.filtre[data-filtre="${filtre}"]`;
         } else if (bouton.dataset.semaine) {
           semaine = Number(bouton.dataset.semaine);
-          selecteur = bouton.classList.contains("semaine__pas") ? `.semaine__pas[aria-label="${bouton.getAttribute("aria-label")}"]` : "";
+          selecteur = bouton.dataset.pas ? `.semaine__pas[data-pas="${bouton.dataset.pas}"]` : "";
         } else if (bouton.dataset.jour) {
           jour = bouton.dataset.jour;
           selecteur = `.jour[data-jour="${jour}"]`;
         } else return;
         dessiner();
         const actif = selecteur ? zone.querySelector(selecteur) : null;
-        /* Le bouton n’existe plus (première ou dernière semaine) : on garde la
-           main sur l’autre flèche. */
+        /* Le bouton est éteint (première ou dernière semaine) : on garde la
+           main sur l’autre. */
         const repli = zone.querySelector(".semaine__pas:not([disabled])");
         if (actif instanceof HTMLButtonElement && !actif.disabled) actif.focus({ preventScroll: true });
         else if (repli instanceof HTMLElement && bouton.dataset.semaine) repli.focus({ preventScroll: true });

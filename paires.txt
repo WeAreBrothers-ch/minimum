@@ -15,3 +15,12 @@
 #000 | #ff7a2f | courant
 # Filtre de l agenda non choisi
 #6b6b6b | #fff | ui
+# Les cadres des flyers (09.12.2026) : rose à gauche, jaune à droite, et le
+# texte du flyer de la même couleur, sur le noir du flyer
+#f48fbf | #000 | courant
+#f6d82b | #000 | courant
+# Les réseaux sur l'accueil (09.12.2026) : YouTube rouge et Facebook bleu
+# (texte blanc), Instagram orange (texte noir)
+#fff | #e60000 | ui
+#000 | #f58529 | ui
+#fff | #0866ff | ui

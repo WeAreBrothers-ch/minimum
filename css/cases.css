@@ -348,14 +348,6 @@ main [data-remplir]:empty {
   background: var(--pastille-musique);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .carreau__action:hover {
-    text-decoration: underline;
-    text-decoration-thickness: var(--trait);
-    text-underline-offset: 0.25em;
-  }
-}
-
 /* ---------- Les filtres : une rangée de cases-boutons (Cinéma, Agenda) ---------- */
 /* Téléphone : toute la largeur, en parts égales. Grand écran : des cases de
    largeur fixe, et une case vide qui ferme la rangée (pas de trou noir). */
@@ -563,10 +555,13 @@ main [data-remplir]:empty {
   letter-spacing: var(--interlettre-capitales);
 }
 
-/* Chaque lien du pied, une cible d'au moins 24 px de haut. */
+/* Chaque lien du pied, une cible d'au moins 24 px de haut. Le pavé du
+   survol déborde un peu de chaque côté : le texte ne bouge pas. */
 .pied__case a {
   display: inline-block;
   min-height: 1.5rem;
+  margin-inline: calc(var(--espace-1) * -1);
+  padding-inline: var(--espace-1);
   font-weight: var(--graisse-moyenne);
 }
 
@@ -577,11 +572,12 @@ main [data-remplir]:empty {
   font-size: 0.75rem;
 }
 
+/* Ni soulignement ni flèche (demande du client, 09.12.2026) : au survol,
+   le lien s'inverse, noir sur blanc. */
 @media (hover: hover) and (pointer: fine) {
   .pied a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: var(--trait);
-    text-underline-offset: 0.2em;
+    color: var(--noir);
+    background: var(--blanc);
   }
 }
 
