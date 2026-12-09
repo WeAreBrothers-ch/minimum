@@ -2,8 +2,8 @@
 /* Minimum : ce qui monte sur chaque mur, et le dessin d’une case.
 
    - Un film : son affiche, telle quelle.
-   - Un live, une soirée, une pub permanente : un flyer, dans son cadre de
-     couleur (flyer.js, demandes du client du 09.12.2026).
+   - Un live, une soirée : un flyer, dans son cadre de couleur (flyer.js,
+     demandes du client du 09.12.2026).
    - Une rubrique : un carré de sa couleur, rien dessus.
    - Un réseau : un carré à sa couleur, son nom en grand. YouTube en rouge,
      avec la fenêtre du live ; Instagram en orange et Facebook en bleu, de
@@ -15,42 +15,16 @@
 import { RESEAUX } from "./config.js";
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
-import { flyerHTML, flyerPubHTML, flyerSoireeHTML, formatDuFlyer, heureFlyer, taillePourLeNom } from "./flyer.js";
+import { flyerHTML, flyerSoireeHTML, formatDuFlyer, heureFlyer, taillePourLeNom } from "./flyer.js";
 import { sourcesImage } from "./images.js";
 import { lecteurDuDirect, lienChaine } from "./youtube.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
 /** @typedef {import("./types.js").Carte} Carte */
 /** @typedef {import("./types.js").Emission} Emission */
-/** @typedef {import("./types.js").Pub} Pub */
-
-/**
- * Les pubs permanentes d’un mur, en cases (demande du client, 09.12.2026) :
- * sans date, elles restent tant qu’on ne les retire pas.
- * @param {Programme} programme
- * @param {Pub["mur"]} mur
- * @returns {Carte[]}
- */
-function cartesPubs(programme, mur) {
-  return programme.pubs
-    .filter((p) => p.mur === mur)
-    .map((p) => ({
-      genre: "pub",
-      id: p.id,
-      titre: p.titre,
-      /* Sans adresse, la pub mène à la page de son mur. */
-      lien: p.lien ?? (mur === "cinema" ? "cinema/" : "musique/"),
-      image: p.image,
-      ligne: p.lignes.join(", "),
-      etat: "",
-      format: formatDuFlyer(p.image),
-      pub: p,
-    }));
-}
-
 /**
  * Le mur Cinéma : les films à l’affiche, du plus proche au plus lointain,
- * puis les films annoncés par date de sortie, et les pubs du cinéma.
+ * puis les films annoncés par date de sortie.
  * @param {Programme} programme
  * @returns {Carte[]}
  */
@@ -91,13 +65,13 @@ export function cartesCinema(programme) {
     format: "23",
   }));
 
-  return [...aLAffiche, ...annonces, ...cartesPubs(programme, "cinema")];
+  return [...aLAffiche, ...annonces];
 }
 
 /**
  * Le mur Musique : les soirées à venir et les flyers des lives (celui en
  * cours, puis ceux à venir), mêlés un à un pour que la radio ne disparaisse
- * pas sous les affiches, et les pubs de la musique.
+ * pas sous les affiches.
  * @param {Programme} programme
  * @returns {Carte[]}
  */
@@ -142,7 +116,7 @@ export function cartesMusique(programme) {
     if (soiree) melange.push(soiree);
     if (live) melange.push(live);
   }
-  return [...melange, ...cartesPubs(programme, "musique")];
+  return melange;
 }
 
 /**
@@ -200,8 +174,8 @@ export function cartesReseaux(emissions, aujourdhui) {
 }
 
 /**
- * L’adresse d’une case, depuis la page : une adresse complète (un réseau,
- * une pub qui mène ailleurs) reste telle quelle.
+ * L’adresse d’une case, depuis la page : une adresse complète (un réseau)
+ * reste telle quelle.
  * @param {string} lien
  * @param {string} racine
  * @returns {string}
@@ -229,7 +203,6 @@ export function carteHTML(carte, racine, accessible, prioritaire, cote = "gauche
   const reglages = { lien, attributs: cache, prioritaire, cote };
   if (carte.live) return flyerHTML(carte.live, racine, reglages);
   if (carte.soiree) return flyerSoireeHTML(carte.soiree, racine, reglages);
-  if (carte.pub) return flyerPubHTML(carte.pub, racine, reglages);
 
   const typo = carte.image === null;
   const contenu = typo ? contenuTypographique(carte) : imageHTML(carte, racine, prioritaire);
@@ -354,11 +327,11 @@ function imageHTML(carte, racine, prioritaire) {
 }
 
 /**
- * Un flyer (live, soirée, pub) : il a un cadre, dont la couleur dépend du
+ * Un flyer (live, soirée) : il a un cadre, dont la couleur dépend du
  * côté où il est accroché.
  * @param {Carte | undefined} carte
  * @returns {boolean}
  */
 export function estUnFlyer(carte) {
-  return carte?.genre === "emission" || carte?.genre === "soiree" || carte?.genre === "pub";
+  return carte?.genre === "emission" || carte?.genre === "soiree";
 }

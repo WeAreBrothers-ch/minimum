@@ -80,14 +80,14 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
-### Magasin de posters : cadres, machine à flyers, réseaux, pubs (demande du client, 09.12.2026)
+### Magasin de posters : cadres, machine à flyers, réseaux (demande du client, 09.12.2026)
 Cette section remplace ce qui la contredit plus bas (texte du flyer « jamais
 par-dessus » l'image, flèches, soulignements). Le client : « il faut que le
 site ressemble à un magasin de posters ».
 
 **Un cadre strict autour de chaque flyer.** « S'il n'y a pas de cadre strict
 on ne voit pas au premier coup d'œil que l'affiche est liée au texte qui est
-en dessous quand on scrolle. » Chaque flyer (soirée, live, pub) est cerné
+en dessous quand on scrolle. » Chaque flyer (soirée, live) est cerné
 d'un trait de couleur, dans une marge noire autour de lui : une affiche
 accrochée au mur. **Le trait n'est pas droit** (exemple du client : un trait
 de feutre tracé à la main sur un calque posé sur l'écran) : il ondule, ses
@@ -123,13 +123,6 @@ la case (`js/youtube.js`, `poserLecteur` dans `js/colonne.js`). Instagram
 vers les comptes (`RESEAUX` dans `js/config.js`). YouTube et Instagram sur le
 mur Musique, Facebook sur le mur Cinéma, chacun dans sa colonne, carrés comme
 les onglets, glissés entre les affiches (jamais en tête ni en queue).
-
-**Les pubs permanentes** (« un onglet pub permanente » : passée par les
-Événements, une pub gardait le jour de sa publication). Une affiche sans date
-ni heure, qui reste sur le mur de l'accueil tant qu'elle est cochée « Sur le
-site » (rubrique « Pubs permanentes » du Studio : titre, lignes, image, côté
-de l'accueil, lien). Même machine à flyers, même cadre ; elle se mêle aux
-affiches de son mur, dont l'ordre est tiré au sort à chaque visite.
 
 **Ni flèche ni soulignement** (« tout ce qui est souligné et fléché tu peux
 enlever ») : plus aucune flèche dessinée (`--fleche`, `.fleche` retirés) ni

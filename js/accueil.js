@@ -62,7 +62,7 @@ function onglets() {
      rangée, jamais de symétrie.
    Les mesures sont en largeurs de colonne ; une affiche de film fait 1,5,
    un onglet 1 : un carré (revu le 04.12.2026) ; un flyer, selon son image
-   (colonne.js, PROPORTIONS). */
+   (flyer.js, PROPORTIONS). */
 
 /** Un onglet est un carré : aussi haut que la colonne est large. */
 const CARRE = PROPORTIONS.carre;

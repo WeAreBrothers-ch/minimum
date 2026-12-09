@@ -7,7 +7,6 @@ import { completerFilm } from "./catalogue.js";
 import { fichesParTitre } from "./sanity.js";
 import { FILMS_DEMO, SEANCES_DEMO, TARIFS_CINEMA_DEMO } from "./demo/films.js";
 import { EMISSIONS_DEMO, SOIREES_DEMO } from "./demo/musique.js";
-import { PUBS_DEMO } from "./demo/pubs.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
 /** @typedef {import("./types.js").Film} Film */
@@ -35,7 +34,6 @@ function programmeDeDemonstration() {
     tarifsCinema: TARIFS_CINEMA_DEMO,
     soirees: SOIREES_DEMO,
     emissions: EMISSIONS_DEMO,
-    pubs: PUBS_DEMO,
     aujourdhui: JOUR_DE_DEMONSTRATION,
   };
 }

@@ -38,16 +38,14 @@
    ses couleurs.
 
    Les soirées du club ont le même flyer, leur affiche en couleur, sans
-   étiquette ; une pub permanente aussi, sans date ni heure (elle reste
-   affichée tant qu’on ne la retire pas). Le même flyer sert sur le mur de
-   l’accueil et sur la page Musique. */
+   étiquette. Le même flyer sert sur le mur de l’accueil et sur la page
+   Musique. */
 
 import { echapper, jourLong } from "./format.js";
 import { sourcesImage } from "./images.js";
 
 /** @typedef {import("./types.js").Emission} Emission */
 /** @typedef {import("./types.js").Image} Image */
-/** @typedef {import("./types.js").Pub} Pub */
 /** @typedef {import("./types.js").Soiree} Soiree */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
 
@@ -322,9 +320,9 @@ export function taillePourLeNom(nom) {
  * @property {boolean} direct        L’étiquette clignote (le point du direct).
  * @property {string} nom            En grand.
  * @property {string[]} presentation Sous le nom : qui, d’où.
- * @property {string | null} date    AAAA-MM-JJ ; null pour une pub, qui n’a pas de date.
+ * @property {string} date           AAAA-MM-JJ
  * @property {string | null} formule
- * @property {string | null} heure   HH:MM
+ * @property {string} heure          HH:MM
  * @property {string | null} fin     HH:MM
  * @property {string | null} entree
  * @property {string} description    Pour les lecteurs d’écran.
@@ -373,9 +371,7 @@ function composer(contenu, racine, reglages) {
     ? `<span class="flyer__haut" aria-hidden="true"><span class="flyer__live${contenu.direct ? " en-direct" : ""}">` +
       `${echapper(contenu.etiquette)}</span></span>`
     : "";
-  const quand = contenu.date
-    ? [dateLongueFlyer(contenu.date), contenu.formule, contenu.heure ? heuresFlyer(contenu.heure, contenu.fin) : null]
-    : [contenu.formule];
+  const quand = [dateLongueFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const forme = formatDuFlyer(contenu.image);
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${forme}"` +
@@ -472,36 +468,6 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
       fin: soiree.fin,
       entree: null,
       description: `${soiree.titre}, ${dateLongueFlyer(soiree.date)}, ${heuresLues(soiree.heure, soiree.fin)}`,
-    },
-    racine,
-    reglages
-  );
-}
-
-/**
- * Le flyer d’une pub permanente (demande du client, 09.12.2026) : son
- * image en couleur, le nom et ses lignes, sans date ni heure. Une pub
- * passée par les événements gardait le jour de sa publication.
- * @param {Pub} pub
- * @param {string} racine
- * @param {ReglagesFlyer} reglages
- * @returns {string}
- */
-export function flyerPubHTML(pub, racine, reglages) {
-  return composer(
-    {
-      image: pub.image,
-      noirEtBlanc: false,
-      etiquette: "",
-      direct: false,
-      nom: pub.titre,
-      presentation: pub.lignes,
-      date: null,
-      formule: null,
-      heure: null,
-      fin: null,
-      entree: null,
-      description: [pub.titre, ...pub.lignes].join(", "),
     },
     racine,
     reglages

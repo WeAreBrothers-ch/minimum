@@ -24,7 +24,7 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 |---|---|
 | `sanity/schemaTypes`, `sanity/deskStructure.ts`, `sanity/salles.ts`… | Le Studio de Zinéma, adapté |
 | `sanity/plugins/planification` | L'onglet Planification de Zinéma, tel quel ou presque |
-| `sanity/minimum/schema` | Soirées, lives de la radio, artistes, pubs permanentes |
+| `sanity/minimum/schema` | Soirées, lives de la radio, artistes |
 | `sanity/minimum/insta` | Les visuels et les légendes Instagram |
 | `sanity/minimum/posts` | L'onglet « Posts » |
 | `sanity/minimum/actions` | Post en un clic ; contrôle et remboursement d'un billet |
@@ -36,14 +36,6 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 
 - **Musique**, dans le menu « Contenu », après l'Agenda : soirées à venir,
   soirées passées, lives de la radio, artistes et DJ.
-- **Pubs permanentes**, après les Événements (le nom que le client a donné,
-  09.12.2026) : une affiche sans date pour le mur de l'accueil — titre,
-  lignes, image, côté de l'accueil (Cinéma ou Musique), lien, « Sur le
-  site ». Une pub passée par les Événements gardait le jour de sa
-  publication ; celle-ci reste tant qu'elle est cochée. Le site en compose
-  le flyer comme pour un live, selon l'image (en hauteur, carrée, en
-  largeur). Pas encore dans le Studio en ligne, volontairement pas
-  redéployé (09.12.2026).
 - **Les films de Zinéma arrivent tout seuls.** Un film créé (et publié) à
   Zinéma apparaît dans « Films » et dans la Planification de Minimum, fiche
   et affiche copiées, sans rien cliquer. L'écran **Films partagés (Zinéma)**,

@@ -71,15 +71,12 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   (`titre`), son portrait (`visuel`) et son adresse YouTube (`video`).
   `radio/` renvoie vers `musique/`.
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
-  accroche, présentation, « @MINIMUM », jour, formule, heures, entrée), celui
-  d'une soirée et celui d'une pub permanente, pour le mur de l'accueil et la
-  page Musique. Chaque flyer a son cadre de couleur (rose à gauche, jaune à
+  accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
+  celui d'une soirée, pour le mur de l'accueil et la page Musique. Chaque flyer a son cadre de couleur (rose à gauche, jaune à
   droite) et son texte de la couleur du cadre ; il s'adapte à l'image : texte
   sur l'image en hauteur, bande sous l'image carrée, flyer carré avec bande en
   bas pour une image en largeur (`css/flyer.css`, demande du client du
   09.12.2026).
-- Pubs permanentes : des affiches sans date sur les murs de l'accueil
-  (`js/demo/pubs.js` ; rubrique « Pubs permanentes » du Studio).
 - Réseaux : sur l'accueil, la case rouge YouTube (le prochain live, le direct
   dans un lecteur posé sur la case, `js/youtube.js`), les cases Instagram
   (orange) et Facebook (bleue), de simples liens (`RESEAUX` dans `js/config.js`).
@@ -98,8 +95,6 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   est la photo du collectif envoyée par le client le 9 décembre,
   `assets/img/musique/south-garden-collectif.jpg`, en couleur (tirée d'une
   capture WhatsApp, 578 px : à remplacer par le fichier d'origine).
-- **Pub permanente** : celle des étudiant.e.s (10.– la place), sur le mur
-  Cinéma (`js/demo/pubs.js`).
 - **Musique et Radio** : soirées et lives d'essai, sans mention « exemple » à
   l'écran (choix d'Eliott, 16.11.2026). Les affiches de soirée viennent d'images
   du Bureau d'Eliott, pas de Minimum : **à remplacer avant la mise en ligne**
@@ -124,11 +119,10 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    Instagram et Facebook de Minimum (`RESEAUX` dans `config.js`, et dans le
    Studio : Réglages du cinéma → Réseaux sociaux).
 5. Le Studio en ligne n'est volontairement pas redéployé (Eliott,
-   09.12.2026). Tant qu'il ne l'est pas, la rubrique « Pubs permanentes » et
-   les champs du flyer d'un live (accroche, présentation, couleurs, formule,
-   prix) n'y sont pas, et Sanity refuse de les remplir : la pub des
-   étudiant.e.s et ces lignes du flyer de South Garden ne sont que dans
-   `js/demo/`.
+   09.12.2026). Tant qu'il ne l'est pas, les champs du flyer d'un live
+   (accroche, présentation, couleurs, formule, prix) n'y sont pas, et Sanity
+   refuse de les remplir : ces lignes du flyer de South Garden ne sont que
+   dans `js/demo/`.
 6. Paiement par carte : à faire par Eliott (voir `BILLETTERIE.md`).
 7. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
 8. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées

@@ -103,26 +103,12 @@
  */
 
 /**
- * Une pub permanente (demande du client, 09.12.2026) : une affiche sans
- * date, qui reste sur le mur de l’accueil tant qu’on ne la retire pas. Une
- * pub passée par les événements gardait le jour de sa publication.
- * @typedef {Object} Pub
- * @property {string} id
- * @property {string} titre         Écrit en grand sur le flyer.
- * @property {string[]} lignes      Les lignes dessous.
- * @property {Image | null} image   Portrait, carrée ou paysage : le flyer s’y adapte (flyer.js).
- * @property {"musique" | "cinema"} mur  Le mur où elle est accrochée.
- * @property {string | null} lien   Où elle mène, relatif à la racine du site ou complet (https://…).
- */
-
-/**
  * @typedef {Object} Programme
  * @property {Film[]} films
  * @property {Seance[]} seances
  * @property {Tarif[]} tarifsCinema
  * @property {Soiree[]} soirees
  * @property {Emission[]} emissions
- * @property {Pub[]} pubs
  * @property {string} aujourdhui   La date de référence (AAAA-MM-JJ).
  */
 
@@ -153,10 +139,10 @@
  * Une case du mur d’accueil : une affiche, un flyer, une rubrique du site
  * ou un réseau.
  * @typedef {Object} Carte
- * @property {"film" | "soiree" | "emission" | "pub" | "rubrique" | "reseau"} genre
+ * @property {"film" | "soiree" | "emission" | "rubrique" | "reseau"} genre
  * @property {string} id
  * @property {string} titre
- * @property {string} lien        Adresse relative à la racine du site (ou complète, pour un réseau ou une pub).
+ * @property {string} lien        Adresse relative à la racine du site (ou complète, pour un réseau).
  * @property {Image | null} image
  * @property {string} ligne       Une ligne d’information (date, réalisation…).
  * @property {string} etat        « À l’affiche », « En direct », « Soirée »…
@@ -164,7 +150,6 @@
  * @property {"cinema" | "musique" | "radio" | "agenda" | "infos"} [teinte]  Une rubrique : sa couleur.
  * @property {Emission} [live]    Un live : de quoi composer son flyer (la case YouTube : le live en cours, ou le prochain).
  * @property {Soiree} [soiree]    Une soirée : de quoi composer son flyer.
- * @property {Pub} [pub]          Une pub permanente : de quoi composer son flyer.
  * @property {Reseau} [reseau]    Un réseau : lequel.
  * @property {string | null} [lecteur]  La case YouTube : l’adresse du lecteur du live en cours, s’il y en a un.
  */
