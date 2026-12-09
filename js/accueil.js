@@ -2,7 +2,7 @@
 /* Minimum : l’accueil, deux murs (Musique et Cinéma) dont chaque colonne défile seule. */
 
 import { cartesCinema, cartesMusique, cartesReseaux } from "./carte.js";
-import { PROPORTIONS } from "./colonne.js";
+import { PROPORTIONS } from "./flyer.js";
 import { chargerProgramme } from "./donnees.js";
 import { isoLocal } from "./format.js";
 import { decaler, monterMur } from "./mur.js";

@@ -1,11 +1,14 @@
 /* Minimum : la machine à flyers (js/flyer.js), revue le 09.12.2026 d'après
-   le « modèle analogique » du client : un cadre de scotch posé autour d'un
-   flyer, sur l'écran.
+   le « modèle analogique » du client : un flyer collé sur l'écran, et un
+   trait de feutre tracé à la main tout autour.
 
-   - Chaque flyer est accroché dans un cadre strict, entouré de noir : quand
-     on fait défiler le mur, on voit au premier coup d'œil quelle image va
-     avec quel texte. Une couleur de cadre à gauche (le rose), une autre à
-     droite (le jaune) ; le texte du flyer est de la couleur de son cadre.
+   - Chaque flyer est entouré de noir et d'un trait de couleur : quand on
+     fait défiler le mur, on voit au premier coup d'œil quelle image va avec
+     quel texte. Le trait n'est pas droit (le client y tient) : il ondule,
+     ses coins s'arrondissent, il se croise dans le coin où il commence, et
+     chaque flyer a le sien (traitHTML, dessiné en SVG). Une couleur à
+     gauche (le rose), une autre à droite (le jaune) ; le texte du flyer est
+     de la couleur de son cadre.
    - Le format de l'image décide de la mise en page :
        portrait  l'image remplit le cadre, le texte s'écrit dessus, en bas,
                  chaque ligne sur un ruban noir (il se lit sur toute photo) ;
@@ -23,9 +26,10 @@
 .flyer {
   /* Le cadre et le texte : rose à gauche, jaune à droite (jetons.css). */
   --cadre: var(--cadre-gauche);
-  /* Ces mesures se lisent dans le flyer : cqi, c'est sa largeur. */
-  --retrait: clamp(0.375rem, 3.5cqi, 1rem);
-  --epaisseur: clamp(0.1875rem, 1.6cqi, 0.5rem);
+  /* Ces mesures se lisent dans le flyer : cqi, c'est sa largeur. La marge
+     noire autour du flyer laisse passer le trait du cadre (TRAIT, dans
+     flyer.js, se mesure dans la même unité). */
+  --retrait: 7cqi;
   --air: 4cqi;
   --entre-blocs: 2cqi;
   --taille-nom: 12cqi;
@@ -60,15 +64,28 @@
   aspect-ratio: 3 / 4;
 }
 
-/* Le cadre, en retrait : du noir tout autour, chaque flyer est accroché à part. */
+/* Le flyer lui-même, en retrait : du noir tout autour, où passe le trait. */
 .flyer__cadre {
   position: absolute;
   inset: var(--retrait);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: var(--epaisseur) solid var(--cadre);
   background: var(--noir);
+}
+
+/* Le trait du cadre, tracé à la main (flyer.js, traitHTML) : il s'étire sur
+   toute la case, par-dessus le noir de la marge. */
+.flyer__trait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--cadre);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 .flyer__image {
@@ -187,7 +204,7 @@
 .flyer__nom {
   font-size: min(
     var(--taille-nom),
-    calc((100cqi - 2 * (var(--retrait) + var(--epaisseur) + var(--air))) / (var(--nom-em, 7) + 0.25))
+    calc((100cqi - 2 * (var(--retrait) + var(--air))) / (var(--nom-em, 7) + 0.25))
   );
   font-weight: var(--graisse-nom);
   line-height: 0.92;

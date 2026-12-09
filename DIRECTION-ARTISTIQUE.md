@@ -88,8 +88,12 @@ site ressemble à un magasin de posters ».
 **Un cadre strict autour de chaque flyer.** « S'il n'y a pas de cadre strict
 on ne voit pas au premier coup d'œil que l'affiche est liée au texte qui est
 en dessous quand on scrolle. » Chaque flyer (soirée, live, pub) est cerné
-d'un cadre de couleur, en retrait du bord de sa case, sur le noir : une
-affiche accrochée au mur. **Une couleur à gauche, une autre à droite** :
+d'un trait de couleur, dans une marge noire autour de lui : une affiche
+accrochée au mur. **Le trait n'est pas droit** (exemple du client : un trait
+de feutre tracé à la main sur un calque posé sur l'écran) : il ondule, ses
+coins s'arrondissent, il dépasse et se croise dans le coin en haut à gauche
+où il commence. Chaque flyer a le sien, toujours le même d'une visite à
+l'autre (`traitHTML` dans `js/flyer.js`, dessiné en SVG). **Une couleur à gauche, une autre à droite** :
 rose (`--cadre-gauche`) dans la colonne de gauche de chaque mur, jaune
 (`--cadre-droite`) dans celle de droite ; sur téléphone (une colonne par
 mur), et sur la page Musique, rose et jaune alternent d'un flyer à l'autre.

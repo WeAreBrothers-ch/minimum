@@ -26,6 +26,7 @@
    revient d’un cycle, le lecteur suit : déplacé, il ne se recharge pas. */
 
 import { carteHTML, estUnFlyer } from "./carte.js";
+import { PROPORTIONS } from "./flyer.js";
 
 /** @typedef {import("./types.js").Carte} Carte */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
@@ -33,10 +34,6 @@ import { carteHTML, estUnFlyer } from "./carte.js";
 const COPIES = 21;
 const CENTRE = 10;
 const ATTENTE_ARRET = 120;
-
-/** La hauteur d’une case, en largeurs de colonne, selon sa forme.
-    @type {Readonly<Record<FormatCase, number>>} */
-export const PROPORTIONS = Object.freeze({ carre: 1, "45": 1.25, "34": 4 / 3, "23": 1.5 });
 
 /**
  * @typedef {Object} OptionsColonne
