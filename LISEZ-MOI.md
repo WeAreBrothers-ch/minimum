@@ -123,10 +123,12 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    « UC… ») et l'adresse YouTube de chaque live. Adresses et noms des comptes
    Instagram et Facebook de Minimum (`RESEAUX` dans `config.js`, et dans le
    Studio : Réglages du cinéma → Réseaux sociaux).
-5. Redéployer le Studio (`cd studio && npm ci && npm run deploy`) : la
-   rubrique « Pubs permanentes » et les champs du flyer d'un live (accroche,
-   présentation, couleurs, formule, prix) n'existent dans le Studio en ligne
-   qu'après ce déploiement ; Sanity refuse de les remplir avant.
+5. Le Studio en ligne n'est volontairement pas redéployé (Eliott,
+   09.12.2026). Tant qu'il ne l'est pas, la rubrique « Pubs permanentes » et
+   les champs du flyer d'un live (accroche, présentation, couleurs, formule,
+   prix) n'y sont pas, et Sanity refuse de les remplir : la pub des
+   étudiant.e.s et ces lignes du flyer de South Garden ne sont que dans
+   `js/demo/`.
 6. Paiement par carte : à faire par Eliott (voir `BILLETTERIE.md`).
 7. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
 8. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées

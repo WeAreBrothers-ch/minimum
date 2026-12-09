@@ -42,7 +42,8 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   site ». Une pub passée par les Événements gardait le jour de sa
   publication ; celle-ci reste tant qu'elle est cochée. Le site en compose
   le flyer comme pour un live, selon l'image (en hauteur, carrée, en
-  largeur). À voir dans le Studio en ligne après `npm run deploy`.
+  largeur). Pas encore dans le Studio en ligne, volontairement pas
+  redéployé (09.12.2026).
 - **Les films de Zinéma arrivent tout seuls.** Un film créé (et publié) à
   Zinéma apparaît dans « Films » et dans la Planification de Minimum, fiche
   et affiche copiées, sans rien cliquer. L'écran **Films partagés (Zinéma)**,
@@ -195,10 +196,11 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
   le 10 décembre.
 - **South Garden** (artiste, collectif de Neuchâtel) et son **live du
   vendredi 18 décembre**, 18 h – 21 h : le vernissage du Minimum Club et de
-  la radio, avec l'image du cactus. Les lignes du flyer (accroche, « DJ
+  la radio, avec la photo du collectif envoyée par le client le 09.12.2026
+  (le cactus de leur Instagram avant). Les lignes du flyer (accroche, « DJ
   collective / Neuchâtel », « Set+stream », « Entrée libre ») sont des champs
-  nouveaux de « Live de la radio » : elles se remplissent une fois le Studio
-  redéployé (`npm run deploy`), le projet refusant tant que le schéma en
+  nouveaux de « Live de la radio » : le Studio en ligne n'est volontairement
+  pas redéployé, et le projet refuse de les remplir tant que le schéma en
   ligne ne les connaît pas.
 - **Réglages du cinéma** et **Membership** : ce ne sont pas des exemples, mais
   les vraies infos de la page Infos du site (adresse, téléphones, e-mail,
