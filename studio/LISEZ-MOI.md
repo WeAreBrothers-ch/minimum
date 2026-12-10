@@ -57,10 +57,10 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   formule, entrée), et le site fait le flyer tout seul, selon le format de
-  la photo, lu tout seul : en hauteur, le texte s'écrit dessus ; carrée, une
-  bande noire porte le texte dessous ; en largeur, le site en fait un carré,
-  la bande en bas. Le cadre dessiné (rose ou jaune selon le côté du mur) et
-  le texte de sa couleur s'ajoutent seuls. Les champs l'expliquent
+  la photo, lu tout seul : en hauteur, le texte s'écrit dessus, de la couleur
+  du cadre ; carrée, une bande de la couleur du cadre porte le texte en noir,
+  dessous ; en largeur, le site en fait un carré, la bande en bas. Le cadre
+  dessiné (rose ou jaune selon le côté du mur) s'ajoute seul. Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a

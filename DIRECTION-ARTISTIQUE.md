@@ -107,12 +107,12 @@ rose (`--cadre-gauche`) dans la colonne de gauche de chaque mur, jaune
 (`--cadre-droite`) dans celle de droite ; sur téléphone (une colonne par
 mur), rose et jaune alternent d'un flyer à l'autre.
 **Le texte du flyer est de la couleur de son cadre** (rose 9,5:1, jaune
-14,8:1 sur le noir). Les affiches des films restent telles que les
+14,8:1 sur le noir), sauf sur la bande d'une image carrée ou en largeur :
+la bande prend la couleur, le texte est noir (mêmes contrastes). Les affiches des films restent telles que les
 distributeurs les font, sans cadre. **Sur la page Musique, les flyers n'ont
 pas de cadre** (10.12.2026) : le client l'a demandé pour le mur, où l'on
 fait défiler des images de tout le site ; la page Musique n'a que des
-flyers. Ils y sont accrochés côte à côte, du noir entre eux, le texte en
-rose.
+flyers. Ils y sont accrochés côte à côte, du noir entre eux, en rose.
 
 **Le direct n'est dit que par la case YouTube** (10.12.2026 : « le truc en
 direct, ce sera uniquement la case rouge YouTube… sinon c'est redondant »).
@@ -125,16 +125,18 @@ l'Agenda. Le flyer du live en cours reste au programme, à sa date.
 et le flyer est en ligne :
 - **en hauteur** (portrait) : le texte est écrit sur l'image, sur des
   rubans noirs ; le flyer prend la proportion de l'image (2:3, 3:4 ou 4:5) ;
-- **carrée** : une bande sous l'image porte le texte (flyer 2:3) ;
+- **carrée** : une bande de la couleur du cadre, sous l'image, porte le
+  texte en noir (flyer 2:3) ;
 - **en largeur** (paysage) : le site en fait un flyer carré, la bande du
   texte en bas ; l'image n'est recoupée que si le texte ne tient pas ;
 - **sans image** : un flyer typographique.
 La page `machine/` du site la montre (les trois formats, et un essai), et
 l'onglet « Flyer » d'un live ou d'une soirée, dans le Studio, montre le
 flyer de la fiche pendant qu'on la remplit (10.12.2026).
-La bande est noire et le texte de la couleur du cadre : le client a écrit
-« une bande de couleur » ; à lui de dire s'il la veut pleine de la couleur
-du cadre.
+La bande est de la couleur du cadre et le texte noir dessus (10.12.2026 :
+le client a écrit « une bande de couleur avec le texte dessus », Eliott a
+tranché « la couleur du cadre et écriture en noir ») ; sur un portrait et
+sur un flyer sans image, le texte reste de la couleur du cadre.
 
 **Les réseaux, en cases permanentes sur l'accueil.** **Rien n'est écrit
 sur ces cases** (demande du client, 10.12.2026) : la couleur seule, comme

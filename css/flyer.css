@@ -12,8 +12,9 @@
    - Le format de l'image décide de la mise en page :
        portrait  l'image remplit le cadre, le texte s'écrit dessus, en bas,
                  chaque ligne sur un ruban noir (il se lit sur toute photo) ;
-       carrée    l'image en haut, une bande noire avec le texte dessous ;
-       paysage   l'image en haut, et la bande en bas qui en fait un carré.
+       carrée    l'image en haut, une bande de la couleur du cadre dessous,
+                 le texte en noir dessus ;
+       paysage   l'image en haut, et la même bande en bas, qui en fait un carré.
      Sans image, le texte seul, sur le noir. Si le texte ne tient pas dans
      la bande, l'image se recadre un peu : le texte n'est jamais coupé.
    - En haut, l'étiquette « LIVE YOUTUBE » (un live sans formule) : noire
@@ -120,8 +121,17 @@
   height: 100%;
 }
 
-/* Carrée ou en largeur : l'image en haut, entière si la place le permet ;
-   la bande du texte prend le reste, et ne rétrécit jamais. */
+/* Carrée ou en largeur : la bande est de la couleur du cadre, le texte
+   noir dessus (demande du client, 10.12.2026 : « une bande de couleur avec
+   le texte dessus »). L'image la recouvre en haut. */
+.flyer--carre .flyer__cadre,
+.flyer--paysage .flyer__cadre {
+  color: var(--noir);
+  background: var(--cadre);
+}
+
+/* L'image en haut, entière si la place le permet ; la bande du texte
+   prend le reste, et ne rétrécit jamais. */
 .flyer--carre .flyer__image,
 .flyer--paysage .flyer__image {
   flex: 0 1 auto;

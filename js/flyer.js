@@ -16,8 +16,9 @@
      est de la couleur de son cadre.
    - Le format de l’image décide de la mise en page :
        portrait  le texte s’écrit sur l’image, chaque ligne sur un ruban noir ;
-       carrée    l’image, puis une bande noire avec le texte dessous ;
-       paysage   l’image en entier, et une bande en bas qui en fait un carré.
+       carrée    l’image, puis une bande de la couleur du cadre, le texte
+                 en noir dessus ;
+       paysage   l’image en entier, et la même bande en bas, qui en fait un carré.
      Sans image, le flyer n’est que du texte, sur le noir.
 
    Le texte, dans l’ordre du client (South Garden, 04.12.2026) :

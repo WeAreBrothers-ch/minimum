@@ -45,7 +45,7 @@ const PHOTOS = Object.freeze([
   },
   {
     titre: "Photo carrée",
-    regle: "une bande noire, sous la photo, porte le texte.",
+    regle: "une bande de la couleur du cadre, sous la photo, porte le texte en noir.",
     image: { url: "assets/img/exemples/soiree-exemple-2.webp", alt: "", largeur: 1200, hauteur: 1115 },
   },
   {
@@ -58,7 +58,7 @@ const PHOTOS = Object.freeze([
 /** Ce que la règle dit, pour un format d'image (formatImage). */
 const REGLES = Object.freeze({
   portrait: "Photo en hauteur : le texte s’écrit sur la photo.",
-  carre: "Photo carrée : une bande noire, sous la photo, porte le texte.",
+  carre: "Photo carrée : une bande de la couleur du cadre, sous la photo, porte le texte en noir.",
   paysage: "Photo en largeur : le site en fait un carré, la bande du texte en bas.",
   texte: "Pas encore de photo : le flyer n’a que le texte.",
 });
@@ -123,9 +123,9 @@ function pageHTML(racine) {
     `<p>Il regarde seulement la forme de la photo. Le même texte, sur trois photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
-    `<div class="machine__texte"><p>Le cadre se dessine tout seul, avec le texte de la même couleur : ` +
+    `<div class="machine__texte"><p>Le cadre se dessine tout seul, de la couleur du texte ou de la bande : ` +
     `rose pour un flyer accroché à gauche du mur de l’accueil, jaune à droite. Sur la page Musique, ` +
-    `le flyer est le même, sans cadre, le texte en rose. Rien à choisir.</p></div>` +
+    `le flyer est le même, sans cadre, en rose. Rien à choisir.</p></div>` +
     `<h2 class="rubrique" id="essayer">Essayer</h2>` +
     `<div class="machine__essai">` +
     formulaireHTML() +

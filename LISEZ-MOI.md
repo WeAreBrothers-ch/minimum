@@ -77,10 +77,10 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   mur, chaque flyer a son cadre de couleur (rose à gauche, jaune à droite) ;
   sur la page Musique, il n'en a pas (`cadre: false`). Le cadre est le trait que
   le client a dessiné au feutre, décalqué sur sa photo (`DESSIN` dans
-  `js/flyer.js`). Le texte est de la couleur du cadre ; le flyer s'adapte à
-  l'image : texte sur l'image en hauteur, bande sous l'image carrée, flyer
-  carré avec bande en bas pour une image en largeur (`css/flyer.css`,
-  demandes du client des 09 et 10.12.2026).
+  `js/flyer.js`). Le flyer s'adapte à l'image : texte de la couleur du cadre
+  sur l'image en hauteur, bande de la couleur du cadre (texte noir) sous
+  l'image carrée, flyer carré avec la bande en bas pour une image en largeur
+  (`css/flyer.css`, demandes du client des 09 et 10.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
   du menu, pas indexée) montre la machine : le même texte sur trois photos
   (en hauteur, carrée, en largeur), un essai avec une photo de son
