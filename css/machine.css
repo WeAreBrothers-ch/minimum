@@ -1,0 +1,163 @@
+/* Minimum : la page « La machine à flyers » (js/pages/machine.js), hors du
+   menu. Les flyers sont ceux du site (flyer.css) ; ici, seulement leur
+   place, les légendes et le formulaire d'essai. */
+
+.machine__texte {
+  max-width: var(--mesure);
+  padding: var(--espace-3) var(--marge);
+}
+
+.machine__texte p + p {
+  margin-top: var(--espace-2);
+}
+
+/* ---------- Les trois formats ---------- */
+.machine__formats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--espace-3);
+  padding: 0 var(--marge) var(--espace-3);
+}
+
+.machine__format figcaption,
+.machine__regle {
+  padding: 0 var(--espace-3);
+  font-size: var(--taille-petite);
+}
+
+.machine__regle {
+  max-width: var(--mesure);
+  margin-top: var(--espace-2);
+}
+
+/* ---------- Essayer ---------- */
+.machine__essai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-4);
+  padding: var(--espace-3) var(--marge) var(--espace-4);
+}
+
+.machine__formulaire {
+  display: grid;
+  gap: var(--espace-3);
+  align-content: start;
+}
+
+.machine__champ {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-1);
+  min-width: 0;
+  font-size: var(--taille-petite);
+}
+
+.machine__champ input,
+.machine__champ textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--cible);
+  padding: var(--espace-1) var(--espace-2);
+  font: inherit;
+  font-size: var(--taille-texte);
+  color: var(--encre);
+  background: var(--fond);
+  border: var(--trait) solid var(--encre);
+  border-radius: 0;
+  color-scheme: dark;
+}
+
+.machine__champ input[type="file"] {
+  padding: var(--espace-2);
+}
+
+/* Jour, début, fin : le jour sur sa ligne au téléphone, les trois côte à
+   côte sur ordinateur. */
+.machine__ligne {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-3) var(--espace-2);
+}
+
+.machine__ligne > :first-child {
+  grid-column: 1 / -1;
+}
+
+.machine__coche,
+.machine__cote label {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  min-height: var(--cible);
+}
+
+.machine__coche input,
+.machine__cote input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--cadre-gauche);
+}
+
+.machine__cote {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--espace-4);
+  padding: 0;
+  border: 0;
+}
+
+.machine__cote legend {
+  width: 100%;
+  font-size: var(--taille-petite);
+}
+
+.machine__flyer {
+  max-width: 28rem;
+}
+
+/* ---------- Dans Sanity ---------- */
+.machine__cases {
+  display: grid;
+  gap: var(--espace-2);
+  margin: var(--espace-2) 0 var(--espace-3);
+}
+
+.machine__cases dt {
+  font-weight: var(--graisse-nom);
+  text-transform: uppercase;
+}
+
+/* ---------- L'aperçu du Studio : le flyer seul, à gauche et à droite ---------- */
+.apercu .evitement,
+.apercu .pied {
+  display: none;
+}
+
+.apercu .machine {
+  padding: var(--espace-2) 0;
+}
+
+.machine__apercu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .machine__formats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .machine__essai {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .machine__ligne {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .machine__ligne > :first-child {
+    grid-column: auto;
+  }
+}

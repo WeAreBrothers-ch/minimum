@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>La machine à flyers, Minimum Neuchâtel</title>
+  <meta name="description" content="Comment le site de Minimum fait un flyer tout seul, avec une photo et le texte." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../css/jetons.css" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/pastilles.css" />
+  <link rel="stylesheet" href="../css/acces.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="../css/cases.css" />
+  <link rel="stylesheet" href="../css/flyer.css" />
+  <link rel="stylesheet" href="../css/machine.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <!-- modules : npm run precharger -->
+  <link rel="modulepreload" href="../js/main.js" />
+  <link rel="modulepreload" href="../js/pages/machine.js" />
+  <link rel="modulepreload" href="../js/navigation.js" />
+  <link rel="modulepreload" href="../js/format.js" />
+  <link rel="modulepreload" href="../js/flyer.js" />
+  <link rel="modulepreload" href="../js/pages/commun.js" />
+  <link rel="modulepreload" href="../js/images.js" />
+  <link rel="modulepreload" href="../js/sanity.js" />
+  <link rel="modulepreload" href="../js/config.js" />
+  <!-- /modules -->
+</head>
+<body data-page="machine" data-racine="../">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <main id="contenu" class="page page--cases surface-nuit machine" tabindex="-1">
+    <div data-remplir></div>
+  </main>
+  <footer class="pied">
+    <div class="pied__tete">
+      <a class="pied__marque" href="../">Minimum</a>
+      <p class="pied__devise">Cinéma, club et radio à La Case à Chocs, Neuchâtel</p>
+    </div>
+    <nav class="pied__rubriques" aria-label="Les rubriques">
+      <a class="pied__rubrique pied__rubrique--agenda" href="../agenda/">Agenda</a>
+      <a class="pied__rubrique pied__rubrique--musique" href="../musique/">Musique</a>
+      <a class="pied__rubrique pied__rubrique--cinema" href="../cinema/">Cinéma</a>
+      <a class="pied__rubrique pied__rubrique--infos" href="../infos/">Infos</a>
+    </nav>
+    <div class="pied__case">
+      <p class="pied__terme">Adresse</p>
+      <p>Quai Philippe‑Godet 20<br />2000 Neuchâtel</p>
+    </div>
+    <div class="pied__case">
+      <p class="pied__terme">Contact</p>
+      <p><a href="tel:+41325453737">032 545 37 37</a><br /><a href="mailto:cineminimum@gmail.com">cineminimum@<wbr />gmail.com</a></p>
+    </div>
+    <p class="pied__signature">Site par WeAreBrothers</p>
+  </footer>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>

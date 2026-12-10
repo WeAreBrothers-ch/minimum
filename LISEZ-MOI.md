@@ -79,6 +79,12 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   l'image : texte sur l'image en hauteur, bande sous l'image carrée, flyer
   carré avec bande en bas pour une image en largeur (`css/flyer.css`,
   demandes du client des 09 et 10.12.2026).
+- La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
+  du menu, pas indexée) montre la machine : le même texte sur trois photos
+  (en hauteur, carrée, en largeur), un essai avec une photo de son
+  ordinateur (elle ne quitte pas le navigateur), et les cases de Sanity.
+  Avec `?apercu` dans l'adresse, elle ne montre que le flyer qu'elle décrit :
+  c'est l'onglet « Flyer » d'une fiche dans le Studio.
 - Réseaux : sur l'accueil, des cases sans rien d'écrit dessus (demande du
   client, 10.12.2026). La rouge, YouTube : la fenêtre du live (l'image du
   prochain, le direct dans un lecteur posé dessus, `js/youtube.js`). L'orange,

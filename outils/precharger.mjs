@@ -22,6 +22,7 @@ const PAGES = {
   "film/index.html": "js/pages/film.js",
   "soiree/index.html": "js/pages/soiree.js",
   "billet/index.html": "js/pages/billet.js",
+  "machine/index.html": "js/pages/machine.js",
 };
 const DEBUT = "  <!-- modules : npm run precharger -->\n";
 const FIN = "  <!-- /modules -->\n";

@@ -119,6 +119,9 @@ et le flyer est en ligne :
 - **en largeur** (paysage) : le site en fait un flyer carré, la bande du
   texte en bas ; l'image n'est recoupée que si le texte ne tient pas ;
 - **sans image** : un flyer typographique.
+La page `machine/` du site la montre (les trois formats, et un essai), et
+l'onglet « Flyer » d'un live ou d'une soirée, dans le Studio, montre le
+flyer de la fiche pendant qu'on la remplit (10.12.2026).
 La bande est noire et le texte de la couleur du cadre : le client a écrit
 « une bande de couleur » ; à lui de dire s'il la veut pleine de la couleur
 du cadre.

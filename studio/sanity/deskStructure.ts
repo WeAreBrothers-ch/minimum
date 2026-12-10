@@ -5,6 +5,7 @@ import {
   CalendarIcon,
   CogIcon,
   CreditCardIcon,
+  DocumentIcon,
   HomeIcon,
   ImageIcon,
   InsertAboveIcon,
@@ -19,6 +20,8 @@ import {
 
 import { FilmsPartages } from "./minimum/banque/FilmsPartages";
 import { AUTRE } from "./minimum/banque/reglages";
+import { TYPES_FLYER } from "./minimum/flyer/adresse";
+import { VueFlyer } from "./minimum/flyer/vue-flyer";
 import { TYPES_INSTAGRAM } from "./minimum/insta/requetes";
 import { VueInstagram } from "./minimum/insta/vue-instagram";
 
@@ -347,10 +350,14 @@ export const deskStructure: StructureResolver = (S) =>
    a un onglet « Instagram » à côté de son formulaire : le visuel et la
    légende, prêts à sortir. L'outil « Posts », en haut du Studio, fait la même
    chose pour tout le programme d'un coup. */
-export const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType }) =>
-  TYPES_INSTAGRAM.includes(schemaType)
-    ? S.document().views([
-        S.view.form().title("Fiche"),
-        S.view.component(VueInstagram).title("Instagram").icon(ImageIcon),
-      ])
-    : S.document().views([S.view.form()]);
+export const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType }) => {
+  const vues: Array<ReturnType<typeof S.view.form> | ReturnType<typeof S.view.component>> = [
+    S.view.form().title("Fiche"),
+  ];
+  /* Un live ou une soirée : l'onglet « Flyer », la machine à flyers dans
+     Sanity (demande du client, 09.12.2026) : le flyer que le site fera de
+     la fiche, pendant qu'on la remplit. Voir sanity/minimum/flyer. */
+  if (TYPES_FLYER.includes(schemaType)) vues.push(S.view.component(VueFlyer).title("Flyer").icon(DocumentIcon));
+  if (TYPES_INSTAGRAM.includes(schemaType)) vues.push(S.view.component(VueInstagram).title("Instagram").icon(ImageIcon));
+  return vues.length > 1 ? S.document().views(vues) : S.document().views([S.view.form()]);
+};

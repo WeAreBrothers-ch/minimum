@@ -21,6 +21,7 @@ const PAGES = {
   soiree: () => import("./pages/soiree.js").then((m) => m.initSoiree),
   billet: () => import("./pages/billet.js").then((m) => m.initBillet),
   infos: () => import("./pages/infos.js").then((m) => m.initInfos),
+  machine: () => import("./pages/machine.js").then((m) => m.initMachine),
 };
 
 /** @type {Array<() => void>} */

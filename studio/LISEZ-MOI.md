@@ -61,8 +61,14 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   bande noire porte le texte dessous ; en largeur, le site en fait un carré,
   la bande en bas. Le cadre dessiné (rose ou jaune selon le côté du mur) et
   le texte de sa couleur s'ajoutent seuls. Les champs l'expliquent
-  (« Photo du flyer » sur un live, « Affiche » sur une soirée). Le visuel
-  Instagram (`insta/rendu.ts`) garde encore l'ancien flyer, sans le cadre.
+  (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
+  l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
+  remplit, à gauche (rose) et à droite (jaune), même avant de publier
+  (10.12.2026). Le Studio ne le redessine pas : il passe la fiche, dans
+  l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
+  compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par
+  `npm test`). Le visuel Instagram (`insta/rendu.ts`) garde encore
+  l'ancien flyer, sans le cadre.
 
 **Adapté**
 

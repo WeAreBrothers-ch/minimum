@@ -1,0 +1,368 @@
+// @ts-check
+/* Minimum : la machine à flyers, montrée. Le client l'a demandée le
+   09.12.2026 : « on entre une photo dans Sanity avec le texte, et hop, on a
+   le flyer en ligne ». La machine, c'est js/flyer.js : la page s'en sert
+   telle quelle, rien n'est recopié.
+
+   - Les trois formats : le même texte sur trois photos (en hauteur,
+     carrée, en largeur), pour voir d'un coup d'œil ce que fait la machine.
+   - Essayer : une photo de son ordinateur (elle ne quitte pas le
+     navigateur) et le texte ; le flyer se fait à chaque frappe.
+   - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
+     chacune devient sur le flyer.
+
+   Avec « ?apercu » dans l'adresse, la page ne montre que le flyer que
+   décrit l'adresse, accroché à gauche (rose) et à droite (jaune) : c'est
+   l'onglet « Flyer » d'une fiche dans le Studio
+   (studio/sanity/minimum/flyer). La page n'est pas dans le menu. */
+
+import { echapper } from "../format.js";
+import { flyerHTML, flyerSoireeHTML, formatImage } from "../flyer.js";
+import { zoneAremplir } from "./commun.js";
+
+/** @typedef {import("../types.js").Emission} Emission */
+/** @typedef {import("../types.js").Image} Image */
+
+/** Le texte des exemples : celui que le client a donné pour South Garden. */
+const EXEMPLE = Object.freeze({
+  titre: "South Garden",
+  accroche: "#southgardenlovesyou",
+  presentation: ["DJ collective", "Neuchâtel"],
+  formule: "Set+stream",
+  date: "2026-12-18",
+  heure: "18:00",
+  fin: "21:00",
+  entree: "Entrée libre",
+});
+
+/** Les trois photos des exemples, une par format. */
+const PHOTOS = Object.freeze([
+  {
+    titre: "Photo en hauteur",
+    regle: "le texte s’écrit sur la photo.",
+    image: { url: "assets/img/exemples/soiree-exemple-3.webp", alt: "", largeur: 900, hauteur: 1200 },
+  },
+  {
+    titre: "Photo carrée",
+    regle: "une bande noire, sous la photo, porte le texte.",
+    image: { url: "assets/img/exemples/soiree-exemple-2.webp", alt: "", largeur: 1200, hauteur: 1115 },
+  },
+  {
+    titre: "Photo en largeur",
+    regle: "le site en fait un carré : la bande du texte en bas.",
+    image: { url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 578, hauteur: 388 },
+  },
+]);
+
+/** Ce que la règle dit, pour un format d'image (formatImage). */
+const REGLES = Object.freeze({
+  portrait: "Photo en hauteur : le texte s’écrit sur la photo.",
+  carre: "Photo carrée : une bande noire, sous la photo, porte le texte.",
+  paysage: "Photo en largeur : le site en fait un carré, la bande du texte en bas.",
+  texte: "Pas encore de photo : le flyer n’a que le texte.",
+});
+
+/**
+ * Le live des exemples, avec ce visuel.
+ * @param {Image | null} visuel
+ * @returns {Emission}
+ */
+function live(visuel) {
+  return { id: "machine", enDirect: false, video: null, couleur: true, ...EXEMPLE, visuel };
+}
+
+/** @typedef {Pick<Emission, "accroche" | "formule" | "entree" | "fin">} Facultatif */
+
+/**
+ * Les lignes facultatives d'un flyer, seulement celles qui sont remplies.
+ * @param {(nom: string) => string} texte  Lit un champ, nettoyé.
+ * @returns {Facultatif}
+ */
+function facultatif(texte) {
+  /** @type {Facultatif} */
+  const lignes = {};
+  if (texte("accroche")) lignes.accroche = texte("accroche");
+  if (texte("formule")) lignes.formule = texte("formule");
+  if (texte("entree")) lignes.entree = texte("entree");
+  if (HEURE.test(texte("fin"))) lignes.fin = texte("fin");
+  return lignes;
+}
+
+/**
+ * La date d'aujourd'hui, AAAA-MM-JJ, à l'heure d'ici.
+ * @returns {string}
+ */
+function aujourdhui() {
+  const d = new Date();
+  const deux = (/** @type {number} */ n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
+}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const HEURE = /^\d{2}:\d{2}$/;
+
+/* ---------- La page ---------- */
+
+/**
+ * @param {string} racine
+ * @returns {string}
+ */
+function pageHTML(racine) {
+  const formats = PHOTOS.map(
+    (p, i) =>
+      `<li class="machine__format"><figure>` +
+      flyerHTML(live(p.image), racine, { lien: "#essayer", cote: i === 1 ? "droite" : "gauche", tailles: "(min-width: 56rem) 30vw, 90vw" }) +
+      `<figcaption><strong>${p.titre}</strong> : ${p.regle}</figcaption></figure></li>`
+  ).join("");
+  return (
+    `<h1 class="rubrique">La machine à flyers</h1>` +
+    `<div class="machine__texte">` +
+    `<p>Dans Sanity, sur une fiche « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
+    `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
+    `<p>Il regarde seulement la forme de la photo. Le même texte, sur trois photos :</p>` +
+    `</div>` +
+    `<ul class="machine__formats">${formats}</ul>` +
+    `<div class="machine__texte"><p>Le cadre se dessine tout seul, avec le texte de la même couleur : ` +
+    `rose pour un flyer accroché à gauche, jaune à droite. Rien à choisir.</p></div>` +
+    `<h2 class="rubrique" id="essayer">Essayer</h2>` +
+    `<div class="machine__essai">` +
+    formulaireHTML() +
+    `<div class="machine__resultat"><div class="machine__flyer" data-flyer></div>` +
+    `<p class="machine__regle" data-regle aria-live="polite"></p></div>` +
+    `</div>` +
+    `<h2 class="rubrique">Dans Sanity</h2>` +
+    `<div class="machine__texte">` +
+    `<p>Une fiche « Live de la radio » (menu Musique), case par case :</p>` +
+    `<dl class="machine__cases">` +
+    [
+      ["Nom de l’artiste", "écrit en grand sur le flyer, si l’accroche est vide."],
+      ["Accroche", "écrite en grand à la place du nom : « #southgardenlovesyou »."],
+      ["Qui, d’où", "une ligne par case, sous le nom : « DJ collective », « Neuchâtel ». « @Minimum » s’ajoute tout seul."],
+      ["Photo du flyer", "sa forme décide de tout, comme plus haut."],
+      ["Garder les couleurs", "sinon un portrait passe en noir et blanc."],
+      ["Jour, heure, durée", "« Vendredi 18 décembre 2026 », « 18H00–21H00 »."],
+      ["Formule", "« Set+stream ». Vide : l’étiquette « Live YouTube » en haut du flyer."],
+      ["Prix", "« Entrée libre », ou le prix."],
+    ]
+      .map(([nom, role]) => `<div><dt>${nom}</dt><dd>${role}</dd></div>`)
+      .join("") +
+    `</dl>` +
+    `<p>Une soirée du club (menu Musique, « Soirées ») : son affiche, son nom, le jour et les heures. ` +
+    `L’onglet « Flyer » d’une fiche montre son flyer pendant qu’on la remplit.</p>` +
+    `</div>`
+  );
+}
+
+/** @returns {string} */
+function formulaireHTML() {
+  /**
+   * @param {string} nom
+   * @param {string} titre
+   * @param {string} valeur
+   * @param {string} [type]
+   */
+  const champ = (nom, titre, valeur, type = "text") =>
+    `<label class="machine__champ"><span>${titre}</span>` +
+    `<input name="${nom}" type="${type}" value="${echapper(valeur)}" autocomplete="off"></label>`;
+  return (
+    `<form class="machine__formulaire" data-essai>` +
+    `<label class="machine__champ"><span>Photo (elle reste sur cet ordinateur)</span>` +
+    `<input name="photo" type="file" accept="image/*"></label>` +
+    champ("titre", "Nom de l’artiste", EXEMPLE.titre) +
+    champ("accroche", "Accroche", EXEMPLE.accroche) +
+    `<label class="machine__champ"><span>Qui, d’où (une ligne chacun)</span>` +
+    `<textarea name="presentation" rows="2">${echapper(EXEMPLE.presentation.join("\n"))}</textarea></label>` +
+    `<div class="machine__ligne">` +
+    champ("date", "Jour", EXEMPLE.date, "date") +
+    champ("heure", "Début", EXEMPLE.heure, "time") +
+    champ("fin", "Fin", EXEMPLE.fin, "time") +
+    `</div>` +
+    champ("formule", "Formule", EXEMPLE.formule) +
+    champ("entree", "Prix", EXEMPLE.entree) +
+    `<label class="machine__coche"><input name="couleur" type="checkbox" checked> <span>Garder les couleurs de la photo</span></label>` +
+    `<fieldset class="machine__cote"><legend>Accroché</legend>` +
+    `<label><input name="cote" type="radio" value="gauche" checked> <span>à gauche (rose)</span></label>` +
+    `<label><input name="cote" type="radio" value="droite"> <span>à droite (jaune)</span></label>` +
+    `</fieldset>` +
+    `</form>`
+  );
+}
+
+/**
+ * Le flyer de l'essai, refait à chaque changement.
+ * @param {HTMLElement} zone
+ * @param {string} racine
+ * @returns {() => void}
+ */
+function brancherEssai(zone, racine) {
+  const formulaire = zone.querySelector("[data-essai]");
+  const sortie = zone.querySelector("[data-flyer]");
+  const regle = zone.querySelector("[data-regle]");
+  if (!(formulaire instanceof HTMLFormElement) || !(sortie instanceof HTMLElement) || !regle) return () => {};
+  /** La photo choisie : par défaut celle de South Garden. @type {Image | null} */
+  let visuel = PHOTOS[2]?.image ?? null;
+  /** L'adresse locale de la photo choisie, à rendre au navigateur. @type {string | null} */
+  let locale = null;
+
+  const refaire = () => {
+    const donnees = new FormData(formulaire);
+    const texte = (/** @type {string} */ nom) => String(donnees.get(nom) ?? "").trim();
+    const date = DATE.test(texte("date")) ? texte("date") : aujourdhui();
+    const heure = HEURE.test(texte("heure")) ? texte("heure") : "20:00";
+    /** @type {Emission} */
+    const essai = {
+      id: "essai",
+      enDirect: false,
+      video: null,
+      titre: texte("titre") || "Nom",
+      presentation: texte("presentation").split("\n").map((l) => l.trim()).filter(Boolean),
+      date,
+      heure,
+      couleur: donnees.get("couleur") === "on",
+      visuel,
+      ...facultatif(texte),
+    };
+    const cote = donnees.get("cote") === "droite" ? "droite" : "gauche";
+    /* Monté à part (un modèle ne charge rien), pour donner la photo
+       choisie à l'image avant qu'elle ne demande quoi que ce soit. */
+    const modele = document.createElement("template");
+    modele.innerHTML = flyerHTML(essai, racine, { lien: "#essayer", cote, tailles: "(min-width: 56rem) 30vw, 90vw" });
+    const img = modele.content.querySelector("img");
+    if (locale && img) {
+      img.removeAttribute("srcset");
+      img.setAttribute("src", locale);
+    }
+    sortie.replaceChildren(modele.content);
+    regle.textContent = REGLES[formatImage(visuel)];
+  };
+
+  /** @param {Event} e */
+  const photoChoisie = (e) => {
+    const fichier = e.target instanceof HTMLInputElement ? e.target.files?.[0] : undefined;
+    if (!fichier) return;
+    if (locale) URL.revokeObjectURL(locale);
+    locale = URL.createObjectURL(fichier);
+    const image = new Image();
+    image.addEventListener("load", () => {
+      visuel = { url: "", alt: "", largeur: image.naturalWidth, hauteur: image.naturalHeight };
+      refaire();
+    });
+    image.src = locale;
+  };
+
+  const photo = formulaire.querySelector('input[name="photo"]');
+  photo?.addEventListener("change", photoChoisie);
+  formulaire.addEventListener("input", refaire);
+  formulaire.addEventListener("submit", (e) => e.preventDefault());
+  refaire();
+  return () => {
+    photo?.removeEventListener("change", photoChoisie);
+    formulaire.removeEventListener("input", refaire);
+    if (locale) URL.revokeObjectURL(locale);
+  };
+}
+
+/* ---------- L'aperçu du Studio ---------- */
+
+/**
+ * Le flyer que décrit l'adresse, à gauche et à droite.
+ * @param {URLSearchParams} p
+ * @param {string} racine
+ * @returns {string}
+ */
+function apercuHTML(p, racine) {
+  const texte = (/** @type {string} */ nom) => (p.get(nom) ?? "").trim();
+  const url = texte("image");
+  /** @type {Image | null} */
+  let image = null;
+  if (/^https:\/\/cdn\.sanity\.io\//.test(url)) {
+    image = { url, alt: "" };
+    const largeur = Number(texte("largeur"));
+    const hauteur = Number(texte("hauteur"));
+    if (largeur > 0 && hauteur > 0) Object.assign(image, { largeur, hauteur });
+  }
+  const manque = [];
+  const date = DATE.test(texte("date")) ? texte("date") : (manque.push("le jour"), aujourdhui());
+  const heure = HEURE.test(texte("heure")) ? texte("heure") : (manque.push("l’heure"), "20:00");
+  const nom = texte("titre") || (manque.push("le nom"), "Nom");
+  /** @type {(cote: "gauche" | "droite") => string} */
+  const flyer =
+    texte("type") === "soiree"
+      ? (cote) =>
+          flyerSoireeHTML(
+            {
+              id: "apercu",
+              titre: nom,
+              date,
+              heure,
+              fin: HEURE.test(texte("fin")) ? texte("fin") : null,
+              description: null,
+              lineUp: [],
+              age: null,
+              tarifs: [],
+              affiche: image,
+            },
+            racine,
+            { lien: "#", cote, tailles: "50vw" }
+          )
+      : (cote) =>
+          flyerHTML(
+            {
+              id: "apercu",
+              titre: nom,
+              presentation: p.getAll("ligne").map((l) => l.trim()).filter(Boolean),
+              date,
+              heure,
+              couleur: texte("couleur") === "1",
+              ...facultatif(texte),
+              enDirect: false,
+              video: null,
+              visuel: image,
+            },
+            racine,
+            { lien: "#", cote, tailles: "50vw" }
+          );
+  const note = manque.length
+    ? `<p class="machine__regle">Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.</p>`
+    : "";
+  return (
+    `<ul class="machine__apercu"><li>${flyer("gauche")}</li><li>${flyer("droite")}</li></ul>` +
+    `<p class="machine__regle">${REGLES[formatImage(image)]} Accroché à gauche, rose ; à droite, jaune.</p>` +
+    note
+  );
+}
+
+/* ---------- Lancement ---------- */
+
+/** @returns {(() => void) | undefined} */
+export function initMachine() {
+  const zone = zoneAremplir();
+  if (!zone) return undefined;
+  const racine = document.body.dataset.racine ?? "../";
+  const parametres = new URLSearchParams(location.search);
+  if (parametres.has("apercu")) {
+    document.documentElement.classList.add("apercu");
+    zone.innerHTML = apercuHTML(parametres, racine);
+    /* Le flyer est un lien : dans l'aperçu, il ne mène nulle part. */
+    const bloquer = (/** @type {Event} */ e) => {
+      if (e.target instanceof Element && e.target.closest("a")) e.preventDefault();
+    };
+    zone.addEventListener("click", bloquer);
+    /* Dans l'onglet du Studio : la page lui dit sa hauteur, il s'y ajuste. */
+    const page = zone.closest("main");
+    /** @type {ResizeObserver | null} */
+    let observateur = null;
+    if (window.parent !== window && page) {
+      observateur = new ResizeObserver(() =>
+        window.parent.postMessage({ type: "minimum:hauteur", hauteur: page.getBoundingClientRect().height }, "*")
+      );
+      observateur.observe(page);
+    }
+    return () => {
+      zone.removeEventListener("click", bloquer);
+      observateur?.disconnect();
+    };
+  }
+  zone.innerHTML = pageHTML(racine);
+  return brancherEssai(zone, racine);
+}
