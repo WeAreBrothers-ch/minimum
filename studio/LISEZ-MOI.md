@@ -206,9 +206,10 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
   la radio, avec la photo du collectif envoyée par le client le 09.12.2026
   (le cactus de leur Instagram avant). Les lignes du flyer (accroche, « DJ
   collective / Neuchâtel », « Set+stream », « Entrée libre ») sont des champs
-  nouveaux de « Live de la radio » : le Studio en ligne n'est volontairement
-  pas redéployé, et le projet refuse de les remplir tant que le schéma en
-  ligne ne les connaît pas.
+  nouveaux de « Live de la radio » : le Studio en ligne les a depuis son
+  redéploiement du 10.12.2026, mais ils restent à remplir à la main dans le
+  Studio (l'outil d'édition de Sanity lit encore l'ancienne copie du
+  schéma, gardée avec l'application, et les refuse).
 - **Réglages du cinéma** et **Membership** : ce ne sont pas des exemples, mais
   les vraies infos de la page Infos du site (adresse, téléphones, e-mail,
   tarifs, remerciements, carte de membre, IBAN). Le nombre de places et la

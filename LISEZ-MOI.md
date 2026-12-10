@@ -129,11 +129,12 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    « UC… ») et l'adresse YouTube de chaque live. Instagram et Facebook sont
    faits (10.12.2026) ; l'adresse Facebook (facebook.com/cineminimum.ch,
    celle du portail RPN) est à confirmer d'un clic sur la case bleue.
-5. Le Studio en ligne n'est volontairement pas redéployé (Eliott,
-   09.12.2026). Tant qu'il ne l'est pas, les champs du flyer d'un live
-   (accroche, présentation, couleurs, formule, prix) n'y sont pas, et Sanity
-   refuse de les remplir : ces lignes du flyer de South Garden ne sont que
-   dans `js/demo/`.
+5. Le Studio en ligne a été redéployé le 10.12.2026 (à la demande
+   d'Eliott) : il a les champs du flyer d'un live et l'onglet « Flyer ».
+   Les lignes du flyer de South Garden (accroche, « DJ collective /
+   Neuchâtel », « Set+stream », « Entrée libre », couleurs gardées) restent
+   à remplir dans le Studio : l'outil d'édition de Sanity utilisé ici lit
+   encore l'ancienne copie du schéma et refuse ces champs.
 6. Paiement par carte : à faire par Eliott (voir `BILLETTERIE.md`).
 7. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
 8. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées
