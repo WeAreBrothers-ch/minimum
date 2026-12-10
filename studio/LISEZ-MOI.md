@@ -63,7 +63,9 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   le texte de sa couleur s'ajoutent seuls. Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
-  remplit, à gauche (rose) et à droite (jaune), même avant de publier
+  remplit, même avant de publier, et à côté, en clair, pourquoi il a
+  cette tête : « Live YouTube » en haut parce que « Formule » est vide,
+  noir et blanc parce que « Garder les couleurs » n'est pas coché…
   (10.12.2026). Le Studio ne le redessine pas : il passe la fiche, dans
   l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
   compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par

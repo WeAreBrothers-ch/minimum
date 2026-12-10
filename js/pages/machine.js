@@ -12,8 +12,9 @@
      chacune devient sur le flyer.
 
    Avec « ?apercu » dans l'adresse, la page ne montre que le flyer que
-   décrit l'adresse, accroché à gauche (rose) et à droite (jaune) : c'est
-   l'onglet « Flyer » d'une fiche dans le Studio
+   décrit l'adresse, et à côté, en clair, pourquoi il a cette tête (quelle
+   case est vide, que mettre) : c'est l'onglet « Flyer » d'une fiche dans
+   le Studio
    (studio/sanity/minimum/flyer). La page n'est pas dans le menu. */
 
 import { echapper } from "../format.js";
@@ -265,7 +266,19 @@ function brancherEssai(zone, racine) {
 /* ---------- L'aperçu du Studio ---------- */
 
 /**
- * Le flyer que décrit l'adresse, à gauche et à droite.
+ * Les guillemets restent collés à leurs mots, même en bout de ligne.
+ * @param {string} t
+ * @returns {string}
+ */
+function insecables(t) {
+  return t.replaceAll("« ", "«\u00a0").replaceAll(" »", "\u00a0»");
+}
+
+/**
+ * Le flyer que décrit l'adresse, seul, et à côté, en clair, pourquoi il a
+ * cette tête et quelle case changer pour qu'il en ait une autre (revu le
+ * 10.12.2026 : deux flyers, rose et jaune, et « Live YouTube » sans
+ * explication, on n'y comprenait rien).
  * @param {URLSearchParams} p
  * @param {string} racine
  * @returns {string}
@@ -281,54 +294,74 @@ function apercuHTML(p, racine) {
     const hauteur = Number(texte("hauteur"));
     if (largeur > 0 && hauteur > 0) Object.assign(image, { largeur, hauteur });
   }
+  const soiree = texte("type") === "soiree";
+  /** Ce qui manque pour que le flyer soit vrai. */
   const manque = [];
   const date = DATE.test(texte("date")) ? texte("date") : (manque.push("le jour"), aujourdhui());
-  const heure = HEURE.test(texte("heure")) ? texte("heure") : (manque.push("l’heure"), "20:00");
-  const nom = texte("titre") || (manque.push("le nom"), "Nom");
-  /** @type {(cote: "gauche" | "droite") => string} */
-  const flyer =
-    texte("type") === "soiree"
-      ? (cote) =>
-          flyerSoireeHTML(
-            {
-              id: "apercu",
-              titre: nom,
-              date,
-              heure,
-              fin: HEURE.test(texte("fin")) ? texte("fin") : null,
-              description: null,
-              lineUp: [],
-              age: null,
-              tarifs: [],
-              affiche: image,
-            },
-            racine,
-            { lien: "#", cote, tailles: "50vw" }
-          )
-      : (cote) =>
-          flyerHTML(
-            {
-              id: "apercu",
-              titre: nom,
-              presentation: p.getAll("ligne").map((l) => l.trim()).filter(Boolean),
-              date,
-              heure,
-              couleur: texte("couleur") === "1",
-              ...facultatif(texte),
-              enDirect: false,
-              video: null,
-              visuel: image,
-            },
-            racine,
-            { lien: "#", cote, tailles: "50vw" }
-          );
-  const note = manque.length
-    ? `<p class="machine__regle">Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.</p>`
-    : "";
+  const heure = HEURE.test(texte("heure")) ? texte("heure") : (manque.push("l’heure de début"), "20:00");
+  const nom = texte("titre") || (manque.push(soiree ? "le nom" : "le nom de l’artiste"), "Nom");
+  const lignes = p.getAll("ligne").map((l) => l.trim()).filter(Boolean);
+  const reglages = { lien: "#", tailles: "(min-width: 40rem) 22rem, 90vw" };
+  const flyer = soiree
+    ? flyerSoireeHTML(
+        {
+          id: "apercu",
+          titre: nom,
+          date,
+          heure,
+          fin: HEURE.test(texte("fin")) ? texte("fin") : null,
+          description: null,
+          lineUp: [],
+          age: null,
+          tarifs: [],
+          affiche: image,
+        },
+        racine,
+        reglages
+      )
+    : flyerHTML(
+        {
+          id: "apercu",
+          titre: nom,
+          presentation: lignes,
+          date,
+          heure,
+          couleur: texte("couleur") === "1",
+          ...facultatif(texte),
+          enDirect: false,
+          video: null,
+          visuel: image,
+        },
+        racine,
+        reglages
+      );
+
+  /** Pourquoi le flyer a cette tête, case par case. @type {string[]} */
+  const pourquoi = [REGLES[formatImage(image)]];
+  if (!soiree) {
+    if (!texte("formule"))
+      pourquoi.push(
+        "« Live YouTube » en haut : la case « Formule » est vide, c’est donc un live seulement sur YouTube. " +
+          "Écrivez une formule (par exemple « Set+stream ») : l’étiquette disparaît et la formule s’écrit sous le jour."
+      );
+    if (image && texte("couleur") !== "1")
+      pourquoi.push("En noir et blanc : cochez « Garder les couleurs de l’image » pour la garder en couleur.");
+    if (!texte("accroche"))
+      pourquoi.push(
+        "En grand, le nom de l’artiste. Pour écrire autre chose (par exemple « #southgardenlovesyou »), remplissez « Accroche »."
+      );
+    if (lignes.length === 0)
+      pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");
+    if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
+  }
+  if (manque.length) pourquoi.push(`Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.`);
+  pourquoi.push("Sur le site, le cadre est rose ou jaune selon la place du flyer sur le mur.");
+
   return (
-    `<ul class="machine__apercu"><li>${flyer("gauche")}</li><li>${flyer("droite")}</li></ul>` +
-    `<p class="machine__regle">${REGLES[formatImage(image)]} Accroché à gauche, rose ; à droite, jaune.</p>` +
-    note
+    `<div class="machine__apercu">` +
+    `<div class="machine__apercu-flyer">${flyer}</div>` +
+    `<ul class="machine__pourquoi">${pourquoi.map((t) => `<li>${echapper(insecables(t))}</li>`).join("")}</ul>` +
+    `</div>`
   );
 }
 

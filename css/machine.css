@@ -138,10 +138,41 @@
   padding: var(--espace-2) 0;
 }
 
+/* Le flyer à gauche, et à côté, en clair, pourquoi il a cette tête ;
+   l'un sous l'autre quand l'onglet est étroit. */
 .machine__apercu {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
+  gap: var(--espace-3);
+  padding-right: var(--espace-3);
+}
+
+.machine__apercu-flyer {
+  max-width: 22rem;
+}
+
+.machine__pourquoi {
+  display: grid;
+  gap: var(--espace-2);
+  padding-left: var(--espace-3);
+  font-size: var(--taille-petite);
+}
+
+.machine__pourquoi li {
+  padding-left: var(--espace-2);
+  border-left: var(--trait) solid var(--cadre-gauche);
+}
+
+@media (min-width: 40rem) {
+  .machine__apercu {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+
+  .machine__pourquoi {
+    padding-top: var(--espace-4);
+    padding-left: 0;
+  }
 }
 
 @media (min-width: 56rem) {

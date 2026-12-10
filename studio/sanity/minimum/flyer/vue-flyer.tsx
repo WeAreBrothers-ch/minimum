@@ -1,8 +1,8 @@
 /* Minimum : l'onglet « Flyer » d'un live ou d'une soirée.
 
    La machine à flyers, dans Sanity : on remplit la fiche (une photo, le
-   texte), et l'onglet montre le flyer que le site en fait, accroché à
-   gauche (rose) et à droite (jaune). Il se refait un instant après la
+   texte), et l'onglet montre le flyer que le site en fait, et à côté,
+   quelle case changer pour qu'il change. Il se refait un instant après la
    dernière frappe, même avant de publier. Le flyer vient du site lui-même
    (voir adresse.ts) : ce que l'on voit ici est ce qui sera en ligne. */
 
