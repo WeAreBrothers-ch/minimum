@@ -136,9 +136,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    (facebook.com/cineminimum.ch) est confirmée par Eliott (10.12.2026).
 5. Le Studio en ligne a été redéployé le 10.12.2026 (à la demande
    d'Eliott) : il a les champs du flyer d'un live et l'onglet « Flyer ».
-   Une soirée a depuis les mêmes champs (Accroche, Qui d'où, Prix) dans
-   `studio/` : ils n'apparaîtront dans le Studio en ligne qu'au prochain
-   déploiement. Ensuite, sur la soirée South Garden : Accroche
+   Une soirée a depuis les mêmes champs (Accroche, Qui d'où, Prix), en
+   ligne depuis le redéploiement suivant (10.12.2026, demandé par Eliott).
+   À taper sur la soirée South Garden : Accroche
    « #southgardenlovesyou », Qui d'où « DJ collective » et « Neuchâtel »,
    Prix « Entrée libre ». L'outil d'édition de Sanity utilisé ici lit encore
    l'ancienne copie du schéma et refuse ces champs : ils se tapent dans le

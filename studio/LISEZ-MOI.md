@@ -213,9 +213,9 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
   collectif (2000 × 1500, reçu le 10.12.2026). Les lignes du flyer
   (Accroche « #southgardenlovesyou », Qui d'où « DJ collective » et
   « Neuchâtel », Prix « Entrée libre ») sont des champs nouveaux de la
-  soirée : ils n'apparaissent dans le Studio en ligne qu'après le prochain
-  déploiement, et se remplissent alors à la main (l'outil d'édition de
-  Sanity utilisé ici lit encore l'ancienne copie du schéma et les refuse).
+  soirée, dans le Studio en ligne depuis son redéploiement du 10.12.2026 :
+  ils se remplissent à la main (l'outil d'édition de Sanity utilisé ici lit
+  encore l'ancienne copie du schéma et les refuse).
 - **Réglages du cinéma** et **Membership** : ce ne sont pas des exemples, mais
   les vraies infos de la page Infos du site (adresse, téléphones, e-mail,
   tarifs, remerciements, carte de membre, IBAN). Le nombre de places et la
