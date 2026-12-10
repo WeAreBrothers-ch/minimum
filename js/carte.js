@@ -5,9 +5,10 @@
    - Un live, une soirée : un flyer, dans son cadre de couleur (flyer.js,
      demandes du client du 09.12.2026).
    - Une rubrique : un carré de sa couleur, rien dessus.
-   - Un réseau : un carré à sa couleur, son nom en grand. YouTube en rouge,
-     avec la fenêtre du live ; Instagram en orange et Facebook en bleu, de
-     simples liens vers les comptes de Minimum (config.js, RESEAUX).
+   - Un réseau : un carré à sa couleur, rien d’écrit dessus (demande du
+     client, 10.12.2026). YouTube en rouge, avec la fenêtre du live ;
+     Instagram en orange et Facebook en bleu, de simples liens vers les
+     comptes de Minimum (config.js, RESEAUX).
 
    Chaque case dit sa forme (data-format) : la colonne du mur lui donne une
    hauteur entière en pixels (colonne.js). */
@@ -15,7 +16,7 @@
 import { RESEAUX } from "./config.js";
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
-import { flyerHTML, flyerSoireeHTML, formatDuFlyer, heureFlyer, taillePourLeNom } from "./flyer.js";
+import { flyerHTML, flyerSoireeHTML, formatDuFlyer, heureFlyer } from "./flyer.js";
 import { sourcesImage } from "./images.js";
 import { lecteurDuDirect, lienChaine } from "./youtube.js";
 
@@ -123,8 +124,9 @@ export function cartesMusique(programme) {
  * Les trois réseaux, en cases permanentes (demande du client, 09.12.2026).
  * YouTube : la fenêtre du live en cours (le lecteur, dès qu’on a la chaîne
  * ou la vidéo du live), sinon le prochain live annoncé. Instagram et
- * Facebook : leur nom, le compte, un lien ; pas de lien tant que le client
- * n’a pas donné l’adresse (config.js).
+ * Facebook : un lien vers le compte ; pas de lien tant que le client n’a
+ * pas donné l’adresse (config.js). Le titre, l’état et la ligne ne
+ * s’écrivent pas sur la case : ils la nomment pour les lecteurs d’écran.
  * @param {Emission[]} emissions   Les lives (aucun si le programme manque).
  * @param {string} aujourdhui      AAAA-MM-JJ
  * @returns {{ youtube: Carte, instagram: Carte, facebook: Carte }}
@@ -227,17 +229,18 @@ function rubriqueHTML(carte, lien, cache) {
 }
 
 /**
- * Le nom d’un réseau, en grand : il prend toute la largeur de la case.
+ * Le nom d’une case de réseau, pour les lecteurs d’écran seulement : rien
+ * ne s’écrit sur la case (demande du client, 10.12.2026).
  * @param {string} nom
  * @returns {string}
  */
-function nomDuReseau(nom) {
-  return `<span class="reseau__nom" data-em="${taillePourLeNom(nom)}">${echapper(nom)}</span>`;
+function nomCache(nom) {
+  return `<span class="visuellement-cache">${echapper(nom)}</span>`;
 }
 
 /**
- * Instagram ou Facebook : un carré à sa couleur, son nom, le compte, un
- * lien vers le réseau. Tant que l’adresse manque, la case est là, sans lien.
+ * Instagram ou Facebook : un carré à sa couleur, un lien vers le compte.
+ * Tant que l’adresse manque, la case est là, sans lien.
  * @param {Carte} carte
  * @param {string} lien
  * @param {string} cache
@@ -245,10 +248,9 @@ function nomDuReseau(nom) {
  */
 function reseauHTML(carte, lien, cache) {
   const classes = `carte reseau reseau--${carte.reseau ?? "instagram"}`;
-  const contenu =
-    nomDuReseau(carte.titre) + (carte.ligne ? `<span class="reseau__compte">${echapper(carte.ligne)}</span>` : "");
-  if (!carte.lien) return `<div class="${classes}" data-format="carre"${cache}>${contenu}</div>`;
-  return `<a class="${classes}" href="${echapper(lien)}" rel="noopener" data-format="carre"${cache}>${contenu}</a>`;
+  const nom = nomCache(carte.ligne ? `${carte.titre} de Minimum (${carte.ligne})` : `${carte.titre} de Minimum`);
+  if (!carte.lien) return `<div class="${classes}" data-format="carre"${cache}>${nom}</div>`;
+  return `<a class="${classes}" href="${echapper(lien)}" rel="noopener" data-format="carre"${cache}>${nom}</a>`;
 }
 
 /**
@@ -275,20 +277,13 @@ function youtubeHTML(carte, lien, cache, racine, prioritaire) {
       `<img class="reseau__image${couleur}" src="${echapper(src)}"${variantes} width="${carte.image.largeur ?? 640}" ` +
       `height="${carte.image.hauteur ?? 360}" alt="" decoding="async"${prioritaire ? ' fetchpriority="high"' : ""}>`;
   }
-  const direct = carte.etat === "En direct";
-  const fenetre =
-    `<span class="reseau__fenetre"${carte.lecteur ? ` data-lecteur="${echapper(carte.lecteur)}"` : ""}>` +
-    image +
-    `<span class="reseau__etat${direct ? " en-direct" : ""}">${echapper(carte.etat)}</span></span>`;
-  const titre = live ? live.accroche ?? live.titre : "Aucun live annoncé";
+  const nom = live ? `YouTube. ${carte.etat} : ${live.titre}, ${carte.ligne}` : "YouTube : la radio de Minimum";
   return (
     `<a class="carte reseau reseau--youtube" href="${echapper(lien)}"${/^https?:/.test(lien) ? ' rel="noopener"' : ""} ` +
     `data-format="carre"${cache}>` +
-    nomDuReseau(carte.titre) +
-    fenetre +
-    `<span class="reseau__live"><span class="reseau__titre" data-em="${taillePourLeNom(titre)}">${echapper(titre)}</span>` +
-    (carte.ligne ? `<span class="reseau__quand">${echapper(carte.ligne)}</span>` : "") +
-    `</span></a>`
+    `<span class="reseau__fenetre"${carte.lecteur ? ` data-lecteur="${echapper(carte.lecteur)}"` : ""}>${image}</span>` +
+    nomCache(nom) +
+    `</a>`
   );
 }
 

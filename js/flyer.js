@@ -9,9 +9,9 @@
 
    - Le cadre. Chaque flyer est entouré d’un trait de couleur : quand on
      fait défiler le mur, on voit au premier coup d’œil que l’image et le
-     texte vont ensemble. Un trait tracé à la main, pas droit (exemple du
-     client : il ondule, ses coins s’arrondissent, il se croise là où il
-     commence), et jamais deux fois le même (traitHTML). Une couleur à
+     texte vont ensemble. Ce trait est celui que le client a dessiné, tel
+     quel (DESSIN, traitHTML) : il ondule, ses coins s’arrondissent, il se
+     croise en haut à gauche, là où il commence. Une couleur à
      gauche (le rose), une autre à droite (le jaune) ; le texte du flyer
      est de la couleur de son cadre.
    - Le format de l’image décide de la mise en page :
@@ -56,131 +56,94 @@ const LIEU = "@Minimum";
     @type {Readonly<Record<FormatCase, number>>} */
 export const PROPORTIONS = Object.freeze({ carre: 1, "45": 1.25, "34": 4 / 3, "23": 1.5 });
 
-/* Le trait du cadre, en centièmes de la largeur du flyer (l’unité de son
-   dessin, comme cqi en CSS) : il passe dans la marge noire autour du
-   flyer (--retrait, 7 dans flyer.css), sans toucher le bord de la case
-   ni l’image. */
-const TRAIT = Object.freeze({
-  /* Du bord de la case au milieu du trait. */
-  ecart: 3.4,
-  /* De combien il s’écarte de la ligne droite, de part et d’autre. */
-  ondulation: 1.25,
-  /* Son épaisseur, celle d’un feutre : elle varie un peu d’un flyer à l’autre. */
-  epaisseur: [1.15, 1.45],
-});
+/* Le cadre de chaque flyer : le trait de feutre que le client a dessiné
+   autour du flyer de South Garden, sur un calque posé sur l’écran (photo
+   du 09.12.2026 ; « reproduis vraiment le dessin qu’il a fait », 10.12.2026).
+   Décalqué sur la photo, redressé (elle était prise de biais), puis lissé
+   juste assez pour effacer le grain de l’image. Il part à gauche du coin en
+   haut à gauche, file vers la droite en ondulant, descend le côté droit,
+   qui rentre un peu en bas, revient par le bas en vagues et remonte à
+   gauche, au-delà de son départ : il se croise dans ce coin.
+   Les points, (x, y) l’un après l’autre, sont en millièmes de la largeur du
+   flyer de la photo : son contenu (l’image et la bande) va de 0 à 1000 en
+   largeur, de 0 à 1605 en hauteur ; le trait passe autour, dans
+   la marge, et en déborde (nombres négatifs, ou plus grands). */
+const DESSIN = Object.freeze([
+  -144, -46, -82, -53, -44, -44, -12, -40, 20, -39, 48, -40, 173, -65, 258, -87,
+  282, -90, 297, -89, 313, -85, 327, -79, 358, -61, 381, -55, 444, -61, 504, -60,
+  687, -69, 787, -65, 819, -69, 888, -87, 939, -93, 958, -100, 1004, -124, 1027, -130,
+  1046, -131, 1073, -126, 1087, -120, 1095, -113, 1100, -95, 1102, -23, 1100, 49, 1096, 116,
+  1071, 283, 1045, 404, 1037, 455, 1040, 487, 1053, 545, 1056, 585, 1055, 621, 1039, 715,
+  1030, 778, 994, 958, 988, 1005, 980, 1128, 968, 1271, 970, 1350, 969, 1414, 956, 1578,
+  944, 1644, 936, 1662, 921, 1690, 942, 1667, 920, 1695, 902, 1709, 888, 1711, 783, 1690,
+  742, 1676, 712, 1665, 691, 1654, 681, 1651, 666, 1653, 581, 1685, 561, 1689, 546, 1688,
+  530, 1684, 516, 1677, 469, 1641, 458, 1637, 447, 1636, 432, 1637, 403, 1648, 357, 1659,
+  333, 1662, 293, 1664, 206, 1661, 111, 1676, 35, 1680, 11, 1679, -23, 1668, -28, 1670,
+  -39, 1662, -45, 1654, -47, 1647, -47, 1636, -37, 1578, -35, 1534, -48, 1371, -51, 1352,
+  -64, 1324, -69, 1294, -85, 1241, -89, 1217, -90, 1189, -89, 1141, -83, 1086, -67, 1000,
+  -67, 972, -70, 942, -63, 885, -62, 850, -38, 751, -34, 699, -37, 676, -55, 636,
+  -61, 609, -72, 502, -79, 459, -85, 391, -99, 325, -106, 286, -105, 214, -92, 129,
+  -89, 54, -84, 18, -75, -7, -73, -18, -75, -28, -84, -49, -87, -71,
+]);
+
+/* Le trait sur un flyer du site, en centièmes de la largeur de la case
+   (l’unité de son SVG, comme cqi en CSS) : il remplit la case à la marge
+   près, et l’épaisseur est celle du feutre de la photo. Les coins gardent
+   la proportion du dessin, quel que soit le format ; seuls les côtés
+   s’allongent ou se tassent (la zone de chaque coin : COIN, en millièmes).
+   Le flyer lui-même tombe où il était sur la photo : --retrait-gauche,
+   --retrait-droite, --retrait-haut et --retrait-bas dans flyer.css, tirés
+   de ces mêmes nombres. */
+const TRAIT = Object.freeze({ marge: 1, epaisseur: 1.1, coin: 300 });
+
+/** Les bornes du dessin, en millièmes. */
+const BORNES = (() => {
+  const xs = DESSIN.filter((_, i) => i % 2 === 0);
+  const ys = DESSIN.filter((_, i) => i % 2 === 1);
+  return { gauche: Math.min(...xs), droite: Math.max(...xs), haut: Math.min(...ys), bas: Math.max(...ys) };
+})();
+
+/** Le SVG du trait, une fois par format.
+    @type {Map<FormatCase, string>} */
+const TRAITS = new Map();
 
 /**
- * Un nombre tiré d’un texte (FNV-1a) : le même flyer garde le même trait
- * d’une visite à l’autre, deux flyers n’ont pas le même.
- * @param {string} texte
- * @returns {number}
- */
-function graineDe(texte) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < texte.length; i += 1) {
-    h ^= texte.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
-}
-
-/**
- * Un hasard qu’on peut rejouer (mulberry32) : des nombres entre 0 et 1.
- * @param {number} graine
- * @returns {() => number}
- */
-function hasardDe(graine) {
-  let a = graine;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/**
- * Le cadre d’un flyer : un trait de feutre tracé à la main autour du flyer
- * (exemple du client, 09.12.2026). Il part du coin en haut à gauche, fait
- * le tour en ondulant, les coins arrondis, et finit en remontant un peu
- * au-delà de son départ : il se croise dans le coin. Le dessin passe par
- * des points posés au hasard le long des côtés, reliés en courbes douces
- * (Catmull-Rom). Le SVG s’étire sur la case : ses unités sont des
+ * Le cadre d’un flyer : le trait dessiné par le client, posé sur la case.
+ * En largeur, le dessin garde ses proportions. En hauteur aussi près des
+ * coins ; entre les deux, le côté s’étire (flyer en hauteur) ou se tasse
+ * (flyer carré). Le SVG s’étire sur la case : ses unités sont des
  * centièmes de la largeur, dans les deux sens (la case a la proportion du
  * format).
- * @param {string} graine   Le même texte donne le même trait.
  * @param {FormatCase} format
  * @returns {string}
  */
-export function traitHTML(graine, format) {
-  const hasard = hasardDe(graineDe(graine));
-  const entre = (/** @type {number} */ a, /** @type {number} */ b) => a + (b - a) * hasard();
-  const largeur = 100;
+export function traitHTML(format) {
+  const deja = TRAITS.get(format);
+  if (deja) return deja;
+  const { marge, epaisseur, coin } = TRAIT;
   const hauteur = 100 * PROPORTIONS[format];
-  const { ecart, ondulation } = TRAIT;
-  const bouge = () => entre(-ondulation, ondulation);
-  /** @typedef {{ x: number, y: number }} Point */
-
-  /** @type {Point} */
-  const depart = { x: ecart + bouge(), y: ecart + bouge() };
-  /* Les quatre coins, dans l’ordre du tracé ; le dernier revient près du
-     premier, sans tomber dessus. */
-  /** @type {Point[]} */
-  const coins = [
-    depart,
-    { x: largeur - ecart + bouge(), y: ecart + bouge() },
-    { x: largeur - ecart + bouge(), y: hauteur - ecart + bouge() },
-    { x: ecart + bouge(), y: hauteur - ecart + bouge() },
-    { x: depart.x + bouge() * 0.6, y: depart.y + bouge() * 0.6 },
-  ];
-
-  /* Le feutre se pose un peu avant le coin, et part vers la droite : le
-     trait du haut dépasse à gauche, comme sur l’exemple du client. */
-  /** @type {Point} */
-  const pose = { x: Math.max(1.3, depart.x - entre(0.8, 1.8)), y: depart.y + entre(-0.3, 0.3) };
-  /** @type {Point[]} */
-  const points = [pose];
-  coins.slice(1).forEach((fin, i) => {
-    const debut = coins[i] ?? depart;
-    const dx = fin.x - debut.x;
-    const dy = fin.y - debut.y;
-    const longueur = Math.hypot(dx, dy);
-    /* La normale du côté : l’ondulation se fait de part et d’autre. */
-    const nx = -dy / longueur;
-    const ny = dx / longueur;
-    /* Près des coins, un point de chaque côté : le coin s’arrondit sans
-       devenir une courbe molle. Entre les deux, l’ondulation. */
-    const pres = 5.5 / longueur;
-    const milieux = longueur > 110 ? 3 : 2;
-    const positions = [pres];
-    for (let k = 1; k <= milieux; k += 1) positions.push(k / (milieux + 1) + entre(-0.07, 0.07));
-    positions.push(1 - pres);
-    positions.forEach((t, j) => {
-      const decale = j === 0 || j === positions.length - 1 ? bouge() * 0.35 : bouge();
-      points.push({ x: debut.x + dx * t + nx * decale, y: debut.y + dy * t + ny * decale });
-    });
-    points.push(fin);
-  });
-  /* La fin remonte au-delà du départ : le trait se croise dans le coin. */
-  const retour = coins[4] ?? depart;
-  points.push({ x: retour.x + entre(-0.6, 0.6), y: Math.max(1.2, retour.y - entre(1.6, 2.4)) });
-
+  const echelle = (100 - 2 * marge) / (BORNES.droite - BORNES.gauche);
+  const x = (/** @type {number} */ u) => marge + (u - BORNES.gauche) * echelle;
+  const enHaut = (/** @type {number} */ v) => marge + (v - BORNES.haut) * echelle;
+  const enBas = (/** @type {number} */ v) => hauteur - marge - (BORNES.bas - v) * echelle;
+  const finDuHaut = BORNES.haut + coin;
+  const debutDuBas = BORNES.bas - coin;
+  const y = (/** @type {number} */ v) => {
+    if (v <= finDuHaut) return enHaut(v);
+    if (v >= debutDuBas) return enBas(v);
+    const t = (v - finDuHaut) / (debutDuBas - finDuHaut);
+    return enHaut(finDuHaut) + t * (enBas(debutDuBas) - enHaut(finDuHaut));
+  };
   const n = (/** @type {number} */ v) => Math.round(v * 10) / 10;
-  let d = `M${n(pose.x)} ${n(pose.y)}`;
-  points.forEach((p2, i) => {
-    if (i === 0) return;
-    const p1 = points[i - 1] ?? p2;
-    const p0 = points[i - 2] ?? p1;
-    const p3 = points[i + 1] ?? p2;
-    d +=
-      `C${n(p1.x + (p2.x - p0.x) / 6)} ${n(p1.y + (p2.y - p0.y) / 6)} ` +
-      `${n(p2.x - (p3.x - p1.x) / 6)} ${n(p2.y - (p3.y - p1.y) / 6)} ${n(p2.x)} ${n(p2.y)}`;
-  });
-  const epaisseur = Math.round(entre(TRAIT.epaisseur[0] ?? 1.3, TRAIT.epaisseur[1] ?? 1.3) * 100) / 100;
-  return (
-    `<svg class="flyer__trait" viewBox="0 0 ${largeur} ${n(hauteur)}" preserveAspectRatio="none" aria-hidden="true" focusable="false">` +
-    `<path d="${d}" stroke-width="${epaisseur}"/></svg>`
-  );
+  let d = "";
+  for (let i = 0; i + 1 < DESSIN.length; i += 2) {
+    d += `${i === 0 ? "M" : "L"}${n(x(DESSIN[i] ?? 0))} ${n(y(DESSIN[i + 1] ?? 0))}`;
+  }
+  const svg =
+    `<svg class="flyer__trait" viewBox="0 0 100 ${n(hauteur)}" preserveAspectRatio="none" aria-hidden="true" focusable="false">` +
+    `<path d="${d}" stroke-width="${epaisseur}"/></svg>`;
+  TRAITS.set(format, svg);
+  return svg;
 }
 
 /**
@@ -385,7 +348,7 @@ function composer(contenu, racine, reglages) {
     bloc("flyer__lignes", quand) +
     bloc("flyer__lignes", [contenu.entree]) +
     `</span></span>` +
-    traitHTML(`${contenu.description}|${reglages.cote ?? "gauche"}`, forme) +
+    traitHTML(forme) +
     `</a>`
   );
 }

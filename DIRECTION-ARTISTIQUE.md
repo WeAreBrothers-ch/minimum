@@ -28,6 +28,7 @@ Même famille que Zinéma (Lausanne) : mêmes exploitants, même catalogue de fi
 - Les affiches des soirées (côté Musique, il n'y a encore que des exemples marqués comme tels).
 - La chaîne YouTube de la radio (son identifiant « UC… ») et les noms des lives.
 - L'adresse YouTube de chaque live, pour « À revoir ».
+- L'adresse de la page Facebook « Cinéma Minimum Neuchâtel » (facebook.com/…).
 - La police exacte du logo (graphisme : Karen Ichters) et le logo en vectoriel.
 - Des photos du lieu (salle, club, studio radio).
 - Un compte SumUp au nom de Minimum, pour la billetterie en ligne.
@@ -89,11 +90,18 @@ site ressemble à un magasin de posters ».
 on ne voit pas au premier coup d'œil que l'affiche est liée au texte qui est
 en dessous quand on scrolle. » Chaque flyer (soirée, live) est cerné
 d'un trait de couleur, dans une marge noire autour de lui : une affiche
-accrochée au mur. **Le trait n'est pas droit** (exemple du client : un trait
-de feutre tracé à la main sur un calque posé sur l'écran) : il ondule, ses
-coins s'arrondissent, il dépasse et se croise dans le coin en haut à gauche
-où il commence. Chaque flyer a le sien, toujours le même d'une visite à
-l'autre (`traitHTML` dans `js/flyer.js`, dessiné en SVG). **Une couleur à gauche, une autre à droite** :
+accrochée au mur. **Le trait est celui que le client a dessiné** (au
+feutre, sur un calque posé sur l'écran, autour du flyer de South Garden ;
+« reproduis vraiment le dessin qu'il a fait », 10.12.2026). Décalqué sur sa
+photo, redressé, lissé juste assez pour effacer le grain de l'image
+(`DESSIN` et `traitHTML` dans `js/flyer.js`, en SVG) : il part à gauche du
+coin en haut à gauche, ondule le long du haut, descend à droite en rentrant
+un peu vers le bas (il passe sur le coin du flyer, comme sur la photo),
+revient par le bas en vagues et remonte à gauche au-delà de son départ :
+il se croise dans ce coin. Le même trait sur tous les flyers ; sur un flyer
+carré, les côtés se tassent, les coins gardent leur forme. Le flyer est
+placé dans le trait comme sur la photo (`--retrait-gauche`… dans
+`css/flyer.css`). **Une couleur à gauche, une autre à droite** :
 rose (`--cadre-gauche`) dans la colonne de gauche de chaque mur, jaune
 (`--cadre-droite`) dans celle de droite ; sur téléphone (une colonne par
 mur), et sur la page Musique, rose et jaune alternent d'un flyer à l'autre.
@@ -114,13 +122,17 @@ La bande est noire et le texte de la couleur du cadre : le client a écrit
 « une bande de couleur » ; à lui de dire s'il la veut pleine de la couleur
 du cadre.
 
-**Les réseaux, en cases permanentes sur l'accueil.** YouTube **rouge**
-(`--rouge-youtube`, #e60000, texte blanc 4,8:1) : la fenêtre du live, avec
-l'image du prochain live, et pendant le direct le lecteur YouTube posé sur
-la case (`js/youtube.js`, `poserLecteur` dans `js/colonne.js`). Instagram
-**orange** (`--orange-instagram`, #f58529, texte noir 8,3:1) et Facebook
-**bleu** (`--bleu-facebook`, #0866ff, texte blanc 4,8:1) : de simples liens
-vers les comptes (`RESEAUX` dans `js/config.js`). YouTube et Instagram sur le
+**Les réseaux, en cases permanentes sur l'accueil.** **Rien n'est écrit
+sur ces cases** (demande du client, 10.12.2026) : la couleur seule, comme
+les onglets ; leur nom n'est lu qu'aux lecteurs d'écran. YouTube **rouge**
+(`--rouge-youtube`, #e60000) : au milieu, la fenêtre du live, avec l'image
+du prochain live, et pendant le direct le lecteur YouTube posé dessus
+(`js/youtube.js`, `poserLecteur` dans `js/colonne.js`). Instagram
+**orange** (`--orange-instagram`, #f58529) et Facebook **bleu**
+(`--bleu-facebook`, #0866ff) : de simples liens vers les comptes
+(`RESEAUX` dans `js/config.js`) : Instagram « cineminimum », Facebook
+« Cinéma Minimum Neuchâtel » (comptes donnés par le client le 10.12.2026 ;
+l'adresse de la page Facebook manque encore). YouTube et Instagram sur le
 mur Musique, Facebook sur le mur Cinéma, chacun dans sa colonne, carrés comme
 les onglets, glissés entre les affiches (jamais en tête ni en queue).
 

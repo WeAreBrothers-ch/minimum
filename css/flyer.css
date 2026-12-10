@@ -4,9 +4,9 @@
 
    - Chaque flyer est entouré de noir et d'un trait de couleur : quand on
      fait défiler le mur, on voit au premier coup d'œil quelle image va avec
-     quel texte. Le trait n'est pas droit (le client y tient) : il ondule,
-     ses coins s'arrondissent, il se croise dans le coin où il commence, et
-     chaque flyer a le sien (traitHTML, dessiné en SVG). Une couleur à
+     quel texte. Le trait est celui que le client a dessiné au feutre autour
+     d'un flyer (traitHTML et DESSIN dans flyer.js, en SVG) : il ondule, ses
+     coins s'arrondissent, il se croise en haut à gauche. Une couleur à
      gauche (le rose), une autre à droite (le jaune) ; le texte du flyer est
      de la couleur de son cadre.
    - Le format de l'image décide de la mise en page :
@@ -27,9 +27,14 @@
   /* Le cadre et le texte : rose à gauche, jaune à droite (jetons.css). */
   --cadre: var(--cadre-gauche);
   /* Ces mesures se lisent dans le flyer : cqi, c'est sa largeur. La marge
-     noire autour du flyer laisse passer le trait du cadre (TRAIT, dans
-     flyer.js, se mesure dans la même unité). */
-  --retrait: 7cqi;
+     noire autour du flyer laisse passer le trait du cadre : le flyer est où
+     il était sur la photo du client, par rapport à son trait (DESSIN et
+     TRAIT dans flyer.js, qui se mesurent dans la même unité). Le côté
+     droit du trait rentre un peu sur le bas du flyer, comme sur la photo. */
+  --retrait-gauche: 12.3cqi;
+  --retrait-droite: 9.0cqi;
+  --retrait-haut: 11.3cqi;
+  --retrait-bas: 9.3cqi;
   --air: 4cqi;
   --entre-blocs: 2cqi;
   --taille-nom: 12cqi;
@@ -67,15 +72,15 @@
 /* Le flyer lui-même, en retrait : du noir tout autour, où passe le trait. */
 .flyer__cadre {
   position: absolute;
-  inset: var(--retrait);
+  inset: var(--retrait-haut) var(--retrait-droite) var(--retrait-bas) var(--retrait-gauche);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: var(--noir);
 }
 
-/* Le trait du cadre, tracé à la main (flyer.js, traitHTML) : il s'étire sur
-   toute la case, par-dessus le noir de la marge. */
+/* Le trait du cadre, celui du client (flyer.js, traitHTML) : il s'étire
+   sur toute la case, par-dessus le noir de la marge et le flyer. */
 .flyer__trait {
   position: absolute;
   inset: 0;
@@ -204,7 +209,7 @@
 .flyer__nom {
   font-size: min(
     var(--taille-nom),
-    calc((100cqi - 2 * (var(--retrait) + var(--air))) / (var(--nom-em, 7) + 0.25))
+    calc((100cqi - var(--retrait-gauche) - var(--retrait-droite) - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))
   );
   font-weight: var(--graisse-nom);
   line-height: 0.92;

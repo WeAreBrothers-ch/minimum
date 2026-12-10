@@ -119,21 +119,19 @@
   }
 }
 
-/* ---------- Les réseaux (demande du client, 09.12.2026) ----------
-   Des carrés à leur couleur (jetons.css) : YouTube en rouge, avec la
-   fenêtre du live ; Instagram en orange et Facebook en bleu, de simples
-   liens vers les comptes de Minimum. Le nom du réseau en grand, sur toute
-   la largeur (data-em, comme le nom d'un flyer) ; pas de logo. */
+/* ---------- Les réseaux (demandes du client, 09 et 10.12.2026) ----------
+   Des carrés à leur couleur (jetons.css), rien d'écrit dessus, comme les
+   onglets : YouTube en rouge, avec la fenêtre du live ; Instagram en
+   orange et Facebook en bleu, de simples liens vers les comptes de
+   Minimum. Leur nom n'est que pour les lecteurs d'écran. */
 .reseau {
   --reseau-fond: var(--rouge-youtube);
   --reseau-texte: var(--blanc);
-  --air: 6cqi;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 3cqi;
+  justify-content: center;
   aspect-ratio: 1;
-  padding: var(--air);
+  padding: 6cqi;
   color: var(--reseau-texte);
   background: var(--reseau-fond);
 }
@@ -148,38 +146,7 @@
   --reseau-texte: var(--blanc);
 }
 
-.reseau__nom,
-.reseau__titre {
-  font-size: min(var(--reseau-nom, 16cqi), calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25)));
-  font-weight: var(--graisse-nom);
-  line-height: 0.92;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-}
-
-.reseau__compte {
-  font-size: max(0.75rem, 6cqi);
-  font-weight: var(--graisse-nom);
-  line-height: 1.05;
-  letter-spacing: var(--interlettre-capitales);
-  overflow-wrap: break-word;
-}
-
-/* Le jour du live tient sur une ligne, même dans une colonne de téléphone. */
-.reseau__quand {
-  font-size: max(0.5625rem, 4.4cqi);
-  font-weight: var(--graisse-nom);
-  line-height: 1.05;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  overflow-wrap: break-word;
-}
-
-/* YouTube : le nom, la fenêtre du live (16:9), puis le live, calé en bas. */
-.reseau--youtube {
-  justify-content: flex-start;
-}
-
+/* YouTube : la fenêtre du live (16:9), au milieu du carré rouge. */
 .reseau__fenetre {
   position: relative;
   display: block;
@@ -202,34 +169,6 @@
 
 .reseau__image--couleur {
   filter: none;
-}
-
-.reseau__etat {
-  position: absolute;
-  top: 3cqi;
-  left: 3cqi;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3em 0.55em;
-  font-size: max(0.625rem, 4cqi);
-  white-space: nowrap;
-  font-weight: var(--graisse-nom);
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  color: var(--noir);
-  background: var(--blanc);
-}
-
-.reseau__live {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5cqi;
-  margin-top: auto;
-}
-
-.reseau__titre {
-  --reseau-nom: 8cqi;
 }
 
 .reseau:focus-visible {

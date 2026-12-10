@@ -72,14 +72,19 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   `radio/` renvoie vers `musique/`.
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
-  celui d'une soirée, pour le mur de l'accueil et la page Musique. Chaque flyer a son cadre de couleur (rose à gauche, jaune à
-  droite) et son texte de la couleur du cadre ; il s'adapte à l'image : texte
-  sur l'image en hauteur, bande sous l'image carrée, flyer carré avec bande en
-  bas pour une image en largeur (`css/flyer.css`, demande du client du
-  09.12.2026).
-- Réseaux : sur l'accueil, la case rouge YouTube (le prochain live, le direct
-  dans un lecteur posé sur la case, `js/youtube.js`), les cases Instagram
-  (orange) et Facebook (bleue), de simples liens (`RESEAUX` dans `js/config.js`).
+  celui d'une soirée, pour le mur de l'accueil et la page Musique. Chaque
+  flyer a son cadre de couleur (rose à gauche, jaune à droite) : le trait que
+  le client a dessiné au feutre, décalqué sur sa photo (`DESSIN` dans
+  `js/flyer.js`). Le texte est de la couleur du cadre ; le flyer s'adapte à
+  l'image : texte sur l'image en hauteur, bande sous l'image carrée, flyer
+  carré avec bande en bas pour une image en largeur (`css/flyer.css`,
+  demandes du client des 09 et 10.12.2026).
+- Réseaux : sur l'accueil, des cases sans rien d'écrit dessus (demande du
+  client, 10.12.2026). La rouge, YouTube : la fenêtre du live (l'image du
+  prochain, le direct dans un lecteur posé dessus, `js/youtube.js`). L'orange,
+  Instagram (« cineminimum »), et la bleue, Facebook (« Cinéma Minimum
+  Neuchâtel ») : de simples liens (`RESEAUX` dans `js/config.js`, et dans
+  Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »).
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.
@@ -115,9 +120,11 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    l'ouvrir : compte SumUp au nom de Minimum, champs Sanity, e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
-   « UC… ») et l'adresse YouTube de chaque live. Adresses et noms des comptes
-   Instagram et Facebook de Minimum (`RESEAUX` dans `config.js`, et dans le
-   Studio : Réglages du cinéma → Réseaux sociaux).
+   « UC… ») et l'adresse YouTube de chaque live. L'adresse de la page
+   Facebook « Cinéma Minimum Neuchâtel » (facebook.com/…) : à mettre dans
+   `RESEAUX` (`config.js`) et dans Sanity (Réglages → Réseaux sociaux) ;
+   d'ici là, la case bleue ne mène nulle part. Instagram est fait
+   (10.12.2026).
 5. Le Studio en ligne n'est volontairement pas redéployé (Eliott,
    09.12.2026). Tant qu'il ne l'est pas, les champs du flyer d'un live
    (accroche, présentation, couleurs, formule, prix) n'y sont pas, et Sanity
