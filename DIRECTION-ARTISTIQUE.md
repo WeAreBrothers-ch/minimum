@@ -116,9 +116,10 @@ flyers. Ils y sont accrochés côte à côte, du noir entre eux, en rose.
 
 **Le direct n'est dit que par la case YouTube** (10.12.2026 : « le truc en
 direct, ce sera uniquement la case rouge YouTube… sinon c'est redondant »).
-Plus d'étiquette « En direct » sur le flyer d'un live, plus de lecteur du
-direct en haut de la page Musique, plus de « En direct sur YouTube » dans
-l'Agenda. Le flyer du live en cours reste au programme, à sa date.
+Plus d'étiquette en haut du flyer d'un live, ni « En direct » ni « Live
+YouTube » (« pourquoi y'a toujours live youtube », 10.12.2026), plus de
+lecteur du direct en haut de la page Musique, plus de « En direct sur
+YouTube » dans l'Agenda. Le flyer du live en cours reste au programme, à sa date.
 
 **La machine à flyers, selon l'image** (`formatImage`, `formatDuFlyer` dans
 `js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le texte,

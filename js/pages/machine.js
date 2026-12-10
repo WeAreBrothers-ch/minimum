@@ -143,7 +143,7 @@ function pageHTML(racine) {
       ["Photo du flyer", "sa forme décide de tout, comme plus haut."],
       ["Garder les couleurs", "sinon un portrait passe en noir et blanc."],
       ["Jour, heure, durée", "« Vendredi 18 décembre 2026 », « 18H00–21H00 »."],
-      ["Formule", "« Set+stream ». Vide : l’étiquette « Live YouTube » en haut du flyer."],
+      ["Formule", "« Set+stream », sous le jour. Facultatif."],
       ["Prix", "« Entrée libre », ou le prix."],
     ]
       .map(([nom, role]) => `<div><dt>${nom}</dt><dd>${role}</dd></div>`)
@@ -340,11 +340,6 @@ function apercuHTML(p, racine) {
   /** Pourquoi le flyer a cette tête, case par case. @type {string[]} */
   const pourquoi = [REGLES[formatImage(image)]];
   if (!soiree) {
-    if (!texte("formule"))
-      pourquoi.push(
-        "« Live YouTube » en haut : la case « Formule » est vide, c’est donc un live seulement sur YouTube. " +
-          "Écrivez une formule (par exemple « Set+stream ») : l’étiquette disparaît et la formule s’écrit sous le jour."
-      );
     if (image && texte("couleur") !== "1")
       pourquoi.push("En noir et blanc : cochez « Garder les couleurs de l’image » pour la garder en couleur.");
     if (!texte("accroche"))

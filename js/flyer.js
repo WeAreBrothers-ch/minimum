@@ -33,10 +33,10 @@
      ENTRÉE LIBRE                le prix
 
    Le nom prend toute la largeur qu’il peut, jusqu’à une taille maximale,
-   sans se couper au milieu d’un mot (taillePourLeNom). En haut, « LIVE
-   YOUTUBE » pour un live sans formule ; le direct, lui, n’est dit que par
-   la case YouTube (revu le 10.12.2026). Le portrait d’un live est en noir
-   et blanc ; une image de l’artiste garde ses couleurs.
+   sans se couper au milieu d’un mot (taillePourLeNom). Rien d’autre : plus
+   d’étiquette « LIVE YOUTUBE » ni « EN DIRECT » en haut (10.12.2026), le
+   live et le direct ne sont dits que par la case YouTube. Le portrait d’un
+   live est en noir et blanc ; une image de l’artiste garde ses couleurs.
 
    Les soirées du club ont le même flyer, leur affiche en couleur, sans
    étiquette. Le même flyer sert sur le mur de l’accueil et sur la page
@@ -293,7 +293,6 @@ export function taillePourLeNom(nom) {
  * @typedef {Object} Contenu
  * @property {Image | null} image
  * @property {boolean} noirEtBlanc   Le portrait d’un live : en noir et blanc.
- * @property {string} etiquette      En haut : « Live YouTube », ou rien.
  * @property {string} nom            En grand.
  * @property {string[]} presentation Sous le nom : qui, d’où.
  * @property {string} date           AAAA-MM-JJ
@@ -345,10 +344,6 @@ function composer(contenu, racine, reglages) {
   const avecCadre = reglages.cadre !== false;
   if (!avecCadre) classes.push("flyer--sans-cadre");
   if (contenu.image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
-  const etiquette = contenu.etiquette
-    ? `<span class="flyer__haut" aria-hidden="true"><span class="flyer__live">` +
-      `${echapper(contenu.etiquette)}</span></span>`
-    : "";
   const quand = [dateLongueFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const forme = formatDuFlyer(contenu.image);
   return (
@@ -356,7 +351,6 @@ function composer(contenu, racine, reglages) {
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
     `<span class="flyer__cadre">` +
     image +
-    etiquette +
     `<span class="flyer__texte" aria-hidden="true">` +
     `<span class="flyer__nom" data-em="${taillePourLeNom(contenu.nom)}"><span>${echapper(contenu.nom)}</span></span>` +
     bloc("flyer__lignes", [...contenu.presentation, LIEU]) +
@@ -407,7 +401,6 @@ export function flyerHTML(live, racine, reglages) {
     {
       image: live.visuel,
       noirEtBlanc: !live.couleur,
-      etiquette: formule ? "" : "Live YouTube",
       nom: live.accroche ?? live.titre,
       presentation,
       date: live.date,
@@ -434,7 +427,6 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
     {
       image: soiree.affiche,
       noirEtBlanc: false,
-      etiquette: "",
       nom: soiree.titre,
       presentation: [],
       date: soiree.date,

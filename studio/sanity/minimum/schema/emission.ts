@@ -103,7 +103,7 @@ export const emission = defineType({
       type: "string",
       placeholder: "Set+stream",
       description:
-        "Écrite sous le jour, ex. « Set+stream » : un set au club, diffusé en direct. Sans formule, le flyer porte « Live YouTube » en haut.",
+        "Écrite sous le jour, ex. « Set+stream » : un set au club, diffusé en direct. Facultatif : vide, rien ne s'écrit à sa place.",
     }),
     defineField({
       name: "entree",
