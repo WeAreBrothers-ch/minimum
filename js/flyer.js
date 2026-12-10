@@ -33,13 +33,15 @@
 
    Le nom prend toute la largeur qu’il peut, jusqu’à une taille maximale,
    sans se couper au milieu d’un mot (taillePourLeNom). En haut, « LIVE
-   YOUTUBE » pour un live sans formule, « EN DIRECT » pendant le live. Le
-   portrait d’un live est en noir et blanc ; une image de l’artiste garde
-   ses couleurs.
+   YOUTUBE » pour un live sans formule ; le direct, lui, n’est dit que par
+   la case YouTube (revu le 10.12.2026). Le portrait d’un live est en noir
+   et blanc ; une image de l’artiste garde ses couleurs.
 
    Les soirées du club ont le même flyer, leur affiche en couleur, sans
    étiquette. Le même flyer sert sur le mur de l’accueil et sur la page
-   Musique. */
+   Musique ; là, il n’a pas de cadre (revu le 10.12.2026) : le cadre lie
+   l’affiche à son texte quand on fait défiler le mur, la page Musique n’en
+   a pas besoin. */
 
 import { echapper, jourLong } from "./format.js";
 import { sourcesImage } from "./images.js";
@@ -281,6 +283,8 @@ export function taillePourLeNom(nom) {
  * @property {boolean} [prioritaire]  Image à charger en priorité.
  * @property {string} [tailles]   Attribut sizes de l’image.
  * @property {"gauche" | "droite"} [cote]  Où le flyer est accroché : il en prend la couleur de cadre.
+ * @property {boolean} [cadre]   Faux : le flyer seul, sans son trait (page Musique, revu le
+ *                               10.12.2026) ; son texte reste de la couleur du côté.
  */
 
 /**
@@ -288,8 +292,7 @@ export function taillePourLeNom(nom) {
  * @typedef {Object} Contenu
  * @property {Image | null} image
  * @property {boolean} noirEtBlanc   Le portrait d’un live : en noir et blanc.
- * @property {string} etiquette      En haut : « Live YouTube », « En direct », ou rien.
- * @property {boolean} direct        L’étiquette clignote (le point du direct).
+ * @property {string} etiquette      En haut : « Live YouTube », ou rien.
  * @property {string} nom            En grand.
  * @property {string[]} presentation Sous le nom : qui, d’où.
  * @property {string} date           AAAA-MM-JJ
@@ -338,9 +341,11 @@ function composer(contenu, racine, reglages) {
   }
   const classes = ["flyer", `flyer--${format}`];
   if (reglages.cote === "droite") classes.push("flyer--droite");
+  const avecCadre = reglages.cadre !== false;
+  if (!avecCadre) classes.push("flyer--sans-cadre");
   if (contenu.image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   const etiquette = contenu.etiquette
-    ? `<span class="flyer__haut" aria-hidden="true"><span class="flyer__live${contenu.direct ? " en-direct" : ""}">` +
+    ? `<span class="flyer__haut" aria-hidden="true"><span class="flyer__live">` +
       `${echapper(contenu.etiquette)}</span></span>`
     : "";
   const quand = [dateLongueFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
@@ -357,7 +362,7 @@ function composer(contenu, racine, reglages) {
     bloc("flyer__lignes", quand) +
     bloc("flyer__lignes", [contenu.entree]) +
     `</span></span>` +
-    traitHTML(forme) +
+    (avecCadre ? traitHTML(forme) : "") +
     `</a>`
   );
 }
@@ -394,7 +399,6 @@ export function flyerHTML(live, racine, reglages) {
     dateLongueFlyer(live.date),
     heuresLues(live.heure, fin),
     entree,
-    live.enDirect ? "en direct" : null,
   ]
     .filter(Boolean)
     .join(", ");
@@ -402,8 +406,7 @@ export function flyerHTML(live, racine, reglages) {
     {
       image: live.visuel,
       noirEtBlanc: !live.couleur,
-      etiquette: live.enDirect ? "En direct" : formule ? "" : "Live YouTube",
-      direct: live.enDirect,
+      etiquette: formule ? "" : "Live YouTube",
       nom: live.accroche ?? live.titre,
       presentation,
       date: live.date,
@@ -431,7 +434,6 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
       image: soiree.affiche,
       noirEtBlanc: false,
       etiquette: "",
-      direct: false,
       nom: soiree.titre,
       presentation: [],
       date: soiree.date,

@@ -5,8 +5,7 @@
    - changer de page : la nouvelle page glisse sur l'ancienne (View Transitions) ;
    - le titre de la page sort de sous sa ligne ;
    - les lignes de tirets se tapent, comme sur le programme de 2009 ;
-   - sur l'accueil, les deux murs s'ouvrent l'un après l'autre ;
-   - un point clignote à côté de « En direct » pendant un live.
+   - sur l'accueil, les deux murs s'ouvrent l'un après l'autre.
 
    Seulement l'opacité et le déplacement : fluide sur un téléphone.
    Tout s'arrête si le visiteur demande moins de mouvement (réglage du
@@ -71,11 +70,6 @@
   .moitie + .moitie {
     animation-delay: 140ms;
   }
-
-  /* ---------- La radio : le point du direct ---------- */
-  .en-direct::before {
-    animation: 1.4s steps(2, jump-none) infinite clignote;
-  }
 }
 
 @keyframes page-entre {
@@ -118,8 +112,3 @@
   }
 }
 
-@keyframes clignote {
-  50% {
-    opacity: 0;
-  }
-}

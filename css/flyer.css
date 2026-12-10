@@ -16,8 +16,8 @@
        paysage   l'image en haut, et la bande en bas qui en fait un carré.
      Sans image, le texte seul, sur le noir. Si le texte ne tient pas dans
      la bande, l'image se recadre un peu : le texte n'est jamais coupé.
-   - En haut, l'étiquette (« LIVE YOUTUBE », « EN DIRECT ») : noire sur la
-     couleur du cadre.
+   - En haut, l'étiquette « LIVE YOUTUBE » (un live sans formule) : noire
+     sur la couleur du cadre.
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
    colonne du mur et sur la page Musique. Au survol, rien : l'affiche reste
@@ -77,6 +77,15 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--noir);
+}
+
+/* Sans cadre (page Musique) : le flyer seul, de bord à bord ; la page met
+   l'air entre les flyers (musique.css). */
+.flyer--sans-cadre {
+  --retrait-gauche: 0px;
+  --retrait-droite: 0px;
+  --retrait-haut: 0px;
+  --retrait-bas: 0px;
 }
 
 /* Le trait du cadre, celui du client (flyer.js, traitHTML) : il s'étire
@@ -159,15 +168,6 @@
   letter-spacing: var(--interlettre-capitales);
   color: var(--noir);
   background: var(--cadre);
-}
-
-/* « En direct » : un point noir qui clignote devant (animations.css). */
-.en-direct::before {
-  content: "";
-  width: 0.5em;
-  height: 0.5em;
-  margin-right: 0.45em;
-  background: var(--noir);
 }
 
 /* ---------- Le texte ---------- */

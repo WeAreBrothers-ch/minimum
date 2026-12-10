@@ -124,7 +124,8 @@ function pageHTML(racine) {
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
     `<div class="machine__texte"><p>Le cadre se dessine tout seul, avec le texte de la même couleur : ` +
-    `rose pour un flyer accroché à gauche, jaune à droite. Rien à choisir.</p></div>` +
+    `rose pour un flyer accroché à gauche du mur de l’accueil, jaune à droite. Sur la page Musique, ` +
+    `le flyer est le même, sans cadre, le texte en rose. Rien à choisir.</p></div>` +
     `<h2 class="rubrique" id="essayer">Essayer</h2>` +
     `<div class="machine__essai">` +
     formulaireHTML() +

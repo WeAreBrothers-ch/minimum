@@ -46,7 +46,7 @@
   --texte-monde: var(--texte-musique);
 }
 
-/* L'état d'un film ou d'une émission (« À l'affiche », « En direct ») :
+/* L'état d'un film ou d'une émission (« À l'affiche », « Prochainement ») :
    une pastille noire, en capitales grasses, sur toutes les surfaces. */
 .pastille--etat {
   font-size: 0.75rem;

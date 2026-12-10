@@ -145,8 +145,9 @@ export function cartesReseaux(emissions, aujourdhui) {
     reseau: "youtube",
     id: "reseau-youtube",
     titre: "YouTube",
-    /* En direct : la page Musique, le lecteur en grand ; sinon la chaîne. */
-    lien: enCours ? "musique/#direct" : lienChaine() ?? "musique/",
+    /* La chaîne : le direct se regarde dans la case, ou sur YouTube. Le
+       site ne le dit nulle part ailleurs (revu le 10.12.2026). */
+    lien: lienChaine() ?? "musique/",
     image: live?.visuel ?? null,
     ligne: live ? `${jourLongMajuscule(live.date)}, ${heureFlyer(live.heure)}` : "",
     etat: enCours ? "En direct" : prochain ? "Prochain live" : "Live YouTube",

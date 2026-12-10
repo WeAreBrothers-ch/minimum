@@ -65,15 +65,17 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   (`panneau-html.js` pour le dessin, `panneau.js` pour la marche), le serveur dans
   `api/` (PHP). Mode d'emploi et liste avant ouverture : `BILLETTERIE.md`.
 - Page Musique : soirées du club et lives YouTube sur une seule page
-  (`js/pages/musique.js`, `css/musique.css`) : le lecteur pendant un live (live
-  en cours de la chaîne), puis soirées et lives à venir au même format
-  d'affiche, puis les lives à revoir. Chaque live a son nom d'artiste
+  (`js/pages/musique.js`, `css/musique.css`) : soirées et lives à venir en
+  flyers, sans cadre (10.12.2026), puis les lives à revoir, qui s'ouvrent dans
+  un lecteur en haut de la page. Le direct n'y est pas dit : seule la case
+  rouge YouTube de l'accueil le montre (10.12.2026). Chaque live a son nom d'artiste
   (`titre`), son portrait (`visuel`) et son adresse YouTube (`video`).
   `radio/` renvoie vers `musique/`.
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
-  celui d'une soirée, pour le mur de l'accueil et la page Musique. Chaque
-  flyer a son cadre de couleur (rose à gauche, jaune à droite) : le trait que
+  celui d'une soirée, pour le mur de l'accueil et la page Musique. Sur le
+  mur, chaque flyer a son cadre de couleur (rose à gauche, jaune à droite) ;
+  sur la page Musique, il n'en a pas (`cadre: false`). Le cadre est le trait que
   le client a dessiné au feutre, décalqué sur sa photo (`DESSIN` dans
   `js/flyer.js`). Le texte est de la couleur du cadre ; le flyer s'adapte à
   l'image : texte sur l'image en hauteur, bande sous l'image carrée, flyer

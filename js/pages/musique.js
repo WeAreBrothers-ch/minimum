@@ -3,16 +3,19 @@
    sur une seule page (revu le 26.11.2026 : « une seule page pour la
    musique, mais vraiment clean »).
 
-   - En direct : quand un live passe, le lecteur YouTube tout en haut, en
-     grand, et à côté ce qu’il montre et le lien vers la chaîne.
    - Au programme : soirées et lives ensemble, dans l’ordre des dates,
-     chacun en flyer dans son cadre (js/flyer.js), comme sur le mur de
-     l’accueil : un rose, un jaune. Une soirée mène à sa fiche (line-up,
+     chacun en flyer (js/flyer.js), sans le cadre du mur de l’accueil et en
+     rose (revu le 10.12.2026). Une soirée mène à sa fiche (line-up,
      billets), un live à la chaîne YouTube. Les flyers sont accrochés côte
      à côte, chacun à sa forme (revu le 09.12.2026 : « un magasin de
      posters ») ; une rangée incomplète est centrée.
    - À revoir : les lives passés dont la vidéo est en ligne ; un toucher sur
-     la ligne la met dans le lecteur, en haut.
+     la ligne ouvre le lecteur en haut de la page, la vidéo et à côté
+     l’artiste, le jour et le lien vers la chaîne.
+
+   Le direct n’est dit nulle part ici : il n’a que la case rouge YouTube de
+   l’accueil (revu le 10.12.2026, « sinon c’est redondant »). Le live en
+   cours reste dans le programme, à sa date, comme les autres.
 
    Le lecteur YouTube est celui « sans cookie » ; le son ne part jamais
    tout seul. */
@@ -20,8 +23,7 @@
 import { chargerProgramme } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
 import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
-import { sourcesImage } from "../images.js";
-import { lecteurDe, lecteurDuDirect, lienChaine } from "../youtube.js";
+import { lecteurDe, lienChaine } from "../youtube.js";
 import { afficherErreur, zoneAremplir } from "./commun.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
@@ -30,58 +32,30 @@ import { afficherErreur, zoneAremplir } from "./commun.js";
 /** @typedef {import("../flyer.js").ReglagesFlyer} ReglagesFlyer */
 
 /**
- * Ce que montre le lecteur.
- * @typedef {Object} Ecran
- * @property {Emission} live
- * @property {boolean} direct    Le live en cours (sinon : un live à revoir).
- * @property {string | null} source  Adresse du lecteur YouTube, ou null.
- */
-
-/**
- * Le lecteur du live en cours : la chaîne en direct, sinon sa vidéo.
+ * La vidéo d’un live passé.
  * @param {Emission} live
- * @returns {Ecran}
+ * @returns {string}
  */
-function ecranDirect(live) {
-  return { live, direct: true, source: lecteurDuDirect(live) };
+function videoHTML(live) {
+  const source = lecteurDe(live);
+  if (!source) return "";
+  return (
+    `<iframe class="live__video" src="${echapper(source)}" title="${echapper(`À revoir : ${live.titre}`)}" ` +
+    `allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen ` +
+    `referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+  );
 }
 
 /**
- * La vidéo, ou, tant qu’elle n’est pas là, le portrait de l’artiste.
- * @param {Ecran} ecran
+ * La case à côté du lecteur : « À revoir », l’artiste, le jour, et le lien
+ * vers la chaîne.
+ * @param {Emission} live
  * @returns {string}
  */
-function videoHTML(ecran) {
-  const { live } = ecran;
-  if (ecran.source) {
-    const titre = `${ecran.direct ? "En direct" : "À revoir"} : ${live.titre}`;
-    return (
-      `<iframe class="live__video" src="${echapper(ecran.source)}" title="${echapper(titre)}" ` +
-      `allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen ` +
-      `referrerpolicy="strict-origin-when-cross-origin"></iframe>`
-    );
-  }
-  const racine = document.body.dataset.racine ?? "";
-  let portrait = "";
-  if (live.visuel) {
-    const { src, srcset, sizes } = sourcesImage(live.visuel, racine, [480, 720, 960], "(min-width: 56rem) 75vw, 100vw");
-    const variantes = srcset ? ` srcset="${echapper(srcset)}" sizes="${echapper(sizes)}"` : "";
-    portrait = `<img class="live__portrait" src="${echapper(src)}"${variantes} alt="" fetchpriority="high" decoding="async">`;
-  }
-  return portrait;
-}
-
-/**
- * La case à côté du lecteur : en direct ou à revoir, l’artiste, le jour,
- * et le lien vers la chaîne.
- * @param {Ecran} ecran
- * @returns {string}
- */
-function infosHTML(ecran) {
-  const { live } = ecran;
+function infosHTML(live) {
   const lien = lienChaine();
   return (
-    `<span class="live__etat${ecran.direct ? " en-direct" : ""}">${ecran.direct ? "En direct" : "À revoir"}</span>` +
+    `<span class="live__etat">À revoir</span>` +
     `<p class="live__titre">${echapper(live.titre)}</p>` +
     `<p class="live__quand">${echapper(jourLongMajuscule(live.date))}, ${heureCourte(live.heure)}</p>` +
     (lien ? `<a class="live__chaine" href="${echapper(lien)}" rel="noopener">La chaîne YouTube</a>` : "")
@@ -89,15 +63,15 @@ function infosHTML(ecran) {
 }
 
 /**
- * Le lecteur, en haut de la page.
- * @param {Ecran} ecran
+ * Le lecteur, en haut de la page : un live à revoir.
+ * @param {Emission} live
  * @returns {string}
  */
-function lecteurHTML(ecran) {
+function lecteurHTML(live) {
   return (
-    `<section class="live" id="direct" aria-label="${ecran.direct ? "En direct" : "À revoir"}">` +
-    `<div class="live__ecran">${videoHTML(ecran)}</div>` +
-    `<div class="live__infos">${infosHTML(ecran)}</div></section>`
+    `<section class="live" aria-label="À revoir">` +
+    `<div class="live__ecran">${videoHTML(live)}</div>` +
+    `<div class="live__infos">${infosHTML(live)}</div></section>`
   );
 }
 
@@ -105,10 +79,9 @@ function lecteurHTML(ecran) {
 const TAILLES = "(min-width: 56rem) 25vw, 50vw";
 
 /**
- * Au programme : soirées et lives, dans l’ordre des dates, chacun en flyer
- * dans son cadre. Le cadre est rose, puis jaune, puis rose… : sur deux ou
- * quatre colonnes, une couleur à gauche, l’autre à droite, comme sur le
- * mur de l’accueil.
+ * Au programme : soirées et lives, dans l’ordre des dates, chacun en flyer,
+ * sans cadre : le cadre sert au mur de l’accueil, où l’on fait défiler des
+ * images de tout le site ; ici, il n’y a que des flyers.
  * @param {Soiree[]} soirees
  * @param {Emission[]} lives
  * @param {string} racine
@@ -134,7 +107,7 @@ function programmeHTML(soirees, lives, racine) {
       .map(
         (c, i) =>
           `<li id="${echapper(c.id)}">` +
-          c.html({ prioritaire: i < 4, tailles: TAILLES, cote: i % 2 === 0 ? "gauche" : "droite" }) +
+          c.html({ prioritaire: i < 4, tailles: TAILLES, cadre: false }) +
           `</li>`
       )
       .join("")}</ul></section>`
@@ -176,15 +149,14 @@ export function initMusique() {
     .then((programme) => {
       if (fin.signal.aborted) return;
       const auj = programme.aujourdhui;
-      const enCours = programme.emissions.find((e) => e.enDirect) ?? null;
       const soirees = programme.soirees.filter((s) => s.date >= auj);
-      const aVenir = programme.emissions.filter((e) => !e.enDirect && e.date >= auj);
+      const aVenir = programme.emissions.filter((e) => e.enDirect || e.date >= auj);
       const aRevoir = programme.emissions
         .filter((e) => !e.enDirect && e.date < auj && lecteurDe(e))
         .sort((a, b) => (b.date + b.heure).localeCompare(a.date + a.heure));
 
       zone.innerHTML =
-        `<div data-lecteur>${enCours ? lecteurHTML(ecranDirect(enCours)) : ""}</div>` +
+        `<div data-lecteur></div>` +
         programmeHTML(soirees, aVenir, racine) +
         revoirHTML(aRevoir);
 
@@ -192,7 +164,7 @@ export function initMusique() {
       const revoir = (e) => {
         const cadre = zone.querySelector("[data-lecteur]");
         if (!(cadre instanceof HTMLElement)) return;
-        cadre.innerHTML = lecteurHTML({ live: e, direct: false, source: lecteurDe(e) });
+        cadre.innerHTML = lecteurHTML(e);
         for (const b of zone.querySelectorAll("[data-live]")) {
           if (b instanceof HTMLElement) b.setAttribute("aria-current", String(b.dataset.live === e.id));
         }
@@ -211,10 +183,10 @@ export function initMusique() {
       );
 
       /* Arrivé sur un live (musique/#live-…, depuis l’accueil ou l’agenda) :
-         le live en cours est déjà en haut ; un live passé se met dans le
-         lecteur ; un live à venir est montré dans le programme. */
+         un live passé se met dans le lecteur ; un live en cours ou à venir
+         est montré dans le programme. */
       const id = decodeURIComponent(location.hash.slice(1));
-      if (!id || id === enCours?.id) return;
+      if (!id) return;
       const passe = aRevoir.find((e) => e.id === id);
       if (passe) revoir(passe);
       else document.getElementById(id)?.scrollIntoView({ block: "center" });

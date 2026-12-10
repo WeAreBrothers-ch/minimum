@@ -84,7 +84,7 @@ function rendezVous(programme) {
       date: e.date,
       heure: e.heure,
       titre: e.titre,
-      sous: e.enDirect ? "En direct sur YouTube" : sousLive(e),
+      sous: sousLive(e),
       lien: `musique/#${e.id}`,
       monde: "musique",
     });

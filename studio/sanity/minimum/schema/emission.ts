@@ -94,7 +94,7 @@ export const emission = defineType({
       type: "number",
       fieldset: "horaire",
       initialValue: 60,
-      description: "Le site affiche « En direct » pendant ce temps-là, et l'heure de fin sur le flyer (18H00–21H00).",
+      description: "Pendant ce temps-là, la case rouge YouTube de l'accueil montre le live. L'heure de fin s'écrit sur le flyer (18H00–21H00).",
       validation: (rule) => rule.integer().min(5).max(720),
     }),
     defineField({
@@ -117,7 +117,7 @@ export const emission = defineType({
       title: "Adresse YouTube du live",
       type: "url",
       description:
-        "Facultatif avant le live : la page Musique montre alors le direct de la chaîne. Après le live, collez ici l'adresse de la vidéo (youtube.com/live/… ou watch?v=…) : elle passe dans « À revoir ».",
+        "Facultatif avant le live : la case rouge YouTube de l'accueil le montre alors pendant qu'il passe. Après le live, collez ici l'adresse de la vidéo (youtube.com/live/… ou watch?v=…) : elle passe dans « À revoir » sur la page Musique.",
       validation: (rule) =>
         rule.custom((adresse) =>
           !adresse || YOUTUBE.test(adresse) ? true : "Collez une adresse YouTube complète, ex. https://www.youtube.com/watch?v=…",

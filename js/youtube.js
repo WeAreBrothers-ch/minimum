@@ -1,8 +1,8 @@
 // @ts-check
 /* Minimum : la chaîne YouTube de la radio, et le lecteur d’un live. Le
-   même pour la page Musique et pour la case YouTube du mur (demande du
-   client, 09.12.2026 : « la fenêtre de streaming YouTube, rouge, dans une
-   des cases »). Toujours le lecteur « sans cookie » : c’est le seul que la
+   même pour « À revoir » (page Musique) et pour la case YouTube du mur
+   (demande du client, 09.12.2026 : « la fenêtre de streaming YouTube,
+   rouge, dans une des cases »). Toujours le lecteur « sans cookie » : c’est le seul que la
    politique de sécurité du site laisse entrer (.htaccess, frame-src). */
 
 import { CHAINE_YOUTUBE } from "./config.js";

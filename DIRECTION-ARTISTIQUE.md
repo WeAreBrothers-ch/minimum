@@ -105,10 +105,20 @@ placé dans le trait comme sur la photo (`--retrait-gauche`… dans
 `css/flyer.css`). **Une couleur à gauche, une autre à droite** :
 rose (`--cadre-gauche`) dans la colonne de gauche de chaque mur, jaune
 (`--cadre-droite`) dans celle de droite ; sur téléphone (une colonne par
-mur), et sur la page Musique, rose et jaune alternent d'un flyer à l'autre.
+mur), rose et jaune alternent d'un flyer à l'autre.
 **Le texte du flyer est de la couleur de son cadre** (rose 9,5:1, jaune
 14,8:1 sur le noir). Les affiches des films restent telles que les
-distributeurs les font, sans cadre.
+distributeurs les font, sans cadre. **Sur la page Musique, les flyers n'ont
+pas de cadre** (10.12.2026) : le client l'a demandé pour le mur, où l'on
+fait défiler des images de tout le site ; la page Musique n'a que des
+flyers. Ils y sont accrochés côte à côte, du noir entre eux, le texte en
+rose.
+
+**Le direct n'est dit que par la case YouTube** (10.12.2026 : « le truc en
+direct, ce sera uniquement la case rouge YouTube… sinon c'est redondant »).
+Plus d'étiquette « En direct » sur le flyer d'un live, plus de lecteur du
+direct en haut de la page Musique, plus de « En direct sur YouTube » dans
+l'Agenda. Le flyer du live en cours reste au programme, à sa date.
 
 **La machine à flyers, selon l'image** (`formatImage`, `formatDuFlyer` dans
 `js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le texte,
@@ -260,18 +270,16 @@ bureau d'ordinateur (soso radio) et le lecteur audio sont retirés, et la page
 Radio aussi : `radio/` renvoie vers `musique/` (avec l'ancre d'un live). La
 page Musique, sur le noir de la musique :
 - la case du titre, rose : « Les soirées du club et les lives sur YouTube » ;
-- **en direct**, seulement pendant un live : le lecteur YouTube en grand
-  (trois quarts de la largeur sur ordinateur) et à côté l'étiquette rose
-  « En direct », l'artiste, le jour et le lien vers la chaîne. Tant que la
-  chaîne n'est pas branchée (`CHAINE_YOUTUBE` dans `js/config.js`), le
-  lecteur montre le portrait de l'artiste en noir et blanc ;
 - **au programme** : soirées et lives ensemble, dans l'ordre des dates, au
   même format d'affiche (quatre par rangée sur ordinateur, deux sur
   téléphone). Une soirée mène à sa fiche (line-up, billets), un live à la
   chaîne YouTube. Plus de boutons « Line-up » et « Billets » sous chaque
   affiche : tout est sur la fiche ;
 - **à revoir**, seulement s'il y a des vidéos en ligne : une ligne par live ;
-  un toucher la met dans le lecteur, en haut.
+  un toucher ouvre le lecteur en haut (trois quarts de la largeur sur
+  ordinateur), et à côté l'étiquette rose « À revoir », l'artiste, le jour
+  et le lien vers la chaîne. Le lecteur du direct, qui était là, est retiré
+  (10.12.2026) : le direct est dans la case YouTube de l'accueil.
 
 ### Soirée, Musique, Infos (demande du client, 27.11.2026)
 Cette section remplace ce qui la contredit plus bas (la fiche d'une soirée
@@ -300,7 +308,7 @@ prochaines dates passent en grand (deux colonnes de large), autant qu'il en
 faut pour que la dernière rangée soit pleine : neuf dates sur quatre colonnes,
 les trois premières en grand ; sur téléphone, un nombre impair de dates, la
 première en grand (`affichesEnGrand` dans `js/pages/musique.js`). Une seule
-date : elle prend toute la rangée. La case « En direct », à côté du lecteur,
+date : elle prend toute la rangée. La case à côté du lecteur (« À revoir »)
 écrit le nom en grand et cale le jour en bas.
 
 **Page Infos : le mur de briques** (27.11.2026 : après deux autres essais,
