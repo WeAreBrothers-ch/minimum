@@ -62,7 +62,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande noire porte le texte en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, et le texte de la même couleur s'ajoutent tout seuls. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande de la couleur du cadre porte le texte, en noir, en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, s'ajoute tout seul. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",

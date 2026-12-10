@@ -89,19 +89,27 @@ verifier('les heures', [live.searchParams.get('heure'), live.searchParams.get('f
 verifier('les couleurs gardées', live.searchParams.get('couleur'), '1')
 verifier('les mesures de la photo', [live.searchParams.get('largeur'), live.searchParams.get('hauteur')], ['578', '388'])
 
-/* ---- L'adresse d'une soirée : ouverture et fermeture, son affiche ---- */
+/* ---- L'adresse d'une soirée : ouverture et fermeture, son affiche, le
+   même texte qu'un live (South Garden, au club le 18.12.2026) ---- */
 const soiree = new URL(
   adresseDuFlyer('soiree', {
-    title: 'Soirée club',
-    affiche: {asset: {_ref: 'image-19f7c1cdf5b45e70336e9d29c3986297079555de-1200x1095-webp'}},
-    date: '2026-12-11',
-    ouverture: '23:00',
-    fin: '04:00',
+    title: 'South Garden',
+    accroche: '#southgardenlovesyou',
+    presentation: ['DJ collective', 'Neuchâtel'],
+    entree: 'Entrée libre',
+    affiche: {asset: {_ref: 'image-19f7c1cdf5b45e70336e9d29c3986297079555de-2000x1500-jpg'}},
+    date: '2026-12-18',
+    ouverture: '18:00',
+    fin: '21:00',
   }),
 )
 verifier('une soirée', soiree.searchParams.get('type'), 'soiree')
-verifier('ses heures', [soiree.searchParams.get('heure'), soiree.searchParams.get('fin')], ['23:00', '04:00'])
-verifier('son affiche', soiree.searchParams.get('largeur'), '1200')
+verifier('ses heures', [soiree.searchParams.get('heure'), soiree.searchParams.get('fin')], ['18:00', '21:00'])
+verifier('son affiche', soiree.searchParams.get('largeur'), '2000')
+verifier('son accroche', soiree.searchParams.get('accroche'), '#southgardenlovesyou')
+verifier('ses lignes', soiree.searchParams.getAll('ligne'), ['DJ collective', 'Neuchâtel'])
+verifier('son prix', soiree.searchParams.get('entree'), 'Entrée libre')
+verifier('pas de formule pour une soirée', soiree.searchParams.has('formule'), false)
 
 /* ---- Une fiche toute neuve : une adresse quand même ---- */
 verifier('une fiche vide', new URL(adresseDuFlyer('emission', undefined)).searchParams.get('titre'), '')

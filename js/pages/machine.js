@@ -22,14 +22,15 @@ import { flyerHTML, flyerSoireeHTML, formatImage } from "../flyer.js";
 import { zoneAremplir } from "./commun.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
+/** @typedef {import("../types.js").Soiree} Soiree */
 /** @typedef {import("../types.js").Image} Image */
 
-/** Le texte des exemples : celui que le client a donné pour South Garden. */
+/** Le texte des exemples : celui que le client a donné pour South Garden, sans « Set+stream » :
+    ils jouent sur place, sans stream (Eliott, 10.12.2026). */
 const EXEMPLE = Object.freeze({
   titre: "South Garden",
   accroche: "#southgardenlovesyou",
   presentation: ["DJ collective", "Neuchâtel"],
-  formule: "Set+stream",
   date: "2026-12-18",
   heure: "18:00",
   fin: "21:00",
@@ -51,7 +52,7 @@ const PHOTOS = Object.freeze([
   {
     titre: "Photo en largeur",
     regle: "le site en fait un carré : la bande du texte en bas.",
-    image: { url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 578, hauteur: 388 },
+    image: { url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 1200, hauteur: 900 },
   },
 ]);
 
@@ -90,6 +91,19 @@ function facultatif(texte) {
 }
 
 /**
+ * Le texte facultatif du flyer d’une soirée : l’accroche et le prix.
+ * @param {(nom: string) => string} texte
+ * @returns {Pick<Soiree, "accroche" | "entree">}
+ */
+function texteDeSoiree(texte) {
+  /** @type {Pick<Soiree, "accroche" | "entree">} */
+  const lignes = {};
+  if (texte("accroche")) lignes.accroche = texte("accroche");
+  if (texte("entree")) lignes.entree = texte("entree");
+  return lignes;
+}
+
+/**
  * La date d'aujourd'hui, AAAA-MM-JJ, à l'heure d'ici.
  * @returns {string}
  */
@@ -118,7 +132,7 @@ function pageHTML(racine) {
   return (
     `<h1 class="rubrique">La machine à flyers</h1>` +
     `<div class="machine__texte">` +
-    `<p>Dans Sanity, sur une fiche « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
+    `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
     `<p>Il regarde seulement la forme de la photo. Le même texte, sur trois photos :</p>` +
     `</div>` +
@@ -149,7 +163,8 @@ function pageHTML(racine) {
       .map(([nom, role]) => `<div><dt>${nom}</dt><dd>${role}</dd></div>`)
       .join("") +
     `</dl>` +
-    `<p>Une soirée du club (menu Musique, « Soirées ») : son affiche, son nom, le jour et les heures. ` +
+    `<p>Une soirée du club (menu Musique, « Soirées ») a les mêmes cases : son affiche, son nom ou une accroche, ` +
+    `qui et d’où, le jour, les heures et le prix. Pas de formule, et l’affiche garde ses couleurs. ` +
     `L’onglet « Flyer » d’une fiche montre son flyer pendant qu’on la remplit.</p>` +
     `</div>`
   );
@@ -179,7 +194,7 @@ function formulaireHTML() {
     champ("heure", "Début", EXEMPLE.heure, "time") +
     champ("fin", "Fin", EXEMPLE.fin, "time") +
     `</div>` +
-    champ("formule", "Formule", EXEMPLE.formule) +
+    champ("formule", "Formule", "") +
     champ("entree", "Prix", EXEMPLE.entree) +
     `<label class="machine__coche"><input name="couleur" type="checkbox" checked> <span>Garder les couleurs de la photo</span></label>` +
     `<fieldset class="machine__cote"><legend>Accroché</legend>` +
@@ -316,6 +331,8 @@ function apercuHTML(p, racine) {
           age: null,
           tarifs: [],
           affiche: image,
+          presentation: lignes,
+          ...texteDeSoiree(texte),
         },
         racine,
         reglages
@@ -339,17 +356,15 @@ function apercuHTML(p, racine) {
 
   /** Pourquoi le flyer a cette tête, case par case. @type {string[]} */
   const pourquoi = [REGLES[formatImage(image)]];
-  if (!soiree) {
-    if (image && texte("couleur") !== "1")
-      pourquoi.push("En noir et blanc : cochez « Garder les couleurs de l’image » pour la garder en couleur.");
-    if (!texte("accroche"))
-      pourquoi.push(
-        "En grand, le nom de l’artiste. Pour écrire autre chose (par exemple « #southgardenlovesyou »), remplissez « Accroche »."
-      );
-    if (lignes.length === 0)
-      pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");
-    if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
-  }
+  if (!soiree && image && texte("couleur") !== "1")
+    pourquoi.push("En noir et blanc : cochez « Garder les couleurs de l’image » pour la garder en couleur.");
+  if (!texte("accroche"))
+    pourquoi.push(
+      `En grand, ${soiree ? "le nom de la soirée" : "le nom de l’artiste"}. Pour écrire autre chose (par exemple « #southgardenlovesyou »), remplissez « Accroche ».`
+    );
+  if (lignes.length === 0)
+    pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");
+  if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
   if (manque.length) pourquoi.push(`Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.`);
   pourquoi.push("Sur le site, le cadre est rose ou jaune selon la place du flyer sur le mur.");
 

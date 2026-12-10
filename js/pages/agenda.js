@@ -37,14 +37,27 @@ const NOMS = { cinema: "Cinéma", musique: "Musique" };
 
 /**
  * La ligne d’un live à venir : « Set+stream, 18 h – 21 h, Entrée libre »
- * quand le flyer les donne, sinon « Live sur YouTube ».
+ * quand le flyer les donne ; rien sinon (plus de « Live sur YouTube »,
+ * 10.12.2026 : le live n’est dit que par la case YouTube).
  * @param {import("../types.js").Emission} e
  * @returns {string}
  */
 function sousLive(e) {
   const heures = e.fin ? `${heureCourte(e.heure)} – ${heureCourte(e.fin)}` : null;
-  const parties = [e.formule ?? "Live sur YouTube", heures, e.entree ?? null].filter(Boolean);
+  const parties = [e.formule ?? null, heures, e.entree ?? null].filter(Boolean);
   return parties.join(", ");
+}
+
+/**
+ * La ligne d’une soirée : « 23 h – 4 h, 2 passages », ou, quand le flyer
+ * le dit, « 18 h – 21 h, Entrée libre ».
+ * @param {import("../types.js").Soiree} s
+ * @returns {string}
+ */
+function sousSoiree(s) {
+  const heures = `${heureCourte(s.heure)}${s.fin ? ` – ${heureCourte(s.fin)}` : ""}`;
+  const passages = s.lineUp.length > 1 ? `${s.lineUp.length} passages` : null;
+  return [heures, s.entree ?? passages].filter(Boolean).join(", ");
 }
 
 /**
@@ -69,12 +82,11 @@ function rendezVous(programme) {
     });
   }
   for (const s of programme.soirees) {
-    const fin = s.fin ? ` – ${heureCourte(s.fin)}` : "";
     liste.push({
       date: s.date,
       heure: s.heure,
       titre: s.titre,
-      sous: `${heureCourte(s.heure)}${fin}${s.lineUp.length ? `, ${s.lineUp.length} passages` : ""}`,
+      sous: sousSoiree(s),
       lien: `soiree/?id=${encodeURIComponent(s.id)}`,
       monde: "musique",
     });
@@ -105,7 +117,8 @@ function ligneHTML(r, racine) {
     `<li><a class="rdv rdv--${r.monde}" href="${echapper(racine + r.lien)}">` +
     `<span class="rdv__heure">${heureCourte(r.heure).replace(" ", "\u00a0")}</span>` +
     `<span class="rdv__texte"><span class="rdv__titre">${echapper(r.titre)}</span>` +
-    `<span class="rdv__sous">${echapper(r.sous)}</span></span>` +
+    (r.sous ? `<span class="rdv__sous">${echapper(r.sous)}</span>` : "") +
+    `</span>` +
     `<span class="rdv__monde" title="${NOMS[r.monde]}"><span class="visuellement-cache">${NOMS[r.monde]}</span></span></a></li>`
   );
 }

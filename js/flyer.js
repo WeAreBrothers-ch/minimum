@@ -416,25 +416,32 @@ export function flyerHTML(live, racine, reglages) {
 }
 
 /**
- * Le flyer d’une soirée du club : son affiche en couleur, sans étiquette.
+ * Le flyer d’une soirée du club : son affiche en couleur, et le même texte
+ * qu’un live (l’accroche à la place du nom, qui et d’où, le prix), quand la
+ * fiche le donne (South Garden, au club le 18.12.2026).
  * @param {Soiree} soiree
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
  * @returns {string}
  */
 export function flyerSoireeHTML(soiree, racine, reglages) {
+  const presentation = soiree.presentation ?? [];
+  const entree = soiree.entree ?? null;
+  const description = [soiree.titre, ...presentation, dateLongueFlyer(soiree.date), heuresLues(soiree.heure, soiree.fin), entree]
+    .filter(Boolean)
+    .join(", ");
   return composer(
     {
       image: soiree.affiche,
       noirEtBlanc: false,
-      nom: soiree.titre,
-      presentation: [],
+      nom: soiree.accroche ?? soiree.titre,
+      presentation,
       date: soiree.date,
       formule: null,
       heure: soiree.heure,
       fin: soiree.fin,
-      entree: null,
-      description: `${soiree.titre}, ${dateLongueFlyer(soiree.date)}, ${heuresLues(soiree.heure, soiree.fin)}`,
+      entree,
+      description,
     },
     racine,
     reglages

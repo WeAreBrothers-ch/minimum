@@ -103,11 +103,14 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - **Cinéma** : programme réel de la semaine du 2 au 8 décembre 2026, repris de
   cineminimum.ch le 4 décembre, complété par le catalogue Sanity de Minimum
   (titre original, presse).
-- **Le premier vrai live** : South Garden, vernissage du club et de la radio,
-  vendredi 18 décembre 2026, 18 h – 21 h (`js/demo/musique.js`). Son visuel
-  est la photo du collectif envoyée par le client le 9 décembre,
-  `assets/img/musique/south-garden-collectif.jpg`, en couleur (tirée d'une
-  capture WhatsApp, 578 px : à remplacer par le fichier d'origine).
+- **La première vraie soirée** : South Garden, vernissage du club, vendredi
+  18 décembre 2026, 18 h – 21 h, entrée libre (`js/demo/musique.js`). Ce
+  n'est pas un live : le collectif joue sur place, sans stream (Eliott,
+  10.12.2026). Son affiche est la photo du collectif envoyée par le client,
+  le fichier d'origine (2000 × 1500, reçu le 10.12.2026), réduite à
+  `assets/img/musique/south-garden-collectif.jpg`, en couleur. Dans Sanity :
+  la soirée `soiree-2026-12-18-south-garden` (l'ancien live du 18.12 est
+  supprimé), et la même photo sur la fiche de l'artiste.
 - **Musique et Radio** : soirées et lives d'essai, sans mention « exemple » à
   l'écran (choix d'Eliott, 16.11.2026). Les affiches de soirée viennent d'images
   du Bureau d'Eliott, pas de Minimum : **à remplacer avant la mise en ligne**
@@ -128,17 +131,21 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    l'ouvrir : compte SumUp au nom de Minimum, champs Sanity, e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
-   « UC… ») et l'adresse YouTube de chaque live. Instagram et Facebook sont
-   faits (10.12.2026) ; l'adresse Facebook (facebook.com/cineminimum.ch,
-   celle du portail RPN) est à confirmer d'un clic sur la case bleue.
+   « UC… ») et l'adresse YouTube de chaque live : Eliott la demande au client.
+   Instagram et Facebook sont faits ; l'adresse Facebook
+   (facebook.com/cineminimum.ch) est confirmée par Eliott (10.12.2026).
 5. Le Studio en ligne a été redéployé le 10.12.2026 (à la demande
    d'Eliott) : il a les champs du flyer d'un live et l'onglet « Flyer ».
-   Les lignes du flyer de South Garden (accroche, « DJ collective /
-   Neuchâtel », « Set+stream », « Entrée libre », couleurs gardées) restent
-   à remplir dans le Studio : l'outil d'édition de Sanity utilisé ici lit
-   encore l'ancienne copie du schéma et refuse ces champs.
-6. Paiement par carte : à faire par Eliott (voir `BILLETTERIE.md`).
-7. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
-8. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées
+   Une soirée a depuis les mêmes champs (Accroche, Qui d'où, Prix) dans
+   `studio/` : ils n'apparaîtront dans le Studio en ligne qu'au prochain
+   déploiement. Ensuite, sur la soirée South Garden : Accroche
+   « #southgardenlovesyou », Qui d'où « DJ collective » et « Neuchâtel »,
+   Prix « Entrée libre ». L'outil d'édition de Sanity utilisé ici lit encore
+   l'ancienne copie du schéma et refuse ces champs : ils se tapent dans le
+   Studio.
+6. Les vraies affiches des soirées : plus tard, quand le client les aura.
+7. Paiement par carte : à faire par Eliott (voir `BILLETTERIE.md`).
+8. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
+9. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées
    (CORS) du projet Sanity, sinon le contenu ne se charge pas ; favicon à partir
    du logo vectoriel.

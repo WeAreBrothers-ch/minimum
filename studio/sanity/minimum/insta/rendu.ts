@@ -4,10 +4,13 @@
 
    - « flyer », pour la musique (soirées, DJ, lives YouTube) : la machine à
      flyers du site (js/flyer.js, css/flyer.css, croquis du client du
-     26.11.2026). La photo en plein, une étiquette rose en haut, puis sur
-     une bande noire le nom en très grand, la date et l'heure en rose
-     (« 24.12.26 23H00–04H00 »). Le portrait d'un artiste est en noir et blanc,
-     l'affiche d'une soirée en couleur. Sans image : un flyer tout rose.
+     26.11.2026). La photo en plein, puis sur une bande rose, la couleur du
+     cadre, tout le texte en noir : le nom en très grand, les lignes, la date
+     et l'heure (« 24.12.26 23H00–04H00 »), comme le flyer d'une photo carrée
+     ou en largeur sur le site (Eliott, 10.12.2026). Pas d'étiquette, sauf
+     un état (« À revoir », « Complet », « Annulée ») ou le type d'un
+     passage. Le portrait d'un artiste est en noir et blanc, l'affiche d'une
+     soirée en couleur. Sans image : un flyer tout rose.
 
    - « fiche », pour le cinéma et les événements : fond blanc, l'affiche
      entière, l'étiquette rouge du cinéma, le titre, la ligne de tirets,
@@ -44,8 +47,8 @@ export interface Visuel {
   reperes?: Array<{ nom: string; valeur: string }>;
   /** Flyer : la date (AAAA-MM-JJ), l'heure de début et celle de fin (HH:MM), écrites « 24.12.26 » et « 23H00–04H00 ». */
   quand: { date: string; heure: string | null; fin?: string | null } | null;
-  /** Flyer d'un live : les lignes sous le nom, comme sur le site (js/flyer.js) : qui et d'où,
-      puis le jour, la formule et les heures en rose, puis le prix. Un groupe vide ne s'écrit pas. */
+  /** Flyer d'un live ou d'une soirée : les lignes sous le nom, comme sur le site (js/flyer.js) : qui et d'où,
+      puis le jour, la formule et les heures, puis le prix. Un groupe vide ne s'écrit pas. */
   blocs?: { qui: string[]; quand: string[]; entree: string | null } | null;
   /** À droite du nom du lieu, en bas : le compte Instagram ou le lieu. */
   pied: string;
@@ -264,19 +267,19 @@ function pied(ctx: CanvasRenderingContext2D, texte: string, couleur: string, x: 
 function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Format, image: HTMLImageElement | null): void {
   const { largeur, hauteur, haut, bas } = FORMATS[format];
   const utile = largeur - 2 * MARGE;
-  /* Sans image : un flyer typographique, tout rose, texte noir. */
+  /* Sans image : un flyer typographique, tout rose. Avec : la photo, puis la bande rose.
+     Le texte est noir dans les deux cas. */
   const typo = image === null;
-  const encre = typo ? NOIR : BLANC;
-  const accent = typo ? NOIR : ROSE;
+  const encre = NOIR;
 
-  ctx.fillStyle = typo ? ROSE : NOIR;
+  ctx.fillStyle = ROSE;
   ctx.fillRect(0, 0, largeur, hauteur);
 
   /* La bande du bas se mesure d'abord : le nom, la ligne, la date et l'heure, le pied. */
   const nom = ajusterTitre(ctx, capitales(visuel.titre), utile, typo ? 190 : 130, typo ? 5 : 3);
   const interligne = Math.round(nom.taille * 0.92);
   const hauteurNom = nom.lignes.length * interligne;
-  /* La date à gauche, les heures à droite, en rose, sur une ligne : début et fin, quand la fin est connue
+  /* La date à gauche, les heures à droite, sur une ligne : début et fin, quand la fin est connue
      (« 23H00–04H00 »). Les deux rapetissent ensemble pour tenir dans la largeur. */
   const heures = visuel.quand?.heure
     ? visuel.quand.fin
@@ -290,15 +293,11 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
     const place = utile - (heures ? 40 : 0);
     if (largeurQuand > place) tailleQuand = Math.floor((tailleQuand * place) / largeurQuand);
   }
-  /* Les lignes d'un live, en trois groupes : blanc, rose, blanc. */
+  /* Les lignes, en trois groupes : qui et d'où, quand, le prix. */
   const groupes = visuel.blocs
-    ? [
-        { lignes: visuel.blocs.qui, couleur: encre },
-        { lignes: visuel.blocs.quand, couleur: accent },
-        { lignes: visuel.blocs.entree ? [visuel.blocs.entree] : [], couleur: encre },
-      ].filter((groupe) => groupe.lignes.length > 0)
+    ? [visuel.blocs.qui, visuel.blocs.quand, visuel.blocs.entree ? [visuel.blocs.entree] : []].filter((lignes) => lignes.length > 0)
     : [];
-  const hauteurBlocs = groupes.reduce((somme, groupe) => somme + ECART_BLOC + groupe.lignes.length * INTERLIGNE_BLOC, 0);
+  const hauteurBlocs = groupes.reduce((somme, lignes) => somme + ECART_BLOC + lignes.length * INTERLIGNE_BLOC, 0);
   const hauteurBande =
     MARGE +
     hauteurNom +
@@ -317,13 +316,11 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
     const zone = { x: 0, y: 0, l: largeur, h: yBande };
     couvrir(ctx, image, zone, visuel.image.fx, visuel.image.fy);
     if (visuel.image.noirEtBlanc) noirEtBlanc(ctx, zone);
-    ctx.fillStyle = NOIR;
-    ctx.fillRect(0, yBande, largeur, hauteurBande);
   }
 
   if (visuel.etiquette) {
     const { texte, teinte } = visuel.etiquette;
-    const couleurs = teinte === "cadre" ? { cadre: encre } : typo && teinte === "musique" ? { fond: NOIR, texte: BLANC } : COULEURS[teinte];
+    const couleurs = teinte === "cadre" ? { cadre: typo ? NOIR : BLANC } : typo && teinte === "musique" ? { fond: NOIR, texte: BLANC } : COULEURS[teinte];
     etiquette(ctx, texte, couleurs, MARGE, MARGE + haut, utile, 48);
   }
 
@@ -344,7 +341,7 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
   if (visuel.quand) {
     y += 30;
     police(ctx, GRAS, tailleQuand, 0);
-    ctx.fillStyle = accent;
+    ctx.fillStyle = encre;
     const base = y + tailleQuand * 0.74;
     ctx.fillText(dateFlyer(visuel.quand.date), MARGE - 4, base);
     if (heures) {
@@ -356,10 +353,10 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
   }
 
   police(ctx, GRAS, TAILLE_BLOC, TAILLE_BLOC * 0.02);
-  for (const groupe of groupes) {
+  ctx.fillStyle = encre;
+  for (const lignes of groupes) {
     y += ECART_BLOC;
-    ctx.fillStyle = groupe.couleur;
-    for (const ligne of groupe.lignes) {
+    for (const ligne of lignes) {
       ctx.fillText(tenir(ctx, capitales(ligne), utile), MARGE - 2, y + TAILLE_BLOC * 0.8);
       y += INTERLIGNE_BLOC;
     }

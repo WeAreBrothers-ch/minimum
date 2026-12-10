@@ -75,11 +75,14 @@ export function adresseDuFlyer(type: string, fiche: Fiche | null | undefined): s
   } else {
     p.set("heure", texte(f.heure));
     p.set("fin", heureDeFin(f.heure, f.duree) ?? "");
-    p.set("accroche", texte(f.accroche));
-    const lignes = Array.isArray(f.presentation) ? f.presentation : [];
-    for (const ligne of lignes) if (texte(ligne)) p.append("ligne", texte(ligne));
+  }
+  /* Le texte du flyer : le même pour un live et une soirée. */
+  p.set("accroche", texte(f.accroche));
+  const lignes = Array.isArray(f.presentation) ? f.presentation : [];
+  for (const ligne of lignes) if (texte(ligne)) p.append("ligne", texte(ligne));
+  p.set("entree", texte(f.entree));
+  if (type !== "soiree") {
     p.set("formule", texte(f.formule));
-    p.set("entree", texte(f.entree));
     if (f.couleur === true) p.set("couleur", "1");
   }
   return `${SITE}machine/?${p.toString()}`;

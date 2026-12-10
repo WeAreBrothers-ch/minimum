@@ -25,10 +25,9 @@ Même famille que Zinéma (Lausanne) : mêmes exploitants, même catalogue de fi
 | D5 | Tarifs, paiement, projections privées, contacts, remerciements, crédits | La page Infos, mot pour mot |
 
 **À FOURNIR par le client**
-- Les affiches des soirées (côté Musique, il n'y a encore que des exemples marqués comme tels).
-- La chaîne YouTube de la radio (son identifiant « UC… ») et les noms des lives.
+- Les vraies affiches des soirées, plus tard (côté Musique, il n'y a encore que des exemples, sauf South Garden).
+- La chaîne YouTube de la radio (son identifiant « UC… ») et les noms des lives : Eliott la demande au client.
 - L'adresse YouTube de chaque live, pour « À revoir ».
-- Une confirmation que facebook.com/cineminimum.ch est bien la page « Cinéma Minimum Neuchâtel » (adresse prise sur le portail RPN).
 - La police exacte du logo (graphisme : Karen Ichters) et le logo en vectoriel.
 - Des photos du lieu (salle, club, studio radio).
 - Un compte SumUp au nom de Minimum, pour la billetterie en ligne.
@@ -149,8 +148,8 @@ du prochain live, et pendant le direct le lecteur YouTube posé dessus
 (`--bleu-facebook`, #0866ff) : de simples liens vers les comptes
 (`RESEAUX` dans `js/config.js`) : Instagram « cineminimum », Facebook
 « Cinéma Minimum Neuchâtel » (comptes donnés par le client le 10.12.2026 ;
-l'adresse de la page Facebook, facebook.com/cineminimum.ch, est celle que
-donne le portail RPN : à vérifier d'un clic). YouTube et Instagram sur le
+l'adresse de la page Facebook, facebook.com/cineminimum.ch, est confirmée
+par Eliott le même jour). YouTube et Instagram sur le
 mur Musique, Facebook sur le mur Cinéma, chacun dans sa colonne, carrés comme
 les onglets, glissés entre les affiches (jamais en tête ni en queue).
 
@@ -212,24 +211,21 @@ supprimée sur tout le site. On circule par :
   pas de petits mots » le 26.11.2026) : son nom n'est lu que par les
   lecteurs d'écran, et la couleur dit la rubrique. Pas de case MINIMUM, pas
   de case Radio : la radio fait partie de Musique ;
-- **la machine à flyers** (croquis du client) : chaque live de la radio a
-  son flyer, composé par le site (`js/flyer.js`, `css/flyer.css`) à partir du
-  portrait de l'artiste : la photo en noir et blanc (une image fournie par
-  l'artiste garde ses couleurs), une seule étiquette rose en haut, « LIVE
-  YOUTUBE » (rien quand le live a sa formule, « SET+STREAM »…), ou « EN
-  DIRECT » avec un point noir qui clignote pendant le live, puis, sous
-  l'image (jamais par-dessus : rien d'elle n'est caché), sur une bande
-  noire, le texte du flyer, dans l'ordre du texte donné par le client
-  pour South Garden (04.12.2026) : le nom ou l'accroche en grand
-  (« #SOUTHGARDENLOVESYOU », aussi large que la bande sans couper de mot),
-  qui et d'où (« DJ COLLECTIVE », « NEUCHÂTEL »), « @MINIMUM », puis en rose
-  le jour (« VENDREDI 18 DÉCEMBRE 2026 »), la formule et les heures
-  (« 18H00–21H00 »), enfin le prix (« ENTRÉE LIBRE »). Sans portrait, un
-  flyer tout rose.
-  Les flyers du live en cours et des lives à venir montent sur le mur
-  Musique, entre les soirées, et mènent à la page Musique. Sur la page
-  Musique, les soirées ont le même format : leur affiche en couleur, sans
-  étiquette, le nom, le jour et les heures sur la bande noire ;
+- **la machine à flyers** (croquis du client) : chaque live de la radio et
+  chaque soirée du club a son flyer, composé par le site (`js/flyer.js`,
+  `css/flyer.css`) à partir de sa photo : le portrait d'un artiste en noir
+  et blanc (une image fournie par l'artiste, ou l'affiche d'une soirée,
+  garde ses couleurs), sans étiquette (10.12.2026), et le texte du flyer
+  dans l'ordre du texte donné par le client pour South Garden (04.12.2026) :
+  le nom ou l'accroche en grand (« #SOUTHGARDENLOVESYOU »), qui et d'où
+  (« DJ COLLECTIVE », « NEUCHÂTEL »), « @MINIMUM », le jour (« VENDREDI 18
+  DÉCEMBRE 2026 »), la formule d'un live et les heures (« 18H00–21H00 »),
+  enfin le prix (« ENTRÉE LIBRE »). La forme de la photo décide de la mise
+  en page (voir plus haut). Sans photo, un flyer tout rose. Les posts
+  Instagram du Studio suivent le même flyer : la photo, puis une bande
+  rose, tout le texte en noir (10.12.2026).
+  Les flyers des lives et des soirées à venir montent sur le mur Musique et
+  mènent à la page Musique, où ils sont les mêmes, sans cadre ;
 - **la case du titre** de chaque rubrique : pleine de sa couleur, avec en haut
   « MINIMUM » qui ramène à l'accueil (sans flèche depuis le 09.12.2026) ;
 - **le pied de page** : une rangée de quatre cases, une par rubrique, dans

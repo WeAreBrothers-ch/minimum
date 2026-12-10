@@ -27,12 +27,32 @@ export const soiree = defineType({
       validation: (rule) => rule.required().error("Donnez un nom à la soirée."),
     }),
     defineField({
+      name: "accroche",
+      title: "Accroche (facultatif)",
+      type: "string",
+      group: "soiree",
+      placeholder: "#southgardenlovesyou",
+      description: "Écrite en très grand sur le flyer à la place du nom, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom.",
+      validation: (rule) => rule.max(40).warning("Très long : le nom rapetisse pour tenir dans la largeur du flyer."),
+    }),
+    defineField({
+      name: "presentation",
+      title: "Qui, d'où (facultatif)",
+      type: "array",
+      group: "soiree",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+      description:
+        "Les lignes du flyer sous le nom, une par case, dans l'ordre : ex. « DJ collective », « Neuchâtel ». La ligne « @Minimum » s'ajoute toute seule.",
+      validation: (rule) => rule.max(3).warning("Trois lignes au plus : au-delà, le texte mange l'image."),
+    }),
+    defineField({
       name: "affiche",
       title: "Affiche de la soirée",
       type: "imageMinimum",
       group: "soiree",
       description:
-        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande noire porte le texte en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, et le texte de la même couleur s'ajoutent tout seuls. Le flyer écrit le nom, « @Minimum », le jour et les heures. Sans affiche, le flyer n'a que le texte.",
+        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande de la couleur du cadre porte le texte, en noir, en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, s'ajoute tout seul. Le flyer écrit le nom (ou l'accroche), qui et d'où, « @Minimum », le jour, les heures et le prix. Sans affiche, le flyer n'a que le texte.",
     }),
     defineField({
       name: "date",
@@ -62,6 +82,15 @@ export const soiree = defineType({
       fieldset: "horaire",
       placeholder: "04:00",
       validation: heureValide,
+    }),
+    defineField({
+      name: "entree",
+      title: "Prix (facultatif)",
+      type: "string",
+      group: "soiree",
+      placeholder: "Entrée libre",
+      description:
+        "La dernière ligne du flyer, ex. « Entrée libre ». Sans billets en vente en ligne, il s'écrit aussi dans la case Billets de la fiche.",
     }),
     defineField({
       name: "genreMusical",

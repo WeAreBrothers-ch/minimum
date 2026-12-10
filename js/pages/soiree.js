@@ -105,7 +105,7 @@ function ficheHTML(soiree, options) {
   return (
     `<article class="detail detail--soiree${enLargeur ? " detail--paysage" : ""}">` +
     `${retourHTML(`${racine}musique/`, "Toutes les soirées")}` +
-    `${teteHTML(soiree)}${caseBilletsHTML(options, "Pas de vente en ligne")}` +
+    `${teteHTML(soiree)}${caseBilletsHTML(options, soiree.entree ?? "Pas de vente en ligne")}` +
     `<div class="detail__affiche">${afficheHTML(affiche, soiree.titre, { detail: true, tailles: "(min-width: 56rem) 50vw, 100vw" })}</div>` +
     reperesHTML(soiree) +
     (suite ? `<section class="soiree__suite">${suite}</section>` : "") +

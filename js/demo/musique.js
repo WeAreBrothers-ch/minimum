@@ -1,6 +1,6 @@
 // @ts-check
 /* Minimum : les soirées et émissions d’exemple, en attendant les vraies,
-   et le premier vrai live (South Garden, 18.12.2026).
+   et la première vraie soirée (South Garden, 18.12.2026).
    Les affiches sont des images choisies par Eliott (16.11.2026) pour montrer
    le mur Nuit : elles ne viennent pas de Minimum et doivent être remplacées
    avant toute mise en ligne (droits d’auteur). Les noms d’artistes restent
@@ -35,7 +35,7 @@ function lineUp(rang) {
 }
 
 /** @type {Soiree[]} */
-export const SOIREES_DEMO = AFFICHES.map(([date, largeur, hauteur, description], i) => ({
+const SOIREES_EXEMPLES = AFFICHES.map(([date, largeur, hauteur, description], i) => ({
   id: `soiree-${date}`,
   titre: "Soirée club",
   date,
@@ -64,35 +64,35 @@ function portrait(n, largeur, hauteur, description) {
   return { url: `assets/img/exemples/soiree-exemple-${n}.webp`, alt: `Portrait : ${description}`, largeur, hauteur };
 }
 
-/** Le premier vrai live, pas un essai : le vernissage du club et de la
-    radio, le vendredi 18 décembre 2026, avec le collectif de DJ
-    neuchâtelois South Garden (message du client, 04.12.2026). Le texte
-    est celui que le client a donné pour le flyer ; la machine le compose.
-    Le visuel est la photo du collectif envoyée par le client le
-    09.12.2026 (à la place du cactus de leur Instagram), en couleur. Une
-    image en largeur : la machine en fait un flyer carré, la bande du
-    texte en bas. Elle est tirée d’une capture de la conversation
-    WhatsApp (578 px de large) : à remplacer par le fichier d’origine.
-    @type {Emission} */
+/** La première vraie date, pas un essai : le vernissage du Minimum Club,
+    le vendredi 18 décembre 2026, 18 h – 21 h, avec le collectif de DJ
+    neuchâtelois South Garden (message du client, 04.12.2026). Une soirée
+    du club et non un live : ils jouent sur place (Eliott, 10.12.2026). Le
+    texte est celui que le client a donné pour le flyer, sans « Set+stream »
+    (pas de stream) ; la machine le compose. L’affiche est la photo du
+    collectif envoyée par le client (le fichier d’origine, 2000 × 1500,
+    reçu le 10.12.2026), en couleur : une image en largeur, dont la machine
+    fait un flyer carré, la bande du texte en bas.
+    @type {Soiree} */
 const SOUTH_GARDEN = {
-  id: "live-2026-12-18-south-garden",
+  id: "soiree-2026-12-18-south-garden",
   titre: "South Garden",
   accroche: "#southgardenlovesyou",
   presentation: ["DJ collective", "Neuchâtel"],
-  formule: "Set+stream",
   date: "2026-12-18",
   heure: "18:00",
   fin: "21:00",
   entree: "Entrée libre",
-  enDirect: false,
-  video: null,
-  visuel: {
+  description: "Vernissage du Minimum Club, avec le collectif de DJ neuchâtelois South Garden aux platines. Entrée libre.",
+  lineUp: [{ debut: "18:00", nom: "South Garden", precision: "DJ set" }],
+  age: null,
+  tarifs: [],
+  affiche: {
     url: "assets/img/musique/south-garden-collectif.jpg",
     alt: "Le collectif South Garden derrière ses platines, sous une treille de vigne vierge, devant un meuble en triangles de bois et de tissus",
-    largeur: 578,
-    hauteur: 388,
+    largeur: 1200,
+    hauteur: 900,
   },
-  couleur: true,
 };
 
 /** Des lives d’essai : un en cours, deux à venir, deux passés. Le titre
@@ -103,10 +103,12 @@ const SOUTH_GARDEN = {
     Pas encore de vidéo : la page Radio le dit. Le live en cours est daté
     du jour de la démonstration (config.js). @type {Emission[]} */
 export const EMISSIONS_DEMO = [
-  SOUTH_GARDEN,
   { id: "live-2026-12-02", titre: "DJ à annoncer", date: "2026-12-02", heure: "18:00", enDirect: true, video: null, visuel: portrait(6, 640, 360, "un DJ en sweat blanc aux platines") },
   { id: "live-2026-11-19", titre: "DJ à annoncer", date: "2026-11-19", heure: "20:00", enDirect: false, video: null, visuel: portrait(3, 900, 1200, "un homme à lunettes éclairé en vert") },
   { id: "live-2026-12-24", titre: "DJ à annoncer", date: "2026-12-24", heure: "19:00", enDirect: false, video: null, visuel: portrait(3, 900, 1200, "un homme à lunettes éclairé en vert") },
   { id: "live-2026-11-07", titre: "DJ à annoncer", date: "2026-11-07", heure: "20:00", enDirect: false, video: null, visuel: null },
   { id: "live-2026-11-04", titre: "DJ à annoncer", date: "2026-11-04", heure: "20:00", enDirect: false, video: null, visuel: null },
 ];
+
+/** Les soirées : South Garden, puis les exemples. @type {Soiree[]} */
+export const SOIREES_DEMO = [SOUTH_GARDEN, ...SOIREES_EXEMPLES];

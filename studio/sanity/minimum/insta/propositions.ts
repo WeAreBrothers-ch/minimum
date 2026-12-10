@@ -66,6 +66,12 @@ export interface SoireeLue {
   affiche?: ImageLue | null;
   lineUp?: Array<{ debut?: string | null; precision?: string | null; artiste?: ArtisteLu | null }> | null;
   tarifs?: Array<{ libelle?: string | null; prix?: number | null }> | null;
+  /** En très grand à la place du nom : « #southgardenlovesyou ». */
+  accroche?: string | null;
+  /** Qui, d'où : « DJ collective », « Neuchâtel ». */
+  presentation?: string[] | null;
+  /** « Entrée libre ». */
+  entree?: string | null;
 }
 
 export interface FilmLu {
@@ -94,7 +100,7 @@ export interface EmissionLue {
   accroche?: string | null;
   /** Qui, d'où : « DJ collective », « Neuchâtel ». */
   presentation?: string[] | null;
-  /** « Set+stream » : écrite en rose sous le jour. */
+  /** « Set+stream » : écrite sous le jour. */
   formule?: string | null;
   /** « Entrée libre ». */
   entree?: string | null;
@@ -187,6 +193,17 @@ function legende(...paragraphes: Array<string | null | undefined | false>): stri
 
 const prix = (valeur: number) => `CHF ${Number.isInteger(valeur) ? `${valeur}.–` : valeur.toFixed(2)}`;
 
+/** Les lignes « Qui, d'où », sans les cases vides. */
+const lignesPresentation = (lignes: unknown[] | null | undefined) => (lignes ?? []).map(texte).filter((l): l is string => l !== null);
+
+/** « 18:00 » et « 21:00 » → « 18H00–21H00 », comme sur le flyer ; null sans heure de début. */
+function heuresDe(heure: unknown, fin: unknown): string | null {
+  const debut = texte(heure);
+  if (!debut) return null;
+  const jusqua = texte(fin);
+  return jusqua ? `${heureFlyer(debut)}–${heureFlyer(jusqua)}` : heureFlyer(debut);
+}
+
 function etatSoiree(soiree: SoireeLue): Visuel["etiquette"] {
   if (soiree.status === "annule") return { texte: "Annulée", teinte: "probleme" };
   if (soiree.status === "complet") return { texte: "Complet", teinte: "probleme" };
@@ -199,7 +216,6 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
   const titre = texte(soiree.title) ?? "Soirée";
   const jour = jourEnLettres(soiree.date);
   const passages = (soiree.lineUp ?? []).filter((p) => texte(p.artiste?.nom));
-  const noms = passages.map((p) => texte(p.artiste?.nom) as string);
   const portes = texte(soiree.ouverture) ? `Portes ${soiree.ouverture}` : null;
   const tarifs = (soiree.tarifs ?? [])
     .filter((t) => texte(t.libelle) && typeof t.prix === "number")
@@ -224,14 +240,20 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
       fichier: fichier(soiree.date, titre),
       conseils,
       visuel: {
-        /* Comme sur le site : l'affiche en couleur, sans étiquette, le nom et la date sur la bande noire. */
+        /* Le flyer de la soirée, comme sur le site (js/flyer.js) : l'affiche en couleur, sans étiquette,
+           puis sur la bande rose l'accroche ou le nom, qui et d'où, « @Minimum », le jour, les heures, le prix. */
         gabarit: "flyer",
         etiquette: etatSoiree(soiree),
         image: affiche,
-        titre,
-        sousTitre: noms.length > 0 ? noms.join(" · ") : null,
+        titre: texte(soiree.accroche) ?? titre,
+        sousTitre: null,
         lignes: [],
-        quand: quand(soiree.date, soiree.ouverture, soiree.fin),
+        quand: null,
+        blocs: {
+          qui: [...lignesPresentation(soiree.presentation), "@Minimum"],
+          quand: [soiree.date && jour ? `${jour} ${soiree.date.slice(0, 4)}` : null, heuresDe(soiree.ouverture, soiree.fin)].filter((l): l is string => l !== null),
+          entree: texte(soiree.entree),
+        },
         pied: pied(reglages),
       },
       legende: legende(
@@ -240,7 +262,7 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
           .join("\n"),
         lineUp ? `Line-up\n${lineUp}` : null,
         texte(soiree.description),
-        [texte(soiree.age), tarifs].filter(Boolean).join(" · "),
+        [texte(soiree.age), texte(soiree.entree), tarifs].filter(Boolean).join(" · "),
         billets,
         hashtags(reglages, soiree.genreMusical?.split(/[,·/]/) ?? []),
       ),
@@ -397,8 +419,8 @@ export function heureDeFin(heure: unknown, duree: unknown): string | null {
   return `${String(Math.floor(fin / 60)).padStart(2, "0")}:${String(fin % 60).padStart(2, "0")}`;
 }
 
-/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : l'image, le nom ou l'accroche en très grand,
-    puis qui et d'où, « @Minimum », le jour, la formule et les heures en rose, le prix. */
+/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : l'image, puis sur la bande rose, en noir,
+    le nom ou l'accroche en très grand, qui et d'où, « @Minimum », le jour, la formule et les heures, le prix. */
 export function propositionsEmission(live: EmissionLue, reglages: Reglages): Proposition[] {
   const artiste = live.artiste ?? {};
   const titre = texte(live.title) ?? texte(artiste.nom) ?? "Live";
@@ -409,7 +431,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
   const formule = texte(live.formule);
   const entree = texte(live.entree);
   const fin = heureDeFin(live.heure, live.duree);
-  const heures = texte(live.heure) ? [heureFlyer(live.heure as string), fin ? heureFlyer(fin) : null].filter(Boolean).join("–") : null;
+  const heures = heuresDe(live.heure, fin);
   /* Comme sur le site : un portrait en noir et blanc ; une image de l'artiste (« couleur ») garde ses couleurs. */
   const visuel = live.visuel?.url ? image(live.visuel, "couvrir", !live.couleur) : portrait(artiste.photo);
   const conseils: string[] = [];
@@ -425,15 +447,15 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
       conseils,
       visuel: {
         gabarit: "flyer",
-        /* Une formule (« Set+stream ») se lit en rose sous le jour : pas d'étiquette en plus, comme sur le site. */
-        etiquette: aRevoir ? { texte: "À revoir", teinte: "musique" } : formule ? null : { texte: "Live YouTube", teinte: "musique" },
+        /* Comme sur le site : pas d'étiquette « Live YouTube » ; seulement « À revoir » une fois le live passé. */
+        etiquette: aRevoir ? { texte: "À revoir", teinte: "musique" } : null,
         image: visuel,
         titre: texte(live.accroche) ?? titre,
         sousTitre: null,
         lignes: [],
         quand: null,
         blocs: {
-          qui: [...(live.presentation ?? []).map(texte).filter((l): l is string => l !== null), "@Minimum"],
+          qui: [...lignesPresentation(live.presentation), "@Minimum"],
           quand: [live.date ? `${jour} ${live.date.slice(0, 4)}` : null, formule, heures].filter((l): l is string => l !== null && l !== ""),
           entree,
         },
@@ -441,8 +463,8 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
       },
       legende: legende(
         [
-          `${titre.toLocaleUpperCase("fr")} · ${formule ?? "Live YouTube"}`,
-          [...(live.presentation ?? []).map(texte).filter(Boolean)].join(", ") || null,
+          [titre.toLocaleUpperCase("fr"), formule].filter(Boolean).join(" · "),
+          lignesPresentation(live.presentation).join(", ") || null,
           aRevoir
             ? `À revoir sur la chaîne YouTube de ${radio}`
             : [

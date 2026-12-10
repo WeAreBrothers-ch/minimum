@@ -15,7 +15,7 @@ import {
 
 const IMAGE = '{"url": asset->url, "fx": hotspot.x, "fy": hotspot.y, "largeur": asset->metadata.dimensions.width}';
 const ARTISTE = `{nom, role, instagram, bio, origine, styles, "photo": photo${IMAGE}}`;
-const SOIREE = `{title, date, ouverture, fin, age, genreMusical, description, status, "affiche": affiche${IMAGE},
+const SOIREE = `{title, accroche, presentation, entree, date, ouverture, fin, age, genreMusical, description, status, "affiche": affiche${IMAGE},
   "lineUp": lineUp[]{debut, precision, "artiste": artiste->${ARTISTE}}, "tarifs": tarifs[]{libelle, prix}}`;
 
 /* Les cases « Où en est ce film ? » : la liste « statuts », ou l'ancien champ « status »

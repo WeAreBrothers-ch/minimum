@@ -56,7 +56,7 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   (Instagram, Facebook) sont les cases orange et bleue de l'accueil.
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
-  formule, entrée), et le site fait le flyer tout seul, selon le format de
+  entrée, et la formule d'un live), et le site fait le flyer tout seul, selon le format de
   la photo, lu tout seul : en hauteur, le texte s'écrit dessus, de la couleur
   du cadre ; carrée, une bande de la couleur du cadre porte le texte en noir,
   dessous ; en largeur, le site en fait un carré, la bande en bas. Le cadre
@@ -69,8 +69,10 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   (10.12.2026). Le Studio ne le redessine pas : il passe la fiche, dans
   l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
   compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par
-  `npm test`). Le visuel Instagram (`insta/rendu.ts`) garde encore
-  l'ancien flyer, sans le cadre.
+  `npm test`). Le visuel Instagram (`insta/rendu.ts`) suit le même flyer,
+  sans le cadre : la photo, puis une bande rose, tout le texte en noir, et
+  plus d'étiquette « Live YouTube » ; le post d'une soirée prend son
+  accroche, ses lignes et son prix comme le site (10.12.2026).
 
 **Adapté**
 
@@ -203,15 +205,17 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
   « Terminé » ; Entre les plantes est « Prochainement » (sortie le 6 janvier
   2027) ; Une usine en Catalogne a sa séance en présence de la réalisatrice
   le 10 décembre.
-- **South Garden** (artiste, collectif de Neuchâtel) et son **live du
-  vendredi 18 décembre**, 18 h – 21 h : le vernissage du Minimum Club et de
-  la radio, avec la photo du collectif envoyée par le client le 09.12.2026
-  (le cactus de leur Instagram avant). Les lignes du flyer (accroche, « DJ
-  collective / Neuchâtel », « Set+stream », « Entrée libre ») sont des champs
-  nouveaux de « Live de la radio » : le Studio en ligne les a depuis son
-  redéploiement du 10.12.2026, mais ils restent à remplir à la main dans le
-  Studio (l'outil d'édition de Sanity lit encore l'ancienne copie du
-  schéma, gardée avec l'application, et les refuse).
+- **South Garden** (artiste, collectif de Neuchâtel) et sa **soirée du
+  vendredi 18 décembre**, 18 h – 21 h, entrée libre : le vernissage du
+  Minimum Club. Ce n'est pas un live (ils jouent sur place, sans stream :
+  Eliott, 10.12.2026), l'ancien live du 18.12 est supprimé. L'affiche de la
+  soirée et la photo de l'artiste sont le fichier d'origine de la photo du
+  collectif (2000 × 1500, reçu le 10.12.2026). Les lignes du flyer
+  (Accroche « #southgardenlovesyou », Qui d'où « DJ collective » et
+  « Neuchâtel », Prix « Entrée libre ») sont des champs nouveaux de la
+  soirée : ils n'apparaissent dans le Studio en ligne qu'après le prochain
+  déploiement, et se remplissent alors à la main (l'outil d'édition de
+  Sanity utilisé ici lit encore l'ancienne copie du schéma et les refuse).
 - **Réglages du cinéma** et **Membership** : ce ne sont pas des exemples, mais
   les vraies infos de la page Infos du site (adresse, téléphones, e-mail,
   tarifs, remerciements, carte de membre, IBAN). Le nombre de places et la

@@ -82,6 +82,9 @@
  * @property {string | null} age
  * @property {Tarif[]} tarifs
  * @property {Image | null} affiche
+ * @property {string} [accroche]     Ce que le flyer écrit en grand, si ce n’est pas le nom (« #southgardenlovesyou »).
+ * @property {string[]} [presentation]  Les lignes sous le nom (« DJ collective », « Neuchâtel »).
+ * @property {string} [entree]       Le prix, s’il est dit : « Entrée libre ».
  */
 
 /**
