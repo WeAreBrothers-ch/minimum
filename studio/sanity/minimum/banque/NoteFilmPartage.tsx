@@ -14,10 +14,10 @@ export function NoteFilmPartage() {
           Cette fiche est arrivée de {AUTRE.nom}.
         </Text>
         <Text size={1}>
-          Elle a été copiée ici toute seule, avec son affiche. Le film n’est montré à {ICI} que si vous le décidez :
-          cochez « À l’affiche » ou « Prochainement » plus haut dans cette fiche. Il se programme déjà dans la
-          Planification. Une correction faite à {AUTRE.nom} arrive ici toute seule, tant que vous n’avez pas modifié
-          cette fiche entre-temps.
+          Elle a été copiée ici toute seule, avec son affiche. Le film n’est montré à {ICI} que si vous le
+          programmez : placez-le dans la Planification. Sans séance à venir, il n’est nulle part sur le site, et
+          rien ne s’y achète. Une correction faite à {AUTRE.nom} arrive ici toute seule, tant que vous n’avez pas
+          modifié cette fiche entre-temps.
         </Text>
       </Stack>
     </Card>

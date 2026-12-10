@@ -43,7 +43,13 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - `js/mur.js` : un mur d'affiches par moitié de l'accueil (Musique, Cinéma), fait de
   colonnes qui défilent chacune seule et sans fin (`js/colonne.js`) : 1 colonne
   par mur sur téléphone, 2 sur ordinateur, soit 4 colonnes indépendantes.
-- `js/donnees.js` charge le programme une seule fois pour tout le site.
+- `js/donnees.js` charge le programme une seule fois pour tout le site. Un
+  film n'est sur le site (mur de l'accueil, page Cinéma, fiche) que s'il a
+  au moins une séance à venir, non annulée, dans la Planification de
+  Minimum : un film arrivé de Zinéma, ou seulement coché « Prochainement »,
+  n'apparaît nulle part tant qu'il n'est pas programmé, et rien ne s'achète
+  qui ne passe pas à Minimum (Eliott, 10.12.2026). « Prochainement » : un
+  film programmé dont la sortie est encore à venir.
 - Fiches détaillées : `film/?id=…` et `soiree/?id=…` (une seule page chacune,
   remplie selon l'adresse), en cases jointes d'un trait, sur le modèle de la
   fiche Zinéma : le retour, le titre et la case Billets verte ; l'affiche et
@@ -102,7 +108,11 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 `js/config.js`, `DEMONSTRATION = true` :
 - **Cinéma** : programme réel de la semaine du 2 au 8 décembre 2026, repris de
   cineminimum.ch le 4 décembre, complété par le catalogue Sanity de Minimum
-  (titre original, presse).
+  (titre original, presse). Puis une planification de départ tirée au
+  hasard, du 9 décembre 2026 au 10 janvier 2027 (`PLANIFICATION_DE_DEPART`
+  dans `js/demo/films.js`), pour que les huit films du mur y restent : à
+  remplacer par le vrai programme. Dans Sanity, ces séances s'écrivent avec
+  `studio/outils/planification-aleatoire.ts` (voir `studio/LISEZ-MOI.md`).
 - **La première vraie soirée** : South Garden, vernissage du club, vendredi
   18 décembre 2026, 18 h – 21 h, entrée libre (`js/demo/musique.js`). Ce
   n'est pas un live : le collectif joue sur place, sans stream (Eliott,

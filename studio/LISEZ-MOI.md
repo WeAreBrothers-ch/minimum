@@ -124,8 +124,11 @@ de Zinéma ».
 - **Le film arrive PAS à l'affiche** : un film créé à Zinéma ne doit pas se
   montrer au public de Minimum sans qu'on l'ait décidé. Il est dans « Films »
   (« Pas à l'affiche (fiche de Zinéma) ») et la Planification le propose ; sa
-  fiche le dit en une phrase. Cocher « À l'affiche » ou « Prochainement » pour
-  le montrer.
+  fiche le dit en une phrase. Pour le montrer, on le programme : le site de
+  Minimum ne montre un film que s'il a au moins une séance à venir dans la
+  Planification, quelles que soient ses cases « Où en est ce film ? »
+  (Eliott, 10.12.2026). Sans séance, il n'est nulle part sur le site, et
+  rien ne s'achète.
 - **Le même film a le même identifiant des deux côtés** : il ne peut pas être
   créé deux fois. Un film saisi à la main dans les deux cinémas est reconnu
   par son titre.
@@ -239,6 +242,27 @@ npm run deploy      # met en ligne https://cine-minimum.sanity.studio
 
 `npm run deploy` demande un compte qui a les droits sur le projet
 (`npx sanity login`), ou un jeton « Deploy Studio » dans `SANITY_AUTH_TOKEN`.
+
+### La planification de départ
+
+Les huit films du mur ont des séances tirées au hasard du 9 décembre 2026
+au 10 janvier 2027 (`PLANIFICATION_DE_DEPART` dans `js/demo/films.js`),
+pour rester sur le site en attendant le vrai programme. Pour les écrire
+dans Sanity (salle de cinéma, places disponibles), connecté avec un compte
+qui peut écrire dans le projet :
+
+```
+cd studio
+npx sanity exec outils/planification-aleatoire.ts --with-user-token -- --essai     # montre, n'écrit rien
+npx sanity exec outils/planification-aleatoire.ts --with-user-token                # écrit
+npx sanity exec outils/planification-aleatoire.ts --with-user-token -- --retirer   # les retire toutes
+```
+
+Les relancer ne crée rien en double (identifiants « seance-aleatoire-… »),
+et une case déjà prise dans la Planification n'est pas touchée. L'outil
+d'édition de Sanity de la session de Claude ne peut pas les écrire : il
+refuse le champ « Salle » (même ancienne copie du schéma que pour les
+champs du flyer), et sans salle, une séance tombe hors de la grille.
 
 ## Ce qui a été essayé, et ce qui ne l'a pas été
 

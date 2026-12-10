@@ -53,13 +53,19 @@ function presenceHTML(film) {
  * @returns {string}
  */
 function teteHTML(film, programme, options) {
-  const annonce = film.sortie && film.sortie > programme.aujourdhui ? `Sortie le ${jourLong(film.sortie)}` : "Pas de séance prévue";
+  /* Comme sur le mur et la page Cinéma (js/donnees.js) : pas encore sorti, il est annoncé, même avec ses séances. */
+  const etat =
+    film.sortie && film.sortie > programme.aujourdhui
+      ? `Sortie le ${jourLong(film.sortie)}`
+      : options.choix.length
+        ? "À l’affiche"
+        : "Pas de séance prévue";
   return (
     `<header class="detail__tete">` +
     `<h1 class="page__titre"><span class="masque"><span>${echapper(film.titre)}</span></span></h1>` +
     (film.titreOriginal ? `<p class="detail__original">${echapper(film.titreOriginal)}</p>` : "") +
     `<p class="detail__ligne">Un film de ${echapper(film.realisation)}</p>` +
-    `<p class="detail__etat"><span class="pastille pastille--etat">${echapper(options.choix.length ? "À l’affiche" : annonce)}</span>` +
+    `<p class="detail__etat"><span class="pastille pastille--etat">${echapper(etat)}</span>` +
     (film.mention ? `<span class="detail__mention">${echapper(film.mention)}</span>` : "") +
     `</p>${presenceHTML(film)}</header>`
   );

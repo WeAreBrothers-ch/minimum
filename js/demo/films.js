@@ -135,8 +135,88 @@ function seance(filmId, date, heure) {
   return { id: `${filmId}-${date}-${heure.replace(":", "")}`, filmId, date, heure };
 }
 
+/** La planification de départ, tirée au hasard (graine fixe) le 10.12.2026
+    à la demande d'Eliott : un film n'est plus sur le site s'il n'a pas de
+    séance dans la Planification (js/donnees.js), et les huit films du mur
+    devaient y rester. Du mercredi 9 décembre 2026 au dimanche 10 janvier
+    2027, 19 h et 21 h (17 h et 19 h le dimanche), salle de cinéma ; un film
+    ne joue pas avant sa sortie ; Une usine en Catalogne joue le 10.12 à
+    19 h, le soir où la réalisatrice est là. Les mêmes séances sont dans
+    Sanity (identifiants « seance-aleatoire-… », écrites par
+    studio/outils/planification-aleatoire.ts, qui les lit ici) : à
+    remplacer par le vrai programme.
+    @type {Seance[]} */
+export const PLANIFICATION_DE_DEPART = [
+  seance("une-usine-en-catalogne", "2026-12-09", "19:00"),
+  seance("enjoy-your-stay", "2026-12-09", "21:00"),
+  seance("une-usine-en-catalogne", "2026-12-10", "19:00"),
+  seance("orwell-2-2-5", "2026-12-10", "21:00"),
+  seance("une-usine-en-catalogne", "2026-12-11", "19:00"),
+  seance("nicole-nicole", "2026-12-11", "21:00"),
+  seance("mr-nobody-against-putin", "2026-12-12", "19:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-12", "21:00"),
+  seance("une-usine-en-catalogne", "2026-12-13", "17:00"),
+  seance("orwell-2-2-5", "2026-12-13", "19:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-14", "19:00"),
+  seance("une-usine-en-catalogne", "2026-12-14", "21:00"),
+  seance("mr-nobody-against-putin", "2026-12-15", "19:00"),
+  seance("nicole-nicole", "2026-12-15", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-16", "19:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-16", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-17", "19:00"),
+  seance("enjoy-your-stay", "2026-12-17", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-18", "19:00"),
+  seance("une-usine-en-catalogne", "2026-12-18", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-19", "19:00"),
+  seance("enjoy-your-stay", "2026-12-19", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-20", "17:00"),
+  seance("enjoy-your-stay", "2026-12-20", "19:00"),
+  seance("nicole-nicole", "2026-12-21", "19:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-21", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-22", "19:00"),
+  seance("mr-nobody-against-putin", "2026-12-22", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-23", "19:00"),
+  seance("orwell-2-2-5", "2026-12-23", "21:00"),
+  seance("enjoy-your-stay", "2026-12-24", "19:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-24", "21:00"),
+  seance("mit-einem-tiger-schlafen", "2026-12-25", "19:00"),
+  seance("nicole-nicole", "2026-12-25", "21:00"),
+  seance("orwell-2-2-5", "2026-12-26", "19:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-26", "21:00"),
+  seance("enjoy-your-stay", "2026-12-27", "17:00"),
+  seance("mr-nobody-against-putin", "2026-12-27", "19:00"),
+  seance("nicole-nicole", "2026-12-28", "19:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-28", "21:00"),
+  seance("mr-nobody-against-putin", "2026-12-29", "19:00"),
+  seance("orwell-2-2-5", "2026-12-29", "21:00"),
+  seance("nicole-nicole", "2026-12-30", "19:00"),
+  seance("mr-nobody-against-putin", "2026-12-30", "21:00"),
+  seance("islande-un-jour-sans-femmes", "2026-12-31", "19:00"),
+  seance("mr-nobody-against-putin", "2026-12-31", "21:00"),
+  seance("orwell-2-2-5", "2027-01-01", "19:00"),
+  seance("enjoy-your-stay", "2027-01-01", "21:00"),
+  seance("orwell-2-2-5", "2027-01-02", "19:00"),
+  seance("nicole-nicole", "2027-01-02", "21:00"),
+  seance("islande-un-jour-sans-femmes", "2027-01-03", "17:00"),
+  seance("mr-nobody-against-putin", "2027-01-03", "19:00"),
+  seance("une-usine-en-catalogne", "2027-01-04", "19:00"),
+  seance("nicole-nicole", "2027-01-04", "21:00"),
+  seance("une-usine-en-catalogne", "2027-01-05", "19:00"),
+  seance("orwell-2-2-5", "2027-01-05", "21:00"),
+  seance("entre-les-plantes", "2027-01-06", "19:00"),
+  seance("nicole-nicole", "2027-01-06", "21:00"),
+  seance("entre-les-plantes", "2027-01-07", "19:00"),
+  seance("orwell-2-2-5", "2027-01-07", "21:00"),
+  seance("entre-les-plantes", "2027-01-08", "19:00"),
+  seance("une-usine-en-catalogne", "2027-01-08", "21:00"),
+  seance("entre-les-plantes", "2027-01-09", "19:00"),
+  seance("mr-nobody-against-putin", "2027-01-09", "21:00"),
+  seance("entre-les-plantes", "2027-01-10", "17:00"),
+  seance("enjoy-your-stay", "2027-01-10", "19:00"),
+];
+
 /** La semaine 49, telle que publiée (le « dimanche 6 novembre » du
-    programme est le dimanche 6 décembre).
+    programme est le dimanche 6 décembre), puis la planification de départ.
     @type {Seance[]} */
 export const SEANCES_DEMO = [
   seance("orwell-2-2-5", "2026-12-02", "19:00"),
@@ -153,4 +233,5 @@ export const SEANCES_DEMO = [
   seance("islande-un-jour-sans-femmes", "2026-12-07", "21:00"),
   seance("nicole-nicole", "2026-12-08", "19:00"),
   seance("orwell-2-2-5", "2026-12-08", "21:00"),
+  ...PLANIFICATION_DE_DEPART,
 ];

@@ -86,25 +86,42 @@ export function chargerProgrammeComplet() {
 }
 
 /**
- * Les films qui ont encore au moins une séance à partir d’aujourd’hui.
+ * Les films que le public peut voir : ceux qui ont au moins une séance à
+ * venir, non annulée, dans la Planification de Minimum. Un film qui n’y est
+ * pas (un film arrivé de Zinéma, un film seulement « Prochainement »…)
+ * n’est nulle part sur le site, ni sur le mur, ni sur la page Cinéma :
+ * rien ne s’y achète qui ne passe pas à Minimum (Eliott, 10.12.2026).
  * @param {Programme} programme
  * @returns {Film[]}
  */
-export function filmsALAffiche(programme) {
+function filmsPlanifies(programme) {
   const avecSeance = new Set(
-    programme.seances.filter((s) => s.date >= programme.aujourdhui).map((s) => s.filmId)
+    programme.seances.filter((s) => s.date >= programme.aujourdhui && s.etat !== "annule").map((s) => s.filmId)
   );
   return programme.films.filter((f) => avecSeance.has(f.id));
 }
 
+/** Pas encore sorti : la date de sortie est après aujourd’hui. */
+const pasSorti = (/** @type {Film} */ f, /** @type {string} */ aujourdhui) => f.sortie !== null && f.sortie > aujourdhui;
+
 /**
- * Les films annoncés : sortie à venir, rangés par date de sortie.
+ * Les films à l’affiche : planifiés et déjà sortis.
+ * @param {Programme} programme
+ * @returns {Film[]}
+ */
+export function filmsALAffiche(programme) {
+  return filmsPlanifies(programme).filter((f) => !pasSorti(f, programme.aujourdhui));
+}
+
+/**
+ * Les films annoncés (« Prochainement ») : planifiés, mais leur sortie est à
+ * venir. Rangés par date de sortie.
  * @param {Programme} programme
  * @returns {Film[]}
  */
 export function filmsAnnonces(programme) {
-  return programme.films
-    .filter((f) => f.sortie !== null && f.sortie > programme.aujourdhui)
+  return filmsPlanifies(programme)
+    .filter((f) => pasSorti(f, programme.aujourdhui))
     .sort((a, b) => (a.sortie ?? "").localeCompare(b.sortie ?? ""));
 }
 
@@ -131,11 +148,14 @@ export function soireeParId(programme, id) {
 }
 
 /**
- * Retrouve un film par son identifiant.
+ * Retrouve un film par son identifiant. Un film qui n’a jamais eu de séance
+ * dans la Planification de Minimum n’existe pas pour le site : sa fiche dit
+ * « Film introuvable » (voir filmsPlanifies).
  * @param {Programme} programme
  * @param {string} id
  * @returns {Film | undefined}
  */
 export function filmParId(programme, id) {
+  if (!programme.seances.some((s) => s.filmId === id)) return undefined;
   return programme.films.find((f) => f.id === id);
 }
