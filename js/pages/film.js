@@ -20,7 +20,7 @@
 
 import { caisseHTML, seancesHTML } from "../billetterie/panneau-html.js";
 import { monterPanneau } from "../billetterie/panneau.js";
-import { chargerProgrammeComplet, filmParId, seancesAVenir } from "../donnees.js";
+import { chargerProgrammeComplet, estAnnonce, filmParId, seancesAVenir } from "../donnees.js";
 import { duree, echapper, heureCourte, jourCourt, jourLong, jourLongMajuscule } from "../format.js";
 import { bandeAnnonceHTML } from "./bande-annonce.js";
 import { afficheHTML, afficherErreur, allerALAncre, nommerPage, zoneAremplir } from "./commun.js";
@@ -53,13 +53,14 @@ function presenceHTML(film) {
  * @returns {string}
  */
 function teteHTML(film, programme, options) {
-  /* Comme sur le mur et la page Cinéma (js/donnees.js) : pas encore sorti, il est annoncé, même avec ses séances. */
-  const etat =
-    film.sortie && film.sortie > programme.aujourdhui
+  /* Comme sur le mur et la page Cinéma (js/donnees.js) : annoncé, même avec ses séances, jusqu’à sa sortie. */
+  const etat = estAnnonce(film, programme.aujourdhui)
+    ? film.sortie
       ? `Sortie le ${jourLong(film.sortie)}`
-      : options.choix.length
-        ? "À l’affiche"
-        : "Pas de séance prévue";
+      : "Prochainement"
+    : options.choix.length
+      ? "À l’affiche"
+      : "Pas de séance prévue";
   return (
     `<header class="detail__tete">` +
     `<h1 class="page__titre"><span class="masque"><span>${echapper(film.titre)}</span></span></h1>` +
@@ -106,7 +107,9 @@ function texteHTML(film) {
  */
 function ficheHTML(film, programme, options) {
   const racine = document.body.dataset.racine ?? "";
-  const vide = film.sortie ? "Les séances seront annoncées ici." : "Pas de séance prévue pour l’instant.";
+  const vide = estAnnonce(film, programme.aujourdhui)
+    ? "Les séances seront annoncées ici."
+    : "Pas de séance prévue pour l’instant.";
   return (
     `<article class="detail">${retourHTML(`${racine}cinema/`, "Tous les films")}` +
     `${teteHTML(film, programme, options)}${caseBilletsHTML(options, sansVente(options))}` +

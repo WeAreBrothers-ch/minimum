@@ -25,7 +25,8 @@ import { lecteurDuDirect, lienChaine } from "./youtube.js";
 /** @typedef {import("./types.js").Emission} Emission */
 /**
  * Le mur Cinéma : les films à l’affiche, du plus proche au plus lointain,
- * puis les films annoncés par date de sortie.
+ * puis les films annoncés (« Prochainement »), avec ou sans séance, par date
+ * de sortie. Un film sans séance et pas annoncé n’y est pas (js/donnees.js).
  * @param {Programme} programme
  * @returns {Carte[]}
  */
@@ -61,7 +62,7 @@ export function cartesCinema(programme) {
     titre: film.titre,
     lien: `film/?id=${encodeURIComponent(film.id)}`,
     image: film.affiche,
-    ligne: film.sortie ? `Sortie le ${jourLong(film.sortie)}` : film.realisation,
+    ligne: film.sortie ? `Sortie le ${jourLong(film.sortie)}` : "Date à venir",
     etat: "Prochainement",
     format: "23",
   }));

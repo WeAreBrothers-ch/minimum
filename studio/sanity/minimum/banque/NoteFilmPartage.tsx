@@ -15,9 +15,9 @@ export function NoteFilmPartage() {
         </Text>
         <Text size={1}>
           Elle a été copiée ici toute seule, avec son affiche. Le film n’est montré à {ICI} que si vous le
-          programmez : placez-le dans la Planification. Sans séance à venir, il n’est nulle part sur le site, et
-          rien ne s’y achète. Une correction faite à {AUTRE.nom} arrive ici toute seule, tant que vous n’avez pas
-          modifié cette fiche entre-temps.
+          placez dans la Planification, ou si vous cochez « Prochainement » pour l’annoncer. Sinon, il n’est
+          nulle part sur le site. Rien ne s’achète sans séance. Une correction faite à {AUTRE.nom} arrive ici
+          toute seule, tant que vous n’avez pas modifié cette fiche entre-temps.
         </Text>
       </Stack>
     </Card>

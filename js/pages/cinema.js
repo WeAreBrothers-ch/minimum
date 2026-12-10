@@ -14,7 +14,7 @@
      la place qui reste sur la dernière rangée, jamais de trou.
    (Billets et paiement sont sur la page Infos.) */
 
-import { chargerProgramme, filmsALAffiche, filmsAnnonces, seancesAVenir } from "../donnees.js";
+import { chargerProgramme, estAnnonce, filmsALAffiche, filmsAnnonces, seancesAVenir } from "../donnees.js";
 import { duree, echapper, heureCourte, jourCourt } from "../format.js";
 import { afficheHTML, afficherErreur, allerALAncre, zoneAremplir } from "./commun.js";
 import { lienFilm } from "./film-commun.js";
@@ -44,7 +44,7 @@ function statut(film, programme) {
   const prochaine = seancesAVenir(programme, film.id)[0];
   if (prochaine) return soude(`${jourCourt(prochaine.date)}, ${heureCourte(prochaine.heure)}`);
   if (film.sortie) return soude(`Dès le ${jourCourt(film.sortie).toLowerCase()}`);
-  return "";
+  return estAnnonce(film, programme.aujourdhui) ? "Date à venir" : "";
 }
 
 /**

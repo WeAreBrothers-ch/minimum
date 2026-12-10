@@ -34,7 +34,10 @@
  * @property {string | null} mention      « Meilleur documentaire, Oscar 2026 »…
  * @property {string | null} bandeAnnonce Adresse YouTube ou Vimeo.
  * @property {Lien[]} liens
- * @property {string | null} sortie   Date de sortie AAAA-MM-JJ, si le film est annoncé.
+ * @property {boolean} prochainement  La case « Prochainement » cochée dans le Studio de MINIMUM (pas celle de
+ *   Zinéma) et pas « Terminé ». Un film annoncé se montre sans séance (voir estAnnonce, js/donnees.js).
+ * @property {string | null} sortie   Date de sortie AAAA-MM-JJ (« releaseDate »), lue seulement si
+ *   « Prochainement » est coché ; null sinon, ou si la date n’est pas encore connue.
  * @property {Image | null} affiche
  * @property {string | null} titreOriginal  Seulement s’il diffère du titre.
  * @property {string | null} presence       L’invité·e, écrit pour suivre « En présence de » :

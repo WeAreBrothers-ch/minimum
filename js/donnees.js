@@ -86,43 +86,56 @@ export function chargerProgrammeComplet() {
 }
 
 /**
- * Les films que le public peut voir : ceux qui ont au moins une séance à
- * venir, non annulée, dans la Planification de Minimum. Un film qui n’y est
- * pas (un film arrivé de Zinéma, un film seulement « Prochainement »…)
- * n’est nulle part sur le site, ni sur le mur, ni sur la page Cinéma :
- * rien ne s’y achète qui ne passe pas à Minimum (Eliott, 10.12.2026).
+ * Le film est-il annoncé aujourd’hui ? La case « Prochainement » est cochée
+ * dans le Studio de MINIMUM (celle de Zinéma ne compte pas : un film arrivé
+ * de Zinéma arrive « pas à l’affiche »), et le film n’est pas encore sorti.
+ * Comme dans le Studio, le jour de sa sortie il passe « À l’affiche ».
+ * @param {Film} film
+ * @param {string} aujourdhui
+ * @returns {boolean}
+ */
+export function estAnnonce(film, aujourdhui) {
+  return film.prochainement && !(film.sortie !== null && film.sortie <= aujourdhui);
+}
+
+/**
+ * Les films que le public peut voir (Eliott, 10.12.2026) :
+ *   - ceux qui ont au moins une séance à venir, non annulée, dans la
+ *     Planification de Minimum ;
+ *   - ceux que Minimum annonce (« Prochainement », voir estAnnonce), même
+ *     sans séance : on les annonce justement avant de les programmer.
+ * Tout autre film (arrivé de Zinéma, « À l’affiche » sans séance, sorti
+ * sans être programmé…) n’est nulle part sur le site. Rien ne s’achète sans
+ * séance : un film annoncé se montre, il ne se vend pas.
  * @param {Programme} programme
  * @returns {Film[]}
  */
-function filmsPlanifies(programme) {
+function filmsVisibles(programme) {
   const avecSeance = new Set(
     programme.seances.filter((s) => s.date >= programme.aujourdhui && s.etat !== "annule").map((s) => s.filmId)
   );
-  return programme.films.filter((f) => avecSeance.has(f.id));
+  return programme.films.filter((f) => avecSeance.has(f.id) || estAnnonce(f, programme.aujourdhui));
 }
 
-/** Pas encore sorti : la date de sortie est après aujourd’hui. */
-const pasSorti = (/** @type {Film} */ f, /** @type {string} */ aujourdhui) => f.sortie !== null && f.sortie > aujourdhui;
-
 /**
- * Les films à l’affiche : planifiés et déjà sortis.
+ * Les films à l’affiche : programmés, et pas annoncés.
  * @param {Programme} programme
  * @returns {Film[]}
  */
 export function filmsALAffiche(programme) {
-  return filmsPlanifies(programme).filter((f) => !pasSorti(f, programme.aujourdhui));
+  return filmsVisibles(programme).filter((f) => !estAnnonce(f, programme.aujourdhui));
 }
 
 /**
- * Les films annoncés (« Prochainement ») : planifiés, mais leur sortie est à
- * venir. Rangés par date de sortie.
+ * Les films annoncés (« Prochainement »), avec ou sans séance. Rangés par
+ * date de sortie ; ceux dont la date n’est pas connue à la fin.
  * @param {Programme} programme
  * @returns {Film[]}
  */
 export function filmsAnnonces(programme) {
-  return filmsPlanifies(programme)
-    .filter((f) => pasSorti(f, programme.aujourdhui))
-    .sort((a, b) => (a.sortie ?? "").localeCompare(b.sortie ?? ""));
+  return filmsVisibles(programme)
+    .filter((f) => estAnnonce(f, programme.aujourdhui))
+    .sort((a, b) => (a.sortie ?? "9999").localeCompare(b.sortie ?? "9999"));
 }
 
 /**
@@ -148,14 +161,17 @@ export function soireeParId(programme, id) {
 }
 
 /**
- * Retrouve un film par son identifiant. Un film qui n’a jamais eu de séance
- * dans la Planification de Minimum n’existe pas pour le site : sa fiche dit
- * « Film introuvable » (voir filmsPlanifies).
+ * Retrouve un film par son identifiant. Sa fiche s’ouvre s’il a eu au moins
+ * une séance dans la Planification de Minimum (même passée, pour les liens
+ * déjà donnés) ou s’il est annoncé. Sinon elle dit « Film introuvable »
+ * (voir filmsVisibles).
  * @param {Programme} programme
  * @param {string} id
  * @returns {Film | undefined}
  */
 export function filmParId(programme, id) {
-  if (!programme.seances.some((s) => s.filmId === id)) return undefined;
-  return programme.films.find((f) => f.id === id);
+  const film = programme.films.find((f) => f.id === id);
+  if (!film) return undefined;
+  const aEuUneSeance = programme.seances.some((s) => s.filmId === id);
+  return aEuUneSeance || estAnnonce(film, programme.aujourdhui) ? film : undefined;
 }

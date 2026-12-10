@@ -124,11 +124,12 @@ de Zinéma ».
 - **Le film arrive PAS à l'affiche** : un film créé à Zinéma ne doit pas se
   montrer au public de Minimum sans qu'on l'ait décidé. Il est dans « Films »
   (« Pas à l'affiche (fiche de Zinéma) ») et la Planification le propose ; sa
-  fiche le dit en une phrase. Pour le montrer, on le programme : le site de
-  Minimum ne montre un film que s'il a au moins une séance à venir dans la
-  Planification, quelles que soient ses cases « Où en est ce film ? »
-  (Eliott, 10.12.2026). Sans séance, il n'est nulle part sur le site, et
-  rien ne s'achète.
+  fiche le dit en une phrase. Pour le montrer, on le programme, ou on
+  l'annonce : le site de Minimum ne montre un film que s'il a au moins une
+  séance à venir dans la Planification, ou si « Prochainement » est coché
+  ici, à Minimum (Eliott, 10.12.2026). Annoncé, il est sur le site sans
+  billets jusqu'à sa date de sortie. Sinon, quelles que soient ses autres
+  cases, il n'est nulle part sur le site, et rien ne s'achète.
 - **Le même film a le même identifiant des deux côtés** : il ne peut pas être
   créé deux fois. Un film saisi à la main dans les deux cinémas est reconnu
   par son titre.

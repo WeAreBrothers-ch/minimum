@@ -30,7 +30,7 @@ export const TARIFS_CINEMA_DEMO = [
  */
 function film(film) {
   return {
-    avec: null, mention: null, bandeAnnonce: null, liens: [], sortie: null, affiche: null,
+    avec: null, mention: null, bandeAnnonce: null, liens: [], prochainement: false, sortie: null, affiche: null,
     titreOriginal: null, presence: null, presenceJour: null, photos: [],
     ...film,
   };
@@ -79,7 +79,7 @@ const FILMS = [
   }),
   film({
     id: "une-usine-en-catalogne", titre: "Une usine en Catalogne", realisation: "Helena Dali", pays: "Suisse",
-    annee: 2025, duree: 65, version: "VOSTFR", age: "16/16 ans", genre: "Documentaire", sortie: "2026-12-09",
+    annee: 2025, duree: 65, version: "VOSTFR", age: "16/16 ans", genre: "Documentaire", prochainement: true, sortie: "2026-12-09",
     presence: "la réalisatrice Helena Dali", presenceJour: "2026-12-10",
     resume: "La vie de César Dubler, émigré suisse devenu entrepreneur à Barcelone, entre révolution, expropriation, guerre civile et franquisme. À partir des souvenirs de famille et des archives, la réalisatrice lutte contre l’oubli.",
     bandeAnnonce: "https://vimeo.com/1185454429",
@@ -88,14 +88,14 @@ const FILMS = [
   film({
     id: "mit-einem-tiger-schlafen", titre: "Mit einem Tiger schlafen", realisation: "Anja Salomonowitz",
     avec: "Birgit Minichmayr", pays: "Autriche",
-    annee: 2024, duree: 107, version: "VOSTFR", age: "12/16 ans", genre: "Documentaire", sortie: "2026-12-16",
+    annee: 2024, duree: 107, version: "VOSTFR", age: "12/16 ans", genre: "Documentaire", prochainement: true, sortie: "2026-12-16",
     resume: "Portrait poétique de la peintre autrichienne Maria Lassnig, de son enfance difficile à son succès tardif, dans un monde de l’art dominé par les hommes.",
     bandeAnnonce: "https://www.youtube.com/watch?v=G7_Oe-COhZ4",
     liens: [{ genre: "Distribution", source: "Xenix Film", url: "https://www.xenixfilm.ch/de/film_info.php?ID=12100" }],
   }),
   film({
     id: "entre-les-plantes", titre: "Entre les plantes", realisation: "Antshi von Moos", pays: "Suisse",
-    annee: 2025, duree: 66, version: "VOSTFR", age: "6/16 ans", genre: "Documentaire", sortie: "2027-01-06",
+    annee: 2025, duree: 66, version: "VOSTFR", age: "6/16 ans", genre: "Documentaire", prochainement: true, sortie: "2027-01-06",
     resume: "À Zurich, une équipe de recherche dirigée par une femme tente de percer la chimie secrète qui fait fleurir les plantes. Le film explore les liens entre plantes, insectes et humains dans un monde instable.",
     bandeAnnonce: "https://www.youtube.com/watch?v=sO5hJXRwQmA",
     liens: [{ genre: "Site du film", source: "Unter Pflanzen", url: "https://unterpflanzen.ch/fr/" }],

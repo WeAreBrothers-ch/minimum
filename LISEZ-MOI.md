@@ -44,12 +44,19 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   colonnes qui défilent chacune seule et sans fin (`js/colonne.js`) : 1 colonne
   par mur sur téléphone, 2 sur ordinateur, soit 4 colonnes indépendantes.
 - `js/donnees.js` charge le programme une seule fois pour tout le site. Un
-  film n'est sur le site (mur de l'accueil, page Cinéma, fiche) que s'il a
-  au moins une séance à venir, non annulée, dans la Planification de
-  Minimum : un film arrivé de Zinéma, ou seulement coché « Prochainement »,
-  n'apparaît nulle part tant qu'il n'est pas programmé, et rien ne s'achète
-  qui ne passe pas à Minimum (Eliott, 10.12.2026). « Prochainement » : un
-  film programmé dont la sortie est encore à venir.
+  film n'est sur le site (mur de l'accueil, page Cinéma, fiche) que dans
+  deux cas (Eliott, 10.12.2026) :
+  - il a au moins une séance à venir, non annulée, dans la Planification de
+    Minimum : il est « À l'affiche » ;
+  - il est coché « Prochainement » dans le Studio de MINIMUM (la case de
+    Zinéma ne compte pas) : il est annoncé, même sans séance, avec sa date
+    de sortie ou « Date à venir », jusqu'au jour de sa sortie, où il passe
+    « À l'affiche » comme dans le Studio. Sans séance, rien ne s'y achète.
+
+  Tout autre film (arrivé de Zinéma, coché « À l'affiche » sans séance,
+  sorti sans être programmé) n'apparaît nulle part : rien ne s'achète qui
+  ne passe pas à Minimum. C'est la règle du mur de Zinéma, en plus strict :
+  chez Zinéma, la page Films montre aussi les films sans séance.
 - Fiches détaillées : `film/?id=…` et `soiree/?id=…` (une seule page chacune,
   remplie selon l'adresse), en cases jointes d'un trait, sur le modèle de la
   fiche Zinéma : le retour, le titre et la case Billets verte ; l'affiche et
