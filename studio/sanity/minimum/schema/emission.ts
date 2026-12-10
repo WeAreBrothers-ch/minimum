@@ -70,7 +70,7 @@ export const emission = defineType({
       type: "boolean",
       initialValue: false,
       description:
-        "Un portrait passe en noir et blanc. Cochez pour une image de l'artiste qui garde ses couleurs (un flyer, un dessin : le cactus de South Garden).",
+        "Un portrait passe en noir et blanc. Cochez pour une image de l'artiste qui garde ses couleurs (un flyer, un dessin, la photo de groupe de South Garden).",
     }),
     defineField({
       name: "date",
