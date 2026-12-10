@@ -29,12 +29,12 @@
   /* Ces mesures se lisent dans le flyer : cqi, c'est sa largeur. La marge
      noire autour du flyer laisse passer le trait du cadre : le flyer est où
      il était sur la photo du client, par rapport à son trait (DESSIN et
-     TRAIT dans flyer.js, qui se mesurent dans la même unité). Le côté
-     droit du trait rentre un peu sur le bas du flyer, comme sur la photo. */
-  --retrait-gauche: 12.3cqi;
-  --retrait-droite: 9.0cqi;
-  --retrait-haut: 11.3cqi;
-  --retrait-bas: 9.3cqi;
+     TRAIT dans flyer.js, qui se mesurent dans la même unité). Le trait ne
+     passe jamais sur le flyer. */
+  --retrait-gauche: 11.6cqi;
+  --retrait-droite: 8.9cqi;
+  --retrait-haut: 10.9cqi;
+  --retrait-bas: 8.8cqi;
   --air: 4cqi;
   --entre-blocs: 2cqi;
   --taille-nom: 12cqi;

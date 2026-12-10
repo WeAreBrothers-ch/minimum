@@ -28,7 +28,7 @@ Même famille que Zinéma (Lausanne) : mêmes exploitants, même catalogue de fi
 - Les affiches des soirées (côté Musique, il n'y a encore que des exemples marqués comme tels).
 - La chaîne YouTube de la radio (son identifiant « UC… ») et les noms des lives.
 - L'adresse YouTube de chaque live, pour « À revoir ».
-- L'adresse de la page Facebook « Cinéma Minimum Neuchâtel » (facebook.com/…).
+- Une confirmation que facebook.com/cineminimum.ch est bien la page « Cinéma Minimum Neuchâtel » (adresse prise sur le portail RPN).
 - La police exacte du logo (graphisme : Karen Ichters) et le logo en vectoriel.
 - Des photos du lieu (salle, club, studio radio).
 - Un compte SumUp au nom de Minimum, pour la billetterie en ligne.
@@ -93,10 +93,11 @@ d'un trait de couleur, dans une marge noire autour de lui : une affiche
 accrochée au mur. **Le trait est celui que le client a dessiné** (au
 feutre, sur un calque posé sur l'écran, autour du flyer de South Garden ;
 « reproduis vraiment le dessin qu'il a fait », 10.12.2026). Décalqué sur sa
-photo, redressé, lissé juste assez pour effacer le grain de l'image
-(`DESSIN` et `traitHTML` dans `js/flyer.js`, en SVG) : il part à gauche du
-coin en haut à gauche, ondule le long du haut, descend à droite en rentrant
-un peu vers le bas (il passe sur le coin du flyer, comme sur la photo),
+photo, redressé, puis lissé pour garder la main sans le tremblé et tracé
+en courbes (« un tout petit peu plus joli », 10.12.2026 ; `DESSIN` et
+`traitHTML` dans `js/flyer.js`, en SVG) : il part à gauche du coin en haut
+à gauche, ondule le long du haut, descend à droite (écarté un peu en bas :
+sur la photo il mordait sur le flyer, ici il ne passe jamais dessus),
 revient par le bas en vagues et remonte à gauche au-delà de son départ :
 il se croise dans ce coin. Le même trait sur tous les flyers ; sur un flyer
 carré, les côtés se tassent, les coins gardent leur forme. Le flyer est
@@ -132,7 +133,8 @@ du prochain live, et pendant le direct le lecteur YouTube posé dessus
 (`--bleu-facebook`, #0866ff) : de simples liens vers les comptes
 (`RESEAUX` dans `js/config.js`) : Instagram « cineminimum », Facebook
 « Cinéma Minimum Neuchâtel » (comptes donnés par le client le 10.12.2026 ;
-l'adresse de la page Facebook manque encore). YouTube et Instagram sur le
+l'adresse de la page Facebook, facebook.com/cineminimum.ch, est celle que
+donne le portail RPN : à vérifier d'un clic). YouTube et Instagram sur le
 mur Musique, Facebook sur le mur Cinéma, chacun dans sa colonne, carrés comme
 les onglets, glissés entre les affiches (jamais en tête ni en queue).
 

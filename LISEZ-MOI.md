@@ -83,7 +83,7 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   client, 10.12.2026). La rouge, YouTube : la fenêtre du live (l'image du
   prochain, le direct dans un lecteur posé dessus, `js/youtube.js`). L'orange,
   Instagram (« cineminimum »), et la bleue, Facebook (« Cinéma Minimum
-  Neuchâtel ») : de simples liens (`RESEAUX` dans `js/config.js`, et dans
+  Neuchâtel », facebook.com/cineminimum.ch) : de simples liens (`RESEAUX` dans `js/config.js`, et dans
   Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »).
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
@@ -120,11 +120,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    l'ouvrir : compte SumUp au nom de Minimum, champs Sanity, e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
-   « UC… ») et l'adresse YouTube de chaque live. L'adresse de la page
-   Facebook « Cinéma Minimum Neuchâtel » (facebook.com/…) : à mettre dans
-   `RESEAUX` (`config.js`) et dans Sanity (Réglages → Réseaux sociaux) ;
-   d'ici là, la case bleue ne mène nulle part. Instagram est fait
-   (10.12.2026).
+   « UC… ») et l'adresse YouTube de chaque live. Instagram et Facebook sont
+   faits (10.12.2026) ; l'adresse Facebook (facebook.com/cineminimum.ch,
+   celle du portail RPN) est à confirmer d'un clic sur la case bleue.
 5. Le Studio en ligne n'est volontairement pas redéployé (Eliott,
    09.12.2026). Tant qu'il ne l'est pas, les champs du flyer d'un live
    (accroche, présentation, couleurs, formule, prix) n'y sont pas, et Sanity

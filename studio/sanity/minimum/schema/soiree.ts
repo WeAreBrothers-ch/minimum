@@ -32,7 +32,7 @@ export const soiree = defineType({
       type: "imageMinimum",
       group: "soiree",
       description:
-        "L'affiche sur le mur Musique de l'accueil, sur la page Musique, sur la fiche de la soirée et sur les posts Instagram. Verticale de préférence : le site y pose le nom et la date sur une bande noire, en bas. Sans affiche, le flyer est typographique, tout rose.",
+        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande noire porte le texte en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, et le texte de la même couleur s'ajoutent tout seuls. Le flyer écrit le nom, « @Minimum », le jour et les heures. Sans affiche, le flyer n'a que le texte.",
     }),
     defineField({
       name: "date",

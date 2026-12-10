@@ -60,30 +60,26 @@ export const PROPORTIONS = Object.freeze({ carre: 1, "45": 1.25, "34": 4 / 3, "2
    autour du flyer de South Garden, sur un calque posé sur l’écran (photo
    du 09.12.2026 ; « reproduis vraiment le dessin qu’il a fait », 10.12.2026).
    Décalqué sur la photo, redressé (elle était prise de biais), puis lissé
-   juste assez pour effacer le grain de l’image. Il part à gauche du coin en
-   haut à gauche, file vers la droite en ondulant, descend le côté droit,
-   qui rentre un peu en bas, revient par le bas en vagues et remonte à
-   gauche, au-delà de son départ : il se croise dans ce coin.
+   pour que la main reste et que le tremblé parte (« un tout petit peu plus
+   joli », 10.12.2026), et tracé en courbes (traitHTML). Il part à gauche du
+   coin en haut à gauche, file vers la droite en ondulant, descend le côté
+   droit (écarté un peu en bas : sur la photo, il y mordait sur le flyer),
+   revient par le bas en vagues et remonte à gauche, au-delà de son départ :
+   il se croise dans ce coin.
    Les points, (x, y) l’un après l’autre, sont en millièmes de la largeur du
    flyer de la photo : son contenu (l’image et la bande) va de 0 à 1000 en
    largeur, de 0 à 1605 en hauteur ; le trait passe autour, dans
    la marge, et en déborde (nombres négatifs, ou plus grands). */
 const DESSIN = Object.freeze([
-  -144, -46, -82, -53, -44, -44, -12, -40, 20, -39, 48, -40, 173, -65, 258, -87,
-  282, -90, 297, -89, 313, -85, 327, -79, 358, -61, 381, -55, 444, -61, 504, -60,
-  687, -69, 787, -65, 819, -69, 888, -87, 939, -93, 958, -100, 1004, -124, 1027, -130,
-  1046, -131, 1073, -126, 1087, -120, 1095, -113, 1100, -95, 1102, -23, 1100, 49, 1096, 116,
-  1071, 283, 1045, 404, 1037, 455, 1040, 487, 1053, 545, 1056, 585, 1055, 621, 1039, 715,
-  1030, 778, 994, 958, 988, 1005, 980, 1128, 968, 1271, 970, 1350, 969, 1414, 956, 1578,
-  944, 1644, 936, 1662, 921, 1690, 942, 1667, 920, 1695, 902, 1709, 888, 1711, 783, 1690,
-  742, 1676, 712, 1665, 691, 1654, 681, 1651, 666, 1653, 581, 1685, 561, 1689, 546, 1688,
-  530, 1684, 516, 1677, 469, 1641, 458, 1637, 447, 1636, 432, 1637, 403, 1648, 357, 1659,
-  333, 1662, 293, 1664, 206, 1661, 111, 1676, 35, 1680, 11, 1679, -23, 1668, -28, 1670,
-  -39, 1662, -45, 1654, -47, 1647, -47, 1636, -37, 1578, -35, 1534, -48, 1371, -51, 1352,
-  -64, 1324, -69, 1294, -85, 1241, -89, 1217, -90, 1189, -89, 1141, -83, 1086, -67, 1000,
-  -67, 972, -70, 942, -63, 885, -62, 850, -38, 751, -34, 699, -37, 676, -55, 636,
-  -61, 609, -72, 502, -79, 459, -85, 391, -99, 325, -106, 286, -105, 214, -92, 129,
-  -89, 54, -84, 18, -75, -7, -73, -18, -75, -28, -84, -49, -87, -71,
+  -133, -47, -89, -49, 0, -41, 47, -42, 114, -53, 239, -81, 273, -84, 304, -82,
+  367, -64, 405, -59, 787, -68, 830, -74, 915, -91, 1005, -120, 1034, -124, 1052, -123,
+  1068, -118, 1078, -111, 1088, -99, 1096, -80, 1100, -55, 1100, 37, 1091, 160, 1056, 431,
+  1059, 479, 1076, 573, 1079, 624, 1066, 782, 1042, 1001, 1038, 1243, 1042, 1390, 1039, 1490,
+  1028, 1593, 1004, 1679, 990, 1690, 970, 1699, 934, 1703, 883, 1699, 820, 1688, 727, 1664,
+  696, 1660, 657, 1663, 582, 1680, 551, 1681, 522, 1674, 467, 1649, 439, 1644, 325, 1661,
+  202, 1664, 63, 1678, 25, 1677, -4, 1673, -23, 1666, -34, 1655, -41, 1625, -37, 1522,
+  -47, 1399, -54, 1353, -82, 1244, -89, 1185, -87, 1125, -70, 1003, -62, 873, -41, 754,
+  -38, 715, -41, 681, -63, 585, -84, 411, -104, 278, -103, 211, -81, -6, -85, -61,
 ]);
 
 /* Le trait sur un flyer du site, en centièmes de la largeur de la case
@@ -94,7 +90,7 @@ const DESSIN = Object.freeze([
    Le flyer lui-même tombe où il était sur la photo : --retrait-gauche,
    --retrait-droite, --retrait-haut et --retrait-bas dans flyer.css, tirés
    de ces mêmes nombres. */
-const TRAIT = Object.freeze({ marge: 1, epaisseur: 1.1, coin: 300 });
+const TRAIT = Object.freeze({ marge: 1, epaisseur: 1.15, coin: 220 });
 
 /** Les bornes du dessin, en millièmes. */
 const BORNES = (() => {
@@ -134,10 +130,23 @@ export function traitHTML(format) {
     const t = (v - finDuHaut) / (debutDuBas - finDuHaut);
     return enHaut(finDuHaut) + t * (enBas(debutDuBas) - enHaut(finDuHaut));
   };
+  /** @typedef {{ x: number, y: number }} Point */
+  /** @type {Point[]} */
+  const points = [];
+  for (let i = 0; i + 1 < DESSIN.length; i += 2) points.push({ x: x(DESSIN[i] ?? 0), y: y(DESSIN[i + 1] ?? 0) });
+  /* D’un point à l’autre, une courbe douce (Catmull-Rom) : le trait coule
+     comme un feutre, sans angles entre les points. */
   const n = (/** @type {number} */ v) => Math.round(v * 10) / 10;
-  let d = "";
-  for (let i = 0; i + 1 < DESSIN.length; i += 2) {
-    d += `${i === 0 ? "M" : "L"}${n(x(DESSIN[i] ?? 0))} ${n(y(DESSIN[i + 1] ?? 0))}`;
+  const premier = points[0] ?? { x: 0, y: 0 };
+  let d = `M${n(premier.x)} ${n(premier.y)}`;
+  for (let i = 1; i < points.length; i += 1) {
+    const p1 = points[i - 1] ?? premier;
+    const p2 = points[i] ?? p1;
+    const p0 = points[i - 2] ?? p1;
+    const p3 = points[i + 1] ?? p2;
+    d +=
+      `C${n(p1.x + (p2.x - p0.x) / 6)} ${n(p1.y + (p2.y - p0.y) / 6)} ` +
+      `${n(p2.x - (p3.x - p1.x) / 6)} ${n(p2.y - (p3.y - p1.y) / 6)} ${n(p2.x)} ${n(p2.y)}`;
   }
   const svg =
     `<svg class="flyer__trait" viewBox="0 0 100 ${n(hauteur)}" preserveAspectRatio="none" aria-hidden="true" focusable="false">` +

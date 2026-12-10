@@ -23,13 +23,14 @@ export const CHAINE_YOUTUBE = null;
     (bleu), de simples liens. L’adresse complète du compte, et son nom
     (rien ne s’écrit sur la case : le nom est lu aux lecteurs d’écran).
     Comptes envoyés par le client le 10.12.2026 : Instagram « cineminimum »,
-    Facebook « Cinéma Minimum Neuchâtel », dont l’adresse manque encore.
-    null tant qu’elle manque : la case est là, mais ne mène nulle part.
+    Facebook « Cinéma Minimum Neuchâtel » (son adresse, facebook.com/
+    cineminimum.ch, est celle que donne le portail de RPN). Une adresse à
+    null : la case est là, mais ne mène nulle part.
     La case YouTube, elle, est la fenêtre du live (CHAINE_YOUTUBE).
     @type {Readonly<Record<"instagram" | "facebook", { adresse: string | null, compte: string | null }>>} */
 export const RESEAUX = Object.freeze({
   instagram: { adresse: "https://www.instagram.com/cineminimum/", compte: "@cineminimum" },
-  facebook: { adresse: null, compte: "Cinéma Minimum Neuchâtel" },
+  facebook: { adresse: "https://www.facebook.com/cineminimum.ch/", compte: "Cinéma Minimum Neuchâtel" },
 });
 
 /** Tant que Minimum n’a pas ses séances dans Sanity, le site montre le

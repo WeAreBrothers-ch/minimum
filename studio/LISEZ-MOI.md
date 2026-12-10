@@ -54,6 +54,15 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 - **Réglages du cinéma** : un groupe « Radio & Instagram » (chaîne YouTube,
   compte Instagram, hashtags, phrase des billets). Les « Réseaux sociaux »
   (Instagram, Facebook) sont les cases orange et bleue de l'accueil.
+- **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
+  ou une soirée, on met une photo et le texte (nom, accroche, présentation,
+  formule, entrée), et le site fait le flyer tout seul, selon le format de
+  la photo, lu tout seul : en hauteur, le texte s'écrit dessus ; carrée, une
+  bande noire porte le texte dessous ; en largeur, le site en fait un carré,
+  la bande en bas. Le cadre dessiné (rose ou jaune selon le côté du mur) et
+  le texte de sa couleur s'ajoutent seuls. Les champs l'expliquent
+  (« Photo du flyer » sur un live, « Affiche » sur une soirée). Le visuel
+  Instagram (`insta/rendu.ts`) garde encore l'ancien flyer, sans le cadre.
 
 **Adapté**
 

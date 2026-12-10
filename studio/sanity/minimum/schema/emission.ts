@@ -8,8 +8,12 @@ import { heureValide } from "./commun";
 const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|youtu\.be\/)/;
 
 /* La radio de Minimum, ce sont des lives YouTube, sur la page Musique.
-   Le site compose le flyer de chaque live tout seul (js/flyer.js) : il
-   suffit du nom, du jour, de l'heure et du portrait. Les lignes du flyer
+   Le site compose le flyer de chaque live tout seul (js/flyer.js, « la
+   machine à flyers » du client, 09.12.2026) : il suffit du nom, du jour,
+   de l'heure et d'une photo. Le format de la photo décide de la mise en
+   page : en hauteur, le texte dessus ; carrée, une bande dessous ; en
+   largeur, un carré avec la bande en bas. Le cadre dessiné et sa couleur
+   (rose à gauche du mur, jaune à droite) s'ajoutent. Les lignes du flyer
    (accroche, qui et d'où, formule, prix) suivent le texte du client pour
    South Garden, le 04.12.2026 :
 
@@ -55,10 +59,10 @@ export const emission = defineType({
     }),
     defineField({
       name: "visuel",
-      title: "Portrait de l'artiste",
+      title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Le site en fait le flyer du live, en noir et blanc, pour l'accueil, la page Musique et Instagram. Réglez le point d'intérêt sur le visage. Sans portrait, le flyer est typographique, tout rose.",
+        "Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande noire porte le texte en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, et le texte de la même couleur s'ajoutent tout seuls. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",
@@ -99,7 +103,7 @@ export const emission = defineType({
       type: "string",
       placeholder: "Set+stream",
       description:
-        "Écrite en rose sous le jour, ex. « Set+stream » : un set au club, diffusé en direct. Sans formule, le flyer porte « Live YouTube » en haut.",
+        "Écrite sous le jour, ex. « Set+stream » : un set au club, diffusé en direct. Sans formule, le flyer porte « Live YouTube » en haut.",
     }),
     defineField({
       name: "entree",
