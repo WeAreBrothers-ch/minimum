@@ -136,7 +136,7 @@ function pageHTML(racine) {
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>En haut, un grand aplat vert : le nom, qui et d’où, «\u00a0@Minimum\u00a0». Dessous, la photo, entière. ` +
+    `<p>En haut, un aplat vert, juste haut comme son texte : le nom, qui et d’où, «\u00a0@Minimum\u00a0». Dessous, la photo, entière. ` +
     `Le texte continue sur la photo : le jour, les heures et le prix. Tout le texte est à la même taille, en capitales. On voit que tout va ensemble. ` +
     `Ils sont noirs sur une photo claire, blancs sur une photo sombre : le site regarde la photo et choisit tout seul.</p>` +
     `<p>La forme du flyer suit celle de la photo. Le même texte, sur trois photos :</p>` +

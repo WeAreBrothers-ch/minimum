@@ -53,7 +53,7 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   « Marquer comme remboursée » (à Zinéma, une commande ne se touche pas).
 - **Réglages du cinéma** : un groupe « Radio & Instagram » (chaîne YouTube,
   compte Instagram, hashtags, phrase des billets). Les « Réseaux sociaux »
-  (Instagram, Facebook) sont les cases orange et bleue de l'accueil.
+  (Instagram, Facebook) sont les carrés de l'accueil : Instagram du violet à l'orange, Facebook bleu.
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   entrée, et la formule d'un live), et le site fait le flyer tout seul, selon le format de
@@ -70,8 +70,9 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
   compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par
   `npm test`). Le visuel Instagram (`insta/rendu.ts`) suit le même flyer,
-  sans le cadre : la photo, puis un grand aplat vert, tout le texte en noir, et
-  plus d'étiquette « Live YouTube » ; le post d'une soirée prend son
+  sans le cadre : en haut l'aplat vert, juste haut comme son texte, puis la
+  photo ; tout le texte à une seule taille, en capitales, et plus
+  d'étiquette « Live YouTube » ; le post d'une soirée prend son
   accroche, ses lignes et son prix comme le site (10.12.2026).
 
 **Adapté**

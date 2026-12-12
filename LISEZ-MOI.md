@@ -92,7 +92,7 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   dessous, et le jour, les heures et le prix qui continuent sur la photo,
   en noir, ou en blanc sur une photo sombre (`js/flyer-ton.js` regarde la
   photo et choisit), tout le texte à une seule taille, en capitales.
-  L'aplat fait au moins la moitié de la largeur en hauteur, la photo est
+  L'aplat a juste la hauteur de son texte, la photo est
   entière dessous : le flyer a la forme de la photo, plus l'aplat
   (`js/flyer-forme.js` ; le mur de l'accueil mesure chaque flyer,
   `js/colonne.js`). Les jours et les heures s'écrivent dans `js/flyer-heures.js`

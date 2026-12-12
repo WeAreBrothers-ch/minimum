@@ -17,9 +17,9 @@
      gros et déborde franchement sur l’image », 11.12.2026 ; « il faut que
      les caractères soient tous de la même taille sur les flyers et tous
      en majuscules », 12.12.2026, le client).
-   - L’aplat fait au moins la moitié de la largeur en hauteur, et grandit
-     avec un long texte ; le flyer a la forme de la photo plus l’aplat
-     (flyer-forme.js). Sans image : l’aplat seul.
+   - L’aplat a juste la hauteur de son texte (Eliott, 12.12.2026 : « trop
+     épaisse, trop d’espace inutile ») ; le flyer a la forme de la photo
+     plus l’aplat (flyer-forme.js). Sans image : l’aplat seul.
 
      #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)   } la bande
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où          }

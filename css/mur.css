@@ -7,12 +7,20 @@
    Musique et Radio à gauche, Cinéma à droite, l'Agenda, les Infos et le
    nom MINIMUM des deux côtés. Rien n'est posé par-dessus. */
 
+/* Les traits entre les colonnes sont des écarts de la grille, sur le noir
+   du mur, et non des bordures : une bordure prenait sa largeur à la
+   colonne qui la portait, et la première colonne, sans bordure, avait des
+   carrés plus grands de deux pixels (Eliott, 12.12.2026 : « elles doivent
+   être carrées, toutes de la même taille »). Les quatre colonnes ont ainsi
+   la même largeur. */
 .mur {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--trait);
   min-height: 0;
   overflow: hidden;
+  background: var(--noir);
 }
 
 .moitie {
@@ -25,12 +33,6 @@
   background: var(--fond);
 }
 
-/* Le trait entre les deux murs est porté par la première colonne de
-   Cinéma, pas par le mur entier : toutes les colonnes ont la même largeur. */
-.moitie + .moitie .moitie__colonne:first-child {
-  border-left: var(--trait) solid var(--noir);
-}
-
 /* Les colonnes d'une moitié, côte à côte : une sur téléphone, deux sur
    ordinateur (mur.js). Chacune défile de son côté. */
 .moitie__colonnes {
@@ -38,7 +40,9 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--trait);
   min-height: 0;
+  background: var(--noir);
 }
 
 /* Le joint entre deux cases est un trait noir, des deux côtés : jamais de
@@ -57,10 +61,6 @@
   scrollbar-width: none;
   background: var(--noir);
   container-type: inline-size;
-}
-
-.moitie__colonne + .moitie__colonne {
-  border-left: var(--trait) solid var(--noir);
 }
 
 .moitie__colonne::-webkit-scrollbar {

@@ -7,10 +7,10 @@
    caractères soient tous de la même taille sur les flyers et tous en
    majuscules ».
 
-   - En haut, un grand aplat vert (--vert-flyer) : le nom, qui et d'où,
-     « @MINIMUM », en noir. Il fait au moins la moitié de la largeur du
-     flyer en hauteur : un vrai aplat, plus une étiquette. Dessous, la
-     photo, entière.
+   - En haut, un aplat vert (--vert-flyer) : le nom, qui et d'où,
+     « @MINIMUM », en noir. Il a juste la hauteur de son texte (Eliott,
+     12.12.2026 : « elle est trop épaisse, il y a trop d'espace inutile »).
+     Dessous, la photo, entière.
    - Tout le texte à une seule taille, en capitales, d'un seul fil : le
      jour, les heures et le prix continuent sur la photo avec le même
      interligne (posts du Pavillon Sicli, 11.12.2026). Sans étiquette : en
@@ -39,8 +39,8 @@
   --taille-texte: max(0.5625rem, min(7cqi, calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))));
 }
 
-/* La forme du flyer (js/flyer-forme.js) : l'aplat vert, au moins moitié
-   moins haut que large, puis la photo. Dans le mur, colonne.js mesure le flyer et fixe sa
+/* La forme du flyer (js/flyer-forme.js) : l'aplat vert, juste haut comme
+   son texte, puis la photo. Dans le mur, colonne.js mesure le flyer et fixe sa
    hauteur en pixels entiers, arrondie vers le bas : au pire, le dernier
    pixel de la photo est caché. Sans photo : 2:3, comme une affiche. */
 .flyer--sans-image {
@@ -48,14 +48,14 @@
 }
 
 /* ---------- L'aplat ---------- */
-/* Un grand aplat vert, au moins moitié moins haut que le flyer n'est large
-   (le client, 12.12.2026 : « des grands aplats de couleurs »). Le texte
-   commence en haut ; s'il est long, l'aplat grandit avec lui. */
+/* L'aplat vert, juste haut comme son texte : le texte continue sur la
+   photo au même interligne. Le matin du 12.12.2026, il faisait au moins
+   la moitié de la largeur du flyer (« des grands aplats de couleurs », le
+   client) ; trop épais, trop d'espace inutile (Eliott, le même jour). */
 .flyer__bande {
   display: flex;
   flex: none;
   flex-direction: column;
-  min-height: 50cqi;
   padding: var(--air) var(--air) 0;
 }
 

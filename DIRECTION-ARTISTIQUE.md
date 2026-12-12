@@ -118,9 +118,10 @@ fort sur le dixième le moins favorable de cette zone (`js/flyer-ton.js`) ;
 en attendant, ou s'il ne peut pas regarder, noir. Sur une photo très
 chargée sous le texte, ni le noir ni le blanc ne se lisent parfaitement :
 c'est le prix de l'absence d'étiquette, accepté par le client.
-**La bande est un grand aplat vert** depuis le 12.12.2026 (`--vert-flyer`,
-le vert du site, texte noir 7:1), au moins moitié moins haute que le flyer
-n'est large. Le client : « il ne faut pas que la couleur utilisée pour les
+**La bande est un aplat vert** depuis le 12.12.2026 (`--vert-flyer`, le
+vert du site, texte noir 7:1), juste haut comme son texte : le matin, il
+faisait au moins la moitié de la largeur du flyer ; Eliott, le même jour :
+« elle est trop épaisse, il y a trop d'espace inutile ». Le client : « il ne faut pas que la couleur utilisée pour les
 flyers soit le rose, qui est une des trois couleurs du lieu : essaie avec le
 vert et des grands aplats de couleurs [...] il faut aller jusqu'au bout des
 idées ». Avant, rose (choix d'Eliott du 11.12.2026). **Tout le texte d'un
@@ -146,8 +147,8 @@ l'Agenda. Le flyer du live en cours reste au programme, à sa date, et mène
 texte, et le flyer est en ligne. La mise en page est toujours la même (la
 bande, la photo, le texte qui déborde). La bande avait juste la hauteur de
 son texte (Eliott, 11.12.2026 : « la partie rose en haut est trop grande ») ;
-depuis le 12.12.2026, c'est un grand aplat vert, au moins moitié moins haut
-que le flyer n'est large (voir plus haut), et
+depuis le 12.12.2026, c'est un aplat vert, toujours juste haut comme son
+texte (voir plus haut), et
 **la photo est entière dessous** : le flyer a la forme de la photo, plus la
 bande. C'est la demande du client pour le flyer du vernissage (photo de
 South Garden en 4:3), le 11.12.2026 : « il ne faut pas le croper davantage,
@@ -241,7 +242,11 @@ supprimée sur tout le site. On circule par :
   reviennent à la même place à chaque tour de la colonne. **Depuis le
   12.12.2026, un onglet est un carré uni de sa couleur, son nom écrit en
   haut** : Agenda jaune, Musique rose, Cinéma rouge, Infos grenat, Facebook
-  bleu, Instagram en deux aplats orange et violet (format `carre`). **Le mur
+  bleu, Instagram en dégradé du violet (en haut, le nom en blanc) à
+  l'orange (format `carre` ; d'abord deux aplats coupés en biais, « pas
+  clean », Eliott, le même jour). Tous exactement de la même taille : les
+  traits entre les colonnes sont des écarts de la grille, plus des
+  bordures qui rétrécissaient les colonnes de deux pixels sauf la première. **Le mur
   Musique ne montre que le flyer du 18 décembre (South Garden), répété entre
   les six carrés** (le client : « mets uniquement à gauche le flyer du 18,
   quitte à le répéter, entrecoupé de carrés unis : jaune, rose, rouge et
@@ -275,8 +280,8 @@ supprimée sur tout le site. On circule par :
   enfin le prix (« ENTRÉE LIBRE »). La forme de la photo décide de la mise
   en page (voir plus haut). Sans photo, l'aplat vert et le texte.
   Les posts Instagram du Studio (`studio/sanity/minimum/insta/rendu.ts`)
-  suivent le même flyer depuis le 12.12.2026 : l'aplat vert en haut (au
-  moins la moitié de la largeur), la photo jusqu'en bas, tout le texte à
+  suivent le même flyer depuis le 12.12.2026 : l'aplat vert en haut, juste
+  haut comme son texte, la photo jusqu'en bas, tout le texte à
   une seule taille (7 % de la largeur, moins si le plus long mot ne tient
   pas), en capitales, noir ou blanc sur la photo selon elle ; un état
   (« COMPLET », « ANNULÉE », « À REVOIR ») en noir, à la même taille ; le

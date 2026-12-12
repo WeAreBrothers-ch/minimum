@@ -89,7 +89,7 @@
    (le client, 12.12.2026 : « des carrés unis : jaune, rose, rouge et
    grenat, bleu pour FB et orange/violet pour Insta ») : l'Agenda jaune, la
    Musique rose, le Cinéma rouge, les Infos grenat, Facebook bleu,
-   Instagram en deux aplats, orange et violet. Le nom reste écrit en haut,
+   Instagram du violet à l'orange. Le nom reste écrit en haut,
    pour savoir où l'on va, à 4 % du bord et à 13 % de la largeur : le plus
    grand où « INSTAGRAM », le plus long, tient sur une ligne. cqi, c'est la
    largeur de la colonne (mur.css). */
@@ -128,11 +128,22 @@
   --texte-bouton: var(--blanc);
 }
 
-/* Instagram : deux aplats, coupés en biais, l'orange en haut (le nom
-   s'y écrit en noir), le violet en bas. */
+/* Instagram : un dégradé du violet, en haut, à l'orange, en bas, qui
+   passe par le rose comme celui d'Instagram. Avant, deux aplats coupés en
+   biais (Eliott, 12.12.2026 : « j'aime pas du tout comment c'est coupé,
+   fais quelque chose de beaucoup plus clean »). Le nom s'écrit en blanc
+   sur le violet, où il est posé (8:1 et plus). Mêlées en oklch, les deux
+   couleurs restent vives au milieu ; un navigateur qui ne le sait pas les
+   mêle en sRGB, plus terne. */
 .carte--reseau-instagram {
-  --fond-bouton: linear-gradient(135deg, var(--orange-vif) 50%, var(--violet-instagram) 50%);
-  --texte-bouton: var(--noir);
+  --fond-bouton: linear-gradient(to bottom, var(--violet-instagram) 12%, var(--orange-vif));
+  --texte-bouton: var(--blanc);
+}
+
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  .carte--reseau-instagram {
+    --fond-bouton: linear-gradient(in oklch to bottom, var(--violet-instagram) 12%, var(--orange-vif));
+  }
 }
 
 .carte__nom {

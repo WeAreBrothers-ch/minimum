@@ -2,10 +2,10 @@
 /* Minimum : la forme d’un flyer (js/flyer.js), et sa place dans le mur.
 
    - La forme suit la photo et le texte (demandes du client, 09 et
-     11.12.2026). En haut, un grand aplat vert, au moins moitié moins haut
-     que le flyer n’est large (le client, 12.12.2026 : « pas le rose,
-     essaie avec le vert et des grands aplats ») ; il grandit si le texte
-     est long. La photo est dessous, entière : « il ne faut pas la croper davantage,
+     11.12.2026). En haut, un aplat vert (le client, 12.12.2026 : « pas le
+     rose, essaie avec le vert et des grands aplats »), juste haut comme
+     son texte (Eliott, le même jour : « trop épaisse, trop d’espace
+     inutile »). La photo est dessous, entière : « il ne faut pas la croper davantage,
      la machine complète le format original en ajoutant une bande » (le
      client). Seule une photo plus large que 16:9 perd un peu de ses
      côtés, et une photo plus haute que 6:7 un peu de son haut et de son

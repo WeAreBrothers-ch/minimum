@@ -49,7 +49,7 @@ export const VueFlyer: UserViewComponent = ({ document, schemaType }) => {
               {soiree
                 ? "Son affiche, son nom, le jour et les heures : le site compose le flyer tout seul."
                 : "Une photo et le texte : le site compose le flyer tout seul."}{" "}
-              Sans cadre : en haut, un grand aplat vert avec le nom ; dessous, la photo, entière ; le jour, les
+              Sans cadre : en haut, un aplat vert avec le nom ; dessous, la photo, entière ; le jour, les
               heures et le prix continuent sur la photo, en noir, ou en blanc si elle est sombre. Tout le
               texte à la même taille, en capitales ; le flyer a la forme de la photo, plus l'aplat.
             </Text>

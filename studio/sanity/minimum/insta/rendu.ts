@@ -4,8 +4,8 @@
 
    - « flyer », pour la musique (soirées, DJ, lives YouTube) : la machine à
      flyers du site (js/flyer.js, css/flyer.css), telle que le client l'a
-     voulue le 12.12.2026 : en haut un grand aplat vert (plus de rose, une
-     des couleurs du lieu), le nom, qui et d'où, « @MINIMUM » ; dessous la
+     voulue le 12.12.2026 : en haut un aplat vert juste haut comme son texte
+     (plus de rose, une des couleurs du lieu), le nom, qui et d'où, « @MINIMUM » ; dessous la
      photo, le jour, les heures et le prix qui continuent dessus. Tout le
      texte à une seule taille, en capitales. Pas d'étiquette, sauf un état
      (« À revoir », « Complet », « Annulée »), en noir, à la même taille.
@@ -83,8 +83,6 @@ const TRAIT = 6;
 const VERT_FLYER = "#3cab64";
 /** La marge d'un flyer : 4 % de sa largeur (--air, css/flyer.css). */
 const AIR_FLYER = 0.04;
-/** L'aplat vert fait au moins la moitié de la largeur en hauteur (min-height: 50cqi). */
-const APLAT_MIN = 0.5;
 /** Tout le texte d'un flyer à une seule taille : au plus 7 % de la largeur utile (css/flyer.css). */
 const TAILLE_FLYER_PART = 0.07 / (1 - 2 * AIR_FLYER);
 const TAILLE_FLYER_MIN = 28;
@@ -326,8 +324,9 @@ function zoneSombre(ctx: CanvasRenderingContext2D, zone: Zone): boolean {
 /* Le flyer du site (js/flyer.js, css/flyer.css), revu le 12.12.2026 à la demande du client : « il faut que
    les caractères soient tous de la même taille sur les flyers et tous en majuscules », et « il ne faut pas
    que la couleur utilisée pour les flyers soit le rose, qui est une des trois couleurs du lieu : essaie avec
-   le vert et des grands aplats de couleurs ». En haut, un grand aplat vert, au moins moitié moins haut que
-   le flyer n'est large : l'état s'il y en a un (« COMPLET », en noir), le nom, qui et d'où, « @MINIMUM ».
+   le vert et des grands aplats de couleurs ». En haut, un aplat vert juste haut comme son texte (Eliott, le
+   même jour : « trop épaisse, trop d'espace inutile ») : l'état s'il y en a un (« COMPLET », en noir), le
+   nom, qui et d'où, « @MINIMUM ».
    Dessous, la photo jusqu'en bas, et le texte qui continue dessus, au même interligne : le jour, les heures,
    le prix, en noir, ou en blanc sur une photo sombre. Tout le texte à une seule taille, en capitales.
    Sans photo, l'aplat fait tout le visuel : le jour, les heures et le prix en bas. */
@@ -343,7 +342,7 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
   let taille = tailleDuFlyer(ctx, [...(etat ? [etat] : []), ...aplat, ...photo], utile);
   let mesure = mettreEnLignes(ctx, taille, utile, etat, aplat, photo);
   for (;;) {
-    const hauteurAplat = Math.max(haut + air + mesure.aplat.length * mesure.interligne, haut + largeur * APLAT_MIN);
+    const hauteurAplat = haut + air + mesure.aplat.length * mesure.interligne;
     const hauteurPhoto = hauteur - bas - hauteurAplat;
     const texteSurPhoto = mesure.photo.length * mesure.interligne + air;
     const tient = image ? hauteurPhoto >= Math.max(texteSurPhoto, (hauteur - haut - bas) / 3) : hauteurPhoto >= texteSurPhoto;
@@ -352,7 +351,7 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
     mesure = mettreEnLignes(ctx, taille, utile, etat, aplat, photo);
   }
   const { interligne } = mesure;
-  const yPhoto = Math.round(Math.max(haut + air + mesure.aplat.length * interligne, haut + largeur * APLAT_MIN));
+  const yPhoto = Math.round(haut + air + mesure.aplat.length * interligne);
   /* La ligne de base d'une ligne de texte, dans sa hauteur d'interligne (line-height: 1.05 d'Archivo). */
   const base = taille * 0.86;
 

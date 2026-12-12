@@ -13,7 +13,11 @@
 #000 | #3cab64 | ui
 #000 | #ffc394 | courant
 #000 | #ff7a2f | courant
-# Le flyer (11.12.2026) : la bande rose, le texte noir dessus, jusqu a 9 px
-#000 | #f48fbf | courant
+# Le flyer (12.12.2026) : l aplat vert, le texte noir dessus, jusqu a 9 px
+#000 | #3cab64 | courant
+# Les carres reseaux de l accueil (12.12.2026) : Facebook bleu, Instagram
+# violet en haut (le nom y est pose), texte blanc
+#fff | #1b3fa6 | ui
+#fff | #6a1fb0 | ui
 # Filtre de l agenda non choisi
 #6b6b6b | #fff | ui
