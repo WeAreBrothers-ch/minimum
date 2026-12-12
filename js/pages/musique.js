@@ -4,18 +4,20 @@
    musique, mais vraiment clean »).
 
    - Au programme : soirées et lives ensemble, dans l’ordre des dates,
-     chacun en flyer (js/flyer.js), sans le cadre du mur de l’accueil et en
-     rose (revu le 10.12.2026). Une soirée mène à sa fiche (line-up,
+     chacun en flyer (js/flyer.js), sans cadre (revu le 11.12.2026).
+     Une soirée mène à sa fiche (line-up,
      billets), un live à la chaîne YouTube. Les flyers sont accrochés côte
      à côte, chacun à sa forme (revu le 09.12.2026 : « un magasin de
-     posters ») ; une rangée incomplète est centrée.
+     posters ») ; une rangée incomplète est centrée. Sur téléphone, un
+     seul par rangée (12.12.2026).
    - À revoir : les lives passés dont la vidéo est en ligne ; un toucher sur
      la ligne ouvre le lecteur en haut de la page, la vidéo et à côté
      l’artiste, le jour et le lien vers la chaîne.
 
-   Le direct n’est dit nulle part ici : il n’a que la case rouge YouTube de
-   l’accueil (revu le 10.12.2026, « sinon c’est redondant »). Le live en
-   cours reste dans le programme, à sa date, comme les autres.
+   Le direct n’est dit nulle part ici (revu le 10.12.2026, « sinon c’est
+   redondant ») ; la case rouge YouTube de l’accueil, qui le montrait, est
+   retirée le 11.12.2026. Le live en cours reste dans le programme, à sa
+   date, comme les autres.
 
    Le lecteur YouTube est celui « sans cookie » ; le son ne part jamais
    tout seul. */
@@ -23,6 +25,7 @@
 import { chargerProgramme } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
 import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
+import { ecouterLesPhotos } from "../flyer-ton.js";
 import { lecteurDe, lienChaine } from "../youtube.js";
 import { afficherErreur, zoneAremplir } from "./commun.js";
 
@@ -75,13 +78,12 @@ function lecteurHTML(live) {
   );
 }
 
-/** La largeur d’un flyer : une colonne sur quatre, ou sur deux (musique.css). */
-const TAILLES = "(min-width: 56rem) 25vw, 50vw";
+/** La largeur d’un flyer : une colonne sur quatre, sur deux, ou toute la page (programme.css). */
+const TAILLES = "(min-width: 56rem) 25vw, (min-width: 40rem) 50vw, 100vw";
 
 /**
- * Au programme : soirées et lives, dans l’ordre des dates, chacun en flyer,
- * sans cadre : le cadre sert au mur de l’accueil, où l’on fait défiler des
- * images de tout le site ; ici, il n’y a que des flyers.
+ * Au programme : soirées et lives, dans l’ordre des dates, chacun en flyer ;
+ * la page met le noir entre les flyers.
  * @param {Soiree[]} soirees
  * @param {Emission[]} lives
  * @param {string} racine
@@ -107,7 +109,7 @@ function programmeHTML(soirees, lives, racine) {
       .map(
         (c, i) =>
           `<li id="${echapper(c.id)}">` +
-          c.html({ prioritaire: i < 4, tailles: TAILLES, cadre: false }) +
+          c.html({ prioritaire: i < 4, tailles: TAILLES }) +
           `</li>`
       )
       .join("")}</ul></section>`
@@ -144,6 +146,8 @@ export function initMusique() {
   const zone = zoneAremplir();
   if (!zone) return () => fin.abort();
   const racine = document.body.dataset.racine ?? "";
+  /* Le texte sur la photo d’un flyer : noir ou blanc, selon la photo. */
+  fin.signal.addEventListener("abort", ecouterLesPhotos(), { once: true });
 
   chargerProgramme()
     .then((programme) => {

@@ -1,0 +1,47 @@
+/* Minimum : « Au programme » sur la page Musique, les flyers des soirées et
+   des lives. Le flyer lui-même est dans flyer.css. */
+
+/* Un flyer par rangée sur téléphone (Eliott, 12.12.2026 : « une seule
+   colonne sur mobile »), deux sur tablette, quatre sur ordinateur, accrochés
+   comme dans un magasin de posters (revu le 09.12.2026) : chacun à sa forme
+   (portrait, carré…), alignés par le haut, une rangée incomplète centrée.
+   Les flyers n'ont pas de cadre (revu le 11.12.2026) : la page met le
+   noir entre eux, et ceux du bord s'alignent sur le titre de la
+   rubrique. --entre est la moitié de l'air entre deux flyers. */
+.flyers {
+  --colonnes: 1;
+  --entre: var(--espace-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  padding: calc(var(--marge) - var(--entre)) calc(var(--marge) - var(--entre)) var(--espace-4);
+}
+
+.flyers > li {
+  flex: 0 0 calc(100% / var(--colonnes));
+  min-width: 0;
+  padding: var(--entre);
+  scroll-margin: var(--espace-4);
+}
+
+/* Arrivé sur un live depuis l'accueil ou l'agenda : un trait blanc
+   autour, détaché du flyer. */
+.flyers > li:target .flyer {
+  outline: var(--trait) solid var(--blanc);
+  outline-offset: var(--trait);
+}
+
+/* Tablette : deux flyers par rangée. */
+@media (min-width: 40rem) {
+  .flyers {
+    --colonnes: 2;
+  }
+}
+
+/* Ordinateur : quatre. */
+@media (min-width: 56rem) {
+  .flyers {
+    --colonnes: 4;
+  }
+}

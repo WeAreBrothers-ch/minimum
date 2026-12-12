@@ -10,10 +10,10 @@ const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|
 /* La radio de Minimum, ce sont des lives YouTube, sur la page Musique.
    Le site compose le flyer de chaque live tout seul (js/flyer.js, « la
    machine à flyers » du client, 09.12.2026) : il suffit du nom, du jour,
-   de l'heure et d'une photo. Le format de la photo décide de la mise en
-   page : en hauteur, le texte dessus ; carrée, une bande dessous ; en
-   largeur, un carré avec la bande en bas. Le cadre dessiné et sa couleur
-   (rose à gauche du mur, jaune à droite) s'ajoutent. Les lignes du flyer
+   de l'heure et d'une photo. Sans cadre (11.12.2026) : une bande rose
+   avec le nom, la photo entière dessous, le jour, les heures et le prix
+   qui continuent sur la photo, en noir ou en blanc selon la photo, tout
+   le texte à la même taille ; la forme du flyer suit celle de la photo. Les lignes du flyer
    (accroche, qui et d'où, formule, prix) suivent le texte du client pour
    South Garden, le 04.12.2026 :
 
@@ -62,7 +62,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande de la couleur du cadre porte le texte, en noir, en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, s'ajoute tout seul. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre : en haut, une bande rose avec le nom, qui et d'où, en noir ; dessous, la photo, entière ; le jour, les heures et le prix continuent sur la photo, en noir, ou en blanc si la photo est sombre (le site choisit tout seul). Tout le texte est à la même taille, en grand. La bande a juste la hauteur de son texte, et la photo reste entière dessous : la forme du flyer suit la photo (rien à choisir). Seule une photo très en hauteur perd un peu en haut et en bas, pour que le flyer ne dépasse pas le format d'une affiche. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",
@@ -94,7 +94,7 @@ export const emission = defineType({
       type: "number",
       fieldset: "horaire",
       initialValue: 60,
-      description: "Pendant ce temps-là, la case rouge YouTube de l'accueil montre le live. L'heure de fin s'écrit sur le flyer (18H00–21H00).",
+      description: "L'heure de fin s'écrit sur le flyer (18H00–21H00).",
       validation: (rule) => rule.integer().min(5).max(720),
     }),
     defineField({
@@ -117,7 +117,7 @@ export const emission = defineType({
       title: "Adresse YouTube du live",
       type: "url",
       description:
-        "Facultatif avant le live : la case rouge YouTube de l'accueil le montre alors pendant qu'il passe. Après le live, collez ici l'adresse de la vidéo (youtube.com/live/… ou watch?v=…) : elle passe dans « À revoir » sur la page Musique.",
+        "Facultatif avant le live. Après le live, collez ici l'adresse de la vidéo (youtube.com/live/… ou watch?v=…) : elle passe dans « À revoir » sur la page Musique.",
       validation: (rule) =>
         rule.custom((adresse) =>
           !adresse || YOUTUBE.test(adresse) ? true : "Collez une adresse YouTube complète, ex. https://www.youtube.com/watch?v=…",

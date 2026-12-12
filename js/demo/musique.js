@@ -12,8 +12,8 @@
 
 /** [date, largeur, hauteur, description de l’image] */
 /** @type {Array<[string, number, number, string]>} */
-/* La soirée du 4 décembre a une affiche presque carrée : sur le mur, la
-   machine à flyers en fait un flyer « image carrée et bande » (09.12.2026). */
+/* La soirée du 4 décembre a une affiche presque carrée : la machine à
+   flyers la garde entière, sous la bande. */
 const AFFICHES = [
   ["2026-11-13", 960, 1200, "une femme à lunettes accroupie au-dessus des gratte-ciel d’une ville, un baladeur à la main"],
   ["2026-12-04", 1200, 1115, "un guitariste sous des néons verts et violets, un autocollant « Kill your data » sur sa guitare"],
@@ -71,8 +71,9 @@ function portrait(n, largeur, hauteur, description) {
     texte est celui que le client a donné pour le flyer, sans « Set+stream »
     (pas de stream) ; la machine le compose. L’affiche est la photo du
     collectif envoyée par le client (le fichier d’origine, 2000 × 1500,
-    reçu le 10.12.2026), en couleur : une image en largeur, dont la machine
-    fait un flyer carré, la bande du texte en bas.
+    reçu le 10.12.2026), en couleur, en 4:3 : la machine la garde entière,
+    la bande rose du texte au-dessus (demande du client, 11.12.2026 :
+    « il ne faut pas le croper davantage »).
     @type {Soiree} */
 const SOUTH_GARDEN = {
   id: "soiree-2026-12-18-south-garden",

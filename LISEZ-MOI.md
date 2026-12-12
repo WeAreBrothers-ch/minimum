@@ -78,34 +78,36 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   (`panneau-html.js` pour le dessin, `panneau.js` pour la marche), le serveur dans
   `api/` (PHP). Mode d'emploi et liste avant ouverture : `BILLETTERIE.md`.
 - Page Musique : soirées du club et lives YouTube sur une seule page
-  (`js/pages/musique.js`, `css/musique.css`) : soirées et lives à venir en
-  flyers, sans cadre (10.12.2026), puis les lives à revoir, qui s'ouvrent dans
-  un lecteur en haut de la page. Le direct n'y est pas dit : seule la case
-  rouge YouTube de l'accueil le montre (10.12.2026). Chaque live a son nom d'artiste
+  (`js/pages/musique.js`, `css/musique.css`, `css/programme.css`) : soirées et lives à venir en
+  flyers, puis les lives à revoir, qui s'ouvrent dans
+  un lecteur en haut de la page. Le direct n'est dit nulle part sur le site
+  (la case rouge YouTube de l'accueil est retirée le 11.12.2026). Chaque live a son nom d'artiste
   (`titre`), son portrait (`visuel`) et son adresse YouTube (`video`).
   `radio/` renvoie vers `musique/`.
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
-  celui d'une soirée, pour le mur de l'accueil et la page Musique. Sur le
-  mur, chaque flyer a son cadre de couleur (rose à gauche, jaune à droite) ;
-  sur la page Musique, il n'en a pas (`cadre: false`). Le cadre est le trait que
-  le client a dessiné au feutre, décalqué sur sa photo (`DESSIN` dans
-  `js/flyer.js`). Le flyer s'adapte à l'image : texte de la couleur du cadre
-  sur l'image en hauteur, bande de la couleur du cadre (texte noir) sous
-  l'image carrée, flyer carré avec la bande en bas pour une image en largeur
-  (`css/flyer.css`, demandes du client des 09 et 10.12.2026).
+  celui d'une soirée, pour le mur de l'accueil et la page Musique. Sans
+  cadre (11.12.2026) : le nom, qui et d'où et « @MINIMUM » sur la bande
+  rose du haut, la photo dessous, et le jour, les heures et le prix qui
+  continuent sur la photo, en noir, ou en blanc sur une photo sombre
+  (`js/flyer-ton.js` regarde la photo et choisit), tout le texte à la
+  même taille, en grand. La bande a juste la hauteur de son texte, la photo
+  est entière dessous : le flyer a la forme de la photo, plus la bande
+  (`js/flyer-forme.js` ; le mur de l'accueil mesure chaque flyer,
+  `js/colonne.js`). Les jours et les heures s'écrivent dans `js/flyer-heures.js`
+  (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
   du menu, pas indexée) montre la machine : le même texte sur trois photos
-  (en hauteur, carrée, en largeur), un essai avec une photo de son
+  (en hauteur, en 4:3, en largeur), un essai avec une photo de son
   ordinateur (elle ne quitte pas le navigateur), et les cases de Sanity.
   Avec `?apercu` dans l'adresse, elle ne montre que le flyer qu'elle décrit :
   c'est l'onglet « Flyer » d'une fiche dans le Studio.
-- Réseaux : sur l'accueil, des cases sans rien d'écrit dessus (demande du
-  client, 10.12.2026). La rouge, YouTube : la fenêtre du live (l'image du
-  prochain, le direct dans un lecteur posé dessus, `js/youtube.js`). L'orange,
-  Instagram (« cineminimum »), et la bleue, Facebook (« Cinéma Minimum
-  Neuchâtel », facebook.com/cineminimum.ch) : de simples liens (`RESEAUX` dans `js/config.js`, et dans
-  Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »).
+- Boutons de l'accueil : les quatre rubriques, Instagram (« cineminimum »)
+  et Facebook (« Cinéma Minimum Neuchâtel », facebook.com/cineminimum.ch),
+  en bandes basses noir et blanc, leur nom écrit dessus (Eliott,
+  11.12.2026). Instagram et Facebook sont de simples liens (`RESEAUX` dans `js/config.js`, et dans
+  Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »). La case
+  rouge YouTube est retirée (11.12.2026).
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.

@@ -82,95 +82,62 @@
   background: var(--pastille-musique);
 }
 
-/* ---------- Une rubrique dans le mur (demande du client, 26.11.2026) ----------
-   Pas de menu : les rubriques défilent avec les affiches, dans des carrés
-   pleins de leur couleur (jetons.css), sans rien dessus ni flèche (revu le
-   04.12.2026 : « juste des carrés »). Leur nom n'est lu que par les
-   lecteurs d'écran. */
-.carte--rubrique {
-  --rubrique-fond: var(--blanc);
-  --rubrique-texte: var(--noir);
-  aspect-ratio: 1;
+/* ---------- Les boutons du mur : les rubriques et les réseaux ----------
+   Pas de menu : les rubriques défilent avec les affiches (demande du
+   client, 26.11.2026), et Instagram et Facebook avec elles (09.12.2026).
+   Une bande basse, toute la largeur de la colonne, trois fois moins haute
+   que large (11.12.2026 : « il faut que les boutons soient plus petits »).
+   En noir et blanc, leur nom écrit dessus (Eliott, 11.12.2026 : « mets le
+   bouton en noir et blanc et écris le nom du bouton », pour tous les
+   boutons) : plus de couleur par rubrique ni par réseau, et l'onglet
+   Musique ne se confond plus avec la bande rose d'un flyer. Le nom est
+   à la place du texte d'un flyer, à 4 % du bord, mais presque deux fois
+   plus gros (Eliott, 12.12.2026 : « mets les textes en plus gros ») :
+   13 % de la largeur, le plus grand où « INSTAGRAM », le plus long, tient
+   sur une ligne. cqi, c'est la largeur de la colonne (mur.css). */
+.carte--rubrique,
+.reseau {
+  display: block;
+  aspect-ratio: 3;
   margin: 0;
-  color: var(--rubrique-texte);
-  background: var(--rubrique-fond);
+  padding: 4cqi;
+  color: var(--noir);
+  background: var(--blanc);
 }
 
-.carte--cinema { --rubrique-fond: var(--pastille-cinema); --rubrique-texte: var(--texte-cinema); }
-.carte--musique { --rubrique-fond: var(--pastille-musique); --rubrique-texte: var(--texte-musique); }
-.carte--radio { --rubrique-fond: var(--pastille-radio); --rubrique-texte: var(--texte-radio); }
-.carte--agenda { --rubrique-fond: var(--pastille-agenda); --rubrique-texte: var(--texte-agenda); }
-.carte--infos { --rubrique-fond: var(--pastille-infos); --rubrique-texte: var(--texte-infos); }
-
-/* Au clavier, le contour prend la couleur du texte de la rubrique : il se
-   voit sur le carré. */
-.carte--rubrique:focus-visible {
-  outline-color: var(--rubrique-texte);
+.carte__nom {
+  display: block;
+  font-size: 13cqi;
+  font-weight: var(--graisse-nom);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-capitales);
 }
 
-.carte--rubrique:active {
+/* Au survol, le bouton s'inverse, comme toute case-lien du site. */
+@media (hover: hover) and (pointer: fine) {
+  .carte--rubrique:hover,
+  a.reseau:hover {
+    color: var(--blanc);
+    background: var(--noir);
+  }
+}
+
+/* Au clavier, un contour noir : il se voit sur le blanc. */
+.carte--rubrique:focus-visible,
+.reseau:focus-visible {
+  outline-color: var(--noir);
+}
+
+.carte--rubrique:active,
+a.reseau:active {
   scale: 0.98;
   transition: scale var(--duree-pression) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carte--rubrique:active {
+  .carte--rubrique:active,
+  a.reseau:active {
     scale: none;
   }
-}
-
-/* ---------- Les réseaux (demandes du client, 09 et 10.12.2026) ----------
-   Des carrés à leur couleur (jetons.css), rien d'écrit dessus, comme les
-   onglets : YouTube en rouge, avec la fenêtre du live ; Instagram en
-   orange et Facebook en bleu, de simples liens vers les comptes de
-   Minimum. Leur nom n'est que pour les lecteurs d'écran. */
-.reseau {
-  --reseau-fond: var(--rouge-youtube);
-  --reseau-texte: var(--blanc);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  aspect-ratio: 1;
-  padding: 6cqi;
-  color: var(--reseau-texte);
-  background: var(--reseau-fond);
-}
-
-.reseau--instagram {
-  --reseau-fond: var(--orange-instagram);
-  --reseau-texte: var(--noir);
-}
-
-.reseau--facebook {
-  --reseau-fond: var(--bleu-facebook);
-  --reseau-texte: var(--blanc);
-}
-
-/* YouTube : la fenêtre du live (16:9), au milieu du carré rouge. */
-.reseau__fenetre {
-  position: relative;
-  display: block;
-  flex: none;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--noir);
-}
-
-/* Tant que le lecteur n'est pas là : l'image du live, en noir et blanc
-   comme le portrait d'un flyer, ou en couleur si c'est son image. */
-.reseau__image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.1);
-}
-
-.reseau__image--couleur {
-  filter: none;
-}
-
-.reseau:focus-visible {
-  outline-color: var(--reseau-texte);
 }

@@ -1,109 +1,90 @@
-/* Minimum : la machine à flyers (js/flyer.js), revue le 09.12.2026 d'après
-   le « modèle analogique » du client : un flyer collé sur l'écran, et un
-   trait de feutre tracé à la main tout autour.
+/* Minimum : la machine à flyers (js/flyer.js). Sans cadre depuis le
+   11.12.2026 : « y a trop de couleurs, on enlève les cadres de couleurs »
+   (Eliott), d'après les posts du Pavillon Sicli envoyés par le client, et
+   sa remarque : « si le texte mord sur l'image, il n'y a pas besoin de
+   cadre : on voit que c'est un tout, ce n'est plus flottant ».
 
-   - Chaque flyer est entouré de noir et d'un trait de couleur : quand on
-     fait défiler le mur, on voit au premier coup d'œil quelle image va avec
-     quel texte. Le trait est celui que le client a dessiné au feutre autour
-     d'un flyer (traitHTML et DESSIN dans flyer.js, en SVG) : il ondule, ses
-     coins s'arrondissent, il se croise en haut à gauche. Une couleur à
-     gauche (le rose), une autre à droite (le jaune) ; le texte du flyer est
-     de la couleur de son cadre.
-   - Le format de l'image décide de la mise en page :
-       portrait  l'image remplit le cadre, le texte s'écrit dessus, en bas,
-                 chaque ligne sur un ruban noir (il se lit sur toute photo) ;
-       carrée    l'image en haut, une bande de la couleur du cadre dessous,
-                 le texte en noir dessus ;
-       paysage   l'image en haut, et la même bande en bas, qui en fait un carré.
-     Sans image, le texte seul, sur le noir. Si le texte ne tient pas dans
-     la bande, l'image se recadre un peu : le texte n'est jamais coupé.
+   - En haut, la bande, toujours rose (le rose de la musique, Eliott,
+     11.12.2026) : le nom, qui et d'où, « @MINIMUM », en noir (9:1). Elle
+     a juste la hauteur de son texte (« la partie rose en haut est trop
+     grande », Eliott). Dessous, la photo, entière.
+   - Tout le texte à la même taille, en grand, et d'un seul fil : le jour,
+     les heures et le prix continuent sur la photo avec le même interligne
+     (le client, 11.12.2026 : « fais exactement ce que Vladimir a fait :
+     utilise des caractères plus gros et déborde franchement sur
+     l'image »). Sans étiquette (« le texte sur l'image a l'impression
+     d'être collé sur une étiquette ») : en noir sur une photo claire, en
+     blanc sur une photo sombre (« les caractères deviennent blancs dès
+     qu'on passe du bandeau à l'image »). Le site choisit en regardant la
+     photo (js/flyer-ton.js) ; en attendant, noir.
+   - Sans image, la bande fait tout le flyer (2:3) : le nom et qui c'est
+     en haut, le reste en bas.
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
    colonne du mur et sur la page Musique. Au survol, rien : l'affiche reste
    telle quelle (ni soulignement ni flèche, demande du client, 09.12.2026). */
 
 .flyer {
-  /* Le cadre et le texte : rose à gauche, jaune à droite (jetons.css). */
-  --cadre: var(--cadre-gauche);
-  /* Ces mesures se lisent dans le flyer : cqi, c'est sa largeur. La marge
-     noire autour du flyer laisse passer le trait du cadre : le flyer est où
-     il était sur la photo du client, par rapport à son trait (DESSIN et
-     TRAIT dans flyer.js, qui se mesurent dans la même unité). Le trait ne
-     passe jamais sur le flyer. */
-  --retrait-gauche: 11.6cqi;
-  --retrait-droite: 8.9cqi;
-  --retrait-haut: 10.9cqi;
-  --retrait-bas: 8.8cqi;
-  --air: 4cqi;
-  --entre-blocs: 2cqi;
-  --taille-nom: 12cqi;
-  --taille-ligne: 4.4cqi;
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  aspect-ratio: 2 / 3;
+  overflow: hidden;
   text-decoration: none;
-  color: var(--cadre);
-  background: var(--noir);
+  color: var(--noir);
+  background: var(--rose);
   container-type: inline-size;
 }
 
-.flyer--droite {
-  --cadre: var(--cadre-droite);
+/* La forme du flyer (js/flyer-forme.js) : la bande, juste haute comme son
+   texte, puis la photo. Dans le mur, colonne.js mesure le flyer et fixe sa
+   hauteur en pixels entiers, arrondie vers le bas : au pire, le dernier
+   pixel de la photo est caché. Sans photo : 2:3, comme une affiche. */
+.flyer--sans-image {
+  aspect-ratio: 2 / 3;
 }
 
-/* La forme du flyer (flyer.js, formatDuFlyer) : un carré pour une image en
-   largeur et sa bande, la proportion d'un portrait, 2:3 sinon. Dans le
-   mur, la hauteur est fixée en pixels entiers (mur.css, colonne.js). */
-.flyer[data-format="carre"] {
-  aspect-ratio: 1;
+/* Ces mesures se lisent dans le flyer : cqi, c'est sa largeur. Une seule
+   taille pour tout le texte, grande : « fais exactement ce que Vladimir a
+   fait : utilise des caractères plus gros et déborde franchement sur
+   l'image » (le client, 11.12.2026, d'après les posts du Pavillon Sicli,
+   où le texte fait 7 % de la largeur). */
+.flyer__bande,
+.flyer__infos {
+  --air: 4cqi;
+  --taille-texte: 7cqi;
 }
 
-.flyer[data-format="45"] {
-  aspect-ratio: 4 / 5;
-}
-
-.flyer[data-format="34"] {
-  aspect-ratio: 3 / 4;
-}
-
-/* Le flyer lui-même, en retrait : du noir tout autour, où passe le trait. */
-.flyer__cadre {
-  position: absolute;
-  inset: var(--retrait-haut) var(--retrait-droite) var(--retrait-bas) var(--retrait-gauche);
+/* ---------- La bande ---------- */
+/* Juste haute comme son texte : pas de rose en trop au-dessus du nom
+   (Eliott, 11.12.2026 : « la partie rose en haut est trop grande »). */
+.flyer__bande {
   display: flex;
+  flex: none;
   flex-direction: column;
-  overflow: hidden;
-  background: var(--noir);
+  padding: var(--air) var(--air) 0;
 }
 
-/* Sans cadre (page Musique) : le flyer seul, de bord à bord ; la page met
-   l'air entre les flyers (musique.css). */
-.flyer--sans-cadre {
-  --retrait-gauche: 0px;
-  --retrait-droite: 0px;
-  --retrait-haut: 0px;
-  --retrait-bas: 0px;
+/* ---------- La photo ---------- */
+/* Entière, de 16:9 à 6:7 (PHOTO_LARGE et PHOTO_HAUTE, flyer-forme.js).
+   Plus large, elle perd un peu de ses côtés ; plus haute, un peu de son
+   haut et de son bas : le flyer ne dépasse pas le 2:3 d'une affiche. */
+.flyer__photo {
+  position: relative;
+  display: grid;
+  flex: none;
 }
 
-/* Le trait du cadre, celui du client (flyer.js, traitHTML) : il s'étire
-   sur toute la case, par-dessus le noir de la marge et le flyer. */
-.flyer__trait {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: var(--cadre);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: none;
+.flyer__photo > * {
+  grid-area: 1 / 1;
 }
 
 .flyer__image {
   display: block;
   width: 100%;
-  min-height: 0;
+  height: auto;
+  min-height: calc(100cqi * 9 / 16);
+  max-height: calc(100cqi * 7 / 6);
   object-fit: cover;
 }
 
@@ -111,95 +92,45 @@
   filter: grayscale(1) contrast(1.1);
 }
 
-/* Portrait : l'image remplit tout le cadre. */
-.flyer--portrait .flyer__image {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-
-/* Carrée ou en largeur : la bande est de la couleur du cadre, le texte
-   noir dessus (demande du client, 10.12.2026 : « une bande de couleur avec
-   le texte dessus »). L'image la recouvre en haut. */
-.flyer--carre .flyer__cadre,
-.flyer--paysage .flyer__cadre {
-  color: var(--noir);
-  background: var(--cadre);
-}
-
-/* L'image en haut, entière si la place le permet ; la bande du texte
-   prend le reste, et ne rétrécit jamais. */
-.flyer--carre .flyer__image,
-.flyer--paysage .flyer__image {
-  flex: 0 1 auto;
-  height: auto;
-}
-
-/* Un carré tiré d'une image en largeur : la bande est basse, le texte un
-   peu plus petit, pour recadrer l'image le moins possible. */
-.flyer--paysage {
-  --air: 3.5cqi;
-  --entre-blocs: 1.5cqi;
-  --taille-nom: 9cqi;
-  --taille-ligne: 3.8cqi;
-}
-
-/* Sans image : le nom en haut, en plus grand ; le reste en bas. */
-.flyer--texte {
-  --taille-nom: 16cqi;
-}
-
-/* ---------- Le texte ---------- */
-.flyer__texte {
+/* Le jour, les heures et le prix, en haut de la photo, dans le fil du
+   texte de la bande : même marge, même interligne, comme si le bord de la
+   bande n'était pas là. Noir, ou blanc sur une photo sombre
+   (js/flyer-ton.js). */
+.flyer__infos {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--entre-blocs);
-  padding: var(--air);
+  align-self: start;
+  padding: 0 var(--air) var(--air);
 }
 
-.flyer--portrait .flyer__texte {
-  margin-top: auto;
+.flyer--photo-sombre .flyer__infos {
+  color: var(--blanc);
 }
 
-.flyer--carre .flyer__texte,
-.flyer--paysage .flyer__texte {
-  flex: 1 0 auto;
-}
-
-/* Dans une bande plus haute que le texte, le dernier bloc (le prix, ou la
-   date) descend en bas du cadre : le nom reste sous l'image. */
-.flyer--carre .flyer__texte > :last-child,
-.flyer--paysage .flyer__texte > :last-child {
-  margin-top: auto;
-}
-
-.flyer--texte .flyer__texte {
+/* ---------- Sans image ---------- */
+/* Le nom et qui c'est en haut ; le jour, les heures et le prix en bas. */
+.flyer--sans-image .flyer__bande {
   flex: 1 1 auto;
 }
 
-.flyer--texte .flyer__nom {
-  margin-bottom: auto;
-}
-
-/* Le nom prend toute la largeur du cadre, jusqu'à sa taille maximale : sa
-   taille est cette largeur divisée par celle de son plus long mot, en
-   cadratins (data-em, calculé par js/flyer.js). Un mot n'est jamais coupé. */
+/* ---------- Le texte ---------- */
+/* Le nom, à la taille du reste. Seul un très long mot (un mot-dièse) le
+   rend plus petit : sa taille est alors la largeur du flyer divisée par
+   celle de ce mot, en cadratins (data-em, calculé par js/flyer-forme.js).
+   Un mot n'est jamais coupé. */
 .flyer__nom {
-  font-size: min(
-    var(--taille-nom),
-    calc((100cqi - var(--retrait-gauche) - var(--retrait-droite) - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))
-  );
+  font-size: min(var(--taille-texte), calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25)));
   font-weight: var(--graisse-nom);
-  line-height: 0.92;
+  line-height: 1.05;
   text-transform: uppercase;
   letter-spacing: var(--interlettre-capitales);
   overflow-wrap: break-word;
 }
 
-/* La largeur du plus long mot, en cadratins : le nom d'un flyer, le nom
-   d'un réseau sur sa case (carte.css). Un attribut et non un style : la
-   politique de sécurité du site (.htaccess) refuse les attributs style. */
+/* La largeur du plus long mot du nom, en cadratins. Un attribut et non
+   un style : la politique de sécurité du site (.htaccess) refuse les
+   attributs style. */
 [data-em="8"] { --nom-em: 8; }
 [data-em="9"] { --nom-em: 9; }
 [data-em="10"] { --nom-em: 10; }
@@ -218,16 +149,15 @@
 [data-em="23"] { --nom-em: 23; }
 [data-em="24"] { --nom-em: 24; }
 
-/* Les lignes sous le nom : qui et où, quand et quoi, le prix. Une seule
-   taille pour toutes : « VENDREDI 18 DÉCEMBRE 2026 » tient sur une ligne. */
+/* Les lignes sous le nom : qui et où, quand et quoi, le prix. À la même
+   taille, le jour et la date sur deux lignes (flyer-heures.js) :
+   « 30 SEPTEMBRE 2026 » tient sur une ligne. */
 .flyer__lignes {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  /* Jamais moins de 9 px : sur téléphone, une colonne du mur est étroite ;
-     à 9 px, une longue date (« MERCREDI 30 SEPTEMBRE 2026 ») tient encore
-     sur une ligne d'un flyer de 195 px. */
-  font-size: max(0.5625rem, var(--taille-ligne));
+  /* Jamais moins de 9 px, sur le plus étroit des flyers. */
+  font-size: max(0.5625rem, var(--taille-texte));
   font-weight: var(--graisse-nom);
   line-height: 1.05;
   text-transform: uppercase;
@@ -240,16 +170,17 @@
   max-width: 100%;
 }
 
-/* Sur un portrait, chaque ligne a son ruban noir. */
-.flyer--portrait .flyer__nom > span,
-.flyer--portrait .flyer__lignes > span {
-  padding: 0.06em 0.12em;
-  background: var(--noir);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+/* Au clavier : un trait noir au bord, un blanc juste dedans. L'un se voit
+   sur la bande, l'autre sur la photo la plus sombre. */
+.flyer:focus-visible {
+  outline: var(--trait) solid var(--noir);
+  outline-offset: calc(var(--trait) * -1);
 }
 
-.flyer:focus-visible {
-  outline: var(--trait) solid var(--blanc);
-  outline-offset: calc(var(--trait) * -1);
+.flyer:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: var(--trait);
+  border: var(--trait) solid var(--blanc);
+  pointer-events: none;
 }

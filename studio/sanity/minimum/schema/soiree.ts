@@ -52,7 +52,7 @@ export const soiree = defineType({
       type: "imageMinimum",
       group: "soiree",
       description:
-        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul, selon le format de la photo (lu tout seul, rien à choisir) : en hauteur, le texte s'écrit dessus ; carrée, une bande de la couleur du cadre porte le texte, en noir, en dessous ; en largeur, le site en fait un carré, la bande du texte en bas. Le cadre, rose ou jaune selon le côté du mur, s'ajoute tout seul. Le flyer écrit le nom (ou l'accroche), qui et d'où, « @Minimum », le jour, les heures et le prix. Sans affiche, le flyer n'a que le texte.",
+        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul, sans cadre : en haut, une bande rose avec le nom, qui et d'où, en noir ; dessous, la photo, entière ; le jour, les heures et le prix continuent sur la photo, en noir, ou en blanc si la photo est sombre (le site choisit tout seul). Tout le texte est à la même taille, en grand. La bande a juste la hauteur de son texte, et la photo reste entière dessous : la forme du flyer suit la photo (rien à choisir). Seule une photo très en hauteur perd un peu en haut et en bas, pour que le flyer ne dépasse pas le format d'une affiche. Le flyer écrit le nom (ou l'accroche), qui et d'où, « @Minimum », le jour, les heures et le prix. Sans affiche, le flyer n'a que le texte.",
     }),
     defineField({
       name: "date",

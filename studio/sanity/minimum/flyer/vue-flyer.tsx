@@ -49,9 +49,9 @@ export const VueFlyer: UserViewComponent = ({ document, schemaType }) => {
               {soiree
                 ? "Son affiche, son nom, le jour et les heures : le site compose le flyer tout seul."
                 : "Une photo et le texte : le site compose le flyer tout seul."}{" "}
-              La forme de la photo décide de tout : en hauteur, le texte s'écrit dessus ; carrée, une bande
-              de la couleur du cadre porte le texte, en noir, dessous ; en largeur, le site en fait un carré,
-              la bande en bas. Le cadre est rose si le flyer est accroché à gauche, jaune à droite.
+              Sans cadre : en haut, une bande rose avec le nom ; dessous, la photo, entière ; le jour, les
+              heures et le prix continuent sur la photo, en noir, ou en blanc si elle est sombre. Tout le
+              texte à la même taille ; la bande a juste la hauteur de son texte, le flyer la forme de la photo.
             </Text>
             <Text size={1} muted>
               Il se refait pendant qu'on écrit, avant même de publier.

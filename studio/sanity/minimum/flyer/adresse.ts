@@ -6,7 +6,7 @@
    qui la fait tourner (js/flyer.js) : le Studio ne redessine pas le flyer.
    Il donne la fiche, dans l'adresse, à la page « La machine à flyers » du
    site (machine/, mode aperçu), qui le compose. L'onglet montre donc
-   exactement le flyer du site, cadre et couleurs compris. */
+   exactement le flyer du site. */
 
 import { JEU, PROJET } from "../../projet";
 

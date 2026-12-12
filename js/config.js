@@ -12,21 +12,20 @@ export const SANITY = Object.freeze({
 });
 
 /** La radio, ce sont des lives YouTube. L’identifiant de la chaîne
-    (« UC… », dans l’adresse youtube.com/channel/UC…) : la page Radio montre
-    le live en cours de la chaîne. null tant que le client ne l’a pas
-    fourni : la page le dit au lieu de montrer un lecteur vide.
+    (« UC… », dans l’adresse youtube.com/channel/UC…) : la page Musique
+    mène à la chaîne. null tant que le client ne l’a pas fourni : pas de
+    lien vers la chaîne.
     @type {string | null} */
 export const CHAINE_YOUTUBE = null;
 
 /** Les réseaux de Minimum, en cases permanentes sur le mur de l’accueil
-    (demande du client, 09.12.2026) : Instagram (orange) et Facebook
-    (bleu), de simples liens. L’adresse complète du compte, et son nom
-    (rien ne s’écrit sur la case : le nom est lu aux lecteurs d’écran).
+    (demande du client, 09.12.2026) : Instagram et Facebook, de simples
+    liens. L’adresse complète du compte, et son nom (lu aux lecteurs
+    d’écran ; sur la case, seulement « Instagram » ou « Facebook »).
     Comptes envoyés par le client le 10.12.2026 : Instagram « cineminimum »,
     Facebook « Cinéma Minimum Neuchâtel » (son adresse, facebook.com/
     cineminimum.ch, est celle que donne le portail de RPN). Une adresse à
     null : la case est là, mais ne mène nulle part.
-    La case YouTube, elle, est la fenêtre du live (CHAINE_YOUTUBE).
     @type {Readonly<Record<"instagram" | "facebook", { adresse: string | null, compte: string | null }>>} */
 export const RESEAUX = Object.freeze({
   instagram: { adresse: "https://www.instagram.com/cineminimum/", compte: "@cineminimum" },

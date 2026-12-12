@@ -44,6 +44,8 @@ défile à son rythme : on lit la nuit d'un côté, l'écran de l'autre, sans un
 | R1 | zinema.ch, projet WeAreBrothers, cinéma frère à Lausanne | Le mur d'affiches en boucle comme page d'accueil, la barre de menu en cases, l'absence de tout décor, la fiche film en cases (titre et « Acheter », rangée de repères, affiche, bande-annonce, séances) | Les traits épais (Eliott veut plus fin), le gris de fond, la police Aileron, les affiches qui grossissent au survol (MV-03), les blocs à trait épais à gauche (CO-06) |
 
 | R2 | sosoradio.co : un faux bureau d'ordinateur des années 90 (fond d'écran, icônes, fenêtres à barre de titre bleue, lecteur de musique avec playlist, barre des tâches « Start » et horloge, Réglages pour changer le fond) | La page Radio est ce bureau : tout ce qui s'y fait se fait dans une fenêtre | Les photos de soso (les fonds de Minimum sont dessinés pour lui), les angles arrondis des icônes, le nom et les liens de soso |
+| R3 | Photo envoyée par le client (11.12.2026) : une affiche « Cheval perdu » collée au mur, du scotch vert fluo sur ses quatre bords | Plus rien depuis le soir du 11.12.2026 : les contours fluo qu'on en avait tirés sont retirés (« y a trop de couleurs », Eliott) | Tout |
+| R4 | Posts Instagram du Pavillon Sicli (Genève), envoyés par le client le 11.12.2026 : une bande jaune en haut, le titre en noir, et le texte qui continue sur la photo | Le mécanisme : le texte commence sur la bande et mord sur la photo ; « si le texte mord sur l'image il n'y a pas besoin de cadre : on voit que c'est un tout, ce n'est plus flottant » (le client) | La surface : le jaune (la bande de Minimum est rose, le rose de la musique, choix d'Eliott), leur police (Minimum garde Archivo). Repris à la demande du client : le texte posé à nu sur la photo (18 h 52 : des rubans blancs sous le texte, « ça a l'impression d'être collé sur une étiquette »), noir ou blanc selon la photo ; une seule taille pour tout le texte, grande, qui déborde franchement sur la photo (19 h 11 : « fais exactement ce que Vladimir a fait : utilise des caractères plus gros et déborde franchement sur l'image ») |
 
 Pour R1, une seule référence maison pour un lieu de la même famille :
 la parenté visible est voulue (réponse d'Eliott, 16.11.2026). Distance : la
@@ -80,78 +82,103 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
-### Magasin de posters : cadres, machine à flyers, réseaux (demande du client, 09.12.2026)
+### Magasin de posters : flyers, machine à flyers, réseaux (demande du client, 09.12.2026)
 Cette section remplace ce qui la contredit plus bas (texte du flyer « jamais
 par-dessus » l'image, flèches, soulignements). Le client : « il faut que le
 site ressemble à un magasin de posters ».
 
-**Un cadre strict autour de chaque flyer.** « S'il n'y a pas de cadre strict
-on ne voit pas au premier coup d'œil que l'affiche est liée au texte qui est
-en dessous quand on scrolle. » Chaque flyer (soirée, live) est cerné
-d'un trait de couleur, dans une marge noire autour de lui : une affiche
-accrochée au mur. **Le trait est celui que le client a dessiné** (au
-feutre, sur un calque posé sur l'écran, autour du flyer de South Garden ;
-« reproduis vraiment le dessin qu'il a fait », 10.12.2026). Décalqué sur sa
-photo, redressé, puis lissé pour garder la main sans le tremblé et tracé
-en courbes (« un tout petit peu plus joli », 10.12.2026 ; `DESSIN` et
-`traitHTML` dans `js/flyer.js`, en SVG) : il part à gauche du coin en haut
-à gauche, ondule le long du haut, descend à droite (écarté un peu en bas :
-sur la photo il mordait sur le flyer, ici il ne passe jamais dessus),
-revient par le bas en vagues et remonte à gauche au-delà de son départ :
-il se croise dans ce coin. Le même trait sur tous les flyers ; sur un flyer
-carré, les côtés se tassent, les coins gardent leur forme. Le flyer est
-placé dans le trait comme sur la photo (`--retrait-gauche`… dans
-`css/flyer.css`). **Une couleur à gauche, une autre à droite** :
-rose (`--cadre-gauche`) dans la colonne de gauche de chaque mur, jaune
-(`--cadre-droite`) dans celle de droite ; sur téléphone (une colonne par
-mur), rose et jaune alternent d'un flyer à l'autre.
-**Le texte du flyer est de la couleur de son cadre** (rose 9,5:1, jaune
-14,8:1 sur le noir), sauf sur la bande d'une image carrée ou en largeur :
-la bande prend la couleur, le texte est noir (mêmes contrastes). Les affiches des films restent telles que les
-distributeurs les font, sans cadre. **Sur la page Musique, les flyers n'ont
-pas de cadre** (10.12.2026) : le client l'a demandé pour le mur, où l'on
-fait défiler des images de tout le site ; la page Musique n'a que des
-flyers. Ils y sont accrochés côte à côte, du noir entre eux, en rose.
+**Pas de cadre : le texte mord sur la photo** (revu le 11.12.2026). Le
+09.12.2026, le client voulait un cadre strict : « S'il n'y a pas de cadre
+strict on ne voit pas au premier coup d'œil que l'affiche est liée au texte
+qui est en dessous quand on scrolle. » Le trait dessiné au feutre, puis les
+contours fluo tirés au hasard (orange, rose, vert, demandés le matin du
+11.12.2026) sont retirés le soir même : « y a trop de couleurs, on enlève
+les cadres de couleurs » (Eliott). Le client avait trouvé la réponse dans
+les posts du Pavillon Sicli (R4) : « si le texte mord sur l'image il n'y a
+pas besoin de cadre : on voit que c'est un tout, ce n'est plus flottant ».
+Le flyer **remplit sa case, de bord à bord** : en haut, **la bande**, avec
+le nom, qui et d'où, « @MINIMUM » ; dessous, **la photo**. Le jour, la
+formule, les heures et le prix **continuent sur la photo**, à la même marge
+et au même interligne : le texte passe de la bande à la photo sans
+s'arrêter. **Tout le texte est à la même taille, en grand** (7 % de la
+largeur du flyer, comme chez le Pavillon Sicli ; le jour et la date sur deux
+lignes, pour que la date tienne) : « fais exactement ce que Vladimir a
+fait, ça ira très bien : utilise des caractères plus gros et déborde
+franchement sur l'image » (le client, 11.12.2026). Seul un très long mot
+(un mot-dièse comme #SOUTHGARDENLOVESYOU) rend le nom un peu plus petit,
+pour tenir sur la largeur sans être coupé. **Sans étiquette** : un premier essai
+mettait chaque ligne sur un ruban blanc, le client l'a refusé (« ce que
+j'aime pas c'est que le texte sur l'image a l'impression d'être collé sur
+une étiquette ; la même chose avec juste les caractères sur l'image serait
+plus beau »). **Noir sur une photo claire, blanc sur une photo sombre**
+(« si la photo est sombre les caractères deviennent blancs dès qu'on passe
+du bandeau à l'image ») : le site regarde une petite copie de la photo, là
+où le texte se pose, et prend la couleur dont le contraste reste le plus
+fort sur le dixième le moins favorable de cette zone (`js/flyer-ton.js`) ;
+en attendant, ou s'il ne peut pas regarder, noir. Sur une photo très
+chargée sous le texte, ni le noir ni le blanc ne se lisent parfaitement :
+c'est le prix de l'absence d'étiquette, accepté par le client.
+**La bande est toujours rose**, le rose de la musique (`--rose`, #f48fbf),
+le texte noir dessus (9:1) : « le bandeau de couleur doit être toujours de
+la même couleur et la police de caractère peut être aussi » (le client) ;
+Eliott a choisi le rose plutôt que le blanc ou le vert de l'exemple du
+client. Sur le mur, le flyer remplit sa case comme une affiche de film,
+sans marge ; sur la page Musique, la page met le noir entre eux. Les
+affiches des films restent telles que les distributeurs les font.
 
-**Le direct n'est dit que par la case YouTube** (10.12.2026 : « le truc en
-direct, ce sera uniquement la case rouge YouTube… sinon c'est redondant »).
-Plus d'étiquette en haut du flyer d'un live, ni « En direct » ni « Live
-YouTube » (« pourquoi y'a toujours live youtube », 10.12.2026), plus de
-lecteur du direct en haut de la page Musique, plus de « En direct sur
-YouTube » dans l'Agenda. Le flyer du live en cours reste au programme, à sa date.
+**Le site ne dit plus le direct** (11.12.2026). Le 10.12.2026, le direct
+ne devait être dit que par la case rouge YouTube de l'accueil (« le truc en
+direct, ce sera uniquement la case rouge YouTube… sinon c'est redondant ») ;
+le 11.12.2026, Eliott retire toute la case (« enlève ça, ça rime à rien »),
+en sachant que l'accueil n'annonce plus le direct. Restent retirés :
+l'étiquette en haut du flyer d'un live, ni « En direct » ni « Live
+YouTube » (« pourquoi y'a toujours live youtube », 10.12.2026), le lecteur
+du direct en haut de la page Musique, « En direct sur YouTube » dans
+l'Agenda. Le flyer du live en cours reste au programme, à sa date, et mène
+à la chaîne YouTube.
 
-**La machine à flyers, selon l'image** (`formatImage`, `formatDuFlyer` dans
-`js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le texte,
-et le flyer est en ligne :
-- **en hauteur** (portrait) : le texte est écrit sur l'image, sur des
-  rubans noirs ; le flyer prend la proportion de l'image (2:3, 3:4 ou 4:5) ;
-- **carrée** : une bande de la couleur du cadre, sous l'image, porte le
-  texte en noir (flyer 2:3) ;
-- **en largeur** (paysage) : le site en fait un flyer carré, la bande du
-  texte en bas ; l'image n'est recoupée que si le texte ne tient pas ;
-- **sans image** : un flyer typographique.
-La page `machine/` du site la montre (les trois formats, et un essai), et
+**La machine à flyers, selon l'image** (`js/flyer-forme.js`,
+`js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le
+texte, et le flyer est en ligne. La mise en page est toujours la même (la
+bande, la photo, le texte qui déborde). **La bande a juste la hauteur de son
+texte** (Eliott, 11.12.2026 : « la partie rose en haut est trop grande ») et
+**la photo est entière dessous** : le flyer a la forme de la photo, plus la
+bande. C'est la demande du client pour le flyer du vernissage (photo de
+South Garden en 4:3), le 11.12.2026 : « il ne faut pas le croper davantage,
+mais en faire un format portrait plutôt que carré : la machine complète le
+format original en ajoutant une bande ». Les formes fixes d'abord essayées
+(carré, 4:5, 3:4, 2:3) laissaient du rose vide au-dessus du nom : elles sont
+retirées le même soir.
+- une photo **de 16:9 à 6:7** (largeur, 4:3, carrée, un peu en hauteur) :
+  entière ;
+- **plus large que 16:9** : elle perd un peu de ses côtés ;
+- **plus haute que 6:7** : elle perd un peu en haut et en bas, pour que le
+  flyer ne dépasse pas le 2:3 d'une affiche (de 12 % pour une photo en
+  3:4) ;
+- **sans image** : la bande fait tout le flyer, en 2:3, le nom et qui c'est
+  en haut, le reste en bas.
+Dans le mur de l'accueil, chaque flyer est mesuré une fois dessiné, et sa
+hauteur arrondie au pixel (`js/colonne.js`) : le défilement sans fin tombe
+juste.
+La page `machine/` du site la montre (trois photos, et un essai), et
 l'onglet « Flyer » d'un live ou d'une soirée, dans le Studio, montre le
 flyer de la fiche pendant qu'on la remplit (10.12.2026).
-La bande est de la couleur du cadre et le texte noir dessus (10.12.2026 :
-le client a écrit « une bande de couleur avec le texte dessus », Eliott a
-tranché « la couleur du cadre et écriture en noir ») ; sur un portrait et
-sur un flyer sans image, le texte reste de la couleur du cadre.
 
-**Les réseaux, en cases permanentes sur l'accueil.** **Rien n'est écrit
-sur ces cases** (demande du client, 10.12.2026) : la couleur seule, comme
-les onglets ; leur nom n'est lu qu'aux lecteurs d'écran. YouTube **rouge**
-(`--rouge-youtube`, #e60000) : au milieu, la fenêtre du live, avec l'image
-du prochain live, et pendant le direct le lecteur YouTube posé dessus
-(`js/youtube.js`, `poserLecteur` dans `js/colonne.js`). Instagram
-**orange** (`--orange-instagram`, #f58529) et Facebook **bleu**
-(`--bleu-facebook`, #0866ff) : de simples liens vers les comptes
-(`RESEAUX` dans `js/config.js`) : Instagram « cineminimum », Facebook
+**Les réseaux, en cases permanentes sur l'accueil.** Des boutons comme
+les onglets, **en noir et blanc, leur nom écrit dessus** (Eliott,
+11.12.2026 : « mets le bouton en noir et blanc et écris le nom du
+bouton », pour tous les boutons ; avant, des cases orange et bleue sans
+rien d'écrit, demande du client du 10.12.2026). De simples liens vers les
+comptes (`RESEAUX` dans `js/config.js`) : Instagram « cineminimum », Facebook
 « Cinéma Minimum Neuchâtel » (comptes donnés par le client le 10.12.2026 ;
 l'adresse de la page Facebook, facebook.com/cineminimum.ch, est confirmée
-par Eliott le même jour). YouTube et Instagram sur le
-mur Musique, Facebook sur le mur Cinéma, chacun dans sa colonne, carrés comme
-les onglets, glissés entre les affiches (jamais en tête ni en queue).
+par Eliott le même jour). Instagram sur le mur Musique, Facebook sur le
+mur Cinéma, chacun dans sa colonne, glissés entre les affiches (jamais en
+tête ni en queue). **Ce sont des bandes basses comme les onglets**
+(11.12.2026, voir plus bas). **La case rouge YouTube est retirée**
+(11.12.2026, Eliott : « enlève ça, ça rime à rien », « toute la case rouge
+YouTube ») : avec elle partent son rouge (`--rouge-youtube`), la fenêtre du
+live et le lecteur posé dessus pendant le direct.
 
 **Ni flèche ni soulignement** (« tout ce qui est souligné et fléché tu peux
 enlever ») : plus aucune flèche dessinée (`--fleche`, `.fleche` retirés) ni
@@ -205,11 +232,21 @@ supprimée sur tout le site. On circule par :
   onglet de chaque colonne est entier dans l'écran ; le second commence au
   moins dans l'écran. Si l'écran est trop bas pour tout respecter, les écarts se
   relâchent, jamais la règle « tout dans l'écran ». Une fois tirés, ils
-  reviennent à la même place à chaque tour de la colonne. **Un onglet est un
-  carré de couleur, tout à fait carré, sans rien dessus et sans flèche**
-  (revu le 04.12.2026 : « juste des carrés », après « le nom et la flèche,
-  pas de petits mots » le 26.11.2026) : son nom n'est lu que par les
-  lecteurs d'écran, et la couleur dit la rubrique. Pas de case MINIMUM, pas
+  reviennent à la même place à chaque tour de la colonne. **Un onglet est une
+  bande basse, toute la largeur de la colonne et trois fois moins haute que
+  large, en noir et blanc, son nom écrit dessus, sans flèche** (Eliott,
+  11.12.2026 : « mets le bouton en noir et blanc et écris le nom du
+  bouton » ; le nom en noir sur blanc, à la place du texte d'un flyer mais
+  plus gros, 13 % de la largeur : « mets les textes en plus gros »,
+  12.12.2026 ; le bouton s'inverse au survol ; plus de couleur par
+  rubrique sur l'accueil, et l'onglet Musique ne se confond plus avec la
+  bande rose d'un flyer. Plus petit d'abord, le même jour :
+  « il faut que les boutons soient plus petits, là c'est trop grand » ;
+  Eliott a choisi la bande basse plutôt qu'un petit carré ; avant, des
+  carrés : « juste des carrés », 04.12.2026, après « le nom et la flèche,
+  pas de petits mots » le 26.11.2026). Format `bande` dans `PROPORTIONS`
+  (`js/flyer-forme.js`) : 120 px de haut sur ordinateur, 65 px sur téléphone,
+  au-dessus des 44 px d'une cible tactile. Pas de case MINIMUM, pas
   de case Radio : la radio fait partie de Musique ;
 - **la machine à flyers** (croquis du client) : chaque live de la radio et
   chaque soirée du club a son flyer, composé par le site (`js/flyer.js`,
@@ -221,11 +258,11 @@ supprimée sur tout le site. On circule par :
   (« DJ COLLECTIVE », « NEUCHÂTEL »), « @MINIMUM », le jour (« VENDREDI 18
   DÉCEMBRE 2026 »), la formule d'un live et les heures (« 18H00–21H00 »),
   enfin le prix (« ENTRÉE LIBRE »). La forme de la photo décide de la mise
-  en page (voir plus haut). Sans photo, un flyer tout rose. Les posts
-  Instagram du Studio suivent le même flyer : la photo, puis une bande
-  rose, tout le texte en noir (10.12.2026).
+  en page (voir plus haut). Sans photo, la bande rose et le texte.
+  Les posts Instagram du Studio suivent encore l'ancien flyer : la photo,
+  puis une bande rose, tout le texte en noir (10.12.2026) ; à revoir.
   Les flyers des lives et des soirées à venir montent sur le mur Musique et
-  mènent à la page Musique, où ils sont les mêmes, sans cadre ;
+  mènent à la page Musique, où ils sont les mêmes ;
 - **la case du titre** de chaque rubrique : pleine de sa couleur, avec en haut
   « MINIMUM » qui ramène à l'accueil (sans flèche depuis le 09.12.2026) ;
 - **le pied de page** : une rangée de quatre cases, une par rubrique, dans
@@ -269,16 +306,17 @@ bureau d'ordinateur (soso radio) et le lecteur audio sont retirés, et la page
 Radio aussi : `radio/` renvoie vers `musique/` (avec l'ancre d'un live). La
 page Musique, sur le noir de la musique :
 - la case du titre, rose : « Les soirées du club et les lives sur YouTube » ;
-- **au programme** : soirées et lives ensemble, dans l'ordre des dates, au
-  même format d'affiche (quatre par rangée sur ordinateur, deux sur
-  téléphone). Une soirée mène à sa fiche (line-up, billets), un live à la
+- **au programme** : soirées et lives ensemble, dans l'ordre des dates, en
+  flyers (quatre par rangée sur ordinateur, deux sur tablette, **un seul
+  sur téléphone** : « une seule colonne sur mobile », Eliott, 12.12.2026).
+  Une soirée mène à sa fiche (line-up, billets), un live à la
   chaîne YouTube. Plus de boutons « Line-up » et « Billets » sous chaque
   affiche : tout est sur la fiche ;
 - **à revoir**, seulement s'il y a des vidéos en ligne : une ligne par live ;
   un toucher ouvre le lecteur en haut (trois quarts de la largeur sur
   ordinateur), et à côté l'étiquette rose « À revoir », l'artiste, le jour
   et le lien vers la chaîne. Le lecteur du direct, qui était là, est retiré
-  (10.12.2026) : le direct est dans la case YouTube de l'accueil.
+  (10.12.2026).
 
 ### Soirée, Musique, Infos (demande du client, 27.11.2026)
 Cette section remplace ce qui la contredit plus bas (la fiche d'une soirée
@@ -302,12 +340,9 @@ d'un trait, à l'échelle d'une affiche de club :
   droite) ; la rangée « Entrée » est retirée, elle répétait la case Billets.
 La fiche d'un film ne change pas.
 
-**Page Musique : jamais de grand carré noir** en fin de programme. Les
-prochaines dates passent en grand (deux colonnes de large), autant qu'il en
-faut pour que la dernière rangée soit pleine : neuf dates sur quatre colonnes,
-les trois premières en grand ; sur téléphone, un nombre impair de dates, la
-première en grand (`affichesEnGrand` dans `js/pages/musique.js`). Une seule
-date : elle prend toute la rangée. La case à côté du lecteur (« À revoir »)
+**Page Musique : une rangée incomplète est centrée** (09.12.2026, « un
+magasin de posters ») ; sur téléphone, un flyer par rangée, la question ne
+se pose plus (12.12.2026). La grille est dans `css/programme.css`. La case à côté du lecteur (« À revoir »)
 écrit le nom en grand et cale le jour en bas.
 
 **Page Infos : le mur de briques** (27.11.2026 : après deux autres essais,

@@ -3,12 +3,12 @@
    côté, sans fin (demande d’Eliott, 17.11.2026) : sur ordinateur, quatre
    colonnes indépendantes, deux par mur ; sur téléphone, une par mur.
 
-   Chaque colonne reçoit sa propre liste (accueil.js), son point de
-   départ (les cases de rubrique n’arrivent pas toutes à la même hauteur)
-   et la couleur des cadres de ses flyers. La seconde colonne d’un mur
-   prend les affiches dans un autre ordre. Les affiches ne sont lues
-   qu’une fois par le clavier et les lecteurs d’écran (première colonne du
-   mur) ; les cases de rubrique, dans chaque colonne. */
+   Chaque colonne reçoit sa propre liste (accueil.js) et son point de
+   départ (les cases de rubrique n’arrivent pas toutes à la même hauteur).
+   La seconde colonne d’un mur prend les affiches dans un autre ordre. Les
+   affiches ne sont lues qu’une fois par le clavier et les lecteurs
+   d’écran (première colonne du mur) ; les cases de rubrique, dans chaque
+   colonne. */
 
 import { monterColonne } from "./colonne.js";
 
@@ -17,12 +17,10 @@ import { monterColonne } from "./colonne.js";
 /**
  * Une colonne : ses cases, où elle commence, en largeurs de colonne
  * (négatif : la première case arrive plus bas que le haut de l’écran,
- * les dernières cases du tour précédent au-dessus), et la couleur des
- * cadres de ses flyers (colonne.js).
+ * les dernières cases du tour précédent au-dessus).
  * @typedef {Object} Colonne
  * @property {Carte[]} cartes
  * @property {number} depart
- * @property {"gauche" | "droite" | "alterne"} cadre
  */
 
 const ORDINATEUR = "(min-width: 56rem)";
@@ -45,8 +43,8 @@ export function monterMur(conteneur, colonnesDe, racine) {
     conteneur.innerHTML = listes.map(() => `<div class="moitie__colonne"></div>`).join("");
     const colonnes = [...conteneur.children].filter((el) => el instanceof HTMLElement);
     demontages = colonnes.map((colonne, rang) => {
-      const { cartes = [], depart = 0, cadre = "gauche" } = listes[rang] ?? {};
-      return monterColonne(colonne, { cartes, racine, accessible: rang === 0, depart, cadre });
+      const { cartes = [], depart = 0 } = listes[rang] ?? {};
+      return monterColonne(colonne, { cartes, racine, accessible: rang === 0, depart });
     });
   };
 

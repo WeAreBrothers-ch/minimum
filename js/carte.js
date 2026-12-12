@@ -2,23 +2,22 @@
 /* Minimum : ce qui monte sur chaque mur, et le dessin d’une case.
 
    - Un film : son affiche, telle quelle.
-   - Un live, une soirée : un flyer, dans son cadre de couleur (flyer.js,
-     demandes du client du 09.12.2026).
-   - Une rubrique : un carré de sa couleur, rien dessus.
-   - Un réseau : un carré à sa couleur, rien d’écrit dessus (demande du
-     client, 10.12.2026). YouTube en rouge, avec la fenêtre du live ;
-     Instagram en orange et Facebook en bleu, de simples liens vers les
-     comptes de Minimum (config.js, RESEAUX).
+   - Un live, une soirée : un flyer, sans cadre (flyer.js, demandes du
+     client des 09 et 11.12.2026).
+   - Une rubrique, Instagram, Facebook : un bouton, une bande basse en
+     noir et blanc, son nom écrit dessus (Eliott, 11.12.2026). Instagram
+     et Facebook mènent aux comptes de Minimum (config.js, RESEAUX). Plus
+     de case YouTube (11.12.2026).
 
    Chaque case dit sa forme (data-format) : la colonne du mur lui donne une
    hauteur entière en pixels (colonne.js). */
 
-import { RESEAUX } from "./config.js";
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
-import { flyerHTML, flyerSoireeHTML, formatDuFlyer, heureFlyer } from "./flyer.js";
+import { reseauHTML, rubriqueHTML } from "./carte-boutons.js";
+import { flyerHTML, flyerSoireeHTML } from "./flyer.js";
+import { formatDuFlyer } from "./flyer-forme.js";
 import { sourcesImage } from "./images.js";
-import { lecteurDuDirect, lienChaine } from "./youtube.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
 /** @typedef {import("./types.js").Carte} Carte */
@@ -122,62 +121,6 @@ export function cartesMusique(programme) {
 }
 
 /**
- * Les trois réseaux, en cases permanentes (demande du client, 09.12.2026).
- * YouTube : la fenêtre du live en cours (le lecteur, dès qu’on a la chaîne
- * ou la vidéo du live), sinon le prochain live annoncé. Instagram et
- * Facebook : un lien vers le compte ; pas de lien tant que le client n’a
- * pas donné l’adresse (config.js). Le titre, l’état et la ligne ne
- * s’écrivent pas sur la case : ils la nomment pour les lecteurs d’écran.
- * @param {Emission[]} emissions   Les lives (aucun si le programme manque).
- * @param {string} aujourdhui      AAAA-MM-JJ
- * @returns {{ youtube: Carte, instagram: Carte, facebook: Carte }}
- */
-export function cartesReseaux(emissions, aujourdhui) {
-  const enCours = emissions.find((e) => e.enDirect) ?? null;
-  const prochain =
-    emissions
-      .filter((e) => !e.enDirect && e.date >= aujourdhui)
-      .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure))[0] ?? null;
-  const live = enCours ?? prochain;
-
-  /** @type {Carte} */
-  const youtube = {
-    genre: "reseau",
-    reseau: "youtube",
-    id: "reseau-youtube",
-    titre: "YouTube",
-    /* La chaîne : le direct se regarde dans la case, ou sur YouTube. Le
-       site ne le dit nulle part ailleurs (revu le 10.12.2026). */
-    lien: lienChaine() ?? "musique/",
-    image: live?.visuel ?? null,
-    ligne: live ? `${jourLongMajuscule(live.date)}, ${heureFlyer(live.heure)}` : "",
-    etat: enCours ? "En direct" : prochain ? "Prochain live" : "Live YouTube",
-    format: "carre",
-    lecteur: enCours ? lecteurDuDirect(enCours) : null,
-  };
-  if (live) youtube.live = live;
-
-  /**
-   * @param {"instagram" | "facebook"} reseau
-   * @param {string} titre
-   * @returns {Carte}
-   */
-  const lienVers = (reseau, titre) => ({
-    genre: "reseau",
-    reseau,
-    id: `reseau-${reseau}`,
-    titre,
-    lien: RESEAUX[reseau].adresse ?? "",
-    image: null,
-    ligne: RESEAUX[reseau].compte ?? "",
-    etat: "",
-    format: "carre",
-  });
-
-  return { youtube, instagram: lienVers("instagram", "Instagram"), facebook: lienVers("facebook", "Facebook") };
-}
-
-/**
  * L’adresse d’une case, depuis la page : une adresse complète (un réseau)
  * reste telle quelle.
  * @param {string} lien
@@ -194,99 +137,20 @@ function adresse(lien, racine) {
  * @param {string} racine      Chemin relatif vers la racine du site.
  * @param {boolean} accessible Faux pour les copies du mur, cachées aux lecteurs d’écran.
  * @param {boolean} prioritaire Vrai pour les cases visibles à l’arrivée.
- * @param {"gauche" | "droite"} [cote]  Un flyer : le côté du mur, qui donne la couleur de son cadre.
  * @returns {string}
  */
-export function carteHTML(carte, racine, accessible, prioritaire, cote = "gauche") {
+export function carteHTML(carte, racine, accessible, prioritaire) {
   const cache = accessible ? "" : ' aria-hidden="true" tabindex="-1"';
   const lien = adresse(carte.lien, racine);
   if (carte.genre === "rubrique") return rubriqueHTML(carte, lien, cache);
-  if (carte.genre === "reseau") {
-    return carte.reseau === "youtube" ? youtubeHTML(carte, lien, cache, racine, prioritaire) : reseauHTML(carte, lien, cache);
-  }
-  const reglages = { lien, attributs: cache, prioritaire, cote };
+  if (carte.genre === "reseau") return reseauHTML(carte, lien, cache);
+  const reglages = { lien, attributs: cache, prioritaire };
   if (carte.live) return flyerHTML(carte.live, racine, reglages);
   if (carte.soiree) return flyerSoireeHTML(carte.soiree, racine, reglages);
 
   const typo = carte.image === null;
   const contenu = typo ? contenuTypographique(carte) : imageHTML(carte, racine, prioritaire);
   return `<a class="carte${typo ? " carte--typo" : ""}" href="${echapper(lien)}" data-format="${carte.format}"${cache}>${contenu}</a>`;
-}
-
-/**
- * Une rubrique dans le mur : un carré de sa couleur, rien dessus, pas de
- * flèche (revu le 04.12.2026). Son nom n’est là que pour les lecteurs
- * d’écran.
- * @param {Carte} carte
- * @param {string} lien
- * @param {string} cache     Attributs en plus (copie cachée).
- * @returns {string}
- */
-function rubriqueHTML(carte, lien, cache) {
-  const classes = `carte carte--rubrique carte--${carte.teinte ?? "cinema"}`;
-  return (
-    `<a class="${classes}" href="${echapper(lien)}" data-format="carre"${cache}>` +
-    `<span class="visuellement-cache">${echapper(carte.titre)}</span></a>`
-  );
-}
-
-/**
- * Le nom d’une case de réseau, pour les lecteurs d’écran seulement : rien
- * ne s’écrit sur la case (demande du client, 10.12.2026).
- * @param {string} nom
- * @returns {string}
- */
-function nomCache(nom) {
-  return `<span class="visuellement-cache">${echapper(nom)}</span>`;
-}
-
-/**
- * Instagram ou Facebook : un carré à sa couleur, un lien vers le compte.
- * Tant que l’adresse manque, la case est là, sans lien.
- * @param {Carte} carte
- * @param {string} lien
- * @param {string} cache
- * @returns {string}
- */
-function reseauHTML(carte, lien, cache) {
-  const classes = `carte reseau reseau--${carte.reseau ?? "instagram"}`;
-  const nom = nomCache(carte.ligne ? `${carte.titre} de Minimum (${carte.ligne})` : `${carte.titre} de Minimum`);
-  if (!carte.lien) return `<div class="${classes}" data-format="carre"${cache}>${nom}</div>`;
-  return `<a class="${classes}" href="${echapper(lien)}" rel="noopener" data-format="carre"${cache}>${nom}</a>`;
-}
-
-/**
- * YouTube : un carré rouge, et dedans la fenêtre du live. Le lecteur n’est
- * pas dans la case : le mur répète chaque case de copie en copie, et un
- * lecteur dans chacune chargerait autant de vidéos. La fenêtre porte son
- * adresse (data-lecteur) ; la colonne pose un seul lecteur sur la fenêtre
- * en vue (colonne.js). Sans lecteur, la fenêtre montre l’image du live.
- * @param {Carte} carte
- * @param {string} lien
- * @param {string} cache
- * @param {string} racine
- * @param {boolean} prioritaire
- * @returns {string}
- */
-function youtubeHTML(carte, lien, cache, racine, prioritaire) {
-  const live = carte.live;
-  let image = "";
-  if (carte.image) {
-    const { src, srcset, sizes } = sourcesImage(carte.image, racine, [320, 480, 720], "(min-width: 56rem) 25vw, 50vw");
-    const variantes = srcset ? ` srcset="${echapper(srcset)}" sizes="${echapper(sizes)}"` : "";
-    const couleur = live?.couleur ? " reseau__image--couleur" : "";
-    image =
-      `<img class="reseau__image${couleur}" src="${echapper(src)}"${variantes} width="${carte.image.largeur ?? 640}" ` +
-      `height="${carte.image.hauteur ?? 360}" alt="" decoding="async"${prioritaire ? ' fetchpriority="high"' : ""}>`;
-  }
-  const nom = live ? `YouTube. ${carte.etat} : ${live.titre}, ${carte.ligne}` : "YouTube : la radio de Minimum";
-  return (
-    `<a class="carte reseau reseau--youtube" href="${echapper(lien)}"${/^https?:/.test(lien) ? ' rel="noopener"' : ""} ` +
-    `data-format="carre"${cache}>` +
-    `<span class="reseau__fenetre"${carte.lecteur ? ` data-lecteur="${echapper(carte.lecteur)}"` : ""}>${image}</span>` +
-    nomCache(nom) +
-    `</a>`
-  );
 }
 
 /**
@@ -321,14 +185,4 @@ function imageHTML(carte, racine, prioritaire) {
     `<img class="carte__image" src="${echapper(src)}"${variantes} width="480" height="720" ` +
     `alt="${echapper(carte.image.alt)}" decoding="async"${chargement}>`
   );
-}
-
-/**
- * Un flyer (live, soirée) : il a un cadre, dont la couleur dépend du
- * côté où il est accroché.
- * @param {Carte | undefined} carte
- * @returns {boolean}
- */
-export function estUnFlyer(carte) {
-  return carte?.genre === "emission" || carte?.genre === "soiree";
 }

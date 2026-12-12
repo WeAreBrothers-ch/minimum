@@ -10,7 +10,7 @@ import { monterPanneau } from "../billetterie/panneau.js";
 import { chargerProgramme, soireeParId } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
 import { afficheHTML, afficherErreur, allerALAncre, nommerPage, zoneAremplir } from "./commun.js";
-import { heureFlyer } from "../flyer.js";
+import { heureFlyer } from "../flyer-heures.js";
 import { caseBilletsHTML, retourHTML } from "./detail-cases.js";
 
 /** @typedef {import("../types.js").Soiree} Soiree */

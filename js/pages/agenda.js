@@ -38,7 +38,7 @@ const NOMS = { cinema: "Cinéma", musique: "Musique" };
 /**
  * La ligne d’un live à venir : « Set+stream, 18 h – 21 h, Entrée libre »
  * quand le flyer les donne ; rien sinon (plus de « Live sur YouTube »,
- * 10.12.2026 : le live n’est dit que par la case YouTube).
+ * 10.12.2026).
  * @param {import("../types.js").Emission} e
  * @returns {string}
  */

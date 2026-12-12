@@ -119,16 +119,11 @@
  */
 
 /**
- * La place d’une case dans une colonne du mur, en proportion (hauteur sur
- * largeur) : un carré, 4:5, 3:4, ou 2:3 (une affiche). colonne.js en tire
- * des hauteurs en pixels entiers.
- * @typedef {"carre" | "45" | "34" | "23"} FormatCase
- */
-
-/**
- * Un réseau du lieu, dans le mur de l’accueil (demande du client,
- * 09.12.2026) : YouTube (la fenêtre du live), Instagram et Facebook.
- * @typedef {"youtube" | "instagram" | "facebook"} Reseau
+ * La place d’une case dans une colonne du mur : une bande (un onglet,
+ * Instagram, Facebook), 2:3 (une affiche, un flyer sans photo), ou un
+ * flyer avec photo, que le mur mesure. colonne.js en tire des hauteurs en
+ * pixels entiers.
+ * @typedef {"bande" | "23" | "flyer"} FormatCase
  */
 
 /**
@@ -153,11 +148,8 @@
  * @property {string} ligne       Une ligne d’information (date, réalisation…).
  * @property {string} etat        « À l’affiche », « En direct », « Soirée »…
  * @property {FormatCase} format  Sa place dans la colonne.
- * @property {"cinema" | "musique" | "radio" | "agenda" | "infos"} [teinte]  Une rubrique : sa couleur.
- * @property {Emission} [live]    Un live : de quoi composer son flyer (la case YouTube : le live en cours, ou le prochain).
+ * @property {Emission} [live]    Un live : de quoi composer son flyer.
  * @property {Soiree} [soiree]    Une soirée : de quoi composer son flyer.
- * @property {Reseau} [reseau]    Un réseau : lequel.
- * @property {string | null} [lecteur]  La case YouTube : l’adresse du lecteur du live en cours, s’il y en a un.
  */
 
 export {};

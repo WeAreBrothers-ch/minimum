@@ -2,9 +2,9 @@
    seule page (revu le 26.11.2026 : « vraiment clean »). Sur le noir de la
    musique : tout le programme au même format d'affiche, puis les lives à
    revoir, une ligne chacun ; le lecteur ne s'ouvre en haut que pour un
-   live à revoir. Le direct n'est que sur la case YouTube de l'accueil
-   (revu le 10.12.2026). Le rose ne reste que dans les flyers et
-   l'étiquette « À revoir ». */
+   live à revoir. Le direct n'y est pas dit (revu le 10.12.2026). Les
+   flyers sont sans cadre (11.12.2026) : la bande rose, la photo, le texte
+   qui continue dessus. */
 
 /* ---------- Le lecteur : un live à revoir ---------- */
 .live {
@@ -75,35 +75,6 @@
   text-decoration: none;
 }
 
-/* ---------- Au programme : soirées et lives, en flyers ---------- */
-/* Deux flyers par rangée sur téléphone, quatre sur ordinateur, accrochés
-   comme dans un magasin de posters (revu le 09.12.2026) : chacun à sa forme
-   (portrait, carré…), alignés par le haut, une rangée incomplète centrée.
-   Pas de cadre ici (revu le 10.12.2026) : du noir entre les flyers, et
-   ceux du bord alignés sur le titre de la rubrique. --entre est la moitié
-   de l'air entre deux flyers. */
-.flyers {
-  --colonnes: 2;
-  --entre: var(--espace-1);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  padding: calc(var(--marge) - var(--entre)) calc(var(--marge) - var(--entre)) var(--espace-4);
-}
-
-.flyers > li {
-  flex: 0 0 calc(100% / var(--colonnes));
-  min-width: 0;
-  padding: var(--entre);
-  scroll-margin: var(--espace-4);
-}
-
-/* Arrivé sur un live depuis l'accueil ou l'agenda : un trait blanc autour. */
-.flyers > li:target .flyer {
-  outline: var(--trait) solid var(--blanc);
-}
-
 /* ---------- À revoir : une ligne par live ---------- */
 .lives__liste > li {
   border-bottom: var(--trait) solid var(--encre);
@@ -161,8 +132,7 @@
   }
 }
 
-/* Ordinateur : le lecteur sur trois quarts, sa case sur le dernier quart ;
-   quatre flyers par rangée. */
+/* Ordinateur : le lecteur sur trois quarts, sa case sur le dernier quart. */
 @media (min-width: 56rem) {
   .live {
     grid-template-columns: 3fr 1fr;
@@ -189,11 +159,6 @@
     font-weight: var(--graisse-nom);
     text-transform: uppercase;
     letter-spacing: var(--interlettre-capitales);
-  }
-
-  .flyers {
-    --colonnes: 4;
-    --entre: var(--espace-2);
   }
 
   .ligne-live {

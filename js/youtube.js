@@ -1,9 +1,9 @@
 // @ts-check
-/* Minimum : la chaîne YouTube de la radio, et le lecteur d’un live. Le
-   même pour « À revoir » (page Musique) et pour la case YouTube du mur
-   (demande du client, 09.12.2026 : « la fenêtre de streaming YouTube,
-   rouge, dans une des cases »). Toujours le lecteur « sans cookie » : c’est le seul que la
-   politique de sécurité du site laisse entrer (.htaccess, frame-src). */
+/* Minimum : la chaîne YouTube de la radio, et le lecteur d’un live, pour
+   « À revoir » sur la page Musique. Toujours le lecteur « sans cookie » :
+   c’est le seul que la politique de sécurité du site laisse entrer
+   (.htaccess, frame-src). La case YouTube du mur, qui montrait le direct,
+   est retirée le 11.12.2026 (Eliott : « enlève ça, ça rime à rien »). */
 
 import { CHAINE_YOUTUBE } from "./config.js";
 import { lireVideo } from "./pages/bande-annonce.js";
@@ -14,7 +14,7 @@ import { lireVideo } from "./pages/bande-annonce.js";
 const ID_CHAINE = /^UC[A-Za-z0-9_-]{22}$/;
 
 /** @returns {string | null} */
-export function idChaine() {
+function idChaine() {
   return CHAINE_YOUTUBE && ID_CHAINE.test(CHAINE_YOUTUBE) ? CHAINE_YOUTUBE : null;
 }
 
@@ -32,15 +32,4 @@ export function lienChaine() {
 export function lecteurDe(e) {
   const video = e.video ? lireVideo(e.video) : null;
   return video && video.fournisseur === "YouTube" ? video.lecteur : null;
-}
-
-/**
- * Le lecteur du live en cours : la chaîne en direct, sinon la vidéo du
- * live ; null tant qu’on n’a ni l’une ni l’autre.
- * @param {Emission} live
- * @returns {string | null}
- */
-export function lecteurDuDirect(live) {
-  const id = idChaine();
-  return id ? `https://www.youtube-nocookie.com/embed/live_stream?channel=${id}&playsinline=1` : lecteurDe(live);
 }

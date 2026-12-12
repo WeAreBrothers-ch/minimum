@@ -268,7 +268,7 @@ export const siteSettings = defineType({
       type: "array",
       group: "reseaux",
       description:
-        "Instagram et Facebook ont chacun leur case sur l'accueil, orange et bleue : un simple lien vers le compte. YouTube, c'est la case rouge du live de la radio.",
+        "Instagram et Facebook ont chacun leur bouton sur l'accueil, en noir et blanc avec leur nom : un simple lien vers le compte.",
       of: [
         {
           type: "object",

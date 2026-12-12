@@ -124,23 +124,6 @@
   /* Le texte d'une case de couleur, quand le monde n'est pas précisé. */
   --texte-monde: var(--blanc);
 
-  /* Les cadres des flyers (demande du client, 09.12.2026) : une couleur de
-     cadre à gauche, une autre à droite, et le texte du flyer de la couleur
-     de son cadre. Le rose et le jaune du site, sur le noir du flyer :
-     9,5:1 et 14,8:1 (paires.txt). */
-  --cadre-gauche: var(--rose);
-  --cadre-droite: var(--jaune);
-
-  /* Les réseaux de Minimum, en cases permanentes du mur (demande du client,
-     09.12.2026) : YouTube en rouge, la fenêtre du live ; Instagram en
-     orange ; Facebook en bleu. Leurs couleurs, pas celles des rubriques :
-     le rouge de YouTube est plus vif que celui du cinéma. Texte blanc sur
-     le rouge et le bleu, noir sur l'orange, en grandes capitales
-     (4,8:1, 8,3:1, 4,8:1 ; paires.txt). */
-  --rouge-youtube: #e60000;
-  --orange-instagram: #f58529;
-  --bleu-facebook: #0866ff;
-
   /* Aucun arrondi sur le site : les pastilles sont à angle droit, comme
      les cases de la fiche (demande d'Eliott, 17.11.2026). */
   --hauteur-pastille: 1.75rem;
