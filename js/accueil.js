@@ -59,9 +59,15 @@ function onglets() {
 /* ---------- Le hasard du mur (revu le 26.11.2026 : « tout le temps aléatoire ») ----------
    À chaque arrivée sur l’accueil, les onglets changent de place, et les
    affiches d’ordre. Le hasard a des règles :
-   - chaque onglet entre en entier dans l’écran à l’arrivée ;
-   - deux onglets voisins ne commencent pas à la même hauteur : jamais de
-     rangée, jamais de symétrie.
+   - deux onglets de colonnes voisines ne sont jamais alignés : leurs hauts
+     sont toujours à au moins ECART_HAUT l’un de l’autre, jamais de rangée,
+     jamais de symétrie (Eliott, 12.12.2026, sur son téléphone, les quatre
+     carrés deux à deux à la même hauteur : « je veux pas que ce soit tout
+     le temps aligné ») ;
+   - chaque onglet entre en entier dans l’écran à l’arrivée ; sur
+     téléphone, le second de chaque colonne y commence au moins. Sur un
+     écran trop bas pour tout, c’est cette règle qui cède : un onglet peut
+     dépasser en bas, jamais s’aligner sur son voisin.
    Les mesures sont en largeurs de colonne ; une affiche de film ou un
    flyer fait 1,5, un onglet 1 : un carré (12.12.2026 ; PROPORTIONS,
    flyer-forme.js). */
@@ -72,16 +78,12 @@ const ONGLET = PROPORTIONS.carre;
 const ENTAME = 0.3;
 /** Écart minimal entre les hauts de deux onglets voisins. */
 const ECART_HAUT = 0.45;
+/** Jamais collé au haut de l’écran : un liseré d’affiche au-dessus. */
+const HAUT_MIN = 0.15;
+/** La plus petite plage de hauts où un onglet trouve toujours une place
+    loin de son voisin, où qu’il soit. */
+const PLAGE_MIN = 2 * ECART_HAUT + 0.05;
 const ESSAIS = 400;
-
-/**
- * Un nombre au hasard entre deux bornes.
- * @param {number} min
- * @param {number} max
- */
-function entre(min, max) {
-  return min + Math.random() * (max - min);
-}
 
 /**
  * Les mêmes éléments, dans un ordre tiré au sort (Fisher-Yates).
@@ -103,96 +105,97 @@ function melanger(liste) {
 }
 
 /**
- * Un onglet tiré : où il arrive (haut, en largeurs de colonne sous le
- * haut de l’écran).
- * @typedef {{ haut: number }} Tirage
+ * Un haut au hasard, de HAUT_MIN à `plusBas`, à au moins ECART_HAUT de
+ * chacun des hauts à éviter (ceux des onglets voisins). Aucune place : null.
+ * N’importe où dans la plage (revu le 27.11.2026 : l’aléatoire ne se
+ * voyait pas assez, les onglets restaient en haut).
+ * @param {number} plusBas
+ * @param {number[]} eviter
+ * @returns {number | null}
  */
-
-/**
- * Deux onglets voisins assez décalés ? Tous deux de la même hauteur, ils
- * ne finissent pas non plus à la même hauteur. `souplesse` va de 1 (écart entier) à 0
- * (aucun) : si l’écran est trop bas pour tout respecter, on relâche
- * l’écart, jamais la règle « tout dans l’écran ».
- * @param {Tirage} a
- * @param {Tirage} b
- * @param {number} souplesse
- */
-function differents(a, b, souplesse) {
-  return Math.abs(a.haut - b.haut) >= ECART_HAUT * souplesse;
+function tirerHaut(plusBas, eviter) {
+  /** @type {Array<[number, number]>} */
+  let libres = [[HAUT_MIN, Math.max(HAUT_MIN, plusBas)]];
+  for (const v of eviter) {
+    libres = libres.flatMap(([a, b]) => /** @type {Array<[number, number]>} */ ([
+      [a, Math.min(b, v - ECART_HAUT)],
+      [Math.max(a, v + ECART_HAUT), b],
+    ])).filter(([a, b]) => b >= a);
+  }
+  const total = libres.reduce((somme, [a, b]) => somme + b - a, 0);
+  let reste = Math.random() * total;
+  for (const [a, b] of libres) {
+    if (reste <= b - a) return a + reste;
+    reste -= b - a;
+  }
+  return null;
 }
 
 /**
- * La souplesse de l’essai n : entière pendant la première moitié des
- * essais, puis de moins en moins.
- * @param {number} essai
- */
-function souplesseDe(essai) {
-  return essai < ESSAIS / 2 ? 1 : 1 - (essai - ESSAIS / 2) / (ESSAIS / 2);
-}
-
-/**
- * Un haut qui laisse l’onglet dans l’écran (`place` : ce qui reste sous le
- * haut de l’écran pour lui et ce qui le suit).
- * @param {number} place
- * @returns {Tirage}
- */
-function tirerOnglet(place) {
-  /* N’importe où dans l’écran, du haut jusqu’en bas (revu le 27.11.2026 :
-     l’aléatoire ne se voyait pas assez, les onglets restaient en haut) ;
-     jamais collé au haut : un liseré d’affiche au-dessus ferait défaut. */
-  const plusBas = Math.max(0, place - ONGLET);
-  return { haut: entre(Math.min(0.15, plusBas), plusBas) };
-}
-
-/**
- * Ordinateur : un onglet en tête de chacune des quatre colonnes.
+ * Ordinateur : un onglet en tête de chacune des quatre colonnes, chacun
+ * entier dans l’écran, loin de celui de la colonne d’à côté.
  * @param {number} ecran  Hauteur de l’écran, en largeurs de colonne.
- * @returns {Tirage[]}
+ * @returns {number[]}  Le haut de l’onglet de chaque colonne.
  */
 function tirerOrdinateur(ecran) {
-  /** @type {Tirage[]} */
-  let tirage = [];
-  for (let essai = 0; essai < ESSAIS; essai++) {
-    const souplesse = souplesseDe(essai);
-    tirage = [0, 1, 2, 3].map(() => tirerOnglet(ecran - 0.05));
-    const ok = tirage.every((t, i) => i === 0 || differents(t, /** @type {Tirage} */ (tirage[i - 1]), souplesse));
-    if (ok) return tirage;
+  const ideal = ecran - 0.05 - ONGLET;
+  for (const plusBas of [ideal, Math.max(ideal, HAUT_MIN + PLAGE_MIN)]) {
+    for (let essai = 0; essai < ESSAIS; essai++) {
+      /** @type {number[]} */
+      const hauts = [];
+      for (let i = 0; i < 4; i++) {
+        const avant = hauts[i - 1];
+        const haut = tirerHaut(plusBas, avant === undefined ? [] : [avant]);
+        if (haut === null) break;
+        hauts.push(haut);
+      }
+      if (hauts.length === 4) return hauts;
+    }
   }
-  return tirage;
+  return [0, 1, 2, 3].map((i) => HAUT_MIN + (i % 2) * ECART_HAUT);
 }
 
 /**
- * Téléphone : deux onglets par colonne, une ou deux affiches entre les
+ * Téléphone : deux onglets par colonne, une ou deux cases entre les
  * deux. Pour chaque colonne : le haut du premier onglet, l’ordre des deux
- * (inverse : le second de la paire passe en premier) et le nombre
- * d’affiches entre eux. Le premier onglet est toujours entier dans
- * l’écran ; le second commence au moins dans l’écran (revu le 27.11.2026 :
- * « plus aléatoire » sur téléphone aussi).
+ * (inverse : le second de la paire passe en premier) et le nombre de
+ * cases entre eux. Aucun des quatre onglets n’est aligné sur un onglet de
+ * l’autre colonne. Le premier onglet est entier dans l’écran ; le second
+ * y commence au moins (revu le 27.11.2026 : « plus aléatoire » sur
+ * téléphone aussi), sauf sur un écran trop bas pour tout.
  * @param {number} ecran
- * @param {Array<[number, number]>} premieres  Par colonne : la hauteur des deux
- *   premières affiches, celles qui peuvent passer entre les onglets.
+ * @param {number[][]} entreDeux  Par colonne : la hauteur des cases qui
+ *   peuvent passer entre ses deux onglets (le mur Musique : un flyer ;
+ *   le mur Cinéma : une ou deux affiches).
  * @returns {Array<{ haut: number, inverse: boolean, entre: number }>}
  */
-function tirerTelephone(ecran, premieres) {
-  /** @type {Array<{ haut: number, inverse: boolean, entre: number, ecart: number }>} */
-  let tirage = [];
-  for (let essai = 0; essai < ESSAIS; essai++) {
-    const souplesse = souplesseDe(essai);
-    tirage = premieres.map(([une, deux]) => {
-      /* Deux affiches entre les onglets une fois sur trois, si l’écran le permet. */
-      const nombre = Math.random() < 1 / 3 && ecran - 0.05 - (une + deux) - ENTAME - ONGLET > 0.3 ? 2 : 1;
-      /* Le second onglet doit commencer dans l’écran (entamé d’ENTAME) ;
-         s’il n’y a qu’une affiche entre les deux, il y tient en entier. */
-      const reste = nombre === 1 ? ecran - 0.05 - une - ONGLET : ecran - 0.05 - (une + deux) - ENTAME;
-      const { haut } = tirerOnglet(reste);
-      return { haut, inverse: Math.random() < 0.5, entre: nombre, ecart: nombre === 1 ? une : une + deux };
-    });
-    /* Les quatre onglets, colonne par colonne. */
-    const [gauche, droite] = tirage.map(({ haut, ecart }) => [{ haut }, { haut: haut + ONGLET + ecart }]);
-    if (!gauche || !droite) break;
-    if (gauche.every((g, i) => differents(g, /** @type {Tirage} */ (droite[i]), souplesse))) return tirage;
+function tirerTelephone(ecran, entreDeux) {
+  for (const souple of [false, true]) {
+    for (let essai = 0; essai < ESSAIS; essai++) {
+      /** @type {Array<{ haut: number, inverse: boolean, entre: number }>} */
+      const tirage = [];
+      /** Les hauts des onglets déjà posés. @type {number[]} */
+      const poses = [];
+      for (const hauteurs of entreDeux) {
+        const [une = 0, deux] = hauteurs;
+        /* Deux affiches entre les onglets une fois sur trois, si l’écran le permet. */
+        const nombre =
+          deux !== undefined && Math.random() < 1 / 3 && ecran - 0.05 - (une + deux) - ENTAME - ONGLET > 0.3 ? 2 : 1;
+        const ecart = nombre === 1 ? une : une + (deux ?? 0);
+        const ideal = Math.min(ecran - 0.05 - ONGLET, ecran - ENTAME - ONGLET - ecart);
+        const plusBas = souple ? Math.max(ideal, HAUT_MIN + PLAGE_MIN) : ideal;
+        /* Ni le premier ni le second onglet de la colonne à la hauteur
+           d’un onglet déjà posé. */
+        const eviter = poses.flatMap((p) => [p, p - ONGLET - ecart]);
+        const haut = tirerHaut(plusBas, eviter);
+        if (haut === null) break;
+        poses.push(haut, haut + ONGLET + ecart);
+        tirage.push({ haut, inverse: Math.random() < 0.5, entre: nombre });
+      }
+      if (tirage.length === entreDeux.length) return tirage;
+    }
   }
-  return tirage;
+  return entreDeux.map((_, i) => ({ haut: HAUT_MIN + i * ECART_HAUT, inverse: false, entre: 1 }));
 }
 
 /**
@@ -330,15 +333,14 @@ export function initAccueil() {
       ];
       liste = cases.map((cartes, i) => ({
         cartes,
-        depart: -(tirage[i]?.haut ?? 0),
+        depart: -(tirage[i] ?? 0),
       }));
     } else {
       /** @param {Carte | undefined} carte */
       const hauteur = (carte) => (carte ? PROPORTIONS[carte.format] : 0);
-      const tirage = tirerTelephone(ecran, [
-        [hauteur(flyers[0]), hauteur(flyers[1] ?? flyers[0])],
-        [hauteur(c[0]), hauteur(c[1])],
-      ]);
+      /* Entre les deux onglets : un flyer dans le mur Musique, une ou
+         deux affiches dans le mur Cinéma. */
+      const tirage = tirerTelephone(ecran, [[hauteur(flyers[0])], [hauteur(c[0]), hauteur(c[1])]]);
       const { haut: hautGauche = 0, inverse: inverseGauche = false } = tirage[0] ?? {};
       const [a, b] = inverseGauche ? [o.musique, o.agenda] : [o.agenda, o.musique];
       const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.facebook], flyers);

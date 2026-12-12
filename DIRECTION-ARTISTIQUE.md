@@ -253,8 +253,14 @@ supprimée sur tout le site. On circule par :
   au-dessus d'Agenda, Infos au-dessus de Cinéma), une ou deux affiches les
   séparent (deux une fois sur trois, si l'écran est assez haut). Le premier
   onglet de chaque colonne est entier dans l'écran ; le second commence au
-  moins dans l'écran. Si l'écran est trop bas pour tout respecter, les écarts se
-  relâchent, jamais la règle « tout dans l'écran ». Une fois tirés, ils
+  moins dans l'écran. **Deux onglets de colonnes voisines ne sont jamais
+  alignés** : au moins 0,45 largeur de colonne entre leurs hauts, toujours
+  (Eliott, 12.12.2026, sur son téléphone, les quatre carrés deux à deux à
+  la même hauteur : « je veux pas que ce soit tout le temps aligné » ; les
+  flyers venaient de passer en 2:3, et l'écran trop bas pour tout faisait
+  céder l'écart). Si l'écran est trop bas pour tout respecter, c'est la
+  règle « tout dans l'écran » qui cède : le second onglet d'une colonne
+  peut arriver plus bas, jamais aligné sur son voisin. Une fois tirés, ils
   reviennent à la même place à chaque tour de la colonne. **Depuis le
   12.12.2026, un onglet est un carré uni de sa couleur, son nom écrit en
   haut** : Agenda jaune, Musique rose, Cinéma rouge, Infos grenat, Facebook
