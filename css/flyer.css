@@ -39,8 +39,8 @@
   --taille-texte: max(0.5625rem, min(7cqi, calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))));
 }
 
-/* La forme du flyer (js/flyer-forme.js) : la bande, juste haute comme son
-   texte, puis la photo. Dans le mur, colonne.js mesure le flyer et fixe sa
+/* La forme du flyer (js/flyer-forme.js) : l'aplat vert, au moins moitié
+   moins haut que large, puis la photo. Dans le mur, colonne.js mesure le flyer et fixe sa
    hauteur en pixels entiers, arrondie vers le bas : au pire, le dernier
    pixel de la photo est caché. Sans photo : 2:3, comme une affiche. */
 .flyer--sans-image {

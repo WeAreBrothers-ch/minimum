@@ -41,8 +41,8 @@ const EXEMPLE = Object.freeze({
 });
 
 /** Les trois photos des exemples. La deuxième est celle du vernissage, en
-    4:3 : la machine la garde entière, la bande rose au-dessus (demande du
-    client, 11.12.2026). */
+    4:3 : la machine la garde entière, l’aplat vert au-dessus (demandes du
+    client, 11 et 12.12.2026). */
 const PHOTOS = Object.freeze([
   { titre: "Photo en hauteur", image: { url: "assets/img/exemples/soiree-exemple-3.webp", alt: "", largeur: 900, hauteur: 1200 } },
   { titre: "Photo en 4:3", image: { url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 1200, hauteur: 900 } },
@@ -51,7 +51,7 @@ const PHOTOS = Object.freeze([
 
 /** Ce que le flyer fait de la photo (cadrageDe). @type {Readonly<Record<Cadrage, string>>} */
 const FORMES = Object.freeze({
-  entiere: "la photo entière sous la bande ; le flyer a la forme de la photo, plus la bande.",
+  entiere: "la photo entière sous l’aplat vert ; le flyer a la forme de la photo, plus l’aplat.",
   cotes: "plus large que 16:9, la photo perd un peu de ses côtés.",
   hauteur: "très en hauteur, la photo perd un peu en haut et en bas : le flyer ne dépasse pas le format d’une affiche.",
 });
@@ -62,7 +62,7 @@ const FORMES = Object.freeze({
  * @returns {string}
  */
 function regleDe(image) {
-  if (!image) return "Pas encore de photo : le flyer n’a que le texte, sur le rose.";
+  if (!image) return "Pas encore de photo : le flyer n’a que le texte, sur le vert.";
   return `Avec cette photo : ${FORMES[cadrageDe(image)]}`;
 }
 
@@ -136,8 +136,8 @@ function pageHTML(racine) {
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>En haut, une bande rose : le nom, qui et d’où, «\u00a0@Minimum\u00a0». Dessous, la photo, entière. ` +
-    `Le texte continue sur la photo, à la même taille, en grand : le jour, les heures et le prix. On voit que tout va ensemble. ` +
+    `<p>En haut, un grand aplat vert : le nom, qui et d’où, «\u00a0@Minimum\u00a0». Dessous, la photo, entière. ` +
+    `Le texte continue sur la photo : le jour, les heures et le prix. Tout le texte est à la même taille, en capitales. On voit que tout va ensemble. ` +
     `Ils sont noirs sur une photo claire, blancs sur une photo sombre : le site regarde la photo et choisit tout seul.</p>` +
     `<p>La forme du flyer suit celle de la photo. Le même texte, sur trois photos :</p>` +
     `</div>` +

@@ -36,7 +36,7 @@ export const emission = defineType({
       name: "title",
       title: "Nom de l'artiste",
       type: "string",
-      description: "Tel qu'il s'écrit en très grand sur le flyer. Ex. « DJ … ».",
+      description: "Tel qu'il s'écrit sur le flyer, en capitales, à la même taille que le reste. Ex. « DJ … ».",
       validation: (rule) => rule.required().error("Indiquez le nom de l'artiste : c'est le titre du flyer."),
     }),
     defineField({
@@ -44,8 +44,8 @@ export const emission = defineType({
       title: "Accroche (facultatif)",
       type: "string",
       placeholder: "#southgardenlovesyou",
-      description: "Écrite en très grand à la place du nom, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom.",
-      validation: (rule) => rule.max(40).warning("Très long : le nom rapetisse pour tenir dans la largeur du flyer."),
+      description: "Écrite sur le flyer à la place du nom, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Tout le texte du flyer est à la même taille : un mot très long le fait rapetisser en entier.",
+      validation: (rule) => rule.max(40).warning("Très long : tout le texte du flyer rapetisse pour que ce mot tienne dans la largeur."),
     }),
     defineField({
       name: "presentation",

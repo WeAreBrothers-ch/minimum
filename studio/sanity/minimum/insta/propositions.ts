@@ -151,12 +151,6 @@ function image(lue: ImageLue | null | undefined, cadrage: ImageVisuel["cadrage"]
 /** Le portrait d'un artiste : en plein, en noir et blanc, comme sur les flyers du site. */
 const portrait = (lue: ImageLue | null | undefined) => image(lue, "couvrir", true);
 
-/** La date et l'heure d'un flyer ; null tant que la date manque. */
-function quand(date: unknown, heure: unknown, fin?: unknown): Visuel["quand"] {
-  const jour = texte(date);
-  return jour ? { date: jour, heure: texte(heure), fin: texte(heure) ? texte(fin) : null } : null;
-}
-
 /** « @nom.du.compte », quelle que soit la façon dont il a été saisi. */
 export function compte(valeur: unknown): string | null {
   const brut = texte(valeur)?.replace(/^@/, "");
@@ -204,6 +198,15 @@ function heuresDe(heure: unknown, fin: unknown): string | null {
   return jusqua ? `${heureFlyer(debut)}–${heureFlyer(jusqua)}` : heureFlyer(debut);
 }
 
+/** Le jour et la date d'un flyer, sur deux lignes comme sur le site (js/flyer-heures.js) :
+    « vendredi », « 18 décembre 2026 ». Rien sans date. */
+function jourEtDate(date: unknown): string[] {
+  const jour = jourEnLettres(date);
+  if (!jour || typeof date !== "string") return [];
+  const [nom = "", ...reste] = jour.split(" ");
+  return [nom, `${reste.join(" ")} ${date.slice(0, 4)}`];
+}
+
 function etatSoiree(soiree: SoireeLue): Visuel["etiquette"] {
   if (soiree.status === "annule") return { texte: "Annulée", teinte: "probleme" };
   if (soiree.status === "complet") return { texte: "Complet", teinte: "probleme" };
@@ -240,8 +243,8 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
       fichier: fichier(soiree.date, titre),
       conseils,
       visuel: {
-        /* Le flyer de la soirée, comme sur le site (js/flyer.js) : l'affiche en couleur, sans étiquette,
-           puis sur la bande rose l'accroche ou le nom, qui et d'où, « @Minimum », le jour, les heures, le prix. */
+        /* Le flyer de la soirée, comme sur le site (js/flyer.js) : sur l'aplat vert l'accroche ou le nom, qui
+           et d'où, « @Minimum » ; sur l'affiche, en couleur, le jour, les heures, le prix. Sans étiquette. */
         gabarit: "flyer",
         etiquette: etatSoiree(soiree),
         image: affiche,
@@ -251,7 +254,7 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
         quand: null,
         blocs: {
           qui: [...lignesPresentation(soiree.presentation), "@Minimum"],
-          quand: [soiree.date && jour ? `${jour} ${soiree.date.slice(0, 4)}` : null, heuresDe(soiree.ouverture, soiree.fin)].filter((l): l is string => l !== null),
+          quand: [...jourEtDate(soiree.date), heuresDe(soiree.ouverture, soiree.fin)].filter((l): l is string => l !== null),
           entree: texte(soiree.entree),
         },
         pied: pied(reglages),
@@ -285,13 +288,22 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
       fichier: fichier(soiree.date, nom),
       conseils: manque,
       visuel: {
+        /* Le flyer d'un passage : le nom de l'artiste, la soirée (ou d'où il vient), « @Minimum » ; sur la
+           photo, le jour, le type de passage (« DJ set ») et l'heure, comme la formule d'un live. */
         gabarit: "flyer",
-        etiquette: etatSoiree(soiree) ?? { texte: precision, teinte: "musique" },
+        etiquette: etatSoiree(soiree),
         image: photo ?? affiche,
         titre: nom,
-        sousTitre: nom.toLocaleLowerCase("fr") === titre.toLocaleLowerCase("fr") ? texte(artiste.origine) : titre,
+        sousTitre: null,
         lignes: [],
-        quand: quand(soiree.date, texte(p.debut) ?? soiree.ouverture),
+        quand: null,
+        blocs: {
+          qui: [nom.toLocaleLowerCase("fr") === titre.toLocaleLowerCase("fr") ? texte(artiste.origine) : titre, "@Minimum"].filter(
+            (l): l is string => l !== null,
+          ),
+          quand: [...jourEtDate(soiree.date), precision, heuresDe(texte(p.debut) ?? soiree.ouverture, null)].filter((l): l is string => l !== null),
+          entree: null,
+        },
         pied: pied(reglages),
       },
       legende: legende(
@@ -327,13 +339,19 @@ export function propositionsArtiste(artiste: ArtisteLu & { soirees?: SoireeLue[]
         ...(photo ? [] : ["Ajoutez une photo à la fiche : le visuel est typographique sans elle."]),
       ],
       visuel: {
+        /* Sans date : le nom, le rôle (« DJ »), d'où il vient et ses styles, sans « @Minimum ». */
         gabarit: "flyer",
-        etiquette: { texte: texte(artiste.role) ?? "DJ", teinte: "musique" },
+        etiquette: null,
         image: photo,
         titre: nom,
-        sousTitre: [texte(artiste.origine), ...(artiste.styles ?? [])].filter(Boolean).join(" · ") || null,
+        sousTitre: null,
         lignes: [],
         quand: null,
+        blocs: {
+          qui: [texte(artiste.role) ?? "DJ", [texte(artiste.origine), ...(artiste.styles ?? [])].filter(Boolean).join(" · ")].filter((l) => l !== ""),
+          quand: [],
+          entree: null,
+        },
         pied: pied(reglages),
       },
       legende: legende(nom.toLocaleUpperCase("fr"), texte(artiste.bio), compte(artiste.instagram), hashtags(reglages, artiste.styles)),
@@ -419,8 +437,8 @@ export function heureDeFin(heure: unknown, duree: unknown): string | null {
   return `${String(Math.floor(fin / 60)).padStart(2, "0")}:${String(fin % 60).padStart(2, "0")}`;
 }
 
-/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : l'image, puis sur la bande rose, en noir,
-    le nom ou l'accroche en très grand, qui et d'où, « @Minimum », le jour, la formule et les heures, le prix. */
+/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : sur l'aplat vert le nom ou l'accroche, qui
+    et d'où, « @Minimum » ; sur l'image, le jour, la formule et les heures, le prix. Tout à une seule taille. */
 export function propositionsEmission(live: EmissionLue, reglages: Reglages): Proposition[] {
   const artiste = live.artiste ?? {};
   const titre = texte(live.title) ?? texte(artiste.nom) ?? "Live";
@@ -435,7 +453,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
   /* Comme sur le site : un portrait en noir et blanc ; une image de l'artiste (« couleur ») garde ses couleurs. */
   const visuel = live.visuel?.url ? image(live.visuel, "couvrir", !live.couleur) : portrait(artiste.photo);
   const conseils: string[] = [];
-  if (!visuel) conseils.push("Sans portrait, le flyer est typographique, tout rose : ajoutez le portrait de l'artiste.");
+  if (!visuel) conseils.push("Sans portrait, le flyer n'est que l'aplat vert et le texte : ajoutez le portrait de l'artiste.");
   if (!jour) conseils.push("Le live n'a pas encore de date.");
   conseils.push(...conseilNettete(live.visuel ?? artiste.photo, "Le portrait"));
   if (passe && !aRevoir) conseils.push("Ce live est passé et n'a pas d'adresse YouTube : le post l'annonce encore comme à venir.");
@@ -456,7 +474,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
         quand: null,
         blocs: {
           qui: [...lignesPresentation(live.presentation), "@Minimum"],
-          quand: [live.date ? `${jour} ${live.date.slice(0, 4)}` : null, formule, heures].filter((l): l is string => l !== null && l !== ""),
+          quand: [...jourEtDate(live.date), formule, heures].filter((l): l is string => l !== null && l !== ""),
           entree,
         },
         pied: pied(reglages),

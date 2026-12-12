@@ -2,16 +2,18 @@
 /* Minimum : la forme d’un flyer (js/flyer.js), et sa place dans le mur.
 
    - La forme suit la photo et le texte (demandes du client, 09 et
-     11.12.2026). La bande rose a juste la hauteur de son texte (revu le
-     11.12.2026, Eliott : « la partie rose en haut est trop grande ») ; la
-     photo est dessous, entière : « il ne faut pas la croper davantage,
+     11.12.2026). En haut, un grand aplat vert, au moins moitié moins haut
+     que le flyer n’est large (le client, 12.12.2026 : « pas le rose,
+     essaie avec le vert et des grands aplats ») ; il grandit si le texte
+     est long. La photo est dessous, entière : « il ne faut pas la croper davantage,
      la machine complète le format original en ajoutant une bande » (le
      client). Seule une photo plus large que 16:9 perd un peu de ses
      côtés, et une photo plus haute que 6:7 un peu de son haut et de son
      bas : le flyer ne dépasse pas le 2:3 d’une affiche. css/flyer.css fait
      la mise en page ; dans le mur, colonne.js mesure chaque flyer.
-   - Le nom prend toute la largeur du flyer sans couper un mot : on mesure
-     son plus long mot (taillePourLeNom), css/flyer.css en tire la taille. */
+   - Tout le texte du flyer est à une seule taille (le client, 12.12.2026),
+     sans couper un mot : on mesure le plus long mot de tout le texte
+     (taillePourLeNom), css/flyer.css en tire la taille. */
 
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").FormatCase} FormatCase */

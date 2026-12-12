@@ -32,8 +32,8 @@ export const soiree = defineType({
       type: "string",
       group: "soiree",
       placeholder: "#southgardenlovesyou",
-      description: "Écrite en très grand sur le flyer à la place du nom, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom.",
-      validation: (rule) => rule.max(40).warning("Très long : le nom rapetisse pour tenir dans la largeur du flyer."),
+      description: "Écrite sur le flyer à la place du nom, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Tout le texte du flyer est à la même taille : un mot très long le fait rapetisser en entier.",
+      validation: (rule) => rule.max(40).warning("Très long : tout le texte du flyer rapetisse pour que ce mot tienne dans la largeur."),
     }),
     defineField({
       name: "presentation",

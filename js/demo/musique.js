@@ -72,8 +72,8 @@ function portrait(n, largeur, hauteur, description) {
     (pas de stream) ; la machine le compose. L’affiche est la photo du
     collectif envoyée par le client (le fichier d’origine, 2000 × 1500,
     reçu le 10.12.2026), en couleur, en 4:3 : la machine la garde entière,
-    la bande rose du texte au-dessus (demande du client, 11.12.2026 :
-    « il ne faut pas le croper davantage »).
+    l’aplat vert du texte au-dessus (demandes du client, 11.12.2026 :
+    « il ne faut pas le croper davantage », et 12.12.2026 : plus de rose).
     @type {Soiree} */
 const SOUTH_GARDEN = {
   id: "soiree-2026-12-18-south-garden",

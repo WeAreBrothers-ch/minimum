@@ -5,16 +5,21 @@
    que Vladimir a fait », le client). Le site compose le flyer tout seul.
 
    - Pas de cadre : « si le texte mord sur l’image, il n’y a pas besoin de
-     cadre : on voit que c’est un tout » (le client). En haut, la bande,
-     toujours rose (Eliott), le texte en noir : le nom, qui et d’où,
-     « @MINIMUM ». Dessous, la photo, entière. Le texte continue sur la
+     cadre : on voit que c’est un tout » (le client). En haut, un grand
+     aplat vert, le texte en noir : le nom, qui et d’où, « @MINIMUM »
+     (12.12.2026, le client : « pas le rose, qui est une des trois
+     couleurs du lieu : essaie avec le vert et des grands aplats » ;
+     avant, la bande était rose). Dessous, la photo, entière. Le texte continue sur la
      photo, sans étiquette : le jour, les heures et le prix, en noir sur
      une photo claire, en blanc sur une photo sombre (flyer-ton.js).
-   - Tout le texte est à la même taille, en grand, et passe de la bande à
-     la photo sans changer d’interligne (« utilise des caractères plus gros
-     et déborde franchement sur l’image », le client).
-   - La bande a juste la hauteur de son texte, le flyer la forme de la
-     photo plus la bande (flyer-forme.js). Sans image : la bande seule.
+   - Tout le texte est à la même taille, en capitales, et passe de l’aplat
+     à la photo sans changer d’interligne (« utilise des caractères plus
+     gros et déborde franchement sur l’image », 11.12.2026 ; « il faut que
+     les caractères soient tous de la même taille sur les flyers et tous
+     en majuscules », 12.12.2026, le client).
+   - L’aplat fait au moins la moitié de la largeur en hauteur, et grandit
+     avec un long texte ; le flyer a la forme de la photo plus l’aplat
+     (flyer-forme.js). Sans image : l’aplat seul.
 
      #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)   } la bande
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où          }

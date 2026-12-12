@@ -144,8 +144,10 @@ l'Agenda. Le flyer du live en cours reste au programme, à sa date, et mène
 **La machine à flyers, selon l'image** (`js/flyer-forme.js`,
 `js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le
 texte, et le flyer est en ligne. La mise en page est toujours la même (la
-bande, la photo, le texte qui déborde). **La bande a juste la hauteur de son
-texte** (Eliott, 11.12.2026 : « la partie rose en haut est trop grande ») et
+bande, la photo, le texte qui déborde). La bande avait juste la hauteur de
+son texte (Eliott, 11.12.2026 : « la partie rose en haut est trop grande ») ;
+depuis le 12.12.2026, c'est un grand aplat vert, au moins moitié moins haut
+que le flyer n'est large (voir plus haut), et
 **la photo est entière dessous** : le flyer a la forme de la photo, plus la
 bande. C'est la demande du client pour le flyer du vernissage (photo de
 South Garden en 4:3), le 11.12.2026 : « il ne faut pas le croper davantage,
@@ -271,9 +273,15 @@ supprimée sur tout le site. On circule par :
   (« DJ COLLECTIVE », « NEUCHÂTEL »), « @MINIMUM », le jour (« VENDREDI 18
   DÉCEMBRE 2026 »), la formule d'un live et les heures (« 18H00–21H00 »),
   enfin le prix (« ENTRÉE LIBRE »). La forme de la photo décide de la mise
-  en page (voir plus haut). Sans photo, la bande rose et le texte.
-  Les posts Instagram du Studio suivent encore l'ancien flyer : la photo,
-  puis une bande rose, tout le texte en noir (10.12.2026) ; à revoir.
+  en page (voir plus haut). Sans photo, l'aplat vert et le texte.
+  Les posts Instagram du Studio (`studio/sanity/minimum/insta/rendu.ts`)
+  suivent le même flyer depuis le 12.12.2026 : l'aplat vert en haut (au
+  moins la moitié de la largeur), la photo jusqu'en bas, tout le texte à
+  une seule taille (7 % de la largeur, moins si le plus long mot ne tient
+  pas), en capitales, noir ou blanc sur la photo selon elle ; un état
+  (« COMPLET », « ANNULÉE », « À REVOIR ») en noir, à la même taille ; le
+  passage d'un DJ écrit « DJ SET » sous le jour, comme la formule d'un
+  live. Plus de pied « MINIMUM » : « @MINIMUM » est dans le texte.
   Les flyers des lives et des soirées à venir montent sur le mur Musique et
   mènent à la page Musique, où ils sont les mêmes ;
 - **la case du titre** de chaque rubrique : pleine de sa couleur, avec en haut

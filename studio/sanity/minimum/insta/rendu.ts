@@ -3,14 +3,14 @@
    Deux gabarits, tous deux tirés du site (DIRECTION-ARTISTIQUE.md) :
 
    - « flyer », pour la musique (soirées, DJ, lives YouTube) : la machine à
-     flyers du site (js/flyer.js, css/flyer.css, croquis du client du
-     26.11.2026). La photo en plein, puis sur une bande rose, la couleur du
-     cadre, tout le texte en noir : le nom en très grand, les lignes, la date
-     et l'heure (« 24.12.26 23H00–04H00 »), comme le flyer d'une photo carrée
-     ou en largeur sur le site (Eliott, 10.12.2026). Pas d'étiquette, sauf
-     un état (« À revoir », « Complet », « Annulée ») ou le type d'un
-     passage. Le portrait d'un artiste est en noir et blanc, l'affiche d'une
-     soirée en couleur. Sans image : un flyer tout rose.
+     flyers du site (js/flyer.js, css/flyer.css), telle que le client l'a
+     voulue le 12.12.2026 : en haut un grand aplat vert (plus de rose, une
+     des couleurs du lieu), le nom, qui et d'où, « @MINIMUM » ; dessous la
+     photo, le jour, les heures et le prix qui continuent dessus. Tout le
+     texte à une seule taille, en capitales. Pas d'étiquette, sauf un état
+     (« À revoir », « Complet », « Annulée »), en noir, à la même taille.
+     Le portrait d'un artiste est en noir et blanc, l'affiche d'une soirée
+     en couleur. Sans image : l'aplat vert fait tout le visuel.
 
    - « fiche », pour le cinéma et les événements : fond blanc, l'affiche
      entière, l'étiquette rouge du cinéma, le titre, la ligne de tirets,
@@ -45,12 +45,12 @@ export interface Visuel {
   lignes: string[];
   /** Fiche d'un film : les repères (Durée, Version, Âge…), en cases à côté de l'affiche, comme sur le site. */
   reperes?: Array<{ nom: string; valeur: string }>;
-  /** Flyer : la date (AAAA-MM-JJ), l'heure de début et celle de fin (HH:MM), écrites « 24.12.26 » et « 23H00–04H00 ». */
+  /** Flyer sans blocs : la date (AAAA-MM-JJ), l'heure de début et celle de fin (HH:MM), écrites « 24.12.26 » et « 23H00–04H00 ». */
   quand: { date: string; heure: string | null; fin?: string | null } | null;
   /** Flyer d'un live ou d'une soirée : les lignes sous le nom, comme sur le site (js/flyer.js) : qui et d'où,
       puis le jour, la formule et les heures, puis le prix. Un groupe vide ne s'écrit pas. */
   blocs?: { qui: string[]; quand: string[]; entree: string | null } | null;
-  /** À droite du nom du lieu, en bas : le compte Instagram ou le lieu. */
+  /** Fiche : à droite du nom du lieu, en bas, le compte Instagram ou le lieu. Le flyer n'a pas de pied : « @MINIMUM » est dans son texte. */
   pied: string;
 }
 
@@ -79,12 +79,18 @@ const POLICE = '"Archivo", "Helvetica Neue", Arial, sans-serif';
 const GRAS = 900;
 /** Le trait du site (2 px), à l'échelle d'une image de 1080 px. */
 const TRAIT = 6;
-/** La marge d'un flyer : 5 % de sa largeur (5cqi). */
-const MARGE = 54;
-/** Les lignes d'un live sous le nom (--flyer-ligne du site) : capitales grasses, serrées. */
-const TAILLE_BLOC = 46;
-const INTERLIGNE_BLOC = Math.round(TAILLE_BLOC * 1.05);
-const ECART_BLOC = 18;
+/** Le vert des flyers du site (--vert-flyer, css/jetons.css) : le texte noir s'y lit à 7:1. */
+const VERT_FLYER = "#3cab64";
+/** La marge d'un flyer : 4 % de sa largeur (--air, css/flyer.css). */
+const AIR_FLYER = 0.04;
+/** L'aplat vert fait au moins la moitié de la largeur en hauteur (min-height: 50cqi). */
+const APLAT_MIN = 0.5;
+/** Tout le texte d'un flyer à une seule taille : au plus 7 % de la largeur utile (css/flyer.css). */
+const TAILLE_FLYER_PART = 0.07 / (1 - 2 * AIR_FLYER);
+const TAILLE_FLYER_MIN = 28;
+/** L'interligne et l'interlettrage du texte d'un flyer (line-height: 1.05, --interlettre-capitales). */
+const INTERLIGNE_FLYER = 1.05;
+const INTERLETTRE = 0.02;
 
 let polices: Promise<void> | null = null;
 
@@ -264,108 +270,139 @@ function pied(ctx: CanvasRenderingContext2D, texte: string, couleur: string, x: 
 
 /* ------------------------------ Flyer (musique) ------------------------------ */
 
+/** Les lignes d'un flyer, déjà en capitales : sur l'aplat (le nom, qui et d'où, « @MINIMUM »),
+    puis sur la photo (le jour, la date, la formule, les heures, le prix). Une ligne vide ne s'écrit pas. */
+function lignesDuFlyer(visuel: Visuel): { aplat: string[]; photo: string[] } {
+  const pleines = (lignes: Array<string | null | undefined>) =>
+    lignes.filter((l): l is string => typeof l === "string" && l.trim() !== "").map((l) => capitales(l.trim()));
+  const qui = visuel.blocs ? visuel.blocs.qui : ["@Minimum"];
+  const aplat = pleines([visuel.titre, visuel.sousTitre, ...qui]);
+  if (visuel.blocs) return { aplat, photo: pleines([...visuel.blocs.quand, visuel.blocs.entree]) };
+  const { quand } = visuel;
+  if (!quand) return { aplat, photo: [] };
+  const heures = quand.heure ? (quand.fin ? `${heureFlyer(quand.heure)}–${heureFlyer(quand.fin)}` : heureFlyer(quand.heure)) : null;
+  return { aplat, photo: pleines([dateFlyer(quand.date), heures]) };
+}
+
+/** La taille de tout le texte d'un flyer : 7 % de la largeur, ou moins pour que son plus long mot tienne
+    (css/flyer.css, --taille-texte). */
+function tailleDuFlyer(ctx: CanvasRenderingContext2D, lignes: string[], utile: number): number {
+  police(ctx, GRAS, 100, 100 * INTERLETTRE);
+  const mots = lignes.flatMap((ligne) => ligne.split(/\s+/)).filter(Boolean);
+  const plusLong = Math.max(1, ...mots.map((mot) => ctx.measureText(mot).width));
+  return Math.max(TAILLE_FLYER_MIN, Math.min(Math.round(utile * TAILLE_FLYER_PART), Math.floor((utile * 100) / plusLong)));
+}
+
+/** Sombre là où le texte se pose sur la photo ? Comme js/flyer-ton.js : la couleur dont le contraste
+    reste le plus fort sur le dixième le moins favorable de la zone, pas en moyenne. Illisible : non (texte noir). */
+function zoneSombre(ctx: CanvasRenderingContext2D, zone: Zone): boolean {
+  const x = Math.max(0, Math.floor(zone.x));
+  const y = Math.max(0, Math.floor(zone.y));
+  const l = Math.min(ctx.canvas.width - x, Math.ceil(zone.l));
+  const h = Math.min(ctx.canvas.height - y, Math.ceil(zone.h));
+  if (l < 1 || h < 1) return false;
+  let points: Uint8ClampedArray;
+  try {
+    points = ctx.getImageData(x, y, l, h).data;
+  } catch {
+    return false;
+  }
+  const lineaire = (c: number) => {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const surNoir: number[] = [];
+  const surBlanc: number[] = [];
+  /* Un point sur seize suffit : la zone fait des centaines de milliers de points. */
+  for (let i = 0; i < points.length; i += 64) {
+    const lum = 0.2126 * lineaire(points[i]) + 0.7152 * lineaire(points[i + 1]) + 0.0722 * lineaire(points[i + 2]);
+    surNoir.push((lum + 0.05) / 0.05);
+    surBlanc.push(1.05 / (lum + 0.05));
+  }
+  const pires = (contrastes: number[]) => [...contrastes].sort((a, b) => a - b)[Math.floor(contrastes.length * 0.1)] ?? 0;
+  return pires(surBlanc) > pires(surNoir);
+}
+
+/* Le flyer du site (js/flyer.js, css/flyer.css), revu le 12.12.2026 à la demande du client : « il faut que
+   les caractères soient tous de la même taille sur les flyers et tous en majuscules », et « il ne faut pas
+   que la couleur utilisée pour les flyers soit le rose, qui est une des trois couleurs du lieu : essaie avec
+   le vert et des grands aplats de couleurs ». En haut, un grand aplat vert, au moins moitié moins haut que
+   le flyer n'est large : l'état s'il y en a un (« COMPLET », en noir), le nom, qui et d'où, « @MINIMUM ».
+   Dessous, la photo jusqu'en bas, et le texte qui continue dessus, au même interligne : le jour, les heures,
+   le prix, en noir, ou en blanc sur une photo sombre. Tout le texte à une seule taille, en capitales.
+   Sans photo, l'aplat fait tout le visuel : le jour, les heures et le prix en bas. */
 function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Format, image: HTMLImageElement | null): void {
   const { largeur, hauteur, haut, bas } = FORMATS[format];
-  const utile = largeur - 2 * MARGE;
-  /* Sans image : un flyer typographique, tout rose. Avec : la photo, puis la bande rose.
-     Le texte est noir dans les deux cas. */
-  const typo = image === null;
-  const encre = NOIR;
+  const air = Math.round(largeur * AIR_FLYER);
+  const utile = largeur - 2 * air;
+  const { aplat, photo } = lignesDuFlyer(visuel);
+  const etat = visuel.etiquette ? capitales(visuel.etiquette.texte) : null;
 
-  ctx.fillStyle = ROSE;
+  /* La taille : celle où le plus long mot tient ; plus petite si le texte ne tient pas dans le visuel,
+     en laissant voir au moins un tiers de la photo. */
+  let taille = tailleDuFlyer(ctx, [...(etat ? [etat] : []), ...aplat, ...photo], utile);
+  let mesure = mettreEnLignes(ctx, taille, utile, etat, aplat, photo);
+  for (;;) {
+    const hauteurAplat = Math.max(haut + air + mesure.aplat.length * mesure.interligne, haut + largeur * APLAT_MIN);
+    const hauteurPhoto = hauteur - bas - hauteurAplat;
+    const texteSurPhoto = mesure.photo.length * mesure.interligne + air;
+    const tient = image ? hauteurPhoto >= Math.max(texteSurPhoto, (hauteur - haut - bas) / 3) : hauteurPhoto >= texteSurPhoto;
+    if (tient || taille <= TAILLE_FLYER_MIN) break;
+    taille -= 2;
+    mesure = mettreEnLignes(ctx, taille, utile, etat, aplat, photo);
+  }
+  const { interligne } = mesure;
+  const yPhoto = Math.round(Math.max(haut + air + mesure.aplat.length * interligne, haut + largeur * APLAT_MIN));
+  /* La ligne de base d'une ligne de texte, dans sa hauteur d'interligne (line-height: 1.05 d'Archivo). */
+  const base = taille * 0.86;
+
+  ctx.fillStyle = VERT_FLYER;
   ctx.fillRect(0, 0, largeur, hauteur);
 
-  /* La bande du bas se mesure d'abord : le nom, la ligne, la date et l'heure, le pied. */
-  const nom = ajusterTitre(ctx, capitales(visuel.titre), utile, typo ? 190 : 130, typo ? 5 : 3);
-  const interligne = Math.round(nom.taille * 0.92);
-  const hauteurNom = nom.lignes.length * interligne;
-  /* La date à gauche, les heures à droite, sur une ligne : début et fin, quand la fin est connue
-     (« 23H00–04H00 »). Les deux rapetissent ensemble pour tenir dans la largeur. */
-  const heures = visuel.quand?.heure
-    ? visuel.quand.fin
-      ? `${heureFlyer(visuel.quand.heure)}–${heureFlyer(visuel.quand.fin)}`
-      : heureFlyer(visuel.quand.heure)
-    : null;
-  let tailleQuand = 97;
-  if (visuel.quand) {
-    police(ctx, GRAS, tailleQuand, 0);
-    const largeurQuand = ctx.measureText(dateFlyer(visuel.quand.date)).width + (heures ? ctx.measureText(heures).width : 0);
-    const place = utile - (heures ? 40 : 0);
-    if (largeurQuand > place) tailleQuand = Math.floor((tailleQuand * place) / largeurQuand);
-  }
-  /* Les lignes, en trois groupes : qui et d'où, quand, le prix. */
-  const groupes = visuel.blocs
-    ? [visuel.blocs.qui, visuel.blocs.quand, visuel.blocs.entree ? [visuel.blocs.entree] : []].filter((lignes) => lignes.length > 0)
-    : [];
-  const hauteurBlocs = groupes.reduce((somme, lignes) => somme + ECART_BLOC + lignes.length * INTERLIGNE_BLOC, 0);
-  const hauteurBande =
-    MARGE +
-    hauteurNom +
-    (visuel.sousTitre ? 24 + 40 : 0) +
-    (visuel.quand ? 30 + tailleQuand * 0.78 : 0) +
-    hauteurBlocs +
-    34 +
-    TRAIT +
-    22 +
-    40 +
-    MARGE +
-    bas;
-  const yBande = hauteur - hauteurBande;
-
+  let encrePhoto = NOIR;
+  let yInfos = hauteur - bas - air - mesure.photo.length * interligne;
   if (image && visuel.image) {
-    const zone = { x: 0, y: 0, l: largeur, h: yBande };
+    const zone = { x: 0, y: yPhoto, l: largeur, h: hauteur - yPhoto };
     couvrir(ctx, image, zone, visuel.image.fx, visuel.image.fy);
     if (visuel.image.noirEtBlanc) noirEtBlanc(ctx, zone);
+    yInfos = yPhoto;
+    police(ctx, GRAS, taille, taille * INTERLETTRE);
+    const largeurTexte = Math.max(0, ...mesure.photo.map((ligne) => ctx.measureText(ligne).width));
+    const zoneTexte = { x: air, y: yPhoto, l: largeurTexte, h: mesure.photo.length * interligne };
+    if (zoneSombre(ctx, zoneTexte)) encrePhoto = BLANC;
   }
 
-  if (visuel.etiquette) {
-    const { texte, teinte } = visuel.etiquette;
-    const couleurs = teinte === "cadre" ? { cadre: typo ? NOIR : BLANC } : typo && teinte === "musique" ? { fond: NOIR, texte: BLANC } : COULEURS[teinte];
-    etiquette(ctx, texte, couleurs, MARGE, MARGE + haut, utile, 48);
-  }
-
-  let y = yBande + MARGE;
-  police(ctx, GRAS, nom.taille, nom.taille * 0.02);
-  ctx.fillStyle = encre;
-  nom.lignes.forEach((ligne, i) => ctx.fillText(ligne, MARGE - nom.taille * 0.04, y + i * interligne + nom.taille * 0.76));
-  y += hauteurNom;
-
-  if (visuel.sousTitre) {
-    y += 24;
-    police(ctx, 560, 36, 0.4);
-    ctx.fillStyle = encre;
-    ctx.fillText(tenir(ctx, visuel.sousTitre, utile), MARGE, y + 31);
-    y += 40;
-  }
-
-  if (visuel.quand) {
-    y += 30;
-    police(ctx, GRAS, tailleQuand, 0);
-    ctx.fillStyle = encre;
-    const base = y + tailleQuand * 0.74;
-    ctx.fillText(dateFlyer(visuel.quand.date), MARGE - 4, base);
-    if (heures) {
-      ctx.textAlign = "right";
-      ctx.fillText(heures, largeur - MARGE, base);
-      ctx.textAlign = "left";
+  police(ctx, GRAS, taille, taille * INTERLETTRE);
+  let y = haut + air;
+  mesure.aplat.forEach((ligne, rang) => {
+    if (rang < mesure.lignesEtat) {
+      /* L'état, en noir sous le texte vert : il se voit d'abord, à la même taille que le reste. */
+      const marge = Math.round(taille * 0.18);
+      ctx.fillStyle = NOIR;
+      ctx.fillRect(air - marge, y, ctx.measureText(ligne).width + 2 * marge, interligne);
+      ctx.fillStyle = VERT_FLYER;
+    } else {
+      ctx.fillStyle = NOIR;
     }
-    y += tailleQuand * 0.78;
-  }
+    ctx.fillText(ligne, air, y + base);
+    y += interligne;
+  });
 
-  police(ctx, GRAS, TAILLE_BLOC, TAILLE_BLOC * 0.02);
-  ctx.fillStyle = encre;
-  for (const lignes of groupes) {
-    y += ECART_BLOC;
-    for (const ligne of lignes) {
-      ctx.fillText(tenir(ctx, capitales(ligne), utile), MARGE - 2, y + TAILLE_BLOC * 0.8);
-      y += INTERLIGNE_BLOC;
-    }
-  }
+  ctx.fillStyle = encrePhoto;
+  mesure.photo.forEach((ligne, rang) => ctx.fillText(ligne, air, yInfos + rang * interligne + base));
+}
 
-  y += 34;
-  ctx.fillStyle = encre;
-  ctx.fillRect(MARGE, y, utile, TRAIT);
-  pied(ctx, visuel.pied, encre, MARGE, y + TRAIT + 22, utile);
+/** Le texte d'un flyer coupé en lignes à cette taille (jamais au milieu d'un mot). */
+function mettreEnLignes(ctx: CanvasRenderingContext2D, taille: number, utile: number, etat: string | null, aplat: string[], photo: string[]) {
+  police(ctx, GRAS, taille, taille * INTERLETTRE);
+  const couperTout = (lignes: string[]) => lignes.flatMap((ligne) => couper(ctx, ligne, utile) ?? [tenir(ctx, ligne, utile)]);
+  const lignesEtat = etat ? couperTout([etat]) : [];
+  return {
+    interligne: Math.round(taille * INTERLIGNE_FLYER),
+    lignesEtat: lignesEtat.length,
+    aplat: [...lignesEtat, ...couperTout(aplat)],
+    photo: couperTout(photo),
+  };
 }
 
 /* ------------------------------ Fiche (cinéma, événements) ------------------------------ */
