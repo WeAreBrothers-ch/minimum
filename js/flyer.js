@@ -20,6 +20,11 @@
    - L’aplat a juste la hauteur de son texte (Eliott, 12.12.2026 : « trop
      épaisse, trop d’espace inutile ») ; le flyer a la forme de la photo
      plus l’aplat (flyer-forme.js). Sans image : l’aplat seul.
+   - Une photo en hauteur n’a pas d’aplat : tout le texte s’écrit dessus,
+     du nom au prix, et le flyer a la forme de la photo (« modèle
+     analogique » du client, 09.12.2026 : « si l’image est en portrait, on
+     écrit dessus » ; Eliott, 12.12.2026 : les photos carrées et en largeur
+     gardent l’aplat en haut, comme avant).
 
      #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)   } la bande
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où          }
@@ -33,7 +38,7 @@
    noir et blanc ; l’affiche d’une soirée garde ses couleurs. */
 
 import { echapper } from "./format.js";
-import { formatDuFlyer, taillePourLeNom } from "./flyer-forme.js";
+import { formatDuFlyer, formeDeLaPhoto, taillePourLeNom } from "./flyer-forme.js";
 import { dateLongueFlyer, heuresFlyer, heuresLues, jourEtDateFlyer } from "./flyer-heures.js";
 import { photoSombre } from "./flyer-ton.js";
 import { sourcesImage } from "./images.js";
@@ -102,7 +107,8 @@ function photoHTML(photo, racine, reglages, infos) {
 
 /**
  * Un flyer, en lien : la bande (le nom, qui et d’où, « @MINIMUM »), puis
- * la photo, le jour, les heures et le prix dessus.
+ * la photo, le jour, les heures et le prix dessus. Une photo en hauteur
+ * porte tout le texte, sans bande.
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -110,18 +116,20 @@ function photoHTML(photo, racine, reglages, infos) {
  */
 function composer(contenu, racine, reglages) {
   const { image } = contenu;
+  /* Une photo en hauteur : le texte s’écrit dessus, sans aplat (flyer-forme.js). */
+  const surLaPhoto = image !== null && formeDeLaPhoto(image) === "hauteur";
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
+  if (surLaPhoto) classes.push("flyer--sur-la-photo");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   if (image && photoSombre(image.url)) classes.push("flyer--photo-sombre");
-  const bande =
-    `<span class="flyer__bande" aria-hidden="true">` +
-    `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` +
-    bloc([...contenu.presentation, LIEU]) +
-    `</span>`;
+  const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc([...contenu.presentation, LIEU]);
   const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const infos = bloc(quand) + bloc([contenu.entree]);
-  const dessous = image ? photoHTML(image, racine, reglages, infos) : `<span class="flyer__infos" aria-hidden="true">${infos}</span>`;
+  const bande = surLaPhoto ? "" : `<span class="flyer__bande" aria-hidden="true">${nom}</span>`;
+  const dessous = image
+    ? photoHTML(image, racine, reglages, surLaPhoto ? nom + infos : infos)
+    : `<span class="flyer__infos" aria-hidden="true">${infos}</span>`;
   const photo = image ? ` data-photo="${echapper(image.url)}"` : "";
   /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
      « il faut que les caractères soient tous de la même taille sur les

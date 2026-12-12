@@ -87,19 +87,21 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Sans
-  cadre (11.12.2026) : le nom, qui et d'où et « @MINIMUM » sur le grand
-  aplat vert du haut (12.12.2026 ; avant, une bande rose), la photo
-  dessous, et le jour, les heures et le prix qui continuent sur la photo,
+  cadre (11.12.2026), selon la forme de la photo (12.12.2026) : une photo
+  en hauteur porte tout le texte ; carrée ou en largeur, le nom, qui et
+  d'où et « @MINIMUM » sur le grand aplat vert du haut (12.12.2026 ; avant,
+  une bande rose), la photo dessous, et le jour, les heures et le prix qui
+  continuent sur la photo,
   en noir, ou en blanc sur une photo sombre (`js/flyer-ton.js` regarde la
   photo et choisit), tout le texte à une seule taille, en capitales.
   L'aplat a juste la hauteur de son texte, la photo est
-  entière dessous : le flyer a la forme de la photo, plus l'aplat
+  entière : le flyer a la forme de la photo, plus l'aplat s'il y en a un
   (`js/flyer-forme.js` ; le mur de l'accueil mesure chaque flyer,
   `js/colonne.js`). Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
-  du menu, pas indexée) montre la machine : le même texte sur trois photos
-  (en hauteur, en 4:3, en largeur), un essai avec une photo de son
+  du menu, pas indexée) montre la machine : le même texte sur quatre photos
+  (en hauteur, carrée, en 4:3, en largeur), un essai avec une photo de son
   ordinateur (elle ne quitte pas le navigateur), et les cases de Sanity.
   Avec `?apercu` dans l'adresse, elle ne montre que le flyer qu'elle décrit :
   c'est l'onglet « Flyer » d'une fiche dans le Studio.
@@ -150,8 +152,11 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
   4 lives et les 3 artistes « DJ Exemple ». Supprimés le matin du 12.12.2026,
   ils ont été remis l'après-midi, à l'identique (mêmes fiches, mêmes images),
   à la demande d'Eliott, pour que la page Musique ne montre pas que South
-  Garden. Le site ne montre que ce qui est à venir : au 12.12.2026, la
-  soirée du 12, celle du 18 à 23 h (après South Garden) et le live du 24.
+  Garden. Le site ne montre que ce qui est à venir : le même jour, cinq
+  soirées et un live passés sont avancés aux semaines suivantes (19, 26 et
+  31.12.2026, 2 et 9.1.2027 ; le live au 30.12.2026), pour voir sur la page
+  Musique un flyer de chaque forme de photo (en hauteur, carrée, en
+  largeur).
   Leurs images viennent du Bureau d'Eliott, pas de Minimum (droits
   d'auteur) : **à supprimer ou remplacer avant la mise en ligne**.
 

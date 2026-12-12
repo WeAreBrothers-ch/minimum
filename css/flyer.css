@@ -16,6 +16,10 @@
      interligne (posts du Pavillon Sicli, 11.12.2026). Sans étiquette : en
      noir sur une photo claire, en blanc sur une photo sombre
      (js/flyer-ton.js).
+   - Une photo en hauteur n'a pas d'aplat : tout le texte s'écrit dessus,
+     du nom au prix (« modèle analogique » du client, 09.12.2026 : « si
+     l'image est en portrait, on écrit dessus » ; les photos carrées et en
+     largeur gardent l'aplat en haut, Eliott, 12.12.2026).
    - Sans image, l'aplat fait tout le flyer (2:3).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
@@ -60,9 +64,10 @@
 }
 
 /* ---------- La photo ---------- */
-/* Entière, de 16:9 à 6:7 (PHOTO_LARGE et PHOTO_HAUTE, flyer-forme.js).
-   Plus large, elle perd un peu de ses côtés ; plus haute, un peu de son
-   haut et de son bas : le flyer ne dépasse pas le 2:3 d'une affiche. */
+/* Sous l'aplat, entière de 16:9 à 6:7 (PHOTO_LARGE et PHOTO_HAUTE,
+   flyer-forme.js) ; plus large, elle perd un peu de ses côtés. Plus haute
+   que 6:7, c'est une photo en hauteur (plus bas), entière jusqu'au 2:3
+   d'une affiche, au-delà un peu rognée en haut et en bas. */
 .flyer__photo {
   position: relative;
   display: grid;
@@ -80,6 +85,11 @@
   min-height: calc(100cqi * 9 / 16);
   max-height: calc(100cqi * 7 / 6);
   object-fit: cover;
+}
+
+/* Une photo en hauteur, sans aplat : jusqu'au 2:3 d'une affiche (PORTRAIT_MAX). */
+.flyer--sur-la-photo .flyer__image {
+  max-height: calc(100cqi * 3 / 2);
 }
 
 .flyer--noir-et-blanc .flyer__image {
@@ -100,6 +110,12 @@
 
 .flyer--photo-sombre .flyer__infos {
   color: var(--blanc);
+}
+
+/* Une photo en hauteur porte tout le texte, du nom au prix, depuis son
+   bord du haut : la même marge que l'aplat ailleurs. */
+.flyer--sur-la-photo .flyer__infos {
+  padding-top: var(--air);
 }
 
 /* ---------- Sans image ---------- */

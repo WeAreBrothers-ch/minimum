@@ -4,8 +4,10 @@
    le flyer en ligne ». La machine, c'est js/flyer.js : la page s'en sert
    telle quelle, rien n'est recopié.
 
-   - Trois photos : le même texte sur une photo en hauteur, une en 4:3 et
-     une en largeur, pour voir d'un coup d'œil ce que fait la machine.
+   - Quatre photos : le même texte sur une photo en hauteur (le texte
+     dessus, sans aplat), une carrée, une en 4:3 et une en largeur (l'aplat
+     vert en haut), pour voir d'un coup d'œil ce que fait la machine
+     (« modèle analogique » du client, 09.12.2026 ; Eliott, 12.12.2026).
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
      navigateur) et le texte ; le flyer se fait à chaque frappe.
    - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
@@ -19,7 +21,7 @@
 
 import { echapper } from "../format.js";
 import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
-import { cadrageDe } from "../flyer-forme.js";
+import { cadrageDe, formeDeLaPhoto } from "../flyer-forme.js";
 import { ecouterLesPhotos } from "../flyer-ton.js";
 import { zoneAremplir } from "./commun.js";
 
@@ -40,21 +42,40 @@ const EXEMPLE = Object.freeze({
   entree: "Entrée libre",
 });
 
-/** Les trois photos des exemples. La deuxième est celle du vernissage, en
-    4:3 : la machine la garde entière, l’aplat vert au-dessus (demandes du
-    client, 11 et 12.12.2026). */
+/** La photo du vernissage, en 4:3 : la machine la garde entière, l’aplat
+    vert au-dessus (demandes du client, 11 et 12.12.2026). */
+const PHOTO_SOUTH_GARDEN = Object.freeze({ url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 1200, hauteur: 900 });
+
+/** Les quatre photos des exemples, une par forme. */
 const PHOTOS = Object.freeze([
   { titre: "Photo en hauteur", image: { url: "assets/img/exemples/soiree-exemple-3.webp", alt: "", largeur: 900, hauteur: 1200 } },
-  { titre: "Photo en 4:3", image: { url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 1200, hauteur: 900 } },
+  { titre: "Photo carrée", image: { url: "assets/img/exemples/soiree-exemple-5.webp", alt: "", largeur: 1200, hauteur: 1095 } },
+  { titre: "Photo en 4:3", image: PHOTO_SOUTH_GARDEN },
   { titre: "Photo en largeur", image: { url: "assets/img/exemples/soiree-exemple-6.webp", alt: "", largeur: 640, hauteur: 360 } },
 ]);
 
-/** Ce que le flyer fait de la photo (cadrageDe). @type {Readonly<Record<Cadrage, string>>} */
-const FORMES = Object.freeze({
-  entiere: "la photo entière sous l’aplat vert ; le flyer a la forme de la photo, plus l’aplat.",
-  cotes: "plus large que 16:9, la photo perd un peu de ses côtés.",
-  hauteur: "très en hauteur, la photo perd un peu en haut et en bas : le flyer ne dépasse pas le format d’une affiche.",
+/** Ce que le flyer fait d’une photo, selon sa forme (formeDeLaPhoto). @type {Readonly<Record<import("../flyer-forme.js").FormePhoto, string>>} */
+const MISES_EN_PAGE = Object.freeze({
+  hauteur: "pas d’aplat : tout le texte s’écrit sur la photo, du nom au prix ; le flyer a la forme de la photo.",
+  carree: "en haut, l’aplat vert avec le nom ; dessous, la photo entière, et le jour, les heures et le prix dessus.",
+  largeur: "en haut, l’aplat vert avec le nom ; dessous, la photo entière, et le jour, les heures et le prix dessus.",
 });
+
+/** Ce qu’elle perd, si elle dépasse (cadrageDe). @type {Readonly<Record<Cadrage, string>>} */
+const RECADRAGES = Object.freeze({
+  entiere: "",
+  cotes: " Plus large que 16:9, elle perd un peu de ses côtés.",
+  hauteur: " Plus haute qu’une affiche (2:3), elle perd un peu en haut et en bas.",
+});
+
+/**
+ * Ce que la machine fait de cette photo, en clair.
+ * @param {Image} image
+ * @returns {string}
+ */
+function miseEnPage(image) {
+  return MISES_EN_PAGE[formeDeLaPhoto(image)] + RECADRAGES[cadrageDe(image)];
+}
 
 /**
  * Ce que la machine a fait de cette photo, en clair.
@@ -63,7 +84,7 @@ const FORMES = Object.freeze({
  */
 function regleDe(image) {
   if (!image) return "Pas encore de photo : le flyer n’a que le texte, sur le vert.";
-  return `Avec cette photo : ${FORMES[cadrageDe(image)]}`;
+  return `Avec cette photo : ${miseEnPage(image)}`;
 }
 
 /**
@@ -128,18 +149,20 @@ function pageHTML(racine) {
   const formats = PHOTOS.map(
     (p) =>
       `<li class="machine__format"><figure>` +
-      flyerHTML(live(p.image), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 30vw, 90vw" }) +
-      `<figcaption><strong>${p.titre}</strong> : ${FORMES[cadrageDe(p.image)]}</figcaption></figure></li>`
+      flyerHTML(live(p.image), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 23vw, 90vw" }) +
+      `<figcaption><strong>${p.titre}</strong> : ${miseEnPage(p.image)}</figcaption></figure></li>`
   ).join("");
   return (
     `<h1 class="rubrique">La machine à flyers</h1>` +
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>En haut, un aplat vert, juste haut comme son texte : le nom, qui et d’où, «\u00a0@Minimum\u00a0». Dessous, la photo, entière. ` +
-    `Le texte continue sur la photo : le jour, les heures et le prix. Tout le texte est à la même taille, en capitales. On voit que tout va ensemble. ` +
-    `Ils sont noirs sur une photo claire, blancs sur une photo sombre : le site regarde la photo et choisit tout seul.</p>` +
-    `<p>La forme du flyer suit celle de la photo. Le même texte, sur trois photos :</p>` +
+    `<p>La forme de la photo décide. <strong>En hauteur</strong> : tout le texte s’écrit sur la photo. ` +
+    `<strong>Carrée ou en largeur</strong> : en haut, un aplat vert, juste haut comme son texte (le nom, qui et d’où, «\u00a0@Minimum\u00a0») ; ` +
+    `dessous, la photo, entière, et le texte continue dessus : le jour, les heures et le prix.</p>` +
+    `<p>Tout le texte est à la même taille, en capitales. Sur la photo, il est noir si elle est claire, blanc si elle est sombre : ` +
+    `le site regarde la photo et choisit tout seul.</p>` +
+    `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
     `<h2 class="rubrique" id="essayer">Essayer</h2>` +
@@ -215,7 +238,7 @@ function brancherEssai(zone, racine) {
   const regle = zone.querySelector("[data-regle]");
   if (!(formulaire instanceof HTMLFormElement) || !(sortie instanceof HTMLElement) || !regle) return () => {};
   /** La photo choisie : par défaut celle de South Garden. @type {Image | null} */
-  let visuel = PHOTOS[1]?.image ?? null;
+  let visuel = PHOTO_SOUTH_GARDEN;
   /** L'adresse locale de la photo choisie, à rendre au navigateur. @type {string | null} */
   let locale = null;
 

@@ -57,10 +57,11 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   entrée, et la formule d'un live), et le site fait le flyer tout seul, selon le format de
-  la photo, lu tout seul : en hauteur, le texte s'écrit dessus, de la couleur
-  du cadre ; carrée, une bande de la couleur du cadre porte le texte en noir,
-  dessous ; en largeur, le site en fait un carré, la bande en bas. Le cadre
-  dessiné (rose ou jaune selon le côté du mur) s'ajoute seul. Les champs l'expliquent
+  la photo, lu tout seul : en hauteur, tout le texte s'écrit dessus ;
+  carrée ou en largeur, l'aplat vert en haut porte le nom en noir, la photo
+  est entière dessous et le jour, les heures et le prix continuent dessus
+  (12.12.2026 ; le cadre dessiné du 09.12.2026 est retiré depuis le
+  11.12.2026, et l'aplat reste en haut, Eliott). Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a
@@ -69,9 +70,9 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   (10.12.2026). Le Studio ne le redessine pas : il passe la fiche, dans
   l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
   compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par
-  `npm test`). Le visuel Instagram (`insta/rendu.ts`) suit le même flyer,
-  sans le cadre : en haut l'aplat vert, juste haut comme son texte, puis la
-  photo ; tout le texte à une seule taille, en capitales, et plus
+  `npm test`). Le visuel Instagram (`insta/rendu.ts`) suit le flyer d'une
+  photo carrée ou en largeur, quelle que soit la photo, sans le cadre : en
+  haut l'aplat vert, juste haut comme son texte, puis la photo ; tout le texte à une seule taille, en capitales, et plus
   d'étiquette « Live YouTube » ; le post d'une soirée prend son
   accroche, ses lignes et son prix comme le site (10.12.2026).
 
@@ -230,8 +231,11 @@ Depuis le 12.12.2026, le site lit ces fiches. Le même jour, à la demande
 d'Eliott, les 7 soirées, les 4 lives et les 3 artistes « DJ Exemple » ont été
 supprimés le matin, puis remis l'après-midi (« remets les faux trucs de la
 musique ») : mêmes identifiants, mêmes textes, mêmes images, repris de
-l'historique de Sanity. À supprimer (ou à remplacer par le vrai programme)
-avant la mise en ligne.
+l'historique de Sanity. Cinq soirées et un live sont ensuite avancés aux
+semaines suivantes (19, 26 et 31.12.2026, 2 et 9.1.2027 ; le live au
+30.12.2026), pour qu'on voie sur la page Musique un flyer de chaque forme de
+photo. À supprimer (ou à remplacer par le vrai programme) avant la mise en
+ligne.
 
 ## Lancer
 

@@ -1,16 +1,23 @@
 // @ts-check
 /* Minimum : la forme d’un flyer (js/flyer.js), et sa place dans le mur.
 
-   - La forme suit la photo et le texte (demandes du client, 09 et
-     11.12.2026). En haut, un aplat vert (le client, 12.12.2026 : « pas le
-     rose, essaie avec le vert et des grands aplats »), juste haut comme
-     son texte (Eliott, le même jour : « trop épaisse, trop d’espace
-     inutile »). La photo est dessous, entière : « il ne faut pas la croper davantage,
-     la machine complète le format original en ajoutant une bande » (le
-     client). Seule une photo plus large que 16:9 perd un peu de ses
-     côtés, et une photo plus haute que 6:7 un peu de son haut et de son
-     bas : le flyer ne dépasse pas le 2:3 d’une affiche. css/flyer.css fait
-     la mise en page ; dans le mur, colonne.js mesure chaque flyer.
+   - La machine suit la forme de la photo (« modèle analogique » du
+     client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si l’image
+     est en portrait, on écrit dessus ; si l’image est carrée, on met une
+     bande de couleur avec le texte dessus ») :
+       en hauteur (plus haute que 6:7)  tout le texte s’écrit sur la photo,
+                                       sans aplat ;
+       carrée ou en largeur            en haut, l’aplat vert, la photo
+                                       dessous (« que la bande reste en
+                                       haut, comme actuellement », Eliott).
+     L’aplat vert (le client, 12.12.2026 : « pas le rose, essaie avec le
+     vert et des grands aplats ») est juste haut comme son texte (Eliott,
+     le même jour : « trop épaisse, trop d’espace inutile »). La photo est
+     entière : « il ne faut pas la croper davantage » (le client). Seule
+     une photo plus large que 16:9 perd un peu de ses côtés, et une photo
+     plus haute que 2:3 un peu de son haut et de son bas : le flyer ne
+     dépasse pas le format d’une affiche. css/flyer.css fait la mise en
+     page ; dans le mur, colonne.js mesure chaque flyer.
    - Tout le texte du flyer est à une seule taille (le client, 12.12.2026),
      sans couper un mot : on mesure le plus long mot de tout le texte
      (taillePourLeNom), css/flyer.css en tire la taille. */
@@ -18,6 +25,7 @@
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
 /** Ce que le flyer fait de la photo : entière, ou un peu rognée sur les côtés, ou en haut et en bas. @typedef {"entiere" | "cotes" | "hauteur"} Cadrage */
+/** La forme de la photo, qui décide de la mise en page : en hauteur, le texte dessus ; carrée ou en largeur, l’aplat vert au-dessus. @typedef {"hauteur" | "carree" | "largeur"} FormePhoto */
 
 /** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
     c’est un onglet ou un réseau, un carré uni de sa couleur (le client,
@@ -28,11 +36,16 @@
     @type {Readonly<Record<FormatCase, number>>} */
 export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, flyer: 1.25 });
 
-/** La photo d’un flyer reste entière entre ces deux formes (hauteur pour
-    une largeur) : de 16:9 à 6:7. Les mêmes que .flyer__image, dans
-    css/flyer.css. */
+/** Les formes de photo (hauteur pour une largeur). Sous l’aplat, une
+    photo reste entière de 16:9 à 6:7 ; plus haute que 6:7, c’est une
+    photo en hauteur, le texte s’écrit dessus, et elle reste entière
+    jusqu’au 2:3 d’une affiche. Entre 0,87 et 6:7, on la dit carrée (le
+    texte de la page machine), sous 0,87 en largeur. Les mêmes que
+    .flyer__image, dans css/flyer.css. */
 const PHOTO_LARGE = 9 / 16;
 const PHOTO_HAUTE = 7 / 6;
+const PORTRAIT_MAX = 3 / 2;
+const CARREE_MIN = 0.87;
 
 /**
  * La forme d’une case de flyer dans le mur : à mesurer s’il a une photo ;
@@ -45,15 +58,29 @@ export function formatDuFlyer(image) {
 }
 
 /**
+ * La forme de la photo. Sans ses mesures, on ne sait pas : l’aplat, où le
+ * texte ne cache rien de la photo.
+ * @param {Image} image
+ * @returns {FormePhoto}
+ */
+export function formeDeLaPhoto(image) {
+  if (!image.largeur || !image.hauteur) return "carree";
+  const rapport = image.hauteur / image.largeur;
+  if (rapport > PHOTO_HAUTE) return "hauteur";
+  return rapport < CARREE_MIN ? "largeur" : "carree";
+}
+
+/**
  * Ce que le flyer fait de cette photo. Sans ses mesures, la page la montre
- * comme une photo en 2:3 (flyer.js).
+ * comme une photo en 2:3 (flyer.js), sous l’aplat.
  * @param {Image} image
  * @returns {Cadrage}
  */
 export function cadrageDe(image) {
   const rapport = (image.hauteur ?? 720) / (image.largeur ?? 480);
   if (rapport < PHOTO_LARGE) return "cotes";
-  return rapport > PHOTO_HAUTE ? "hauteur" : "entiere";
+  const max = formeDeLaPhoto(image) === "hauteur" ? PORTRAIT_MAX : PHOTO_HAUTE;
+  return rapport > max ? "hauteur" : "entiere";
 }
 
 /* La chasse des capitales d’Archivo (graisse 900, interlettrage compris),

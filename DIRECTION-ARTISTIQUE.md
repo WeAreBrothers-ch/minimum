@@ -144,8 +144,19 @@ l'Agenda. Le flyer du live en cours reste au programme, à sa date, et mène
 
 **La machine à flyers, selon l'image** (`js/flyer-forme.js`,
 `js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le
-texte, et le flyer est en ligne. La mise en page est toujours la même (la
-bande, la photo, le texte qui déborde). La bande avait juste la hauteur de
+texte, et le flyer est en ligne. **La forme de la photo décide** (« modèle
+analogique » du client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si
+l'image est en portrait, on écrit dessus ; si l'image est carrée, on met une
+bande de couleur avec le texte dessus ») :
+- **en hauteur** (plus haute que 6:7) : pas d'aplat, tout le texte s'écrit
+  sur la photo, du nom au prix, noir ou blanc selon elle ; le flyer a la
+  forme de la photo, entière jusqu'au 2:3 d'une affiche, au-delà un peu
+  rognée en haut et en bas ;
+- **carrée ou en largeur** : la mise en page d'avant, inchangée (la bande en
+  haut, la photo, le texte qui déborde). Le client voulait la bande en bas
+  d'une photo en largeur ; Eliott : « que la bande reste en haut, que ça
+  reste comme ça actuellement ».
+ La bande avait juste la hauteur de
 son texte (Eliott, 11.12.2026 : « la partie rose en haut est trop grande ») ;
 depuis le 12.12.2026, c'est un aplat vert, toujours juste haut comme son
 texte (voir plus haut), et
@@ -156,18 +167,17 @@ mais en faire un format portrait plutôt que carré : la machine complète le
 format original en ajoutant une bande ». Les formes fixes d'abord essayées
 (carré, 4:5, 3:4, 2:3) laissaient du rose vide au-dessus du nom : elles sont
 retirées le même soir.
-- une photo **de 16:9 à 6:7** (largeur, 4:3, carrée, un peu en hauteur) :
-  entière ;
+- sous la bande, une photo **de 16:9 à 6:7** (largeur, 4:3, carrée, un peu
+  en hauteur) : entière ;
 - **plus large que 16:9** : elle perd un peu de ses côtés ;
-- **plus haute que 6:7** : elle perd un peu en haut et en bas, pour que le
-  flyer ne dépasse pas le 2:3 d'une affiche (de 12 % pour une photo en
-  3:4) ;
+- **plus haute que 6:7** : c'est une photo en hauteur, le texte dessus (voir
+  plus haut) ;
 - **sans image** : la bande fait tout le flyer, en 2:3, le nom et qui c'est
   en haut, le reste en bas.
 Dans le mur de l'accueil, chaque flyer est mesuré une fois dessiné, et sa
 hauteur arrondie au pixel (`js/colonne.js`) : le défilement sans fin tombe
 juste.
-La page `machine/` du site la montre (trois photos, et un essai), et
+La page `machine/` du site la montre (quatre photos, et un essai), et
 l'onglet « Flyer » d'un live ou d'une soirée, dans le Studio, montre le
 flyer de la fiche pendant qu'on la remplit (10.12.2026).
 
@@ -280,7 +290,8 @@ supprimée sur tout le site. On circule par :
   enfin le prix (« ENTRÉE LIBRE »). La forme de la photo décide de la mise
   en page (voir plus haut). Sans photo, l'aplat vert et le texte.
   Les posts Instagram du Studio (`studio/sanity/minimum/insta/rendu.ts`)
-  suivent le même flyer depuis le 12.12.2026 : l'aplat vert en haut, juste
+  suivent le flyer d'une photo carrée ou en largeur depuis le 12.12.2026,
+  même pour une photo en hauteur : l'aplat vert en haut, juste
   haut comme son texte, la photo jusqu'en bas, tout le texte à
   une seule taille (7 % de la largeur, moins si le plus long mot ne tient
   pas), en capitales, noir ou blanc sur la photo selon elle ; un état
