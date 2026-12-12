@@ -16,12 +16,16 @@
      interligne (posts du Pavillon Sicli, 11.12.2026). Sans étiquette : en
      noir sur une photo claire, en blanc sur une photo sombre
      (js/flyer-ton.js).
-   - Une photo en hauteur garde sa forme de portrait, entière jusqu'au 2:3
-     d'une affiche, et le texte s'écrit dessus (« modèle analogique » du
-     client, 09.12.2026 : « si l'image est en portrait, on écrit dessus »),
-     sous la bande verte, comme les autres (Eliott, 12.12.2026 : « fais
-     comme il a dit, mais avec la bande de couleurs au-dessus » ; le texte
-     sur un fond vert, sans bande : « ça rend horrible »).
+   - Une photo en hauteur n'a pas de bande : tout le texte, du nom au
+     prix, s'écrit dessus, et elle garde sa forme de portrait, entière
+     jusqu'au 2:3 d'une affiche (« modèle analogique » du client,
+     09.12.2026 : « si l'image est en portrait, on écrit dessus »).
+   - Une photo carrée : tout le texte sur la bande verte, en haut, et rien
+     sur la photo (le client : « si l'image est carrée, on met une bande
+     de couleur avec le texte dessus »).
+   - Une photo en largeur : la bande en haut avec le nom, et le reste qui
+     continue sur la photo, comme avant (Eliott, 12.12.2026 : « pour
+     paysage tu laisses comme c'est »).
    - Sans image, l'aplat fait tout le flyer (2:3).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
@@ -112,6 +116,18 @@
 
 .flyer--photo-sombre .flyer__infos {
   color: var(--blanc);
+}
+
+/* Une photo en hauteur porte tout le texte, depuis son bord du haut : la
+   même marge que la bande ailleurs. */
+.flyer--en-hauteur .flyer__infos {
+  padding-top: var(--air);
+}
+
+/* Une photo carrée : tout le texte sur la bande, qui se ferme sur sa
+   marge ; la photo dessous, sans rien dessus. */
+.flyer--carree .flyer__bande {
+  padding-bottom: var(--air);
 }
 
 /* ---------- Sans image ---------- */

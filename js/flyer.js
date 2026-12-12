@@ -20,13 +20,19 @@
    - L’aplat a juste la hauteur de son texte (Eliott, 12.12.2026 : « trop
      épaisse, trop d’espace inutile ») ; le flyer a la forme de la photo
      plus l’aplat (flyer-forme.js). Sans image : l’aplat seul.
-   - Une photo en hauteur garde sa forme de portrait, entière jusqu’au 2:3
-     d’une affiche, et le texte s’écrit dessus (« modèle analogique » du
-     client, 09.12.2026 : « si l’image est en portrait, on écrit dessus ») ;
-     la bande verte reste au-dessus, comme pour les autres (Eliott,
-     12.12.2026 : « fais comme il a dit, mais avec la bande de couleurs
-     au-dessus » ; sans bande, puis le texte sur un fond vert : « ça rend
-     horrible »).
+   - La forme de la photo décide (« modèle analogique » du client,
+     09.12.2026 : « si l’image est en portrait, on écrit dessus ; si
+     l’image est carrée, on met une bande de couleur avec le texte
+     dessus » ; Eliott, le 12.12.2026 au soir : « pour portrait fais comme
+     il a demandé, pour paysage tu laisses comme c’est, et pour carré tu
+     fais comme il a demandé ») :
+       en hauteur  pas de bande : tout le texte, du nom au prix, s’écrit
+                   sur la photo, qui garde sa forme de portrait ;
+       carrée      tout le texte sur la bande verte, en haut ; la photo
+                   dessous, sans rien dessus ;
+       en largeur  la bande verte en haut avec le nom, et le jour, les
+                   heures et le prix qui continuent sur la photo (comme
+                   avant).
 
      #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)   } la bande
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où          }
@@ -87,11 +93,11 @@ function bloc(lignes) {
 }
 
 /**
- * La photo du flyer, et le jour, les heures et le prix qui mordent dessus.
+ * La photo du flyer, et le texte qui s’écrit dessus, s’il y en a.
  * @param {Image} photo
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
- * @param {string} infos  Le jour, les heures et le prix, en HTML.
+ * @param {string} infos  Le texte écrit sur la photo, en HTML ; vide : rien dessus.
  * @returns {string}
  */
 function photoHTML(photo, racine, reglages, infos) {
@@ -102,15 +108,16 @@ function photoHTML(photo, racine, reglages, infos) {
     `<img class="flyer__image" src="${echapper(src)}"${variantes} width="${photo.largeur ?? 480}" height="${photo.hauteur ?? 720}"` +
     ` alt="" decoding="async"` +
     `${reglages.prioritaire ? ' fetchpriority="high"' : ""}>` +
-    `<span class="flyer__infos" aria-hidden="true">${infos}</span>` +
+    (infos ? `<span class="flyer__infos" aria-hidden="true">${infos}</span>` : "") +
     `</span>`
   );
 }
 
 /**
- * Un flyer, en lien : la bande (le nom, qui et d’où, « @MINIMUM »), puis
- * la photo, le jour, les heures et le prix dessus. Une photo en hauteur
- * porte tout le texte, sans bande.
+ * Un flyer, en lien, selon la forme de la photo : en hauteur, tout le
+ * texte sur la photo ; carrée, tout le texte sur la bande, la photo
+ * dessous ; en largeur, la bande (le nom, qui et d’où, « @MINIMUM »), puis
+ * la photo, le jour, les heures et le prix dessus.
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -118,21 +125,26 @@ function photoHTML(photo, racine, reglages, infos) {
  */
 function composer(contenu, racine, reglages) {
   const { image } = contenu;
+  const forme = image ? formeDeLaPhoto(image) : null;
+  /* En hauteur, tout le texte sur la photo ; carrée, rien sur la photo. */
+  const surLaPhoto = forme === "hauteur";
+  const toutSurLaBande = forme === "carree";
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
-  /* Une photo en hauteur garde sa forme de portrait (flyer-forme.js). */
-  if (image && formeDeLaPhoto(image) === "hauteur") classes.push("flyer--en-hauteur");
+  if (surLaPhoto) classes.push("flyer--en-hauteur");
+  if (toutSurLaBande) classes.push("flyer--carree");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   /* Le texte sur la photo : noir, ou blanc si elle est sombre (flyer-ton.js). */
-  if (image && photoSombre(image.url)) classes.push("flyer--photo-sombre");
+  const texteSurLaPhoto = image !== null && !toutSurLaBande;
+  if (texteSurLaPhoto && photoSombre(image.url)) classes.push("flyer--photo-sombre");
   const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc([...contenu.presentation, LIEU]);
   const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const infos = bloc(quand) + bloc([contenu.entree]);
-  const bande = `<span class="flyer__bande" aria-hidden="true">${nom}</span>`;
+  const bande = surLaPhoto ? "" : `<span class="flyer__bande" aria-hidden="true">${toutSurLaBande ? nom + infos : nom}</span>`;
   const dessous = image
-    ? photoHTML(image, racine, reglages, infos)
+    ? photoHTML(image, racine, reglages, surLaPhoto ? nom + infos : toutSurLaBande ? "" : infos)
     : `<span class="flyer__infos" aria-hidden="true">${infos}</span>`;
-  const photo = image ? ` data-photo="${echapper(image.url)}"` : "";
+  const photo = texteSurLaPhoto ? ` data-photo="${echapper(image.url)}"` : "";
   /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
      « il faut que les caractères soient tous de la même taille sur les
      flyers et tous en majuscules ») : celle où le plus long mot, du nom

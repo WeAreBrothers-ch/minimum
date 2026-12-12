@@ -57,9 +57,11 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   entrée, et la formule d'un live), et le site fait le flyer tout seul, selon le format de
-  la photo, lu tout seul : l'aplat vert en haut porte le nom en noir, la
-  photo est entière dessous (en hauteur, elle garde sa forme de portrait)
-  et le jour, les heures et le prix continuent dessus
+  la photo, lu tout seul : en hauteur, tout le texte s'écrit sur la
+  photo, sans aplat ; carrée, tout le texte est sur l'aplat vert en haut,
+  la photo dessous sans rien ; en largeur, l'aplat vert en haut porte le
+  nom en noir, la photo est entière dessous et le jour, les heures et le
+  prix continuent dessus
   (12.12.2026 ; le cadre dessiné du 09.12.2026 est retiré depuis le
   11.12.2026, et l'aplat reste en haut, Eliott). Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et

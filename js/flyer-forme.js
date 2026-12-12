@@ -5,13 +5,16 @@
      client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si l’image
      est en portrait, on écrit dessus ; si l’image est carrée, on met une
      bande de couleur avec le texte dessus ») :
-       en hauteur (plus haute que 6:7)  la photo garde sa forme de
-                                       portrait, entière jusqu’au 2:3, et
-                                       le texte s’écrit dessus ;
-       carrée ou en largeur            la photo entière jusqu’au 6:7.
-     Dans les deux cas, l’aplat vert reste en haut (Eliott, 12.12.2026 :
-     « que la bande reste en haut, comme actuellement » ; « fais comme il
-     a dit, mais avec la bande de couleurs au-dessus »).
+       en hauteur (plus haute que 6:7)  pas d’aplat : tout le texte sur la
+                                       photo, qui garde sa forme de
+                                       portrait, entière jusqu’au 2:3 ;
+       carrée (de 0,87 à 6:7)          tout le texte sur l’aplat vert, en
+                                       haut ; la photo dessous, sans rien ;
+       en largeur (sous 0,87)          l’aplat vert en haut avec le nom, le
+                                       reste sur la photo, comme avant.
+     (Eliott, le 12.12.2026 au soir : « pour portrait fais comme il a
+     demandé, pour paysage tu laisses comme c’est, et pour carré tu fais
+     comme il a demandé ».)
      L’aplat vert (le client, 12.12.2026 : « pas le rose, essaie avec le
      vert et des grands aplats ») est juste haut comme son texte (Eliott,
      le même jour : « trop épaisse, trop d’espace inutile »). La photo est
@@ -27,7 +30,7 @@
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
 /** Ce que le flyer fait de la photo : entière, ou un peu rognée sur les côtés, ou en haut et en bas. @typedef {"entiere" | "cotes" | "hauteur"} Cadrage */
-/** La forme de la photo, qui décide jusqu’où elle reste entière : en hauteur, jusqu’au 2:3 d’une affiche ; carrée ou en largeur, jusqu’au 6:7. @typedef {"hauteur" | "carree" | "largeur"} FormePhoto */
+/** La forme de la photo, qui décide de la mise en page : en hauteur, tout le texte dessus ; carrée, tout le texte sur l’aplat ; en largeur, l’aplat avec le nom et le reste dessus. @typedef {"hauteur" | "carree" | "largeur"} FormePhoto */
 
 /** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
     c’est un onglet ou un réseau, un carré uni de sa couleur (le client,

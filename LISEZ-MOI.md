@@ -88,7 +88,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Sans
   cadre (11.12.2026), selon la forme de la photo (12.12.2026 : une photo
-  en hauteur garde sa forme de portrait) : le nom, qui et
+  en hauteur porte tout le texte, sans aplat ; une photo carrée n'a rien
+  dessus, tout le texte est sur l'aplat ; en largeur, comme suit) : le nom, qui et
   d'où et « @MINIMUM » sur le grand aplat vert du haut (12.12.2026 ; avant,
   une bande rose), la photo dessous, et le jour, les heures et le prix qui
   continuent sur la photo,
