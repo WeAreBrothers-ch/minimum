@@ -188,6 +188,8 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    d'Eliott) : il a les champs du flyer d'un live et l'onglet « Flyer ».
    Une soirée a depuis les mêmes champs (Accroche, Qui d'où, Prix), en
    ligne depuis le redéploiement suivant (10.12.2026, demandé par Eliott).
+   Redéployé encore le 12.12.2026 (demandé par Eliott) : aides de la
+   machine à flyers par forme de photo, posts Instagram à aplat vert.
    À taper sur la soirée South Garden : Accroche
    « #southgardenlovesyou », Qui d'où « DJ collective » et « Neuchâtel »,
    Prix « Entrée libre ». L'outil d'édition de Sanity utilisé ici lit encore
