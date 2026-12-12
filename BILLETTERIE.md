@@ -87,8 +87,17 @@ fermée qu'une salle vendue deux fois.
   12.12.2026 (un exemple par forme de photo, à la demande d'Eliott). Caisse ouverte,
   on pourrait payer un billet pour une soirée qui n'existe pas. South Garden
   est sans tarif : entrée libre, rien à vendre.
-- Aucune séance à venir dans la Planification : rien à vendre au cinéma tant
-  qu'elle n'est pas remplie.
+- Une seule séance à venir, **une séance d'essai** : Nicole Nicole, mardi
+  15.12.2026 à 20 h (`seance-essai-2026-12-15-nicole-nicole`), ajoutée le
+  12.12.2026 à la demande d'Eliott pour essayer la réservation. Son champ
+  « Salle » est vide (l'outil Sanity de la session de Claude ne le connaît
+  pas) : le site et la caisse ne s'en servent pas. **À supprimer avant
+  d'ouvrir** si elle n'a pas vraiment lieu (Studio → la séance → « … » →
+  Supprimer).
+- L'argent des ventes : SumUp le verse tout seul sur le compte bancaire
+  du compte SumUp (un compte PostFinance, vérifié chez SumUp le
+  12.12.2026), au rythme de versement choisi dans me.sumup.com ; rien à
+  retirer à la main. Les versements se suivent dans me.sumup.com.
 
 Un jeton Sanity réservé à la caisse (projet `minimum`, droits « Editor ») : on
 pourra le retirer sans rien couper d'autre.
