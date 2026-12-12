@@ -259,7 +259,11 @@ supprimée sur tout le site. On circule par :
   l'orange (format `carre` ; d'abord deux aplats coupés en biais, « pas
   clean », Eliott, le même jour). Tous exactement de la même taille : les
   traits entre les colonnes sont des écarts de la grille, plus des
-  bordures qui rétrécissaient les colonnes de deux pixels sauf la première. **Le mur
+  bordures qui rétrécissaient les colonnes de deux pixels sauf la première.
+  Le soir, un peu plus petits : aux trois quarts de la largeur de la
+  colonne, collés à gauche, le noir du mur à côté (Eliott : « un peu plus
+  petits, tous de la même taille, et bien carrés » ; `PROPORTIONS.carre`,
+  `js/flyer-forme.js`, et `css/mur.css`). **Le mur
   Musique : les flyers entre les six carrés, celui du 18 décembre (South
   Garden) en premier** (le client : « mets uniquement à gauche le flyer du
   18, quitte à le répéter, entrecoupé de carrés unis : jaune, rose, rouge et

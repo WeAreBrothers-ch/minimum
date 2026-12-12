@@ -85,22 +85,23 @@
 /* ---------- Les boutons du mur : les rubriques et les réseaux ----------
    Pas de menu : les rubriques défilent avec les affiches (demande du
    client, 26.11.2026), et Instagram et Facebook avec elles (09.12.2026).
-   Des carrés unis, toute la largeur de la colonne, chacun de sa couleur
-   (le client, 12.12.2026 : « des carrés unis : jaune, rose, rouge et
-   grenat, bleu pour FB et orange/violet pour Insta ») : l'Agenda jaune, la
-   Musique rose, le Cinéma rouge, les Infos grenat, Facebook bleu,
-   Instagram du violet à l'orange. Le nom reste écrit en haut,
-   pour savoir où l'on va, à 4 % du bord et à 13 % de la largeur : le plus
-   grand où « INSTAGRAM », le plus long, tient sur une ligne. cqi, c'est la
-   largeur de la colonne (mur.css). */
+   Des carrés unis, aux trois quarts de la largeur de la colonne (mur.css),
+   chacun de sa couleur (le client, 12.12.2026 : « des carrés unis : jaune,
+   rose, rouge et grenat, bleu pour FB et orange/violet pour Insta ») :
+   l'Agenda jaune, la Musique rose, le Cinéma rouge, les Infos grenat,
+   Facebook bleu, Instagram du violet à l'orange. Le nom reste écrit en
+   haut, pour savoir où l'on va, à 4 % du bord et à 13 % de la largeur du
+   carré : le plus grand où « INSTAGRAM », le plus long, tient sur une
+   ligne. Ici, cqi, c'est la largeur du carré lui-même. */
 .carte--rubrique,
 .reseau {
   display: block;
   aspect-ratio: 1;
   margin: 0;
-  padding: 4cqi;
+  padding: 0;
   color: var(--texte-bouton, var(--noir));
   background: var(--fond-bouton, var(--blanc));
+  container-type: inline-size;
 }
 
 .carte--rubrique-agenda {
@@ -148,6 +149,7 @@
 
 .carte__nom {
   display: block;
+  padding: 4cqi;
   font-size: 13cqi;
   font-weight: var(--graisse-nom);
   line-height: 1.05;
