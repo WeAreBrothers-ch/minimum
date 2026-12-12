@@ -31,15 +31,15 @@
 
 /** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
     c’est un onglet ou un réseau, un carré uni de sa couleur (le client,
-    12.12.2026 : « entrecoupé de carrés unis »), aux trois quarts de la
-    largeur de la colonne, aussi large que haut (Eliott, le même jour :
-    « un peu plus petits, tous de la même taille, et bien carrés » ;
-    css/mur.css) ; 2:3, une
+    12.12.2026 : « entrecoupé de carrés unis »), toute la largeur de la
+    colonne comme les autres cases (Eliott, le même jour : « il faut que
+    ça ait la même taille que les autres cases, mais juste en carré ») ;
+    2:3, une
     affiche de film ou un flyer sans photo. Un flyer avec photo a la hauteur
     de son texte et de sa photo : le mur la mesure (colonne.js) ; 1,25 n’est
     qu’une estimation, pour tirer au sort la place des onglets (accueil.js).
     @type {Readonly<Record<FormatCase, number>>} */
-export const PROPORTIONS = Object.freeze({ carre: 0.75, "23": 1.5, flyer: 1.25 });
+export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, flyer: 1.25 });
 
 /** Les formes de photo (hauteur pour une largeur). Sous l’aplat, une
     photo reste entière de 16:9 à 6:7 ; plus haute que 6:7, c’est une

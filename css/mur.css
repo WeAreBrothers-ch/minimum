@@ -75,13 +75,7 @@
   height: var(--hauteur-23, auto);
 }
 
-/* Un onglet, Instagram ou Facebook : un carré aux trois quarts de la
-   largeur de la colonne, collé à gauche comme le texte des affiches,
-   aussi large que haut (PROPORTIONS.carre ; Eliott, 12.12.2026 : « un peu
-   plus petits, tous de la même taille, et bien carrés »). À côté, le noir
-   du mur. */
 .moitie__colonne [data-format="carre"] {
-  width: var(--hauteur-carre, auto);
   height: var(--hauteur-carre, auto);
 }
 
