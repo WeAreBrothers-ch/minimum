@@ -25,7 +25,6 @@
 import { chargerProgramme } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
 import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
-import { ecouterLesPhotos } from "../flyer-ton.js";
 import { lecteurDe, lienChaine } from "../youtube.js";
 import { afficherErreur, zoneAremplir } from "./commun.js";
 
@@ -146,8 +145,6 @@ export function initMusique() {
   const zone = zoneAremplir();
   if (!zone) return () => fin.abort();
   const racine = document.body.dataset.racine ?? "";
-  /* Le texte sur la photo d’un flyer : noir ou blanc, selon la photo. */
-  fin.signal.addEventListener("abort", ecouterLesPhotos(), { once: true });
 
   chargerProgramme()
     .then((programme) => {

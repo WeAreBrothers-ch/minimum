@@ -110,14 +110,16 @@ pour tenir sur la largeur sans être coupé. **Sans étiquette** : un premier es
 mettait chaque ligne sur un ruban blanc, le client l'a refusé (« ce que
 j'aime pas c'est que le texte sur l'image a l'impression d'être collé sur
 une étiquette ; la même chose avec juste les caractères sur l'image serait
-plus beau »). **Noir sur une photo claire, blanc sur une photo sombre**
-(« si la photo est sombre les caractères deviennent blancs dès qu'on passe
-du bandeau à l'image ») : le site regarde une petite copie de la photo, là
-où le texte se pose, et prend la couleur dont le contraste reste le plus
-fort sur le dixième le moins favorable de cette zone (`js/flyer-ton.js`) ;
-en attendant, ou s'il ne peut pas regarder, noir. Sur une photo très
-chargée sous le texte, ni le noir ni le blanc ne se lisent parfaitement :
-c'est le prix de l'absence d'étiquette, accepté par le client.
+plus beau »). **Blanc, sur un voile sombre** depuis le soir du
+12.12.2026 : un dégradé noir, de 62 % à rien, sous le texte et sur toute la
+largeur de la photo, qui s'efface vers le bas. Ce n'est pas une étiquette :
+la photo reste visible dessous. Eliott, sur son téléphone : « faut que ce
+soit bien lisible ». Avant, noir sur une photo claire, blanc sur une photo
+sombre, sans voile (« si la photo est sombre les caractères deviennent
+blancs dès qu'on passe du bandeau à l'image », le client ; le site
+regardait la photo, `js/flyer-ton.js`, retiré) : sur une photo chargée,
+ni l'un ni l'autre ne se lisait. Essayé le même soir et écarté : un halo
+autour des lettres (des taches).
 **La bande est un aplat vert** depuis le 12.12.2026 (`--vert-flyer`, le
 vert du site, texte noir 7:1), juste haut comme son texte : le matin, il
 faisait au moins la moitié de la largeur du flyer ; Eliott, le même jour :
@@ -149,7 +151,7 @@ analogique » du client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si
 l'image est en portrait, on écrit dessus ; si l'image est carrée, on met une
 bande de couleur avec le texte dessus ») :
 - **en hauteur** (plus haute que 6:7) : pas de bande, tout le texte, du nom
-  au prix, s'écrit sur la photo, noir ou blanc selon elle ; la photo garde
+  au prix, s'écrit sur la photo, en blanc sur le voile ; la photo garde
   sa forme de portrait, entière jusqu'au 2:3 d'une affiche (au-delà un peu
   rognée en haut et en bas) ;
 - **carrée** (de 0,87 à 6:7) : tout le texte, du nom au prix, sur la bande

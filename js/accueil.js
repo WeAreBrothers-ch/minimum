@@ -4,7 +4,6 @@
 import { cartesReseaux } from "./carte-boutons.js";
 import { cartesCinema, cartesMusique } from "./carte.js";
 import { PROPORTIONS } from "./flyer-forme.js";
-import { ecouterLesPhotos } from "./flyer-ton.js";
 import { FLYER_DE_L_ACCUEIL } from "./config.js";
 import { chargerProgramme } from "./donnees.js";
 import { decaler, monterMur } from "./mur.js";
@@ -287,8 +286,8 @@ export function initAccueil() {
   const moitieMusique = musique instanceof HTMLElement ? musique : null;
   const moitieCinema = cinema instanceof HTMLElement ? cinema : null;
 
-  /** Le texte sur la photo d’un flyer : noir ou blanc, selon la photo. @type {Array<() => void>} */
-  const demontages = [ecouterLesPhotos()];
+  /** @type {Array<() => void>} */
+  const demontages = [];
   let actif = true;
 
   /** Le tirage de l’arrivée, un par format (ordinateur, téléphone) :

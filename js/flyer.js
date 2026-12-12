@@ -10,8 +10,10 @@
      (12.12.2026, le client : « pas le rose, qui est une des trois
      couleurs du lieu : essaie avec le vert et des grands aplats » ;
      avant, la bande était rose). Dessous, la photo, entière. Le texte continue sur la
-     photo, sans étiquette : le jour, les heures et le prix, en noir sur
-     une photo claire, en blanc sur une photo sombre (flyer-ton.js).
+     photo : le jour, les heures et le prix, en blanc, sur un voile sombre
+     qui s’efface vers le bas (Eliott, 12.12.2026 : « faut que ce soit bien
+     lisible » ; avant, noir ou blanc selon la photo, sans voile, et
+     illisible sur une photo chargée ; css/flyer.css).
    - Tout le texte est à la même taille, en capitales, et passe de l’aplat
      à la photo sans changer d’interligne (« utilise des caractères plus
      gros et déborde franchement sur l’image », 11.12.2026 ; « il faut que
@@ -48,7 +50,6 @@
 import { echapper } from "./format.js";
 import { formatDuFlyer, formeDeLaPhoto, taillePourLeNom } from "./flyer-forme.js";
 import { dateLongueFlyer, heuresFlyer, heuresLues, jourEtDateFlyer } from "./flyer-heures.js";
-import { photoSombre } from "./flyer-ton.js";
 import { sourcesImage } from "./images.js";
 
 /** @typedef {import("./types.js").Emission} Emission */
@@ -134,9 +135,6 @@ function composer(contenu, racine, reglages) {
   if (surLaPhoto) classes.push("flyer--en-hauteur");
   if (toutSurLaBande) classes.push("flyer--carree");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
-  /* Le texte sur la photo : noir, ou blanc si elle est sombre (flyer-ton.js). */
-  const texteSurLaPhoto = image !== null && !toutSurLaBande;
-  if (texteSurLaPhoto && photoSombre(image.url)) classes.push("flyer--photo-sombre");
   const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc([...contenu.presentation, LIEU]);
   const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const infos = bloc(quand) + bloc([contenu.entree]);
@@ -144,14 +142,13 @@ function composer(contenu, racine, reglages) {
   const dessous = image
     ? photoHTML(image, racine, reglages, surLaPhoto ? nom + infos : toutSurLaBande ? "" : infos)
     : `<span class="flyer__infos" aria-hidden="true">${infos}</span>`;
-  const photo = texteSurLaPhoto ? ` data-photo="${echapper(image.url)}"` : "";
   /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
      « il faut que les caractères soient tous de la même taille sur les
      flyers et tous en majuscules ») : celle où le plus long mot, du nom
      comme des autres lignes, tient dans la largeur. */
   const tout = [contenu.nom, ...contenu.presentation, LIEU, ...quand, contenu.entree].filter(Boolean).join(" ");
   return (
-    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${formatDuFlyer(image)}"${photo}` +
+    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${formatDuFlyer(image)}"` +
     ` data-em="${taillePourLeNom(tout)}"` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
     bande +

@@ -13,9 +13,10 @@
      Dessous, la photo, entière.
    - Tout le texte à une seule taille, en capitales, d'un seul fil : le
      jour, les heures et le prix continuent sur la photo avec le même
-     interligne (posts du Pavillon Sicli, 11.12.2026). Sans étiquette : en
-     noir sur une photo claire, en blanc sur une photo sombre
-     (js/flyer-ton.js).
+     interligne (posts du Pavillon Sicli, 11.12.2026). Sur la photo, le
+     texte est blanc, sur un voile sombre qui s'efface vers le bas (Eliott,
+     12.12.2026 : « faut que ce soit bien lisible » ; avant, noir ou blanc
+     selon la photo, illisible sur une photo chargée).
    - Une photo en hauteur n'a pas de bande : tout le texte, du nom au
      prix, s'écrit dessus, et elle garde sa forme de portrait, entière
      jusqu'au 2:3 d'une affiche (« modèle analogique » du client,
@@ -104,18 +105,25 @@
 
 /* Le jour, les heures et le prix, en haut de la photo, dans le fil du
    texte de la bande : même marge, même interligne, comme si le bord de la
-   bande n'était pas là. Noir, ou blanc sur une photo sombre
-   (js/flyer-ton.js). */
-.flyer__infos {
+   bande n'était pas là. En blanc, sur un voile noir qui couvre toute la
+   largeur sous le texte et s'efface vers le bas : le texte se lit sur
+   n'importe quelle photo (Eliott, 12.12.2026 : « faut que ce soit bien
+   lisible »). Pas un aplat : la photo reste visible dessous. */
+.flyer__photo .flyer__infos {
   position: relative;
   display: flex;
   flex-direction: column;
   align-self: start;
-  padding: 0 var(--air) var(--air);
+  padding: 0 var(--air) calc(var(--air) * 3);
+  color: var(--blanc);
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0));
 }
 
-.flyer--photo-sombre .flyer__infos {
-  color: var(--blanc);
+/* Sans photo, le jour, les heures et le prix sur le vert, en noir. */
+.flyer--sans-image .flyer__infos {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--air) var(--air);
 }
 
 /* Une photo en hauteur porte tout le texte, depuis son bord du haut : la

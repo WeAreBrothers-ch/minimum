@@ -52,7 +52,7 @@ export const VueFlyer: UserViewComponent = ({ document, schemaType }) => {
               Sans cadre, selon la forme de la photo. En hauteur : tout le texte s'écrit sur la photo.
               Carrée : en haut, un aplat vert avec tout le texte ; la photo dessous, sans rien dessus. En
               largeur : en haut, un aplat vert avec le nom ; dessous, la photo, entière, et le jour, les
-              heures et le prix dessus. Sur la photo, le texte est noir, ou blanc si elle est sombre.
+              heures et le prix dessus. Sur la photo, le texte est blanc, sur un voile sombre.
               Tout le texte à la même taille, en capitales.
             </Text>
             <Text size={1} muted>

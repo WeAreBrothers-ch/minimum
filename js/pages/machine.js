@@ -22,7 +22,6 @@
 import { echapper } from "../format.js";
 import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
 import { cadrageDe, formeDeLaPhoto } from "../flyer-forme.js";
-import { ecouterLesPhotos } from "../flyer-ton.js";
 import { zoneAremplir } from "./commun.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
@@ -158,10 +157,11 @@ function pageHTML(racine) {
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
     `<p>La forme de la photo décide. <strong>En hauteur</strong> : tout le texte s’écrit sur la photo. ` +
-    `<strong>Carrée ou en largeur</strong> : en haut, un aplat vert, juste haut comme son texte (le nom, qui et d’où, «\u00a0@Minimum\u00a0») ; ` +
+    `<strong>Carrée</strong> : tout le texte sur un aplat vert, en haut ; la photo dessous, sans rien dessus. ` +
+    `<strong>En largeur</strong> : en haut, un aplat vert, juste haut comme son texte (le nom, qui et d’où, «\u00a0@Minimum\u00a0») ; ` +
     `dessous, la photo, entière, et le texte continue dessus : le jour, les heures et le prix.</p>` +
-    `<p>Tout le texte est à la même taille, en capitales. Sur la photo, il est noir si elle est claire, blanc si elle est sombre : ` +
-    `le site regarde la photo et choisit tout seul.</p>` +
+    `<p>Tout le texte est à la même taille, en capitales. Sur la photo, il est blanc, sur un voile sombre qui s’efface vers le bas : ` +
+    `il se lit sur n’importe quelle photo.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
@@ -268,8 +268,6 @@ function brancherEssai(zone, racine) {
     if (locale && img) {
       img.removeAttribute("srcset");
       img.setAttribute("src", locale);
-      /* La photo choisie est regardée à son tour : texte noir ou blanc. */
-      modele.content.querySelector(".flyer")?.setAttribute("data-photo", locale);
     }
     sortie.replaceChildren(modele.content);
     regle.textContent = regleDe(visuel);
@@ -405,8 +403,6 @@ export function initMachine() {
   if (!zone) return undefined;
   const racine = document.body.dataset.racine ?? "../";
   const parametres = new URLSearchParams(location.search);
-  /* Le texte sur la photo d’un flyer : noir ou blanc, selon la photo. */
-  const arreterPhotos = ecouterLesPhotos();
   if (parametres.has("apercu")) {
     document.documentElement.classList.add("apercu");
     zone.innerHTML = apercuHTML(parametres, racine);
@@ -428,13 +424,9 @@ export function initMachine() {
     return () => {
       zone.removeEventListener("click", bloquer);
       observateur?.disconnect();
-      arreterPhotos();
     };
   }
   zone.innerHTML = pageHTML(racine);
   const arreterEssai = brancherEssai(zone, racine);
-  return () => {
-    arreterEssai();
-    arreterPhotos();
-  };
+  return arreterEssai;
 }

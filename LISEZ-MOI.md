@@ -93,8 +93,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   d'où et « @MINIMUM » sur le grand aplat vert du haut (12.12.2026 ; avant,
   une bande rose), la photo dessous, et le jour, les heures et le prix qui
   continuent sur la photo,
-  en noir, ou en blanc sur une photo sombre (`js/flyer-ton.js` regarde la
-  photo et choisit), tout le texte à une seule taille, en capitales.
+  en blanc sur un voile sombre qui s'efface vers le bas (12.12.2026,
+  Eliott : « faut que ce soit bien lisible » ; avant, noir ou blanc selon
+  la photo), tout le texte à une seule taille, en capitales.
   L'aplat a juste la hauteur de son texte, la photo est
   entière : le flyer a la forme de la photo, plus l'aplat
   (`js/flyer-forme.js` ; le mur de l'accueil mesure chaque flyer,
