@@ -10,7 +10,7 @@ const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|
 /* La radio de Minimum, ce sont des lives YouTube, sur la page Musique.
    Le site compose le flyer de chaque live tout seul (js/flyer.js, « la
    machine à flyers » du client, 09.12.2026) : il suffit du nom, du jour,
-   de l'heure et d'une photo. Sans cadre (11.12.2026) : une bande rose
+   de l'heure et d'une photo. Sans cadre (11.12.2026) : un grand aplat vert
    avec le nom, la photo entière dessous, le jour, les heures et le prix
    qui continuent sur la photo, en noir ou en blanc selon la photo, tout
    le texte à la même taille ; la forme du flyer suit celle de la photo. Les lignes du flyer
@@ -62,7 +62,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre : en haut, une bande rose avec le nom, qui et d'où, en noir ; dessous, la photo, entière ; le jour, les heures et le prix continuent sur la photo, en noir, ou en blanc si la photo est sombre (le site choisit tout seul). Tout le texte est à la même taille, en grand. La bande a juste la hauteur de son texte, et la photo reste entière dessous : la forme du flyer suit la photo (rien à choisir). Seule une photo très en hauteur perd un peu en haut et en bas, pour que le flyer ne dépasse pas le format d'une affiche. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre : en haut, un grand aplat vert avec le nom, qui et d'où, en noir ; dessous, la photo, entière ; le jour, les heures et le prix continuent sur la photo, en noir, ou en blanc si la photo est sombre (le site choisit tout seul). Tout le texte est à la même taille, en capitales. La photo reste entière dessous : la forme du flyer suit la photo (rien à choisir). Seule une photo très en hauteur perd un peu en haut et en bas, pour que le flyer ne dépasse pas le format d'une affiche. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",

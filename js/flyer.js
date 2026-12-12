@@ -111,15 +111,21 @@ function composer(contenu, racine, reglages) {
   if (image && photoSombre(image.url)) classes.push("flyer--photo-sombre");
   const bande =
     `<span class="flyer__bande" aria-hidden="true">` +
-    `<span class="flyer__nom" data-em="${taillePourLeNom(contenu.nom)}"><span>${echapper(contenu.nom)}</span></span>` +
+    `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` +
     bloc([...contenu.presentation, LIEU]) +
     `</span>`;
   const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const infos = bloc(quand) + bloc([contenu.entree]);
   const dessous = image ? photoHTML(image, racine, reglages, infos) : `<span class="flyer__infos" aria-hidden="true">${infos}</span>`;
   const photo = image ? ` data-photo="${echapper(image.url)}"` : "";
+  /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
+     « il faut que les caractères soient tous de la même taille sur les
+     flyers et tous en majuscules ») : celle où le plus long mot, du nom
+     comme des autres lignes, tient dans la largeur. */
+  const tout = [contenu.nom, ...contenu.presentation, LIEU, ...quand, contenu.entree].filter(Boolean).join(" ");
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${formatDuFlyer(image)}"${photo}` +
+    ` data-em="${taillePourLeNom(tout)}"` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
     bande +
     dessous +

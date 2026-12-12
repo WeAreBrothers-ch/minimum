@@ -118,11 +118,15 @@ fort sur le dixième le moins favorable de cette zone (`js/flyer-ton.js`) ;
 en attendant, ou s'il ne peut pas regarder, noir. Sur une photo très
 chargée sous le texte, ni le noir ni le blanc ne se lisent parfaitement :
 c'est le prix de l'absence d'étiquette, accepté par le client.
-**La bande est toujours rose**, le rose de la musique (`--rose`, #f48fbf),
-le texte noir dessus (9:1) : « le bandeau de couleur doit être toujours de
-la même couleur et la police de caractère peut être aussi » (le client) ;
-Eliott a choisi le rose plutôt que le blanc ou le vert de l'exemple du
-client. Sur le mur, le flyer remplit sa case comme une affiche de film,
+**La bande est un grand aplat vert** depuis le 12.12.2026 (`--vert-flyer`,
+le vert du site, texte noir 7:1), au moins moitié moins haute que le flyer
+n'est large. Le client : « il ne faut pas que la couleur utilisée pour les
+flyers soit le rose, qui est une des trois couleurs du lieu : essaie avec le
+vert et des grands aplats de couleurs [...] il faut aller jusqu'au bout des
+idées ». Avant, rose (choix d'Eliott du 11.12.2026). **Tout le texte d'un
+flyer est à une seule taille, en capitales** (le client, 12.12.2026) : 7 %
+de la largeur, ou moins pour tout le texte ensemble si son plus long mot
+(un mot-dièse) ne tiendrait pas (`data-em` sur le flyer). Sur le mur, le flyer remplit sa case comme une affiche de film,
 sans marge ; sur la page Musique, la page met le noir entre eux. Les
 affiches des films restent telles que les distributeurs les font.
 
@@ -232,7 +236,16 @@ supprimée sur tout le site. On circule par :
   onglet de chaque colonne est entier dans l'écran ; le second commence au
   moins dans l'écran. Si l'écran est trop bas pour tout respecter, les écarts se
   relâchent, jamais la règle « tout dans l'écran ». Une fois tirés, ils
-  reviennent à la même place à chaque tour de la colonne. **Un onglet est une
+  reviennent à la même place à chaque tour de la colonne. **Depuis le
+  12.12.2026, un onglet est un carré uni de sa couleur, son nom écrit en
+  haut** : Agenda jaune, Musique rose, Cinéma rouge, Infos grenat, Facebook
+  bleu, Instagram en deux aplats orange et violet (format `carre`). **Le mur
+  Musique ne montre que le flyer du 18 décembre (South Garden), répété entre
+  les six carrés** (le client : « mets uniquement à gauche le flyer du 18,
+  quitte à le répéter, entrecoupé de carrés unis : jaune, rose, rouge et
+  grenat, bleu pour FB et orange/violet pour Insta » ; le jour se règle dans
+  `FLYER_DE_L_ACCUEIL`, `js/config.js`). Ce qui suit décrit l'état
+  d'avant. Un onglet était une
   bande basse, toute la largeur de la colonne et trois fois moins haute que
   large, en noir et blanc, son nom écrit dessus, sans flèche** (Eliott,
   11.12.2026 : « mets le bouton en noir et blanc et écris le nom du

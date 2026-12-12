@@ -106,6 +106,18 @@
   --orange-doux: #ffc394;
   --orange-vif: #ff7a2f;
 
+  /* Les flyers (12.12.2026, le client : « pas le rose, qui est une des
+     trois couleurs du lieu : essaie avec le vert et des grands aplats »).
+     Le vert franc du site, texte noir dessus (7:1). */
+  --vert-flyer: var(--vert);
+
+  /* Les carrés unis de l'accueil (le client, 12.12.2026 : « des carrés
+     unis : jaune, rose, rouge et grenat, bleu pour FB et orange/violet
+     pour Insta ») : chaque rubrique sa couleur (plus bas), et celles des
+     réseaux. Texte blanc sur le bleu et le violet (7:1 au moins). */
+  --bleu-facebook: #1b3fa6;
+  --violet-instagram: #6a1fb0;
+
   --pastille-texte: var(--noir);
   --pastille-argent: var(--vert);
   --pastille-probleme: var(--orange-doux);

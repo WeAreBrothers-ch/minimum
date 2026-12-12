@@ -69,14 +69,14 @@
 
 /* Dans le mur, chaque case a une hauteur entière en pixels, selon sa forme
    (data-format, colonne.js) : une affiche de film en 2:3, un onglet,
-   Instagram ou Facebook en bande basse (11.12.2026), un flyer à la hauteur
+   Instagram ou Facebook en carré uni (12.12.2026), un flyer à la hauteur
    de son texte et de sa photo. Le défilement sans fin tombe juste. */
 .moitie__colonne [data-format] {
   height: var(--hauteur-23, auto);
 }
 
-.moitie__colonne [data-format="bande"] {
-  height: var(--hauteur-bande, auto);
+.moitie__colonne [data-format="carre"] {
+  height: var(--hauteur-carre, auto);
 }
 
 /* Un flyer avec photo : colonne.js le mesure, puis fixe sa hauteur. */

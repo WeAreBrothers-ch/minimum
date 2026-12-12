@@ -1,28 +1,25 @@
-/* Minimum : la machine à flyers (js/flyer.js). Sans cadre depuis le
-   11.12.2026 : « y a trop de couleurs, on enlève les cadres de couleurs »
-   (Eliott), d'après les posts du Pavillon Sicli envoyés par le client, et
-   sa remarque : « si le texte mord sur l'image, il n'y a pas besoin de
-   cadre : on voit que c'est un tout, ce n'est plus flottant ».
+/* Minimum : la machine à flyers (js/flyer.js).
 
-   - En haut, la bande, toujours rose (le rose de la musique, Eliott,
-     11.12.2026) : le nom, qui et d'où, « @MINIMUM », en noir (9:1). Elle
-     a juste la hauteur de son texte (« la partie rose en haut est trop
-     grande », Eliott). Dessous, la photo, entière.
-   - Tout le texte à la même taille, en grand, et d'un seul fil : le jour,
-     les heures et le prix continuent sur la photo avec le même interligne
-     (le client, 11.12.2026 : « fais exactement ce que Vladimir a fait :
-     utilise des caractères plus gros et déborde franchement sur
-     l'image »). Sans étiquette (« le texte sur l'image a l'impression
-     d'être collé sur une étiquette ») : en noir sur une photo claire, en
-     blanc sur une photo sombre (« les caractères deviennent blancs dès
-     qu'on passe du bandeau à l'image »). Le site choisit en regardant la
-     photo (js/flyer-ton.js) ; en attendant, noir.
-   - Sans image, la bande fait tout le flyer (2:3) : le nom et qui c'est
-     en haut, le reste en bas.
+   Revue le 12.12.2026 à la demande du client : « il ne faut pas que la
+   couleur utilisée pour les flyers soit le rose, qui est une des trois
+   couleurs du lieu : essaie avec le vert et des grands aplats de couleur
+   [...] il faut aller jusqu'au bout des idées », et « il faut que les
+   caractères soient tous de la même taille sur les flyers et tous en
+   majuscules ».
+
+   - En haut, un grand aplat vert (--vert-flyer) : le nom, qui et d'où,
+     « @MINIMUM », en noir. Il fait au moins la moitié de la largeur du
+     flyer en hauteur : un vrai aplat, plus une étiquette. Dessous, la
+     photo, entière.
+   - Tout le texte à une seule taille, en capitales, d'un seul fil : le
+     jour, les heures et le prix continuent sur la photo avec le même
+     interligne (posts du Pavillon Sicli, 11.12.2026). Sans étiquette : en
+     noir sur une photo claire, en blanc sur une photo sombre
+     (js/flyer-ton.js).
+   - Sans image, l'aplat fait tout le flyer (2:3).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
-   colonne du mur et sur la page Musique. Au survol, rien : l'affiche reste
-   telle quelle (ni soulignement ni flèche, demande du client, 09.12.2026). */
+   colonne du mur et sur la page Musique. Au survol, rien. */
 
 .flyer {
   position: relative;
@@ -32,8 +29,14 @@
   overflow: hidden;
   text-decoration: none;
   color: var(--noir);
-  background: var(--rose);
+  background: var(--vert-flyer);
   container-type: inline-size;
+  /* Une seule taille pour tout le texte du flyer, grande (7 % de sa
+     largeur), sauf si son plus long mot ne tiendrait pas : alors tout le
+     texte rapetisse ensemble (data-em, la largeur de ce mot en cadratins,
+     calculée par js/flyer.js). */
+  --air: 4cqi;
+  --taille-texte: max(0.5625rem, min(7cqi, calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))));
 }
 
 /* La forme du flyer (js/flyer-forme.js) : la bande, juste haute comme son
@@ -44,24 +47,15 @@
   aspect-ratio: 2 / 3;
 }
 
-/* Ces mesures se lisent dans le flyer : cqi, c'est sa largeur. Une seule
-   taille pour tout le texte, grande : « fais exactement ce que Vladimir a
-   fait : utilise des caractères plus gros et déborde franchement sur
-   l'image » (le client, 11.12.2026, d'après les posts du Pavillon Sicli,
-   où le texte fait 7 % de la largeur). */
-.flyer__bande,
-.flyer__infos {
-  --air: 4cqi;
-  --taille-texte: 7cqi;
-}
-
-/* ---------- La bande ---------- */
-/* Juste haute comme son texte : pas de rose en trop au-dessus du nom
-   (Eliott, 11.12.2026 : « la partie rose en haut est trop grande »). */
+/* ---------- L'aplat ---------- */
+/* Un grand aplat vert, au moins moitié moins haut que le flyer n'est large
+   (le client, 12.12.2026 : « des grands aplats de couleurs »). Le texte
+   commence en haut ; s'il est long, l'aplat grandit avec lui. */
 .flyer__bande {
   display: flex;
   flex: none;
   flex-direction: column;
+  min-height: 50cqi;
   padding: var(--air) var(--air) 0;
 }
 
@@ -115,12 +109,10 @@
 }
 
 /* ---------- Le texte ---------- */
-/* Le nom, à la taille du reste. Seul un très long mot (un mot-dièse) le
-   rend plus petit : sa taille est alors la largeur du flyer divisée par
-   celle de ce mot, en cadratins (data-em, calculé par js/flyer-forme.js).
-   Un mot n'est jamais coupé. */
+/* Le nom, à la taille du reste, jamais plus grand ni plus petit (le
+   client, 12.12.2026). Un mot n'est jamais coupé. */
 .flyer__nom {
-  font-size: min(var(--taille-texte), calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25)));
+  font-size: var(--taille-texte);
   font-weight: var(--graisse-nom);
   line-height: 1.05;
   text-transform: uppercase;
@@ -128,7 +120,7 @@
   overflow-wrap: break-word;
 }
 
-/* La largeur du plus long mot du nom, en cadratins. Un attribut et non
+/* La largeur du plus long mot du flyer, en cadratins. Un attribut et non
    un style : la politique de sécurité du site (.htaccess) refuse les
    attributs style. */
 [data-em="8"] { --nom-em: 8; }
@@ -156,8 +148,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  /* Jamais moins de 9 px, sur le plus étroit des flyers. */
-  font-size: max(0.5625rem, var(--taille-texte));
+  font-size: var(--taille-texte);
   font-weight: var(--graisse-nom);
   line-height: 1.05;
   text-transform: uppercase;

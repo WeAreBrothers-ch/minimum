@@ -124,7 +124,7 @@
  * Instagram, Facebook), 2:3 (une affiche, un flyer sans photo), ou un
  * flyer avec photo, que le mur mesure. colonne.js en tire des hauteurs en
  * pixels entiers.
- * @typedef {"bande" | "23" | "flyer"} FormatCase
+ * @typedef {"carre" | "23" | "flyer"} FormatCase
  */
 
 /**
