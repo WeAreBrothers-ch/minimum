@@ -80,7 +80,9 @@ if (billetsPris($ev['id']) > $ev['places']) {
     echec('Les dernières places viennent de partir. Rien n’a été encaissé.', 409);
 }
 
-$description = $nombre . ' billet' . ($nombre > 1 ? 's' : '') . ' Minimum, ' . $ev['titre'] . ', ' . libelleEvenement($ev);
+/* Comme à Zinéma : « 1 billet — TITRE, samedi 12 décembre à 19:00 ». Le nom
+   de Minimum est déjà en tête de la page de paiement (profil SumUp). */
+$description = $nombre . ' billet' . ($nombre > 1 ? 's' : '') . ' — ' . $ev['titre'] . ', ' . libelleEvenement($ev);
 $urlRetour = rtrim((string) config()['site']['url'], '/') . '/billet/?ref=' . rawurlencode($reference);
 $checkout = sumupCreerCheckout($reference, $montant, $description, $urlRetour);
 sanityModifier($idCommande, ['sumupCheckoutId' => $checkout['id']]);

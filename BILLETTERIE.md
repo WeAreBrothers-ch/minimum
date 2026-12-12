@@ -47,8 +47,13 @@ Pas celui de Zinéma : l'argent doit arriver sur le compte de Minimum.
   puis l'annule. Rien n'a été encaissé.
 - Moyens de paiement en ligne ouverts sur ce compte : carte, Apple Pay,
   Google Pay. Pas TWINT (à demander à SumUp si Minimum le veut en ligne).
-- La page de paiement porte le nom de l'association mais pas encore de logo :
-  me.sumup.com → Paramètres → Valorisation de la marque.
+- En tête de la page de paiement, SumUp écrit le nom du profil :
+  aujourd'hui « ASSOCIATION CINEMA MINIMUM », là où Zinéma affiche
+  « Zinema ». Il se change dans me.sumup.com → Paramètres → Fiche
+  d'établissement (l'API ne le permet pas). Le logo, facultatif (Zinéma n'en
+  a pas), se met dans Paramètres → Valorisation de la marque.
+- La ligne sous ce nom est la description envoyée par `api/creer-paiement.php`,
+  au même format qu'à Zinéma : « 1 billet — TITRE, samedi 12 décembre à 19:00 ».
 
 ### 2. Sanity (projet de Minimum, `hvxsup1j`)
 
