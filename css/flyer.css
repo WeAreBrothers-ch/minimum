@@ -1,33 +1,30 @@
 /* Minimum : la machine à flyers (js/flyer.js).
 
-   Revue le 12.12.2026 à la demande du client : « il ne faut pas que la
-   couleur utilisée pour les flyers soit le rose, qui est une des trois
-   couleurs du lieu : essaie avec le vert et des grands aplats de couleur
-   [...] il faut aller jusqu'au bout des idées », et « il faut que les
-   caractères soient tous de la même taille sur les flyers et tous en
-   majuscules ».
+   Comme le client l'a demandé (« modèle analogique », 09.12.2026, et
+   11.12.2026 ; Eliott, 12.12.2026 au soir : « mets la barre de couleur
+   en bas, fais tout comme il a demandé ») :
 
-   - En haut, un aplat vert (--vert-flyer) : le nom, qui et d'où,
-     « @MINIMUM », en noir. Il a juste la hauteur de son texte (Eliott,
-     12.12.2026 : « elle est trop épaisse, il y a trop d'espace inutile »).
-     Dessous, la photo, entière.
-   - Tout le texte à une seule taille, en capitales, d'un seul fil : le
-     jour, les heures et le prix continuent sur la photo avec le même
-     interligne (posts du Pavillon Sicli, 11.12.2026). Sur la photo, le
-     texte est blanc, sur un voile sombre qui s'efface vers le bas (Eliott,
-     12.12.2026 : « faut que ce soit bien lisible » ; avant, noir ou blanc
-     selon la photo, illisible sur une photo chargée).
-   - Une photo en hauteur n'a pas de bande : tout le texte, du nom au
-     prix, s'écrit dessus, et elle garde sa forme de portrait, entière
-     jusqu'au 2:3 d'une affiche (« modèle analogique » du client,
-     09.12.2026 : « si l'image est en portrait, on écrit dessus »).
-   - Une photo carrée : tout le texte sur la bande verte, en haut, et rien
-     sur la photo (le client : « si l'image est carrée, on met une bande
-     de couleur avec le texte dessus »).
-   - Une photo en largeur : la bande en haut avec le nom, et le reste qui
-     continue sur la photo, comme avant (Eliott, 12.12.2026 : « pour
-     paysage tu laisses comme c'est »).
-   - Sans image, l'aplat fait tout le flyer (2:3).
+   - Le flyer a la forme d'une affiche de film, 2:3, partout : sur
+     l'accueil, il a la taille des affiches du cinéma (Eliott, 12.12.2026).
+   - Une photo en hauteur : pas de bande, la photo remplit le flyer, et
+     tout le texte s'écrit dessus, en bas (« si l'image est en portrait,
+     on écrit dessus »). En blanc, sur un voile sombre qui monte du bas et
+     s'efface : il se lit sur n'importe quelle photo (Eliott, 12.12.2026 :
+     « faut que ce soit bien lisible »).
+   - Une photo carrée ou en largeur : la photo entière en haut, et en bas
+     la bande verte, qui complète le flyer en 2:3, avec tout le texte en
+     noir : le nom en haut, le jour, les heures et le prix en bas (« si
+     l'image est carrée, on met une bande de couleur avec le texte » ;
+     « il ne faut pas le croper davantage : la machine complète le format
+     original en ajoutant une bande »). Si le texte ne tient pas sous la
+     photo, elle perd un peu en haut et en bas : le texte n'est jamais
+     coupé.
+   - Sans image, la bande fait tout le flyer.
+   - Le vert, en grand aplat (le client, 12.12.2026 : « pas le rose, qui
+     est une des trois couleurs du lieu : essaie avec le vert et des grands
+     aplats »). Tout le texte à une seule taille, en capitales (le même
+     jour : « il faut que les caractères soient tous de la même taille sur
+     les flyers et tous en majuscules »).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
    colonne du mur et sur la page Musique. Au survol, rien. */
@@ -37,6 +34,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   text-decoration: none;
   color: var(--noir);
@@ -50,97 +48,73 @@
   --taille-texte: max(0.5625rem, min(7cqi, calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))));
 }
 
-/* La forme du flyer (js/flyer-forme.js) : l'aplat vert, juste haut comme
-   son texte, puis la photo. Dans le mur de l'accueil, toujours 2:3, la
-   taille d'une affiche (mur.css). Sans photo : 2:3, comme une affiche. */
-.flyer--sans-image {
-  aspect-ratio: 2 / 3;
-}
-
-/* ---------- L'aplat ---------- */
-/* L'aplat vert, juste haut comme son texte : le texte continue sur la
-   photo au même interligne. Le matin du 12.12.2026, il faisait au moins
-   la moitié de la largeur du flyer (« des grands aplats de couleurs », le
-   client) ; trop épais, trop d'espace inutile (Eliott, le même jour). */
-.flyer__bande {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  padding: var(--air) var(--air) 0;
-}
-
 /* ---------- La photo ---------- */
-/* Sous l'aplat, entière de 16:9 à 6:7 (PHOTO_LARGE et PHOTO_HAUTE,
-   flyer-forme.js) ; plus large, elle perd un peu de ses côtés. Plus haute
-   que 6:7, c'est une photo en hauteur (plus bas), entière jusqu'au 2:3
-   d'une affiche, au-delà un peu rognée en haut et en bas. */
+/* Carrée ou en largeur : entière, à sa forme, en haut. Elle ne cède de la
+   place (un peu de son haut et de son bas) que si le texte de la bande ne
+   tiendrait pas dessous. */
 .flyer__photo {
   position: relative;
-  display: grid;
-  flex: none;
-}
-
-.flyer__photo > * {
-  grid-area: 1 / 1;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .flyer__image {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
   height: auto;
-  min-height: calc(100cqi * 9 / 16);
-  max-height: calc(100cqi * 7 / 6);
+  min-height: 0;
   object-fit: cover;
-}
-
-/* Une photo en hauteur : jusqu'au 2:3 d'une affiche (PORTRAIT_MAX). */
-.flyer--en-hauteur .flyer__image {
-  max-height: calc(100cqi * 3 / 2);
 }
 
 .flyer--noir-et-blanc .flyer__image {
   filter: grayscale(1) contrast(1.1);
 }
 
-/* Le jour, les heures et le prix, en haut de la photo, dans le fil du
-   texte de la bande : même marge, même interligne, comme si le bord de la
-   bande n'était pas là. En blanc, sur un voile noir qui couvre toute la
-   largeur sous le texte et s'efface vers le bas : le texte se lit sur
-   n'importe quelle photo (Eliott, 12.12.2026 : « faut que ce soit bien
-   lisible »). Pas un aplat : la photo reste visible dessous. */
-.flyer__photo .flyer__infos {
+/* En hauteur : la photo remplit tout le flyer (un peu rognée sur les côtés
+   si elle est moins haute qu'une affiche, en haut et en bas si elle l'est
+   plus), le texte en bas, dessus. */
+.flyer--en-hauteur .flyer__photo {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.flyer--en-hauteur .flyer__image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+/* Le texte sur la photo : en blanc, sur un voile noir qui couvre toute la
+   largeur sous le texte et s'efface vers le haut. Pas un aplat : la photo
+   reste visible dessous. */
+.flyer__infos {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-self: start;
-  padding: 0 var(--air) calc(var(--air) * 3);
+  padding: calc(var(--air) * 3) var(--air) var(--air);
   color: var(--blanc);
-  background: linear-gradient(to bottom, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0));
+  background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0));
 }
 
-/* Sans photo, le jour, les heures et le prix sur le vert, en noir. */
-.flyer--sans-image .flyer__infos {
+/* ---------- La bande ---------- */
+/* En bas, verte : elle prend toute la place que la photo laisse, jamais
+   moins que son texte. Le nom en haut, le jour, les heures et le prix en
+   bas. */
+.flyer__bande {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--air);
+}
+
+.flyer__groupe {
   display: flex;
   flex-direction: column;
-  padding: 0 var(--air) var(--air);
-}
-
-/* Une photo en hauteur porte tout le texte, depuis son bord du haut : la
-   même marge que la bande ailleurs. */
-.flyer--en-hauteur .flyer__infos {
-  padding-top: var(--air);
-}
-
-/* Une photo carrée : tout le texte sur la bande, qui se ferme sur sa
-   marge ; la photo dessous, sans rien dessus. */
-.flyer--carree .flyer__bande {
-  padding-bottom: var(--air);
-}
-
-/* ---------- Sans image ---------- */
-/* Le nom et qui c'est en haut ; le jour, les heures et le prix en bas. */
-.flyer--sans-image .flyer__bande {
-  flex: 1 1 auto;
 }
 
 /* ---------- Le texte ---------- */

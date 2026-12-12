@@ -49,11 +49,10 @@ export const VueFlyer: UserViewComponent = ({ document, schemaType }) => {
               {soiree
                 ? "Son affiche, son nom, le jour et les heures : le site compose le flyer tout seul."
                 : "Une photo et le texte : le site compose le flyer tout seul."}{" "}
-              Sans cadre, selon la forme de la photo. En hauteur : tout le texte s'écrit sur la photo.
-              Carrée : en haut, un aplat vert avec tout le texte ; la photo dessous, sans rien dessus. En
-              largeur : en haut, un aplat vert avec le nom ; dessous, la photo, entière, et le jour, les
-              heures et le prix dessus. Sur la photo, le texte est blanc, sur un voile sombre.
-              Tout le texte à la même taille, en capitales.
+              Sans cadre, en 2:3 comme une affiche, selon la forme de la photo. En hauteur : la photo
+              remplit le flyer, tout le texte s'écrit dessus, en bas, en blanc sur un voile sombre.
+              Carrée ou en largeur : en haut, la photo, entière, sans rien dessus ; en bas, une bande
+              verte avec tout le texte. Tout le texte à la même taille, en capitales.
             </Text>
             <Text size={1} muted>
               Il se refait pendant qu'on écrit, avant même de publier.

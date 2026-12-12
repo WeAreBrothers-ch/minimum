@@ -7,9 +7,9 @@
      chacun en flyer (js/flyer.js), sans cadre (revu le 11.12.2026).
      Une soirée mène à sa fiche (line-up,
      billets), un live à la chaîne YouTube. Les flyers sont accrochés côte
-     à côte, chacun à sa forme (revu le 09.12.2026 : « un magasin de
-     posters ») ; une rangée incomplète est centrée. Sur téléphone, un
-     seul par rangée (12.12.2026).
+     à côte, comme dans un magasin de posters (revu le 09.12.2026), tous
+     en 2:3 comme une affiche (12.12.2026) ; une rangée incomplète est
+     centrée. Sur téléphone, un seul par rangée (12.12.2026).
    - À revoir : les lives passés dont la vidéo est en ligne ; un toucher sur
      la ligne ouvre le lecteur en haut de la page, la vidéo et à côté
      l’artiste, le jour et le lien vers la chaîne.

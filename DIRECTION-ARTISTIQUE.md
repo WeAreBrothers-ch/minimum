@@ -96,8 +96,10 @@ contours fluo tirés au hasard (orange, rose, vert, demandés le matin du
 les cadres de couleurs » (Eliott). Le client avait trouvé la réponse dans
 les posts du Pavillon Sicli (R4) : « si le texte mord sur l'image il n'y a
 pas besoin de cadre : on voit que c'est un tout, ce n'est plus flottant ».
-Le flyer **remplit sa case, de bord à bord** : en haut, **la bande**, avec
-le nom, qui et d'où, « @MINIMUM » ; dessous, **la photo**. Le jour, la
+Le flyer **remplit sa case, de bord à bord**. Le 11.12.2026 : en haut, **la bande**, avec
+le nom, qui et d'où, « @MINIMUM » ; dessous, **la photo** (depuis le
+12.12.2026 au soir, la bande est en bas et porte tout le texte, comme le
+client l'avait demandé : voir « La machine à flyers, selon l'image »). Le jour, la
 formule, les heures et le prix **continuent sur la photo**, à la même marge
 et au même interligne : le texte passe de la bande à la photo sans
 s'arrêter. **Tout le texte est à la même taille, en grand** (7 % de la
@@ -121,9 +123,11 @@ regardait la photo, `js/flyer-ton.js`, retiré) : sur une photo chargée,
 ni l'un ni l'autre ne se lisait. Essayé le même soir et écarté : un halo
 autour des lettres (des taches).
 **La bande est un aplat vert** depuis le 12.12.2026 (`--vert-flyer`, le
-vert du site, texte noir 7:1), juste haut comme son texte : le matin, il
-faisait au moins la moitié de la largeur du flyer ; Eliott, le même jour :
-« elle est trop épaisse, il y a trop d'espace inutile ». Le client : « il ne faut pas que la couleur utilisée pour les
+vert du site, texte noir 7:1). Le matin, en haut, il faisait au moins la
+moitié de la largeur du flyer ; Eliott, le même jour : « elle est trop
+épaisse, il y a trop d'espace inutile » (juste haut comme son texte
+l'après-midi) ; le soir, en bas, il complète le flyer en 2:3, comme le
+client l'avait demandé (voir « La machine à flyers »). Le client : « il ne faut pas que la couleur utilisée pour les
 flyers soit le rose, qui est une des trois couleurs du lieu : essaie avec le
 vert et des grands aplats de couleurs [...] il faut aller jusqu'au bout des
 idées ». Avant, rose (choix d'Eliott du 11.12.2026). **Tout le texte d'un
@@ -146,49 +150,39 @@ l'Agenda. Le flyer du live en cours reste au programme, à sa date, et mène
 
 **La machine à flyers, selon l'image** (`js/flyer-forme.js`,
 `js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le
-texte, et le flyer est en ligne. **La forme de la photo décide** (« modèle
-analogique » du client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si
-l'image est en portrait, on écrit dessus ; si l'image est carrée, on met une
-bande de couleur avec le texte dessus ») :
-- **en hauteur** (plus haute que 6:7) : pas de bande, tout le texte, du nom
-  au prix, s'écrit sur la photo, en blanc sur le voile ; la photo garde
-  sa forme de portrait, entière jusqu'au 2:3 d'une affiche (au-delà un peu
-  rognée en haut et en bas) ;
-- **carrée** (de 0,87 à 6:7) : tout le texte, du nom au prix, sur la bande
-  verte en haut ; la photo dessous, entière, sans rien dessus ;
-- **en largeur** (sous 0,87, comme la photo de South Garden en 4:3) : la
-  mise en page d'avant, inchangée (la bande en haut avec le nom, la
-  photo, le jour, les heures et le prix qui continuent dessus). Le client
-  voulait la bande en bas d'une photo en largeur ; Eliott : « que la bande
-  reste en haut ».
-  Le 12.12.2026 au soir, Eliott : « pour portrait fais comme il a
-  demandé, pour paysage tu laisses comme c'est, et pour carré tu fais
-  comme il a demandé ». Essayés le même jour et retirés, pour une photo
-  en hauteur : le texte sur un fond vert dans le coin (« ça rend
-  horrible »), puis la bande en haut comme les autres.
- La bande avait juste la hauteur de
-son texte (Eliott, 11.12.2026 : « la partie rose en haut est trop grande ») ;
-depuis le 12.12.2026, c'est un aplat vert, toujours juste haut comme son
-texte (voir plus haut), et
-**la photo est entière dessous** : le flyer a la forme de la photo, plus la
-bande. C'est la demande du client pour le flyer du vernissage (photo de
-South Garden en 4:3), le 11.12.2026 : « il ne faut pas le croper davantage,
-mais en faire un format portrait plutôt que carré : la machine complète le
-format original en ajoutant une bande ». Les formes fixes d'abord essayées
-(carré, 4:5, 3:4, 2:3) laissaient du rose vide au-dessus du nom : elles sont
-retirées le même soir.
-- sous la bande, une photo **de 16:9 à 6:7** (largeur, 4:3, carrée, un peu
-  en hauteur) : entière ;
-- **plus large que 16:9** : elle perd un peu de ses côtés ;
-- **plus haute que 6:7** : c'est une photo en hauteur, le texte dessus (voir
-  plus haut) ;
-- **sans image** : la bande fait tout le flyer, en 2:3, le nom et qui c'est
-  en haut, le reste en bas.
-Dans le mur de l'accueil, chaque flyer a la taille d'une affiche de film,
-2:3, comme toutes les cases (Eliott, 12.12.2026 : « les cases musique
-doivent avoir la même taille que celles du cinéma, toutes ») : sous
-l'aplat, la photo remplit ce qui reste, rognée sur les côtés si elle est
-plus large. Sur la page Musique, le flyer garde la forme de sa photo.
+texte, et le flyer est en ligne. **Le flyer a la forme d'une affiche de
+film, 2:3, partout** : sur l'accueil, il a la taille des affiches du
+cinéma (Eliott, 12.12.2026 : « les cases musique doivent avoir la même
+taille que celles du cinéma, toutes »). **La forme de la photo décide,
+comme le client l'a demandé** (« modèle analogique », 09.12.2026 : « si
+l'image est en portrait, on écrit dessus ; si l'image est carrée, on met
+une bande de couleur avec le texte » ; une photo en largeur entière, et une
+bande en bas ; le 11.12.2026, pour South Garden : « il ne faut pas le
+croper davantage, mais en faire un format portrait : la machine complète
+le format original en ajoutant une bande ») :
+- **en hauteur** (plus haute que 6:7) : pas de bande ; la photo remplit
+  le flyer (moins haute qu'une affiche, elle perd un peu de ses côtés ;
+  plus haute, un peu en haut et en bas), et tout le texte, du nom au prix,
+  s'écrit dessus, **en bas**, en blanc sur un voile sombre qui monte du
+  bas et s'efface (« faut que ce soit bien lisible », Eliott) ;
+- **carrée** (de 0,87 à 6:7) et **en largeur** (sous 0,87, comme la photo
+  de South Garden en 4:3) : la photo **entière, en haut**, sans rien
+  dessus ; **en bas, la bande verte**, qui complète le flyer en 2:3, avec
+  tout le texte en noir : le nom, qui et d'où, « @MINIMUM » en haut de la
+  bande, le jour, les heures et le prix en bas. Plus la photo est large,
+  plus la bande est grande (« des grands aplats de couleurs », le client).
+  Si le texte ne tient pas sous une photo presque en hauteur, la photo
+  perd un peu en haut et en bas : le texte n'est jamais coupé ;
+- **sans image** : la bande fait tout le flyer, le nom en haut, le reste
+  en bas.
+Eliott, le 12.12.2026 au soir : « fais comme il a demandé finalement.
+Mets la barre de couleur en bas [...] fais tout comme il a demandé ».
+Essayés le même jour et retirés : la bande en haut, juste haute comme le
+nom, et le reste du texte sur la photo ; pour une photo en hauteur, le
+texte sur un fond vert dans le coin (« ça rend horrible »), puis la bande
+en haut comme les autres ; à l'accueil, la photo recadrée pour remplir le
+2:3 sous la bande. Les formes fixes du 11.12.2026 (carré, 4:5, 3:4, 2:3)
+laissaient du rose vide au-dessus du nom, quand la bande était en haut.
 La page `machine/` du site la montre (quatre photos, et un essai), et
 l'onglet « Flyer » d'un live ou d'une soirée, dans le Studio, montre le
 flyer de la fiche pendant qu'on la remplit (10.12.2026).
@@ -306,10 +300,11 @@ supprimée sur tout le site. On circule par :
   (« DJ COLLECTIVE », « NEUCHÂTEL »), « @MINIMUM », le jour (« VENDREDI 18
   DÉCEMBRE 2026 »), la formule d'un live et les heures (« 18H00–21H00 »),
   enfin le prix (« ENTRÉE LIBRE »). La forme de la photo décide de la mise
-  en page (voir plus haut). Sans photo, l'aplat vert et le texte.
+  en page (voir plus haut). Sans photo, la bande verte et le texte.
   Les posts Instagram du Studio (`studio/sanity/minimum/insta/rendu.ts`)
-  suivent le flyer d'une photo carrée ou en largeur depuis le 12.12.2026,
-  même pour une photo en hauteur : l'aplat vert en haut, juste
+  ont, depuis le 12.12.2026, quelle que soit la photo, l'aplat vert en
+  haut (le flyer du site d'avant le 12.12.2026 au soir ; pas encore la
+  bande en bas, qui demande de redéployer le Studio) : juste
   haut comme son texte, la photo jusqu'en bas, tout le texte à
   une seule taille (7 % de la largeur, moins si le plus long mot ne tient
   pas), en capitales, noir ou blanc sur la photo selon elle ; un état

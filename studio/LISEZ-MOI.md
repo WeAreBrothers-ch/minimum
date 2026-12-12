@@ -56,14 +56,13 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   (Instagram, Facebook) sont les carrés de l'accueil : Instagram du violet à l'orange, Facebook bleu.
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
-  entrée, et la formule d'un live), et le site fait le flyer tout seul, selon le format de
-  la photo, lu tout seul : en hauteur, tout le texte s'écrit sur la
-  photo, sans aplat ; carrée, tout le texte est sur l'aplat vert en haut,
-  la photo dessous sans rien ; en largeur, l'aplat vert en haut porte le
-  nom en noir, la photo est entière dessous et le jour, les heures et le
-  prix continuent dessus
-  (12.12.2026 ; le cadre dessiné du 09.12.2026 est retiré depuis le
-  11.12.2026, et l'aplat reste en haut, Eliott). Les champs l'expliquent
+  entrée, et la formule d'un live), et le site fait le flyer tout seul,
+  en 2:3, la forme d'une affiche de film, selon le format de la photo, lu
+  tout seul : en hauteur, la photo remplit le flyer et tout le texte
+  s'écrit dessus, en bas ; carrée ou en largeur, la photo entière en haut,
+  et en bas la bande verte, qui complète le 2:3, avec tout le texte en noir
+  (12.12.2026, comme le client l'a demandé ; le cadre dessiné du 09.12.2026
+  est retiré depuis le 11.12.2026). Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a
@@ -72,9 +71,10 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   (10.12.2026). Le Studio ne le redessine pas : il passe la fiche, dans
   l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
   compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par
-  `npm test`). Le visuel Instagram (`insta/rendu.ts`) suit le flyer d'une
-  photo carrée ou en largeur, quelle que soit la photo, sans le cadre : en
-  haut l'aplat vert, juste haut comme son texte, puis la photo ; tout le texte à une seule taille, en capitales, et plus
+  `npm test`). Le visuel Instagram (`insta/rendu.ts`), quelle que soit la
+  photo, sans le cadre : en haut l'aplat vert, juste haut comme son texte,
+  puis la photo (le flyer du site d'avant le 12.12.2026 au soir, quand
+  l'aplat était en haut) ; tout le texte à une seule taille, en capitales, et plus
   d'étiquette « Live YouTube » ; le post d'une soirée prend son
   accroche, ses lignes et son prix comme le site (10.12.2026).
 

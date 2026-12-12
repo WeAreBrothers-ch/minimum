@@ -1,48 +1,39 @@
 // @ts-check
 /* Minimum : la machine à flyers (croquis du client, 26.11.2026 ; texte
-   revu le 04.12.2026 avec celui de South Garden ; mise en page revue le
-   11.12.2026, d’après les posts du Pavillon Sicli : « fais exactement ce
-   que Vladimir a fait », le client). Le site compose le flyer tout seul.
+   revu le 04.12.2026 avec celui de South Garden). Le site compose le
+   flyer tout seul.
 
-   - Pas de cadre : « si le texte mord sur l’image, il n’y a pas besoin de
-     cadre : on voit que c’est un tout » (le client). En haut, un grand
-     aplat vert, le texte en noir : le nom, qui et d’où, « @MINIMUM »
-     (12.12.2026, le client : « pas le rose, qui est une des trois
-     couleurs du lieu : essaie avec le vert et des grands aplats » ;
-     avant, la bande était rose). Dessous, la photo, entière. Le texte continue sur la
-     photo : le jour, les heures et le prix, en blanc, sur un voile sombre
-     qui s’efface vers le bas (Eliott, 12.12.2026 : « faut que ce soit bien
-     lisible » ; avant, noir ou blanc selon la photo, sans voile, et
-     illisible sur une photo chargée ; css/flyer.css).
-   - Tout le texte est à la même taille, en capitales, et passe de l’aplat
-     à la photo sans changer d’interligne (« utilise des caractères plus
-     gros et déborde franchement sur l’image », 11.12.2026 ; « il faut que
-     les caractères soient tous de la même taille sur les flyers et tous
-     en majuscules », 12.12.2026, le client).
-   - L’aplat a juste la hauteur de son texte (Eliott, 12.12.2026 : « trop
-     épaisse, trop d’espace inutile ») ; le flyer a la forme de la photo
-     plus l’aplat (flyer-forme.js). Sans image : l’aplat seul.
-   - La forme de la photo décide (« modèle analogique » du client,
-     09.12.2026 : « si l’image est en portrait, on écrit dessus ; si
-     l’image est carrée, on met une bande de couleur avec le texte
-     dessus » ; Eliott, le 12.12.2026 au soir : « pour portrait fais comme
-     il a demandé, pour paysage tu laisses comme c’est, et pour carré tu
-     fais comme il a demandé ») :
-       en hauteur  pas de bande : tout le texte, du nom au prix, s’écrit
-                   sur la photo, qui garde sa forme de portrait ;
-       carrée      tout le texte sur la bande verte, en haut ; la photo
-                   dessous, sans rien dessus ;
-       en largeur  la bande verte en haut avec le nom, et le jour, les
-                   heures et le prix qui continuent sur la photo (comme
-                   avant).
+   - Le flyer a la forme d’une affiche de film, 2:3, partout (Eliott,
+     12.12.2026 : « les cases musique doivent avoir la même taille que
+     celles du cinéma, toutes »).
+   - La forme de la photo décide, comme le client l’a demandé (« modèle
+     analogique », 09.12.2026 : « si l’image est en portrait, on écrit
+     dessus ; si l’image est carrée, on met une bande de couleur avec le
+     texte » ; une photo en largeur, entière, avec une bande en bas ; et le
+     11.12.2026 pour South Garden : « il ne faut pas le croper davantage,
+     mais en faire un format portrait : la machine complète le format
+     original en ajoutant une bande ». Eliott, le 12.12.2026 au soir :
+     « mets la barre de couleur en bas, fais tout comme il a demandé ») :
+       en hauteur  pas de bande : la photo remplit le flyer, tout le texte
+                   s’écrit dessus, en bas, en blanc sur un voile sombre ;
+       carrée,     la photo entière en haut ; en bas, la bande verte, qui
+       en largeur  complète le flyer en 2:3, avec tout le texte en noir :
+                   le nom en haut, le jour, les heures et le prix en bas.
+     Sans photo, la bande fait tout le flyer.
+   - La bande est verte, en grand aplat (le client, 12.12.2026 : « pas le
+     rose, qui est une des trois couleurs du lieu : essaie avec le vert et
+     des grands aplats »).
+   - Tout le texte est à la même taille, en capitales (le client,
+     12.12.2026 : « il faut que les caractères soient tous de la même
+     taille sur les flyers et tous en majuscules »).
 
-     #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)   } la bande
-     DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où          }
-     @MINIMUM                    où                       }
-     VENDREDI                    quand, et quoi   } sur la photo
-     18 DÉCEMBRE 2026                             }
-     SET+STREAM / 18H00–21H00                     }
-     ENTRÉE LIBRE                le prix          }
+     #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)
+     DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où
+     @MINIMUM                    où
+     VENDREDI                    quand, et quoi
+     18 DÉCEMBRE 2026
+     SET+STREAM / 18H00–21H00
+     ENTRÉE LIBRE                le prix
 
    Ni « LIVE YOUTUBE » ni « EN DIRECT » (10.12.2026). Un portrait passe en
    noir et blanc ; l’affiche d’une soirée garde ses couleurs. */
@@ -116,9 +107,8 @@ function photoHTML(photo, racine, reglages, infos) {
 
 /**
  * Un flyer, en lien, selon la forme de la photo : en hauteur, tout le
- * texte sur la photo ; carrée, tout le texte sur la bande, la photo
- * dessous ; en largeur, la bande (le nom, qui et d’où, « @MINIMUM »), puis
- * la photo, le jour, les heures et le prix dessus.
+ * texte sur la photo ; carrée ou en largeur, la photo entière, puis la
+ * bande verte en bas, avec tout le texte.
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -126,22 +116,18 @@ function photoHTML(photo, racine, reglages, infos) {
  */
 function composer(contenu, racine, reglages) {
   const { image } = contenu;
-  const forme = image ? formeDeLaPhoto(image) : null;
-  /* En hauteur, tout le texte sur la photo ; carrée, rien sur la photo. */
-  const surLaPhoto = forme === "hauteur";
-  const toutSurLaBande = forme === "carree";
+  /* En hauteur, tout le texte sur la photo ; sinon, tout sur la bande, en bas. */
+  const surLaPhoto = image ? formeDeLaPhoto(image) === "hauteur" : false;
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (surLaPhoto) classes.push("flyer--en-hauteur");
-  if (toutSurLaBande) classes.push("flyer--carree");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc([...contenu.presentation, LIEU]);
   const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const infos = bloc(quand) + bloc([contenu.entree]);
-  const bande = surLaPhoto ? "" : `<span class="flyer__bande" aria-hidden="true">${toutSurLaBande ? nom + infos : nom}</span>`;
-  const dessous = image
-    ? photoHTML(image, racine, reglages, surLaPhoto ? nom + infos : toutSurLaBande ? "" : infos)
-    : `<span class="flyer__infos" aria-hidden="true">${infos}</span>`;
+  /* Sur la bande, le nom en haut, le jour, les heures et le prix en bas. */
+  const bande = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__groupe">${nom}</span><span class="flyer__groupe">${infos}</span></span>`;
+  const photo = image ? photoHTML(image, racine, reglages, surLaPhoto ? nom + infos : "") : "";
   /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
      « il faut que les caractères soient tous de la même taille sur les
      flyers et tous en majuscules ») : celle où le plus long mot, du nom
@@ -151,8 +137,8 @@ function composer(contenu, racine, reglages) {
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="23"` +
     ` data-em="${taillePourLeNom(tout)}"` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
-    bande +
-    dessous +
+    photo +
+    (surLaPhoto ? "" : bande) +
     `</a>`
   );
 }

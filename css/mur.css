@@ -78,21 +78,3 @@
 .moitie__colonne [data-format="carre"] {
   height: var(--hauteur-carre, auto);
 }
-
-/* Un flyer a la taille d'une affiche de film, comme toutes les cases
-   musique (Eliott, 12.12.2026 : « les cases musique doivent avoir la même
-   taille que celles du cinéma, toutes ») : sous l'aplat, la photo remplit
-   ce qui reste, rognée sur les côtés si elle est plus large. Sur la page
-   Musique, le flyer garde la forme de sa photo (flyer.css). */
-.moitie__colonne .flyer__photo {
-  flex: 1 1 0;
-  min-height: 0;
-}
-
-.moitie__colonne .flyer__image {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  min-height: 0;
-  max-height: none;
-}

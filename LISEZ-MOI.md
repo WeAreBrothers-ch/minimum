@@ -87,21 +87,18 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Sans
-  cadre (11.12.2026), selon la forme de la photo (12.12.2026 : une photo
-  en hauteur porte tout le texte, sans aplat ; une photo carrée n'a rien
-  dessus, tout le texte est sur l'aplat ; en largeur, comme suit) : le nom, qui et
-  d'où et « @MINIMUM » sur le grand aplat vert du haut (12.12.2026 ; avant,
-  une bande rose), la photo dessous, et le jour, les heures et le prix qui
-  continuent sur la photo,
-  en blanc sur un voile sombre qui s'efface vers le bas (12.12.2026,
-  Eliott : « faut que ce soit bien lisible » ; avant, noir ou blanc selon
-  la photo), tout le texte à une seule taille, en capitales.
-  L'aplat a juste la hauteur de son texte, la photo est
-  entière : le flyer a la forme de la photo, plus l'aplat
-  (`js/flyer-forme.js`). Sur le mur de l'accueil, chaque flyer a la taille
-  d'une affiche de film, 2:3, la photo remplit ce que l'aplat laisse
+  cadre (11.12.2026), toujours en 2:3, la forme d'une affiche de film
   (12.12.2026, Eliott : « les cases musique doivent avoir la même taille
-  que celles du cinéma » ; `css/mur.css`). Les jours et les heures s'écrivent dans `js/flyer-heures.js`
+  que celles du cinéma »), et selon la forme de la photo, comme le client
+  l'a demandé (« modèle analogique » du 09.12.2026 ; Eliott, 12.12.2026 au
+  soir : « mets la barre de couleur en bas, fais tout comme il a
+  demandé ») : une photo en hauteur remplit le flyer et porte tout le
+  texte, en bas, en blanc sur un voile sombre (« faut que ce soit bien
+  lisible ») ; une photo carrée ou en largeur reste entière en haut, et
+  la bande verte, en bas, complète le flyer en 2:3, avec tout le texte en
+  noir, le nom en haut, le jour, les heures et le prix en bas. Tout le
+  texte à une seule taille, en capitales (`js/flyer-forme.js`).
+  Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
   du menu, pas indexée) montre la machine : le même texte sur quatre photos
