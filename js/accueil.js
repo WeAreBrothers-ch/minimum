@@ -197,32 +197,35 @@ function tirerTelephone(ecran, premieres) {
 }
 
 /**
- * Glisse des cases (les réseaux) parmi les affiches, à peu près également
- * espacées, un peu au hasard ; jamais en tête ni en queue, où elles
- * toucheraient l’onglet qui ouvre chaque tour de la colonne.
- * @param {Carte[]} affiches
- * @param {Carte[]} cases
+ * Pose un carré (Facebook) dans une colonne, entre deux affiches, au
+ * hasard : jamais collé à un autre carré, ni dans la colonne ni au raccord
+ * du tour (la colonne défile sans fin : sa dernière case touche la
+ * première). Eliott, 12.12.2026, sur son téléphone : « je veux pas que
+ * cinéma et facebook ce soit collé ». `depuis` : la première place
+ * permise, pour laisser en tête les cases que le tirage a déjà placées
+ * dans l’écran. Trop peu d’affiches pour une place libre : on les reprend
+ * une fois de plus dans le tour.
+ * @param {Carte[]} colonne
+ * @param {Carte} carre
+ * @param {number} [depuis]
  * @returns {Carte[]}
  */
-function glisser(affiches, cases) {
-  if (affiches.length < 2) return [...affiches, ...cases];
-  const pas = affiches.length / (cases.length + 1);
-  /** @type {number[]} */
-  const places = [];
-  cases.forEach((_, i) => {
-    const voulue = Math.round(pas * (i + 1) + entre(-pas, pas) / 3);
-    const apres = (places[i - 1] ?? 0) + 1;
-    places.push(Math.min(affiches.length - 1, Math.max(apres, voulue)));
-  });
-  /** @type {Carte[]} */
-  const liste = [];
-  affiches.forEach((affiche, i) => {
-    cases.forEach((c, j) => {
-      if (places[j] === i) liste.push(c);
-    });
-    liste.push(affiche);
-  });
-  return liste;
+function poserEntreAffiches(colonne, carre, depuis = 1) {
+  const estCarre = (/** @type {Carte | undefined} */ c) => !c || c.format === "carre";
+  const affiches = colonne.filter((c) => !estCarre(c));
+  if (affiches.length === 0) return [...colonne, carre];
+  let liste = colonne;
+  for (let tour = 0; tour < 3; tour++) {
+    /** @type {number[]} */
+    const places = [];
+    for (let i = Math.max(1, depuis); i <= liste.length; i++) {
+      if (!estCarre(liste[i - 1]) && !estCarre(liste[i % liste.length])) places.push(i);
+    }
+    const i = places[Math.floor(Math.random() * places.length)];
+    if (i !== undefined) return [...liste.slice(0, i), carre, ...liste.slice(i)];
+    liste = [...liste, ...affiches];
+  }
+  return [...liste, carre];
 }
 
 /**
@@ -323,7 +326,7 @@ export function initAccueil() {
       const cases = [
         entrecouper([o.agenda, o.cinema, reseaux.instagram], flyers),
         entrecouper([o.musique, o.infos, reseaux.facebook], flyers, 3),
-        [o.cinema, ...glisser(c, [reseaux.facebook])],
+        poserEntreAffiches([o.cinema, ...c], reseaux.facebook),
         [o.infos, ...decaler(c)],
       ];
       liste = cases.map((cartes, i) => ({
@@ -331,21 +334,23 @@ export function initAccueil() {
         depart: -(tirage[i]?.haut ?? 0),
       }));
     } else {
-      const droite = glisser(c, [reseaux.facebook]);
       /** @param {Carte | undefined} carte */
       const hauteur = (carte) => (carte ? PROPORTIONS[carte.format] : 0);
       const tirage = tirerTelephone(ecran, [
         [hauteur(flyers[0]), hauteur(flyers[1] ?? flyers[0])],
-        [hauteur(droite[0]), hauteur(droite[1])],
+        [hauteur(c[0]), hauteur(c[1])],
       ]);
       const { haut: hautGauche = 0, inverse: inverseGauche = false } = tirage[0] ?? {};
       const [a, b] = inverseGauche ? [o.musique, o.agenda] : [o.agenda, o.musique];
       const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.facebook], flyers);
       const { haut = 0, inverse = false, entre: n = 1 } = tirage[1] ?? {};
       const [premier, second] = inverse ? [o.infos, o.cinema] : [o.cinema, o.infos];
+      /* Facebook après le second onglet, entre deux affiches : la tête de
+         la colonne reste celle que le tirage a placée dans l’écran. */
+      const droite = poserEntreAffiches(deuxOnglets(premier, second, c, n), reseaux.facebook, n + 3);
       liste = [
         { cartes: gauche, depart: -hautGauche },
-        { cartes: deuxOnglets(premier, second, droite, n), depart: -haut },
+        { cartes: droite, depart: -haut },
       ];
     }
     tirages.set(ordinateur, liste);
