@@ -1,0 +1,333 @@
+// @ts-check
+/* Minimum : le programme lu dans Sanity (le projet de Minimum, config.js).
+
+   Une seule requête pour tout le site : les séances de la Planification,
+   les films qu’elles projettent et ceux que Minimum annonce
+   (« Prochainement »), les tarifs du cinéma, les soirées du club et les
+   lives de la radio. Seul le contenu publié est lu, jamais un brouillon.
+
+   Les identifiants sont ceux de Sanity : c’est par eux que la caisse
+   (api/creer-paiement.php) retrouve la séance ou la soirée vendue. Une
+   fiche incomplète (sans date, sans heure, sans film) est laissée de côté
+   plutôt qu’affichée à moitié. */
+
+import { decalerDate, isoLocal } from "./format.js";
+import { completerFilm } from "./catalogue.js";
+import { lireFiche, lireImage, lireTexte, lireAdresseWeb, requeteSanity } from "./sanity.js";
+
+/** @typedef {import("./types.js").Programme} Programme */
+/** @typedef {import("./types.js").Film} Film */
+/** @typedef {import("./types.js").Seance} Seance */
+/** @typedef {import("./types.js").Tarif} Tarif */
+/** @typedef {import("./types.js").Soiree} Soiree */
+/** @typedef {import("./types.js").Passage} Passage */
+/** @typedef {import("./types.js").Emission} Emission */
+
+/** Jusqu’où remonter dans le passé : assez pour qu’un lien vers une séance
+    ou une soirée récente s’ouvre encore, sans tout l’historique. */
+const JOURS_PASSES = 60;
+
+/** Durée d’un live quand la fiche ne la donne pas (celle du Studio). */
+const DUREE_LIVE = 60;
+
+const DIMENSIONS = '"largeur": asset->metadata.dimensions.width, "hauteur": asset->metadata.dimensions.height';
+
+/**
+ * Une image de la fiche : adresse, texte de remplacement, dimensions.
+ * @param {string} cle          Le nom que le site lui donne.
+ * @param {string} champ        Le champ de Sanity.
+ * @param {string} altParDefaut Expression GROQ, si la fiche n’a pas de texte.
+ */
+function image(cle, champ, altParDefaut) {
+  return `"${cle}": select(defined(${champ}.asset) => ${champ}{"url": asset->url, "alt": coalesce(alt, ${altParDefaut}), ${DIMENSIONS}})`;
+}
+
+/** L’identifiant d’un film sur le site : l’adresse choisie dans le Studio, sinon celui de Sanity. */
+const ID_FILM = "coalesce(slug.current, _id)";
+
+const REQUETE = `{
+  "seances": *[_type == "screening" && defined(film._ref) && defined(date) && defined(time) && date >= $depuis]{
+    "id": _id, "filmId": coalesce(film->slug.current, film._ref), date, "heure": time, status
+  },
+  "films": *[_type == "film" && (
+    _id in *[_type == "screening" && defined(date) && date >= $depuis].film._ref ||
+    "prochainement" in coalesce(statuts, [status])
+  )]{
+    "id": ${ID_FILM}, "titre": title, director, duration, year, country, language, subtitles, ageRating,
+    typeDeFilm, genres, synopsis, trailerUrl, presence, presenceDate, releaseDate,
+    "statuts": coalesce(statuts, [status]),
+    ${image("affiche", "poster", '"Affiche du film " + ^.title')},
+    "titreOriginal": originalTitle, "presse": presseUrl,
+    "photos": stillImages[defined(asset)]{"url": asset->url, "alt": coalesce(alt, "Image du film " + ^.title), ${DIMENSIONS}}
+  },
+  "tarifsCinema": *[_id == "reglagesMinimum"][0].tarifsCinema[]{cle, libelle, detail, prix},
+  "soirees": *[_type == "soiree" && defined(date) && defined(ouverture) && date >= $depuis]{
+    "id": _id, "titre": title, date, ouverture, fin, description, age, status, accroche, presentation, entree,
+    "lineUp": lineUp[]{debut, precision, "nom": artiste->nom},
+    "tarifs": tarifs[]{cle, libelle, detail, prix},
+    ${image("affiche", "affiche", '"Affiche de la soirée " + ^.title')}
+  },
+  "emissions": *[_type == "emission" && defined(date) && defined(heure) && (date >= $depuis || defined(video))]{
+    "id": _id, "titre": title, date, heure, duree, video, couleur, accroche, presentation, formule, entree,
+    ${image("visuel", "visuel", '"Portrait de " + ^.title')}
+  }
+}`;
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/**
+ * @param {unknown} valeur
+ * @returns {Record<string, unknown>[]}
+ */
+function lignes(valeur) {
+  return Array.isArray(valeur)
+    ? valeur.filter((v) => v !== null && typeof v === "object").map((v) => /** @type {Record<string, unknown>} */ (v))
+    : [];
+}
+
+/** @param {unknown} valeur  @returns {string | null} */
+function lireDateIso(valeur) {
+  return typeof valeur === "string" && DATE.test(valeur) ? valeur : null;
+}
+
+/** @param {unknown} valeur  @returns {string | null} */
+function lireHeure(valeur) {
+  return typeof valeur === "string" && HEURE.test(valeur.trim()) ? valeur.trim() : null;
+}
+
+/** @param {unknown} valeur  @returns {number | null} */
+function lireNombre(valeur) {
+  return typeof valeur === "number" && Number.isFinite(valeur) ? valeur : null;
+}
+
+/**
+ * « Complet » ou « Annulée » ; rien s’il reste des places.
+ * @param {unknown} valeur
+ * @returns {{ etat?: "complet" | "annule" }}
+ */
+function lireEtat(valeur) {
+  return valeur === "complet" || valeur === "annule" ? { etat: valeur } : {};
+}
+
+/** @param {unknown} valeur  @returns {string[]} */
+function lireTextes(valeur) {
+  return Array.isArray(valeur) ? valeur.map(lireTexte).filter((t) => t !== null) : [];
+}
+
+/**
+ * Les champs facultatifs du flyer, seulement s’ils sont remplis : les
+ * types les veulent absents, pas vides.
+ * @param {Record<string, unknown>} ligne
+ * @returns {{ accroche?: string, presentation?: string[], entree?: string }}
+ */
+function texteDuFlyer(ligne) {
+  const accroche = lireTexte(ligne.accroche);
+  const presentation = lireTextes(ligne.presentation);
+  const entree = lireTexte(ligne.entree);
+  return {
+    ...(accroche ? { accroche } : {}),
+    ...(presentation.length ? { presentation } : {}),
+    ...(entree ? { entree } : {}),
+  };
+}
+
+/**
+ * La version, comme le programme l’écrit : « VO » + « stfr » donne
+ * « VOSTFR » ; sinon les deux champs à la suite (« VO italien st fr »).
+ * @param {unknown} langue
+ * @param {unknown} sousTitres
+ * @returns {string}
+ */
+export function versionDuFilm(langue, sousTitres) {
+  const vo = lireTexte(langue) ?? "";
+  const st = lireTexte(sousTitres);
+  if (!st) return vo;
+  if (/^vo$/i.test(vo) && /^st\s*-?\s*fr$/i.test(st)) return "VOSTFR";
+  return [vo, st].filter(Boolean).join(" ");
+}
+
+/**
+ * @param {unknown} valeur
+ * @returns {Tarif[]}
+ */
+function lireTarifs(valeur) {
+  /** @type {Tarif[]} */
+  const tarifs = [];
+  for (const t of lignes(valeur)) {
+    const cle = lireTexte(t.cle);
+    const libelle = lireTexte(t.libelle);
+    const prix = lireNombre(t.prix);
+    if (cle && libelle && prix !== null && prix >= 0) tarifs.push({ cle, libelle, detail: lireTexte(t.detail), prix });
+  }
+  return tarifs;
+}
+
+/**
+ * @param {Record<string, unknown>} ligne
+ * @returns {Film | null}
+ */
+function lireFilm(ligne) {
+  const id = lireTexte(ligne.id);
+  const titre = lireTexte(ligne.titre);
+  if (!id || !titre) return null;
+  const statuts = lireTextes(ligne.statuts);
+  const prochainement = statuts.includes("prochainement");
+  const genres = lireTextes(ligne.genres);
+  /** @type {Film} */
+  const film = {
+    id,
+    titre,
+    realisation: lireTexte(ligne.director) ?? "",
+    avec: null,
+    pays: lireTexte(ligne.country) ?? "",
+    annee: lireNombre(ligne.year) ?? 0,
+    duree: lireNombre(ligne.duration) ?? 0,
+    version: versionDuFilm(ligne.language, ligne.subtitles),
+    age: lireTexte(ligne.ageRating) ?? "",
+    genre: lireTexte(ligne.typeDeFilm) ?? genres.join(" · "),
+    resume: lireTexte(ligne.synopsis) ?? "",
+    mention: null,
+    bandeAnnonce: lireAdresseWeb(ligne.trailerUrl),
+    liens: [],
+    prochainement,
+    sortie: prochainement ? lireDateIso(ligne.releaseDate) : null,
+    affiche: null,
+    titreOriginal: null,
+    presence: lireTexte(ligne.presence),
+    presenceJour: lireDateIso(ligne.presenceDate),
+    photos: [],
+  };
+  /* L’affiche, le titre original, les images et l’article de presse se
+     lisent comme le catalogue les lit (sanity.js, catalogue.js). */
+  return completerFilm(film, lireFiche(ligne));
+}
+
+/**
+ * @param {Record<string, unknown>} ligne
+ * @returns {Seance | null}
+ */
+function lireSeance(ligne) {
+  const id = lireTexte(ligne.id);
+  const filmId = lireTexte(ligne.filmId);
+  const date = lireDateIso(ligne.date);
+  const heure = lireHeure(ligne.heure);
+  if (!id || !filmId || !date || !heure) return null;
+  return { id, filmId, date, heure, ...lireEtat(ligne.status) };
+}
+
+/**
+ * @param {Record<string, unknown>} ligne
+ * @returns {Soiree | null}
+ */
+function lireSoiree(ligne) {
+  const id = lireTexte(ligne.id);
+  const titre = lireTexte(ligne.titre);
+  const date = lireDateIso(ligne.date);
+  const heure = lireHeure(ligne.ouverture);
+  if (!id || !titre || !date || !heure) return null;
+  /** @type {Passage[]} */
+  const lineUp = [];
+  for (const p of lignes(ligne.lineUp)) {
+    const nom = lireTexte(p.nom);
+    const debut = lireHeure(p.debut);
+    if (nom && debut) lineUp.push({ debut, nom, precision: lireTexte(p.precision) ?? "" });
+  }
+  return {
+    id,
+    titre,
+    date,
+    heure,
+    fin: lireHeure(ligne.fin),
+    description: lireTexte(ligne.description),
+    lineUp,
+    age: lireTexte(ligne.age),
+    tarifs: lireTarifs(ligne.tarifs),
+    affiche: lireImage(ligne.affiche),
+    ...texteDuFlyer(ligne),
+    ...lireEtat(ligne.status),
+  };
+}
+
+/**
+ * « 18:00 » + 180 minutes = « 21:00 » (après minuit : l’heure du lendemain).
+ * @param {string} heure
+ * @param {number} minutes
+ * @returns {string}
+ */
+function heurePlus(heure, minutes) {
+  const [h, m] = heure.split(":").map(Number);
+  const total = (((h ?? 0) * 60 + (m ?? 0) + minutes) % 1440 + 1440) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/**
+ * Le live est-il en cours, à l’heure de l’ordinateur du visiteur ?
+ * @param {string} date
+ * @param {string} heure
+ * @param {number} duree
+ * @param {Date} maintenant
+ * @returns {boolean}
+ */
+function enDirect(date, heure, duree, maintenant) {
+  const debut = new Date(`${date}T${heure}:00`);
+  const fin = new Date(debut.getTime() + duree * 60_000);
+  return maintenant >= debut && maintenant < fin;
+}
+
+/**
+ * @param {Record<string, unknown>} ligne
+ * @param {Date} maintenant
+ * @returns {Emission | null}
+ */
+function lireEmission(ligne, maintenant) {
+  const id = lireTexte(ligne.id);
+  const titre = lireTexte(ligne.titre);
+  const date = lireDateIso(ligne.date);
+  const heure = lireHeure(ligne.heure);
+  if (!id || !titre || !date || !heure) return null;
+  const duree = lireNombre(ligne.duree) ?? DUREE_LIVE;
+  const formule = lireTexte(ligne.formule);
+  return {
+    id,
+    titre,
+    date,
+    heure,
+    fin: heurePlus(heure, duree),
+    enDirect: enDirect(date, heure, duree, maintenant),
+    video: lireAdresseWeb(ligne.video),
+    visuel: lireImage(ligne.visuel),
+    couleur: ligne.couleur === true,
+    ...texteDuFlyer(ligne),
+    ...(formule ? { formule } : {}),
+  };
+}
+
+/**
+ * Le programme du lieu, tel qu’il est publié dans Sanity.
+ * @param {Date} [maintenant]
+ * @returns {Promise<Programme>}
+ */
+export async function programmeDeSanity(maintenant = new Date()) {
+  const aujourdhui = isoLocal(maintenant);
+  const brut = await requeteSanity(REQUETE, { depuis: decalerDate(aujourdhui, -JOURS_PASSES) });
+  if (!brut || typeof brut !== "object") throw new Error("Sanity n’a pas renvoyé de programme.");
+  const r = /** @type {Record<string, unknown>} */ (brut);
+  return {
+    films: lignes(r.films)
+      .map(lireFilm)
+      .filter((f) => f !== null),
+    seances: lignes(r.seances)
+      .map(lireSeance)
+      .filter((s) => s !== null),
+    tarifsCinema: lireTarifs(r.tarifsCinema),
+    soirees: lignes(r.soirees)
+      .map(lireSoiree)
+      .filter((s) => s !== null)
+      .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure)),
+    emissions: lignes(r.emissions)
+      .map((l) => lireEmission(l, maintenant))
+      .filter((e) => e !== null),
+    aujourdhui,
+  };
+}

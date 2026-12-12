@@ -160,7 +160,7 @@ function optionsAchat(soiree) {
         jour: jourLongMajuscule(soiree.date),
         court: jourCourt(soiree.date),
         heure: heureCourte(soiree.heure),
-        indisponible: null,
+        indisponible: soiree.etat === "complet" ? "Complet" : soiree.etat === "annule" ? "Annulée" : null,
         mention: null,
       },
     ],

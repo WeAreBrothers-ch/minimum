@@ -225,9 +225,9 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
   tarifs, remerciements, carte de membre, IBAN). Le nombre de places et la
   jauge du club restent à remplir.
 
-Le site reste en démonstration : il ne lit pas ces fiches, elles ne sont donc
-visibles que dans le Studio. À supprimer (ou à remplacer par le vrai
-programme) avant de brancher le site.
+Depuis le 12.12.2026, le site lit ces fiches : les exemples encore publiés
+(soirées, lives, artistes « DJ Exemple ») sont donc sur le site. À supprimer
+(ou à remplacer par le vrai programme) avant la mise en ligne.
 
 ## Lancer
 
@@ -322,5 +322,5 @@ cette version du Studio n'ouvre pas une fiche sans connexion en direct :
   automatiquement.
 - Avant d'ouvrir la caisse : remplir et publier « Réglages du cinéma »
   (tarifs, places, jauge).
-- Le site (`js/config.js`) lit ce projet, mais reste en démonstration : il ne
-  lit pas encore les séances, les soirées ni les lives saisis ici.
+- Le site (`js/config.js`) lit ce projet : séances, films, soirées, lives et
+  tarifs saisis ici (depuis le 12.12.2026, `js/programme-sanity.js`).

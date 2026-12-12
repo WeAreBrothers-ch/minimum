@@ -59,7 +59,7 @@ const REQUETE_FICHES =
  * @param {unknown} valeur
  * @returns {Image | null}
  */
-function lireImage(valeur) {
+export function lireImage(valeur) {
   if (!estUneImage(valeur)) return null;
   const { url, alt, largeur, hauteur } = valeur;
   return typeof largeur === "number" && typeof hauteur === "number" ? { url, alt, largeur, hauteur } : { url, alt };
@@ -69,7 +69,7 @@ function lireImage(valeur) {
  * @param {unknown} valeur
  * @returns {string | null}
  */
-function lireTexte(valeur) {
+export function lireTexte(valeur) {
   return typeof valeur === "string" && valeur.trim() ? valeur.trim() : null;
 }
 
@@ -78,7 +78,7 @@ function lireTexte(valeur) {
  * @param {unknown} valeur
  * @returns {string | null}
  */
-function lireAdresseWeb(valeur) {
+export function lireAdresseWeb(valeur) {
   const texte = lireTexte(valeur);
   if (!texte) return null;
   try {
@@ -93,7 +93,7 @@ function lireAdresseWeb(valeur) {
  * @param {Record<string, unknown>} ligne
  * @returns {FicheCatalogue}
  */
-function lireFiche(ligne) {
+export function lireFiche(ligne) {
   const photos = Array.isArray(ligne.photos) ? ligne.photos.map(lireImage) : [];
   return {
     affiche: lireImage(ligne.affiche),

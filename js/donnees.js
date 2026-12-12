@@ -2,9 +2,9 @@
 /* Minimum : le programme, chargé une seule fois et partagé par toutes les pages. */
 
 import { DEMONSTRATION, JOUR_DE_DEMONSTRATION } from "./config.js";
-import { isoLocal } from "./format.js";
 import { completerFilm } from "./catalogue.js";
 import { fichesParTitre } from "./sanity.js";
+import { programmeDeSanity } from "./programme-sanity.js";
 import { FILMS_DEMO, SEANCES_DEMO, TARIFS_CINEMA_DEMO } from "./demo/films.js";
 import { EMISSIONS_DEMO, SOIREES_DEMO } from "./demo/musique.js";
 
@@ -39,19 +39,13 @@ function programmeDeDemonstration() {
 }
 
 /**
- * Le programme du lieu. Tant que les séances de Minimum ne sont pas dans
- * Sanity, c’est le programme de démonstration (config.js).
+ * Le programme du lieu : celui publié dans Sanity, ou celui de
+ * démonstration si DEMONSTRATION est à true (config.js).
  * @returns {Promise<Programme>}
  */
 export function chargerProgramme() {
   if (!enCours) {
-    enCours = DEMONSTRATION
-      ? Promise.resolve(programmeDeDemonstration())
-      : Promise.reject(
-          new Error(
-            `Les séances de Minimum ne sont pas encore lues depuis Sanity (au ${isoLocal()}) : laisser DEMONSTRATION à true dans config.js.`
-          )
-        );
+    enCours = DEMONSTRATION ? Promise.resolve(programmeDeDemonstration()) : programmeDeSanity();
   }
   return enCours;
 }
@@ -61,9 +55,11 @@ export function chargerProgramme() {
  * originaux, images des films et presse. Seule la fiche d’un film s’en sert ;
  * les autres pages n’attendent pas Sanity. Si le catalogue ne répond pas, ou
  * pas assez vite, le programme reste tel quel : rien n’est inventé.
+ * Lu dans Sanity, le programme a déjà tout cela.
  * @returns {Promise<Programme>}
  */
 export function chargerProgrammeComplet() {
+  if (!DEMONSTRATION) return chargerProgramme();
   if (!completEnCours) {
     completEnCours = chargerProgramme().then(async (programme) => {
       try {

@@ -32,12 +32,12 @@ export const RESEAUX = Object.freeze({
   facebook: { adresse: "https://www.facebook.com/cineminimum.ch/", compte: "Cinéma Minimum Neuchâtel" },
 });
 
-/** Tant que Minimum n’a pas ses séances dans Sanity, le site montre le
-    programme réel de la semaine du 2 au 8 décembre 2026, repris de
-    cineminimum.ch, le live de South Garden (vernissage du 18 décembre) et
-    des soirées et des lives d’essai.
-    Passer à false le jour où le Studio est branché. */
-export const DEMONSTRATION = true;
+/** false (depuis le 12.12.2026, demande d’Eliott) : le site lit le
+    programme publié dans Sanity (js/programme-sanity.js), au jour réel.
+    true : il montre le programme de démonstration de js/demo/ (la semaine
+    du 2 au 8 décembre 2026, reprise de cineminimum.ch, et des soirées et
+    des lives d’essai), comme au 2 décembre. */
+export const DEMONSTRATION = false;
 
 /** Le jour que la démonstration fait comme si c’était aujourd’hui. */
 export const JOUR_DE_DEMONSTRATION = "2026-12-02";

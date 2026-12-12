@@ -112,28 +112,47 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.
 
-## État : démonstration
+## État : le site lit Sanity (depuis le 12.12.2026)
 
-`js/config.js`, `DEMONSTRATION = true` :
-- **Cinéma** : programme réel de la semaine du 2 au 8 décembre 2026, repris de
-  cineminimum.ch le 4 décembre, complété par le catalogue Sanity de Minimum
-  (titre original, presse). Puis une planification de départ tirée au
-  hasard, du 9 décembre 2026 au 10 janvier 2027 (`PLANIFICATION_DE_DEPART`
-  dans `js/demo/films.js`), pour que les huit films du mur y restent : à
-  remplacer par le vrai programme. Dans Sanity, ces séances s'écrivent avec
-  `studio/outils/planification-aleatoire.ts` (voir `studio/LISEZ-MOI.md`).
-- **La première vraie soirée** : South Garden, vernissage du club, vendredi
-  18 décembre 2026, 18 h – 21 h, entrée libre (`js/demo/musique.js`). Ce
-  n'est pas un live : le collectif joue sur place, sans stream (Eliott,
-  10.12.2026). Son affiche est la photo du collectif envoyée par le client,
-  le fichier d'origine (2000 × 1500, reçu le 10.12.2026), réduite à
-  `assets/img/musique/south-garden-collectif.jpg`, en couleur. Dans Sanity :
-  la soirée `soiree-2026-12-18-south-garden` (l'ancien live du 18.12 est
-  supprimé), et la même photo sur la fiche de l'artiste.
-- **Musique et Radio** : soirées et lives d'essai, sans mention « exemple » à
-  l'écran (choix d'Eliott, 16.11.2026). Les affiches de soirée viennent d'images
-  du Bureau d'Eliott, pas de Minimum : **à remplacer avant la mise en ligne**
-  (droits d'auteur). Avec `DEMONSTRATION = false`, aucune n'est plus utilisée.
+`js/config.js`, `DEMONSTRATION = false` (demande d'Eliott, 12.12.2026) : le
+site lit le programme publié dans le projet Sanity de Minimum
+(`js/programme-sanity.js`), au jour réel, en une seule requête :
+
+| Sur le site | Dans Sanity |
+|---|---|
+| Séances | la Planification (`screening`) : film, jour, heure ; « Complet » et « Annulée » |
+| Films | ceux d'une séance de la Planification, et ceux cochés « Prochainement » ; affiche, photos, presse, invité·e |
+| Tarifs du cinéma | Réglages, `tarifsCinema` |
+| Soirées | `soiree` : ouverture, fin, line-up (fiches d'artiste), tarifs, affiche, texte du flyer, état de la vente |
+| Lives | `emission` : heure, durée (la fin du flyer), vidéo, visuel, texte du flyer ; « En direct » pendant sa durée |
+
+Les identifiants sont ceux de Sanity : la caisse (`api/`) retrouve par eux la
+séance ou la soirée vendue. Le passé n'est lu que sur 60 jours (les lives
+avec vidéo, tous). Un film reste sur le site selon la règle d'Eliott du
+10.12.2026 (`filmsVisibles`, `js/donnees.js`).
+
+Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
+
+- **Cinéma** : aucune séance à venir. Seuls les films « Prochainement »
+  (Mit einem Tiger schlafen, Entre les plantes) sont visibles. La
+  planification de départ (9.12.2026 – 10.1.2027, `PLANIFICATION_DE_DEPART`
+  dans `js/demo/films.js`) s'écrit dans Sanity avec
+  `studio/outils/planification-aleatoire.ts`, lancé par Eliott avec son
+  compte (voir `studio/LISEZ-MOI.md`) ; l'outil Sanity de la session de
+  Claude refuse le champ « Salle ».
+- **South Garden** (vernissage du club, 18.12.2026, 18 h – 21 h) : la soirée
+  `soiree-2026-12-18-south-garden`, avec la photo du collectif. Le texte du
+  flyer (Accroche « #southgardenlovesyou », Qui d'où « DJ collective » et
+  « Neuchâtel », Prix « Entrée libre ») est encore vide dans Sanity : il se
+  tape dans le Studio, l'outil de la session de Claude refuse ces champs.
+- **Exemples encore publiés** : 7 « Soirée club » (prévente 15 CHF, en
+  vente), 4 lives « DJ Exemple » et 3 artistes « DJ Exemple ». Ils sont sur
+  le site, avec les images du Bureau d'Eliott, pas de Minimum (droits
+  d'auteur) : **à supprimer ou remplacer avant la mise en ligne**.
+
+`DEMONSTRATION = true` remet le programme de démonstration de `js/demo/`
+(la semaine du 2 au 8 décembre 2026, South Garden, les essais), comme au
+2 décembre.
 
 ## Reste à faire
 
@@ -145,7 +164,7 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    Studio est en ligne (https://cine-minimum.sanity.studio) : c'est celui de
    Zinéma (même Planification, même menu), avec la Musique et les posts
    Instagram en plus.
-2. Brancher `donnees.js` sur Sanity, puis `DEMONSTRATION = false`.
+2. Fait le 12.12.2026 : le site lit Sanity (voir plus haut ce qui y manque).
 3. Billetterie : construite et essayée, en mode démonstration. Le compte
    SumUp de Minimum est branché et essayé (12.12.2026). Avant de l'ouvrir :
    hébergement, jauges et soirées d'exemple dans Sanity, e-mail de
