@@ -39,11 +39,12 @@ export const RESEAUX = Object.freeze({
     des lives d’essai), comme au 2 décembre. */
 export const DEMONSTRATION = false;
 
-/** Le seul flyer du mur Musique de l’accueil, répété entre les carrés
-    de couleur (le client, 12.12.2026 : « mets uniquement à gauche le flyer
+/** Le premier flyer du mur Musique de l’accueil, entre les carrés de
+    couleur (le client, 12.12.2026 : « mets uniquement à gauche le flyer
     du 18, quitte à le répéter, entrecoupé de carrés unis ») : la soirée de
-    ce jour-là (South Garden). Ce jour passé, ou à null, c’est la prochaine
-    soirée du club ; sans soirée, le prochain live. */
+    ce jour-là (South Garden). Les autres flyers à venir suivent, à tour de
+    rôle (Eliott, le même soir). Ce jour passé, ou à null, c’est la
+    prochaine soirée du club ; sans soirée, le prochain live. */
 export const FLYER_DE_L_ACCUEIL = "2026-12-18";
 
 /** Le jour que la démonstration fait comme si c’était aujourd’hui. */

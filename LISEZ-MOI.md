@@ -88,7 +88,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Sans
   cadre (11.12.2026), selon la forme de la photo (12.12.2026) : une photo
-  en hauteur porte tout le texte ; carrée ou en largeur, le nom, qui et
+  en hauteur porte tout le texte, en noir sur un aplat vert dans son coin
+  en haut à gauche ; carrée ou en largeur, le nom, qui et
   d'où et « @MINIMUM » sur le grand aplat vert du haut (12.12.2026 ; avant,
   une bande rose), la photo dessous, et le jour, les heures et le prix qui
   continuent sur la photo,
@@ -148,15 +149,15 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
   flyer (Accroche « #southgardenlovesyou », Qui d'où « DJ collective » et
   « Neuchâtel », Prix « Entrée libre ») est encore vide dans Sanity : il se
   tape dans le Studio, l'outil de la session de Claude refuse ces champs.
-- **Exemples remis** : les 7 « Soirée club » (prévente 15 CHF, en vente), les
-  4 lives et les 3 artistes « DJ Exemple ». Supprimés le matin du 12.12.2026,
-  ils ont été remis l'après-midi, à l'identique (mêmes fiches, mêmes images),
-  à la demande d'Eliott, pour que la page Musique ne montre pas que South
-  Garden. Le site ne montre que ce qui est à venir : le même jour, cinq
-  soirées et un live passés sont avancés aux semaines suivantes (19, 26 et
-  31.12.2026, 2 et 9.1.2027 ; le live au 30.12.2026), pour voir sur la page
-  Musique un flyer de chaque forme de photo (en hauteur, carrée, en
-  largeur).
+- **Un exemple par forme de photo** : la « Soirée club » du 19.12.2026
+  (photo en hauteur), le live « DJ Exemple 3 » du 24.12.2026 (en largeur)
+  et la « Soirée club » du 26.12.2026 (carrée), avec les 3 artistes « DJ
+  Exemple » de leur line-up ; les deux soirées sont en vente (prévente
+  15 CHF). Supprimés le matin du 12.12.2026, les exemples ont été remis
+  l'après-midi pour que la page Musique ne montre pas que South Garden,
+  puis réduits le soir à un de chaque forme (Eliott : « t'en as inventé
+  trop, fais juste un de chaque type, mêle-les dans la hero »). Ils
+  tournent avec South Garden entre les carrés de couleur de l'accueil.
   Leurs images viennent du Bureau d'Eliott, pas de Minimum (droits
   d'auteur) : **à supprimer ou remplacer avant la mise en ligne**.
 

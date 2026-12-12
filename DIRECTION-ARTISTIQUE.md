@@ -148,10 +148,12 @@ texte, et le flyer est en ligne. **La forme de la photo décide** (« modèle
 analogique » du client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si
 l'image est en portrait, on écrit dessus ; si l'image est carrée, on met une
 bande de couleur avec le texte dessus ») :
-- **en hauteur** (plus haute que 6:7) : pas d'aplat, tout le texte s'écrit
-  sur la photo, du nom au prix, noir ou blanc selon elle ; le flyer a la
-  forme de la photo, entière jusqu'au 2:3 d'une affiche, au-delà un peu
-  rognée en haut et en bas ;
+- **en hauteur** (plus haute que 6:7) : pas de bande, tout le texte, du nom
+  au prix, s'écrit sur la photo, en noir sur un aplat vert juste grand
+  comme lui, collé dans le coin en haut à gauche (Eliott, 12.12.2026 :
+  « mets un fond vert quand même sur l'écriture, fais quelque chose de
+  clean ») ; le flyer a la forme de la photo, entière jusqu'au 2:3 d'une
+  affiche, au-delà un peu rognée en haut et en bas ;
 - **carrée ou en largeur** : la mise en page d'avant, inchangée (la bande en
   haut, la photo, le texte qui déborde). Le client voulait la bande en bas
   d'une photo en largeur ; Eliott : « que la bande reste en haut, que ça
@@ -257,11 +259,13 @@ supprimée sur tout le site. On circule par :
   clean », Eliott, le même jour). Tous exactement de la même taille : les
   traits entre les colonnes sont des écarts de la grille, plus des
   bordures qui rétrécissaient les colonnes de deux pixels sauf la première. **Le mur
-  Musique ne montre que le flyer du 18 décembre (South Garden), répété entre
-  les six carrés** (le client : « mets uniquement à gauche le flyer du 18,
-  quitte à le répéter, entrecoupé de carrés unis : jaune, rose, rouge et
+  Musique : les flyers entre les six carrés, celui du 18 décembre (South
+  Garden) en premier** (le client : « mets uniquement à gauche le flyer du
+  18, quitte à le répéter, entrecoupé de carrés unis : jaune, rose, rouge et
   grenat, bleu pour FB et orange/violet pour Insta » ; le jour se règle dans
-  `FLYER_DE_L_ACCUEIL`, `js/config.js`). Ce qui suit décrit l'état
+  `FLYER_DE_L_ACCUEIL`, `js/config.js`). Le soir du même jour, Eliott y
+  mêle les autres flyers à venir (« un de chaque type, mêle-les dans la
+  hero ») : ils viennent à tour de rôle après celui du 18. Ce qui suit décrit l'état
   d'avant. Un onglet était une
   bande basse, toute la largeur de la colonne et trois fois moins haute que
   large, en noir et blanc, son nom écrit dessus, sans flèche** (Eliott,

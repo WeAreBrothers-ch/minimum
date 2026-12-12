@@ -226,31 +226,39 @@ function glisser(affiches, cases) {
 }
 
 /**
- * Le seul flyer du mur Musique (le client, 12.12.2026 : « mets uniquement
- * à gauche le flyer du 18 ») : la soirée du jour choisi (config.js), sinon
- * la prochaine soirée, sinon le prochain live. Aucun : rien.
+ * Les flyers du mur Musique : d’abord celui du 18 (le client, 12.12.2026 :
+ * « mets uniquement à gauche le flyer du 18 ») : la soirée du jour choisi
+ * (config.js), sinon la prochaine soirée, sinon le prochain live. Puis les
+ * autres soirées et lives à venir, dans l’ordre des dates, mêlés entre les
+ * carrés (Eliott, le même jour : « un de chaque type, mêle-les dans la
+ * hero »). Aucun : rien.
  * @param {Carte[]} musique  Les cases du mur Musique, dans l’ordre des dates.
- * @returns {Carte | undefined}
+ * @returns {Carte[]}
  */
-function flyerDeLAccueil(musique) {
+function flyersDeLAccueil(musique) {
   const soirees = musique.filter((c) => c.genre === "soiree");
-  return (
+  const premier =
     (FLYER_DE_L_ACCUEIL ? soirees.find((c) => c.soiree?.date === FLYER_DE_L_ACCUEIL) : undefined) ??
     soirees[0] ??
-    musique[0]
-  );
+    musique[0];
+  return premier ? [premier, ...musique.filter((c) => c !== premier)] : [];
 }
 
 /**
- * Les carrés de couleur, chacun suivi du flyer : « quitte à le répéter,
- * entrecoupé de carrés unis » (le client, 12.12.2026). Sans flyer, les
+ * Les carrés de couleur, chacun suivi d’un flyer, à tour de rôle (« entrecoupé
+ * de carrés unis », le client, 12.12.2026). `depart` : le rang du premier
+ * flyer, pour que la seconde colonne continue la première. Sans flyer, les
  * carrés seuls.
  * @param {Carte[]} carres
- * @param {Carte | undefined} flyer
+ * @param {Carte[]} flyers
+ * @param {number} [depart]
  * @returns {Carte[]}
  */
-function entrecouper(carres, flyer) {
-  return carres.flatMap((carre) => (flyer ? [carre, flyer] : [carre]));
+function entrecouper(carres, flyers, depart = 0) {
+  return carres.flatMap((carre, i) => {
+    const flyer = flyers[(depart + i) % Math.max(1, flyers.length)];
+    return flyer ? [carre, flyer] : [carre];
+  });
 }
 
 /**
@@ -287,10 +295,10 @@ export function initAccueil() {
 
   /**
    * Les quatre (ou deux) colonnes de l’accueil, tirées au sort une fois.
-   * Le mur Musique (le client, 12.12.2026) : le flyer du 18 seul, répété,
-   * entre les six carrés de couleur (les quatre rubriques, Instagram et
-   * Facebook). Le mur Cinéma : les films, Cinéma et Infos en tête de
-   * colonne, Facebook parmi eux. Plus de case YouTube (11.12.2026).
+   * Le mur Musique (le client et Eliott, 12.12.2026) : le flyer du 18,
+   * puis les autres flyers à venir, à tour de rôle entre les six carrés de
+   * couleur (les quatre rubriques, Instagram et Facebook). Le mur Cinéma :
+   * les films, Cinéma et Infos en tête de colonne, Facebook parmi eux. Plus de case YouTube (11.12.2026).
    * @param {Carte[]} musique
    * @param {Carte[]} cinema
    * @param {ReturnType<typeof cartesReseaux>} reseaux
@@ -304,17 +312,17 @@ export function initAccueil() {
     const largeurMur = moitieMusique?.clientWidth || window.innerWidth / 2;
     const largeur = ordinateur ? largeurMur / 2 : largeurMur;
     const ecran = (moitieMusique?.clientHeight || window.innerHeight) / Math.max(1, largeur);
-    /* Le mur Musique : le flyer du 18, répété, entre les six carrés de
-       couleur (le client, 12.12.2026). Le mur Cinéma ne change pas. */
-    const flyer = flyerDeLAccueil(musique);
+    /* Le mur Musique : le flyer du 18, puis les autres, entre les six
+       carrés de couleur (12.12.2026). Le mur Cinéma ne change pas. */
+    const flyers = flyersDeLAccueil(musique);
     const c = melanger(cinema);
     /** @type {Colonne[]} */
     let liste;
     if (ordinateur) {
       const tirage = tirerOrdinateur(ecran);
       const cases = [
-        entrecouper([o.agenda, o.cinema, reseaux.instagram], flyer),
-        entrecouper([o.musique, o.infos, reseaux.facebook], flyer),
+        entrecouper([o.agenda, o.cinema, reseaux.instagram], flyers),
+        entrecouper([o.musique, o.infos, reseaux.facebook], flyers, 3),
         [o.cinema, ...glisser(c, [reseaux.facebook])],
         [o.infos, ...decaler(c)],
       ];
@@ -327,12 +335,12 @@ export function initAccueil() {
       /** @param {Carte | undefined} carte */
       const hauteur = (carte) => (carte ? PROPORTIONS[carte.format] : 0);
       const tirage = tirerTelephone(ecran, [
-        [hauteur(flyer), hauteur(flyer)],
+        [hauteur(flyers[0]), hauteur(flyers[1] ?? flyers[0])],
         [hauteur(droite[0]), hauteur(droite[1])],
       ]);
       const { haut: hautGauche = 0, inverse: inverseGauche = false } = tirage[0] ?? {};
       const [a, b] = inverseGauche ? [o.musique, o.agenda] : [o.agenda, o.musique];
-      const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.facebook], flyer);
+      const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.facebook], flyers);
       const { haut = 0, inverse = false, entre: n = 1 } = tirage[1] ?? {};
       const [premier, second] = inverse ? [o.infos, o.cinema] : [o.cinema, o.infos];
       liste = [

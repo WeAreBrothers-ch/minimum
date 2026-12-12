@@ -57,7 +57,8 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   entrée, et la formule d'un live), et le site fait le flyer tout seul, selon le format de
-  la photo, lu tout seul : en hauteur, tout le texte s'écrit dessus ;
+  la photo, lu tout seul : en hauteur, tout le texte s'écrit dessus, en
+  noir sur un aplat vert dans le coin en haut à gauche ;
   carrée ou en largeur, l'aplat vert en haut porte le nom en noir, la photo
   est entière dessous et le jour, les heures et le prix continuent dessus
   (12.12.2026 ; le cadre dessiné du 09.12.2026 est retiré depuis le
@@ -200,6 +201,10 @@ démonstration, avec ses images :
   (17 h et 19 h le dimanche), comme le programme du site.
 - **3 artistes** « DJ Exemple 1, 2, 3 », **7 soirées** « Soirée club » (du 27
   novembre au 18 décembre) et **4 lives**, avec les images d'exemple du site.
+  Depuis le 12.12.2026, il n'en reste qu'un par forme de photo (Eliott :
+  « t'en as inventé trop, fais juste un de chaque type ») : la soirée du
+  19.12 (photo en hauteur), le live « DJ Exemple 3 » du 24.12 (en largeur)
+  et la soirée du 26.12 (carrée), avec les 3 artistes de leur line-up.
   Ces images ne viennent pas de Minimum (voir `LISEZ-MOI.md` à la racine) :
   **à remplacer avant toute mise en ligne**.
 

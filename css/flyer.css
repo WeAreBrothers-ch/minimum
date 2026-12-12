@@ -16,10 +16,13 @@
      interligne (posts du Pavillon Sicli, 11.12.2026). Sans étiquette : en
      noir sur une photo claire, en blanc sur une photo sombre
      (js/flyer-ton.js).
-   - Une photo en hauteur n'a pas d'aplat : tout le texte s'écrit dessus,
-     du nom au prix (« modèle analogique » du client, 09.12.2026 : « si
-     l'image est en portrait, on écrit dessus » ; les photos carrées et en
-     largeur gardent l'aplat en haut, Eliott, 12.12.2026).
+   - Une photo en hauteur n'a pas de bande : tout le texte s'écrit dessus,
+     du nom au prix, en noir sur un aplat vert juste grand comme lui, collé
+     dans le coin en haut à gauche (« modèle analogique » du client,
+     09.12.2026 : « si l'image est en portrait, on écrit dessus » ; Eliott,
+     12.12.2026 : « mets un fond vert quand même sur l'écriture, fais
+     quelque chose de clean »). Les photos carrées et en largeur gardent la
+     bande en haut.
    - Sans image, l'aplat fait tout le flyer (2:3).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
@@ -112,10 +115,16 @@
   color: var(--blanc);
 }
 
-/* Une photo en hauteur porte tout le texte, du nom au prix, depuis son
-   bord du haut : la même marge que l'aplat ailleurs. */
-.flyer--sur-la-photo .flyer__infos {
+/* Une photo en hauteur porte tout le texte, du nom au prix, sur un aplat
+   vert juste grand comme lui, collé dans le coin en haut à gauche : le
+   même vert, la même marge et le même noir que la bande ailleurs. Toujours
+   noir, même sur une photo sombre (le vert est dessous). */
+.flyer.flyer--sur-la-photo .flyer__infos {
+  justify-self: start;
+  max-width: 100%;
   padding-top: var(--air);
+  color: var(--noir);
+  background: var(--vert-flyer);
 }
 
 /* ---------- Sans image ---------- */

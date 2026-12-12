@@ -20,11 +20,13 @@
    - L’aplat a juste la hauteur de son texte (Eliott, 12.12.2026 : « trop
      épaisse, trop d’espace inutile ») ; le flyer a la forme de la photo
      plus l’aplat (flyer-forme.js). Sans image : l’aplat seul.
-   - Une photo en hauteur n’a pas d’aplat : tout le texte s’écrit dessus,
-     du nom au prix, et le flyer a la forme de la photo (« modèle
-     analogique » du client, 09.12.2026 : « si l’image est en portrait, on
-     écrit dessus » ; Eliott, 12.12.2026 : les photos carrées et en largeur
-     gardent l’aplat en haut, comme avant).
+   - Une photo en hauteur n’a pas de bande : tout le texte s’écrit dessus,
+     du nom au prix, en noir sur un aplat vert juste grand comme lui, collé
+     dans le coin en haut à gauche ; le flyer a la forme de la photo
+     (« modèle analogique » du client, 09.12.2026 : « si l’image est en
+     portrait, on écrit dessus » ; Eliott, 12.12.2026 : « mets un fond vert
+     quand même sur l’écriture, fais quelque chose de clean » ; les photos
+     carrées et en largeur gardent la bande en haut, comme avant).
 
      #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)   } la bande
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où          }
@@ -122,7 +124,9 @@ function composer(contenu, racine, reglages) {
   if (!image) classes.push("flyer--sans-image");
   if (surLaPhoto) classes.push("flyer--sur-la-photo");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
-  if (image && photoSombre(image.url)) classes.push("flyer--photo-sombre");
+  /* Le texte sur la photo : noir, ou blanc si elle est sombre (flyer-ton.js) ;
+     sur l’aplat vert d’une photo en hauteur, toujours noir. */
+  if (image && !surLaPhoto && photoSombre(image.url)) classes.push("flyer--photo-sombre");
   const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc([...contenu.presentation, LIEU]);
   const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
   const infos = bloc(quand) + bloc([contenu.entree]);
@@ -130,7 +134,7 @@ function composer(contenu, racine, reglages) {
   const dessous = image
     ? photoHTML(image, racine, reglages, surLaPhoto ? nom + infos : infos)
     : `<span class="flyer__infos" aria-hidden="true">${infos}</span>`;
-  const photo = image ? ` data-photo="${echapper(image.url)}"` : "";
+  const photo = image && !surLaPhoto ? ` data-photo="${echapper(image.url)}"` : "";
   /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
      « il faut que les caractères soient tous de la même taille sur les
      flyers et tous en majuscules ») : celle où le plus long mot, du nom
