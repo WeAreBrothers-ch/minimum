@@ -98,8 +98,10 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   la photo), tout le texte à une seule taille, en capitales.
   L'aplat a juste la hauteur de son texte, la photo est
   entière : le flyer a la forme de la photo, plus l'aplat
-  (`js/flyer-forme.js` ; le mur de l'accueil mesure chaque flyer,
-  `js/colonne.js`). Les jours et les heures s'écrivent dans `js/flyer-heures.js`
+  (`js/flyer-forme.js`). Sur le mur de l'accueil, chaque flyer a la taille
+  d'une affiche de film, 2:3, la photo remplit ce que l'aplat laisse
+  (12.12.2026, Eliott : « les cases musique doivent avoir la même taille
+  que celles du cinéma » ; `css/mur.css`). Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
   du menu, pas indexée) montre la machine : le même texte sur quatre photos

@@ -5,10 +5,9 @@
    tient vers la copie du milieu ; quand le défilement s’arrête trop loin,
    on revient d’un nombre entier de cycles. Le contenu étant identique
    d’une copie à l’autre, le saut ne se voit pas. Chaque case a une hauteur
-   entière en pixels : selon sa forme pour une bande ou une affiche 2:3
-   (data-format) ; mesurée pour un flyer avec photo, qui a la hauteur de son
-   texte et de sa photo (flyer-forme.js). Le cycle tombe juste et le saut
-   n’accumule aucun décalage.
+   entière en pixels, selon sa forme (data-format) : un carré, ou 2:3 pour
+   une affiche comme pour un flyer (flyer-forme.js). Le cycle tombe juste
+   et le saut n’accumule aucun décalage.
 
    Vingt et une copies : dix cycles de chaque côté du milieu, des dizaines
    de milliers de pixels. Même lancée très fort, plusieurs fois de suite,
@@ -19,7 +18,6 @@
 */
 
 import { carteHTML } from "./carte.js";
-import { fixerLesFlyers, hauteursDesCases } from "./colonne-hauteurs.js";
 import { PROPORTIONS } from "./flyer-forme.js";
 
 /** @typedef {import("./types.js").Carte} Carte */
@@ -93,10 +91,6 @@ export function monterColonne(colonne, options) {
     redessiner();
   });
 
-  /* La police arrive après le premier dessin : le texte des flyers change
-     de hauteur, on les mesure à nouveau. */
-  if (document.fonts.status !== "loaded") document.fonts.ready.then(redessiner, () => undefined);
-
   colonne.addEventListener("scroll", auDefilement, { passive: true });
   observateur.observe(colonne);
 
@@ -124,7 +118,7 @@ function construire(colonne, options) {
   for (const format of /** @type {FormatCase[]} */ (Object.keys(PROPORTIONS))) {
     colonne.style.setProperty(`--hauteur-${format}`, `${Math.round(largeur * PROPORTIONS[format])}px`);
   }
-  const hauteurs = hauteursDesCases(colonne, options, largeur);
+  const hauteurs = options.cartes.map((carte) => Math.round(largeur * PROPORTIONS[carte.format]));
   const serie = hauteurs.reduce((somme, hauteur) => somme + hauteur + joint, 0);
 
   /* Assez de tours par cycle pour qu’un cycle dépasse l’écran. */
@@ -134,7 +128,6 @@ function construire(colonne, options) {
   const cycle = serie * tours;
   const debut = Math.round(options.depart * largeur);
   colonne.innerHTML = casesHTML(options, { tours, hauteurs, joint, cycle, ecran, debut });
-  fixerLesFlyers(colonne, options.cartes, hauteurs);
   return { cycle, largeur };
 }
 

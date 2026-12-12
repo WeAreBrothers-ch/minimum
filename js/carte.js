@@ -16,7 +16,6 @@ import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
 import { reseauHTML, rubriqueHTML } from "./carte-boutons.js";
 import { flyerHTML, flyerSoireeHTML } from "./flyer.js";
-import { formatDuFlyer } from "./flyer-forme.js";
 import { sourcesImage } from "./images.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
@@ -89,7 +88,7 @@ export function cartesMusique(programme) {
       image: s.affiche,
       ligne: `${jourLongMajuscule(s.date)}, ${heureCourte(s.heure)}`,
       etat: "Soirée",
-      format: formatDuFlyer(s.affiche),
+      format: "23",
       soiree: s,
     }));
 
@@ -105,7 +104,7 @@ export function cartesMusique(programme) {
       image: e.visuel,
       ligne: `${jourLongMajuscule(e.date)}, ${heureCourte(e.heure)}`,
       etat: e.enDirect ? "En direct" : "Live à venir",
-      format: formatDuFlyer(e.visuel),
+      format: "23",
       live: e,
     }));
 

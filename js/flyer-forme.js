@@ -22,7 +22,10 @@
      une photo plus large que 16:9 perd un peu de ses côtés, et une photo
      plus haute que 2:3 un peu de son haut et de son bas : le flyer ne
      dépasse pas le format d’une affiche. css/flyer.css fait la mise en
-     page ; dans le mur, colonne.js mesure chaque flyer.
+     page. Dans le mur de l’accueil, le flyer a la taille d’une affiche
+     de film (2:3) : la photo y remplit ce que l’aplat laisse (Eliott,
+     12.12.2026 : « les cases musique doivent avoir la même taille que
+     celles du cinéma, toutes » ; css/mur.css).
    - Tout le texte du flyer est à une seule taille (le client, 12.12.2026),
      sans couper un mot : on mesure le plus long mot de tout le texte
      (taillePourLeNom), css/flyer.css en tire la taille. */
@@ -37,12 +40,10 @@
     12.12.2026 : « entrecoupé de carrés unis »), toute la largeur de la
     colonne comme les autres cases (Eliott, le même jour : « il faut que
     ça ait la même taille que les autres cases, mais juste en carré ») ;
-    2:3, une
-    affiche de film ou un flyer sans photo. Un flyer avec photo a la hauteur
-    de son texte et de sa photo : le mur la mesure (colonne.js) ; 1,25 n’est
-    qu’une estimation, pour tirer au sort la place des onglets (accueil.js).
+    2:3, une affiche de film ou un flyer, avec ou sans photo : toutes les
+    cases musique ont la taille de celles du cinéma (Eliott, 12.12.2026).
     @type {Readonly<Record<FormatCase, number>>} */
-export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, flyer: 1.25 });
+export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5 });
 
 /** Les formes de photo (hauteur pour une largeur). Sous l’aplat, une
     photo reste entière de 16:9 à 6:7 ; plus haute que 6:7, c’est une
@@ -53,16 +54,6 @@ const PHOTO_LARGE = 9 / 16;
 const PHOTO_HAUTE = 7 / 6;
 const PORTRAIT_MAX = 3 / 2;
 const CARREE_MIN = 0.87;
-
-/**
- * La forme d’une case de flyer dans le mur : à mesurer s’il a une photo ;
- * sans photo, 2:3, le format d’une affiche.
- * @param {Image | null} image
- * @returns {FormatCase}
- */
-export function formatDuFlyer(image) {
-  return image ? "flyer" : "23";
-}
 
 /**
  * La forme de la photo. Sans ses mesures, on ne sait pas : l’aplat, où le

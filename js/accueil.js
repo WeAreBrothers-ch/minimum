@@ -62,9 +62,9 @@ function onglets() {
    - chaque onglet entre en entier dans l’écran à l’arrivée ;
    - deux onglets voisins ne commencent pas à la même hauteur : jamais de
      rangée, jamais de symétrie.
-   Les mesures sont en largeurs de colonne ; une affiche de film fait 1,5,
-   un onglet 1 : un carré (12.12.2026) ; un flyer, selon son image
-   (flyer.js, PROPORTIONS). */
+   Les mesures sont en largeurs de colonne ; une affiche de film ou un
+   flyer fait 1,5, un onglet 1 : un carré (12.12.2026 ; PROPORTIONS,
+   flyer-forme.js). */
 
 /** La hauteur d’un onglet : un carré, aussi haut que la colonne est large (12.12.2026). */
 const ONGLET = PROPORTIONS.carre;

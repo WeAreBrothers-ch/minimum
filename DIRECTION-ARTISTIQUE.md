@@ -184,9 +184,11 @@ retirées le même soir.
   plus haut) ;
 - **sans image** : la bande fait tout le flyer, en 2:3, le nom et qui c'est
   en haut, le reste en bas.
-Dans le mur de l'accueil, chaque flyer est mesuré une fois dessiné, et sa
-hauteur arrondie au pixel (`js/colonne.js`) : le défilement sans fin tombe
-juste.
+Dans le mur de l'accueil, chaque flyer a la taille d'une affiche de film,
+2:3, comme toutes les cases (Eliott, 12.12.2026 : « les cases musique
+doivent avoir la même taille que celles du cinéma, toutes ») : sous
+l'aplat, la photo remplit ce qui reste, rognée sur les côtés si elle est
+plus large. Sur la page Musique, le flyer garde la forme de sa photo.
 La page `machine/` du site la montre (quatre photos, et un essai), et
 l'onglet « Flyer » d'un live ou d'une soirée, dans le Studio, montre le
 flyer de la fiche pendant qu'on la remplit (10.12.2026).

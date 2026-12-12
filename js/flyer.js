@@ -48,7 +48,7 @@
    noir et blanc ; l’affiche d’une soirée garde ses couleurs. */
 
 import { echapper } from "./format.js";
-import { formatDuFlyer, formeDeLaPhoto, taillePourLeNom } from "./flyer-forme.js";
+import { formeDeLaPhoto, taillePourLeNom } from "./flyer-forme.js";
 import { dateLongueFlyer, heuresFlyer, heuresLues, jourEtDateFlyer } from "./flyer-heures.js";
 import { sourcesImage } from "./images.js";
 
@@ -148,7 +148,7 @@ function composer(contenu, racine, reglages) {
      comme des autres lignes, tient dans la largeur. */
   const tout = [contenu.nom, ...contenu.presentation, LIEU, ...quand, contenu.entree].filter(Boolean).join(" ");
   return (
-    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${formatDuFlyer(image)}"` +
+    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="23"` +
     ` data-em="${taillePourLeNom(tout)}"` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
     bande +

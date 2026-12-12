@@ -68,9 +68,9 @@
 }
 
 /* Dans le mur, chaque case a une hauteur entière en pixels, selon sa forme
-   (data-format, colonne.js) : une affiche de film en 2:3, un onglet,
-   Instagram ou Facebook en carré uni (12.12.2026), un flyer à la hauteur
-   de son texte et de sa photo. Le défilement sans fin tombe juste. */
+   (data-format, colonne.js) : une affiche de film ou un flyer en 2:3, un
+   onglet, Instagram ou Facebook en carré uni (12.12.2026). Le défilement
+   sans fin tombe juste. */
 .moitie__colonne [data-format] {
   height: var(--hauteur-23, auto);
 }
@@ -79,7 +79,20 @@
   height: var(--hauteur-carre, auto);
 }
 
-/* Un flyer avec photo : colonne.js le mesure, puis fixe sa hauteur. */
-.moitie__colonne [data-format="flyer"] {
-  height: auto;
+/* Un flyer a la taille d'une affiche de film, comme toutes les cases
+   musique (Eliott, 12.12.2026 : « les cases musique doivent avoir la même
+   taille que celles du cinéma, toutes ») : sous l'aplat, la photo remplit
+   ce qui reste, rognée sur les côtés si elle est plus large. Sur la page
+   Musique, le flyer garde la forme de sa photo (flyer.css). */
+.moitie__colonne .flyer__photo {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.moitie__colonne .flyer__image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
 }

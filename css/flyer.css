@@ -51,9 +51,8 @@
 }
 
 /* La forme du flyer (js/flyer-forme.js) : l'aplat vert, juste haut comme
-   son texte, puis la photo. Dans le mur, colonne.js mesure le flyer et fixe sa
-   hauteur en pixels entiers, arrondie vers le bas : au pire, le dernier
-   pixel de la photo est caché. Sans photo : 2:3, comme une affiche. */
+   son texte, puis la photo. Dans le mur de l'accueil, toujours 2:3, la
+   taille d'une affiche (mur.css). Sans photo : 2:3, comme une affiche. */
 .flyer--sans-image {
   aspect-ratio: 2 / 3;
 }
