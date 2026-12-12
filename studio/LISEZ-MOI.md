@@ -223,7 +223,7 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
 - **Réglages du cinéma** et **Membership** : ce ne sont pas des exemples, mais
   les vraies infos de la page Infos du site (adresse, téléphones, e-mail,
   tarifs, remerciements, carte de membre, IBAN). Le nombre de places et la
-  jauge du club restent à remplir.
+  jauge du club : 50 chacun (chiffre du client, 12.12.2026).
 
 Depuis le 12.12.2026, le site lit ces fiches. Le même jour, à la demande
 d'Eliott, les 7 soirées, les 4 lives et les 3 artistes « DJ Exemple » ont été

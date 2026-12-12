@@ -77,9 +77,10 @@ fermée qu'une salle vendue deux fois.
 État dans Sanity au 12.12.2026 :
 
 - Tarifs du cinéma remplis (Ordinaire 16, AVS/AI 14, Réduit 10).
-- **Manquent** : « Nombre de places de la salle de cinéma » et « Jauge du
-  club » (Studio → Réglages, groupe Tarifs). Tant qu'ils sont vides, la caisse
-  ne vend rien.
+- Places de la salle de cinéma : 50 ; jauge du club : 50 (chiffre du client,
+  transmis par Eliott, 12.12.2026 ; Studio → Réglages du cinéma → Tarifs &
+  salles). La caisse ne compte que les billets vendus en ligne : pour garder
+  des places à la buvette, baisser ces chiffres.
 - Les sept « Soirée club » d'exemple, qui étaient en vente à 15 CHF, sont
   supprimées (12.12.2026). Seule South Garden reste, sans tarif : entrée
   libre, rien à vendre.

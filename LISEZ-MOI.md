@@ -167,9 +167,9 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    Instagram en plus.
 2. Fait le 12.12.2026 : le site lit Sanity (voir plus haut ce qui y manque).
 3. Billetterie : construite et essayée, en mode démonstration. Le compte
-   SumUp de Minimum est branché et essayé (12.12.2026). Avant de l'ouvrir :
-   hébergement, jauges et soirées d'exemple dans Sanity, e-mail de
-   confirmation. Tout est listé dans `BILLETTERIE.md`.
+   SumUp de Minimum est branché et essayé, les jauges sont à 50 places
+   (12.12.2026). Avant de l'ouvrir : hébergement, séances dans la
+   Planification, e-mail de confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
    « UC… ») et l'adresse YouTube de chaque live : Eliott la demande au client.
    Instagram et Facebook sont faits ; l'adresse Facebook
