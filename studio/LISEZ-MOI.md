@@ -225,9 +225,10 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
   tarifs, remerciements, carte de membre, IBAN). Le nombre de places et la
   jauge du club restent à remplir.
 
-Depuis le 12.12.2026, le site lit ces fiches : les exemples encore publiés
-(soirées, lives, artistes « DJ Exemple ») sont donc sur le site. À supprimer
-(ou à remplacer par le vrai programme) avant la mise en ligne.
+Depuis le 12.12.2026, le site lit ces fiches. Le même jour, à la demande
+d'Eliott, les 7 soirées, les 4 lives et les 3 artistes « DJ Exemple » ont été
+supprimés : ils restent seulement dans le site, pour la démonstration
+(`js/demo/`). Les films et les séances passées sont gardés.
 
 ## Lancer
 

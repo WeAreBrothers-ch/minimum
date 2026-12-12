@@ -80,10 +80,9 @@ fermée qu'une salle vendue deux fois.
 - **Manquent** : « Nombre de places de la salle de cinéma » et « Jauge du
   club » (Studio → Réglages, groupe Tarifs). Tant qu'ils sont vides, la caisse
   ne vend rien.
-- **À retirer de la vente avant d'ouvrir** : les sept « Soirée club »
-  d'exemple (« Artiste à annoncer », prévente 15 CHF) sont « disponible »
-  dans Sanity. Caisse ouverte, on pourrait payer un billet pour une soirée qui
-  n'existe pas.
+- Les sept « Soirée club » d'exemple, qui étaient en vente à 15 CHF, sont
+  supprimées (12.12.2026). Seule South Garden reste, sans tarif : entrée
+  libre, rien à vendre.
 - Aucune séance à venir dans la Planification : rien à vendre au cinéma tant
   qu'elle n'est pas remplie.
 

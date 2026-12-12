@@ -145,10 +145,11 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
   flyer (Accroche « #southgardenlovesyou », Qui d'où « DJ collective » et
   « Neuchâtel », Prix « Entrée libre ») est encore vide dans Sanity : il se
   tape dans le Studio, l'outil de la session de Claude refuse ces champs.
-- **Exemples encore publiés** : 7 « Soirée club » (prévente 15 CHF, en
-  vente), 4 lives « DJ Exemple » et 3 artistes « DJ Exemple ». Ils sont sur
-  le site, avec les images du Bureau d'Eliott, pas de Minimum (droits
-  d'auteur) : **à supprimer ou remplacer avant la mise en ligne**.
+- **Exemples supprimés** (12.12.2026, demande d'Eliott) : les 7 « Soirée
+  club », les 4 lives et les 3 artistes « DJ Exemple » ne sont plus dans
+  Sanity (leurs images venaient du Bureau d'Eliott, pas de Minimum). La page
+  Musique ne montre donc que South Garden, et aucun live tant qu'il n'y en a
+  pas. Ils restent dans `js/demo/` pour `DEMONSTRATION = true`.
 
 `DEMONSTRATION = true` remet le programme de démonstration de `js/demo/`
 (la semaine du 2 au 8 décembre 2026, South Garden, les essais), comme au
