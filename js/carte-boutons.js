@@ -1,9 +1,9 @@
 // @ts-check
 /* Minimum : les boutons du mur de l’accueil, les quatre rubriques et les
-   deux réseaux (Instagram, Facebook). Des bandes basses en noir et blanc,
-   leur nom écrit dessus (Eliott, 11.12.2026 : « mets le bouton en noir et
-   blanc et écris le nom du bouton » ; css/carte.css). carte.js les place
-   dans le mur. */
+   deux réseaux (Instagram, Facebook). Des carrés unis, chacun de sa
+   couleur, leur nom écrit dessus (le client, 12.12.2026 : « des carrés
+   unis : jaune, rose, rouge et grenat, bleu pour FB et orange/violet pour
+   Insta » ; css/carte.css). carte.js les place dans le mur. */
 
 import { RESEAUX } from "./config.js";
 import { echapper } from "./format.js";
@@ -33,7 +33,7 @@ export function cartesReseaux() {
     image: null,
     ligne: RESEAUX[reseau].compte ?? "",
     etat: "",
-    format: "bande",
+    format: "carre",
   });
 
   return { instagram: lienVers("instagram", "Instagram"), facebook: lienVers("facebook", "Facebook") };
@@ -52,8 +52,8 @@ function nomDuBouton(nom, precision) {
 }
 
 /**
- * Une rubrique dans le mur : un bouton, une bande basse en noir et blanc,
- * son nom dessus, pas de flèche.
+ * Une rubrique dans le mur : un bouton, un carré uni de sa couleur, son
+ * nom dessus, pas de flèche.
  * @param {Carte} carte
  * @param {string} lien
  * @param {string} cache     Attributs en plus (copie cachée).
@@ -61,7 +61,7 @@ function nomDuBouton(nom, precision) {
  */
 export function rubriqueHTML(carte, lien, cache) {
   return (
-    `<a class="carte carte--rubrique" href="${echapper(lien)}" data-format="${carte.format}"${cache}>` +
+    `<a class="carte carte--rubrique carte--${echapper(carte.id)}" href="${echapper(lien)}" data-format="${carte.format}"${cache}>` +
     `${nomDuBouton(carte.titre)}</a>`
   );
 }
@@ -75,7 +75,7 @@ export function rubriqueHTML(carte, lien, cache) {
  * @returns {string}
  */
 export function reseauHTML(carte, lien, cache) {
-  const classes = "carte reseau";
+  const classes = `carte reseau carte--${echapper(carte.id)}`;
   const nom = nomDuBouton(carte.titre, carte.ligne ? `de Minimum (${carte.ligne})` : "de Minimum");
   if (!carte.lien) return `<div class="${classes}" data-format="${carte.format}"${cache}>${nom}</div>`;
   return `<a class="${classes}" href="${echapper(lien)}" rel="noopener" data-format="${carte.format}"${cache}>${nom}</a>`;

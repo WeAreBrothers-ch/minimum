@@ -5,6 +5,7 @@ import { cartesReseaux } from "./carte-boutons.js";
 import { cartesCinema, cartesMusique } from "./carte.js";
 import { PROPORTIONS } from "./flyer-forme.js";
 import { ecouterLesPhotos } from "./flyer-ton.js";
+import { FLYER_DE_L_ACCUEIL } from "./config.js";
 import { chargerProgramme } from "./donnees.js";
 import { decaler, monterMur } from "./mur.js";
 
@@ -32,7 +33,7 @@ function remplir(moitie, colonnesDe, racine) {
  * @returns {Carte}
  */
 function rubrique(cle, titre, lien) {
-  return { genre: "rubrique", id: `rubrique-${cle}`, titre, lien, image: null, ligne: "", etat: "", format: "bande" };
+  return { genre: "rubrique", id: `rubrique-${cle}`, titre, lien, image: null, ligne: "", etat: "", format: "carre" };
 }
 
 /**
@@ -66,8 +67,8 @@ function onglets() {
    un onglet 1/3 : une bande (revu le 11.12.2026) ; un flyer, selon son
    image (flyer.js, PROPORTIONS). */
 
-/** La hauteur d’un onglet : une bande, trois fois moins haute que la colonne n’est large. */
-const ONGLET = PROPORTIONS.bande;
+/** La hauteur d’un onglet : un carré, aussi haut que la colonne est large (12.12.2026). */
+const ONGLET = PROPORTIONS.carre;
 /** Sur téléphone, ce qu’on voit au moins du second onglet d’une colonne. */
 const ENTAME = 0.3;
 /** Écart minimal entre les hauts de deux onglets voisins. */
@@ -225,6 +226,34 @@ function glisser(affiches, cases) {
 }
 
 /**
+ * Le seul flyer du mur Musique (le client, 12.12.2026 : « mets uniquement
+ * à gauche le flyer du 18 ») : la soirée du jour choisi (config.js), sinon
+ * la prochaine soirée, sinon le prochain live. Aucun : rien.
+ * @param {Carte[]} musique  Les cases du mur Musique, dans l’ordre des dates.
+ * @returns {Carte | undefined}
+ */
+function flyerDeLAccueil(musique) {
+  const soirees = musique.filter((c) => c.genre === "soiree");
+  return (
+    (FLYER_DE_L_ACCUEIL ? soirees.find((c) => c.soiree?.date === FLYER_DE_L_ACCUEIL) : undefined) ??
+    soirees[0] ??
+    musique[0]
+  );
+}
+
+/**
+ * Les carrés de couleur, chacun suivi du flyer : « quitte à le répéter,
+ * entrecoupé de carrés unis » (le client, 12.12.2026). Sans flyer, les
+ * carrés seuls.
+ * @param {Carte[]} carres
+ * @param {Carte | undefined} flyer
+ * @returns {Carte[]}
+ */
+function entrecouper(carres, flyer) {
+  return carres.flatMap((carre) => (flyer ? [carre, flyer] : [carre]));
+}
+
+/**
  * Un onglet, une ou deux affiches, puis l’autre onglet et le reste des affiches.
  * @param {Carte} premier
  * @param {Carte} second
@@ -258,9 +287,10 @@ export function initAccueil() {
 
   /**
    * Les quatre (ou deux) colonnes de l’accueil, tirées au sort une fois.
-   * Les réseaux (demande du client, 09.12.2026) : Instagram sur le mur
-   * Musique, Facebook sur le mur Cinéma, chacun dans une seule colonne.
-   * Plus de case YouTube (11.12.2026).
+   * Le mur Musique (le client, 12.12.2026) : le flyer du 18 seul, répété,
+   * entre les six carrés de couleur (les quatre rubriques, Instagram et
+   * Facebook). Le mur Cinéma : les films, Cinéma et Infos en tête de
+   * colonne, Facebook parmi eux. Plus de case YouTube (11.12.2026).
    * @param {Carte[]} musique
    * @param {Carte[]} cinema
    * @param {ReturnType<typeof cartesReseaux>} reseaux
@@ -274,15 +304,17 @@ export function initAccueil() {
     const largeurMur = moitieMusique?.clientWidth || window.innerWidth / 2;
     const largeur = ordinateur ? largeurMur / 2 : largeurMur;
     const ecran = (moitieMusique?.clientHeight || window.innerHeight) / Math.max(1, largeur);
-    const m = melanger(musique);
+    /* Le mur Musique : le flyer du 18, répété, entre les six carrés de
+       couleur (le client, 12.12.2026). Le mur Cinéma ne change pas. */
+    const flyer = flyerDeLAccueil(musique);
     const c = melanger(cinema);
     /** @type {Colonne[]} */
     let liste;
     if (ordinateur) {
       const tirage = tirerOrdinateur(ecran);
       const cases = [
-        [o.agenda, ...m],
-        [o.musique, ...glisser(decaler(m), [reseaux.instagram])],
+        entrecouper([o.agenda, o.cinema, reseaux.instagram], flyer),
+        entrecouper([o.musique, o.infos, reseaux.facebook], flyer),
         [o.cinema, ...glisser(c, [reseaux.facebook])],
         [o.infos, ...decaler(c)],
       ];
@@ -291,23 +323,22 @@ export function initAccueil() {
         depart: -(tirage[i]?.haut ?? 0),
       }));
     } else {
-      const gauche = glisser(m, [reseaux.instagram]);
       const droite = glisser(c, [reseaux.facebook]);
       /** @param {Carte | undefined} carte */
       const hauteur = (carte) => (carte ? PROPORTIONS[carte.format] : 0);
       const tirage = tirerTelephone(ecran, [
-        [hauteur(gauche[0]), hauteur(gauche[1])],
+        [hauteur(flyer), hauteur(flyer)],
         [hauteur(droite[0]), hauteur(droite[1])],
       ]);
-      const paires = [
-        { premier: o.agenda, second: o.musique, affiches: gauche },
-        { premier: o.cinema, second: o.infos, affiches: droite },
+      const { haut: hautGauche = 0, inverse: inverseGauche = false } = tirage[0] ?? {};
+      const [a, b] = inverseGauche ? [o.musique, o.agenda] : [o.agenda, o.musique];
+      const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.facebook], flyer);
+      const { haut = 0, inverse = false, entre: n = 1 } = tirage[1] ?? {};
+      const [premier, second] = inverse ? [o.infos, o.cinema] : [o.cinema, o.infos];
+      liste = [
+        { cartes: gauche, depart: -hautGauche },
+        { cartes: deuxOnglets(premier, second, droite, n), depart: -haut },
       ];
-      liste = paires.map(({ premier, second, affiches }, i) => {
-        const { haut = 0, inverse = false, entre: n = 1 } = tirage[i] ?? {};
-        const [a, b] = inverse ? [second, premier] : [premier, second];
-        return { cartes: deuxOnglets(a, b, affiches, n), depart: -haut };
-      });
     }
     tirages.set(ordinateur, liste);
     return liste;

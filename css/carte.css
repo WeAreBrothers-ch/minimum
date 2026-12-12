@@ -75,34 +75,64 @@
   font-size: clamp(0.9375rem, 9.5cqi, 2.25rem);
 }
 
-/* Une soirée sans affiche : rose, la couleur de la musique. Noire, elle se
-   confondrait avec les joints noirs du mur. */
+/* Une soirée sans affiche : le vert des flyers (12.12.2026). Noire, elle
+   se confondrait avec les joints noirs du mur. */
 .carte--typo.carte--soiree {
-  color: var(--texte-musique);
-  background: var(--pastille-musique);
+  color: var(--noir);
+  background: var(--vert-flyer);
 }
 
 /* ---------- Les boutons du mur : les rubriques et les réseaux ----------
    Pas de menu : les rubriques défilent avec les affiches (demande du
    client, 26.11.2026), et Instagram et Facebook avec elles (09.12.2026).
-   Une bande basse, toute la largeur de la colonne, trois fois moins haute
-   que large (11.12.2026 : « il faut que les boutons soient plus petits »).
-   En noir et blanc, leur nom écrit dessus (Eliott, 11.12.2026 : « mets le
-   bouton en noir et blanc et écris le nom du bouton », pour tous les
-   boutons) : plus de couleur par rubrique ni par réseau, et l'onglet
-   Musique ne se confond plus avec la bande rose d'un flyer. Le nom est
-   à la place du texte d'un flyer, à 4 % du bord, mais presque deux fois
-   plus gros (Eliott, 12.12.2026 : « mets les textes en plus gros ») :
-   13 % de la largeur, le plus grand où « INSTAGRAM », le plus long, tient
-   sur une ligne. cqi, c'est la largeur de la colonne (mur.css). */
+   Des carrés unis, toute la largeur de la colonne, chacun de sa couleur
+   (le client, 12.12.2026 : « des carrés unis : jaune, rose, rouge et
+   grenat, bleu pour FB et orange/violet pour Insta ») : l'Agenda jaune, la
+   Musique rose, le Cinéma rouge, les Infos grenat, Facebook bleu,
+   Instagram en deux aplats, orange et violet. Le nom reste écrit en haut,
+   pour savoir où l'on va, à 4 % du bord et à 13 % de la largeur : le plus
+   grand où « INSTAGRAM », le plus long, tient sur une ligne. cqi, c'est la
+   largeur de la colonne (mur.css). */
 .carte--rubrique,
 .reseau {
   display: block;
-  aspect-ratio: 3;
+  aspect-ratio: 1;
   margin: 0;
   padding: 4cqi;
-  color: var(--noir);
-  background: var(--blanc);
+  color: var(--texte-bouton, var(--noir));
+  background: var(--fond-bouton, var(--blanc));
+}
+
+.carte--rubrique-agenda {
+  --fond-bouton: var(--pastille-agenda);
+  --texte-bouton: var(--texte-agenda);
+}
+
+.carte--rubrique-musique {
+  --fond-bouton: var(--pastille-musique);
+  --texte-bouton: var(--texte-musique);
+}
+
+.carte--rubrique-cinema {
+  --fond-bouton: var(--pastille-cinema);
+  --texte-bouton: var(--texte-cinema);
+}
+
+.carte--rubrique-infos {
+  --fond-bouton: var(--pastille-infos);
+  --texte-bouton: var(--texte-infos);
+}
+
+.carte--reseau-facebook {
+  --fond-bouton: var(--bleu-facebook);
+  --texte-bouton: var(--blanc);
+}
+
+/* Instagram : deux aplats, coupés en biais, l'orange en haut (le nom
+   s'y écrit en noir), le violet en bas. */
+.carte--reseau-instagram {
+  --fond-bouton: linear-gradient(135deg, var(--orange-vif) 50%, var(--violet-instagram) 50%);
+  --texte-bouton: var(--noir);
 }
 
 .carte__nom {
@@ -114,7 +144,7 @@
   letter-spacing: var(--interlettre-capitales);
 }
 
-/* Au survol, le bouton s'inverse, comme toute case-lien du site. */
+/* Au survol, le carré passe au noir, comme toute case-lien du site. */
 @media (hover: hover) and (pointer: fine) {
   .carte--rubrique:hover,
   a.reseau:hover {
@@ -123,10 +153,12 @@
   }
 }
 
-/* Au clavier, un contour noir : il se voit sur le blanc. */
+/* Au clavier, un contour noir et un blanc dedans : l'un se voit sur les
+   couleurs claires, l'autre sur les foncées. */
 .carte--rubrique:focus-visible,
 .reseau:focus-visible {
   outline-color: var(--noir);
+  box-shadow: inset 0 0 0 calc(var(--trait) * 4) var(--blanc);
 }
 
 .carte--rubrique:active,

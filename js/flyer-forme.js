@@ -17,14 +17,14 @@
 /** @typedef {import("./types.js").FormatCase} FormatCase */
 /** Ce que le flyer fait de la photo : entière, ou un peu rognée sur les côtés, ou en haut et en bas. @typedef {"entiere" | "cotes" | "hauteur"} Cadrage */
 
-/** La hauteur d’une case du mur, en largeurs, selon sa forme. Une bande,
-    c’est un onglet ou un réseau : trois fois moins haute que large (revu le
-    11.12.2026 : « il faut que les boutons soient plus petits ») ; 2:3, une
+/** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
+    c’est un onglet ou un réseau, un carré uni de sa couleur (le client,
+    12.12.2026 : « entrecoupé de carrés unis ») ; 2:3, une
     affiche de film ou un flyer sans photo. Un flyer avec photo a la hauteur
     de son texte et de sa photo : le mur la mesure (colonne.js) ; 1,25 n’est
     qu’une estimation, pour tirer au sort la place des onglets (accueil.js).
     @type {Readonly<Record<FormatCase, number>>} */
-export const PROPORTIONS = Object.freeze({ bande: 1 / 3, "23": 1.5, flyer: 1.25 });
+export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, flyer: 1.25 });
 
 /** La photo d’un flyer reste entière entre ces deux formes (hauteur pour
     une largeur) : de 16:9 à 6:7. Les mêmes que .flyer__image, dans

@@ -70,7 +70,7 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
   compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par
   `npm test`). Le visuel Instagram (`insta/rendu.ts`) suit le même flyer,
-  sans le cadre : la photo, puis une bande rose, tout le texte en noir, et
+  sans le cadre : la photo, puis un grand aplat vert, tout le texte en noir, et
   plus d'étiquette « Live YouTube » ; le post d'une soirée prend son
   accroche, ses lignes et son prix comme le site (10.12.2026).
 
