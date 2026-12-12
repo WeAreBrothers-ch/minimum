@@ -5,11 +5,13 @@
      client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si l’image
      est en portrait, on écrit dessus ; si l’image est carrée, on met une
      bande de couleur avec le texte dessus ») :
-       en hauteur (plus haute que 6:7)  tout le texte s’écrit sur la photo,
-                                       sans aplat ;
-       carrée ou en largeur            en haut, l’aplat vert, la photo
-                                       dessous (« que la bande reste en
-                                       haut, comme actuellement », Eliott).
+       en hauteur (plus haute que 6:7)  la photo garde sa forme de
+                                       portrait, entière jusqu’au 2:3, et
+                                       le texte s’écrit dessus ;
+       carrée ou en largeur            la photo entière jusqu’au 6:7.
+     Dans les deux cas, l’aplat vert reste en haut (Eliott, 12.12.2026 :
+     « que la bande reste en haut, comme actuellement » ; « fais comme il
+     a dit, mais avec la bande de couleurs au-dessus »).
      L’aplat vert (le client, 12.12.2026 : « pas le rose, essaie avec le
      vert et des grands aplats ») est juste haut comme son texte (Eliott,
      le même jour : « trop épaisse, trop d’espace inutile »). La photo est
@@ -25,7 +27,7 @@
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
 /** Ce que le flyer fait de la photo : entière, ou un peu rognée sur les côtés, ou en haut et en bas. @typedef {"entiere" | "cotes" | "hauteur"} Cadrage */
-/** La forme de la photo, qui décide de la mise en page : en hauteur, le texte dessus ; carrée ou en largeur, l’aplat vert au-dessus. @typedef {"hauteur" | "carree" | "largeur"} FormePhoto */
+/** La forme de la photo, qui décide jusqu’où elle reste entière : en hauteur, jusqu’au 2:3 d’une affiche ; carrée ou en largeur, jusqu’au 6:7. @typedef {"hauteur" | "carree" | "largeur"} FormePhoto */
 
 /** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
     c’est un onglet ou un réseau, un carré uni de sa couleur (le client,
@@ -38,8 +40,7 @@ export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, flyer: 1.25 });
 
 /** Les formes de photo (hauteur pour une largeur). Sous l’aplat, une
     photo reste entière de 16:9 à 6:7 ; plus haute que 6:7, c’est une
-    photo en hauteur, le texte s’écrit dessus, et elle reste entière
-    jusqu’au 2:3 d’une affiche. Entre 0,87 et 6:7, on la dit carrée (le
+    photo en hauteur, et elle reste entière jusqu’au 2:3 d’une affiche. Entre 0,87 et 6:7, on la dit carrée (le
     texte de la page machine), sous 0,87 en largeur. Les mêmes que
     .flyer__image, dans css/flyer.css. */
 const PHOTO_LARGE = 9 / 16;

@@ -56,7 +56,7 @@ const PHOTOS = Object.freeze([
 
 /** Ce que le flyer fait d’une photo, selon sa forme (formeDeLaPhoto). @type {Readonly<Record<import("../flyer-forme.js").FormePhoto, string>>} */
 const MISES_EN_PAGE = Object.freeze({
-  hauteur: "pas de bande : tout le texte, du nom au prix, s’écrit sur la photo, en noir sur un aplat vert juste grand comme lui, dans le coin en haut à gauche ; le flyer a la forme de la photo.",
+  hauteur: "en haut, l’aplat vert avec le nom ; dessous, la photo, qui garde sa forme de portrait, et le jour, les heures et le prix écrits dessus.",
   carree: "en haut, l’aplat vert avec le nom ; dessous, la photo entière, et le jour, les heures et le prix dessus.",
   largeur: "en haut, l’aplat vert avec le nom ; dessous, la photo entière, et le jour, les heures et le prix dessus.",
 });

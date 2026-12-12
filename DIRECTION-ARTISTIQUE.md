@@ -148,12 +148,13 @@ texte, et le flyer est en ligne. **La forme de la photo décide** (« modèle
 analogique » du client, 09.12.2026, renvoyé par Eliott le 12.12.2026 : « si
 l'image est en portrait, on écrit dessus ; si l'image est carrée, on met une
 bande de couleur avec le texte dessus ») :
-- **en hauteur** (plus haute que 6:7) : pas de bande, tout le texte, du nom
-  au prix, s'écrit sur la photo, en noir sur un aplat vert juste grand
-  comme lui, collé dans le coin en haut à gauche (Eliott, 12.12.2026 :
-  « mets un fond vert quand même sur l'écriture, fais quelque chose de
-  clean ») ; le flyer a la forme de la photo, entière jusqu'au 2:3 d'une
-  affiche, au-delà un peu rognée en haut et en bas ;
+- **en hauteur** (plus haute que 6:7) : la bande verte en haut, comme les
+  autres, et la photo garde sa forme de portrait, entière jusqu'au 2:3
+  d'une affiche (au-delà un peu rognée en haut et en bas), le texte écrit
+  dessus. Eliott, 12.12.2026 : « fais comme il a dit, mais avec la bande
+  de couleurs au-dessus ». Essayés le même jour et retirés : tout le texte
+  sur la photo sans bande, puis sur un fond vert dans le coin (« ça rend
+  horrible ») ;
 - **carrée ou en largeur** : la mise en page d'avant, inchangée (la bande en
   haut, la photo, le texte qui déborde). Le client voulait la bande en bas
   d'une photo en largeur ; Eliott : « que la bande reste en haut, que ça
