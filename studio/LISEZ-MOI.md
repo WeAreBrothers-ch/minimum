@@ -228,8 +228,10 @@ Mise à jour du 4 décembre 2026, avec le vrai programme :
 
 Depuis le 12.12.2026, le site lit ces fiches. Le même jour, à la demande
 d'Eliott, les 7 soirées, les 4 lives et les 3 artistes « DJ Exemple » ont été
-supprimés : ils restent seulement dans le site, pour la démonstration
-(`js/demo/`). Les films et les séances passées sont gardés.
+supprimés le matin, puis remis l'après-midi (« remets les faux trucs de la
+musique ») : mêmes identifiants, mêmes textes, mêmes images, repris de
+l'historique de Sanity. À supprimer (ou à remplacer par le vrai programme)
+avant la mise en ligne.
 
 ## Lancer
 

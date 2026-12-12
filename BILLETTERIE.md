@@ -81,9 +81,12 @@ fermée qu'une salle vendue deux fois.
   transmis par Eliott, 12.12.2026 ; Studio → Réglages du cinéma → Tarifs &
   salles). La caisse ne compte que les billets vendus en ligne : pour garder
   des places à la buvette, baisser ces chiffres.
-- Les sept « Soirée club » d'exemple, qui étaient en vente à 15 CHF, sont
-  supprimées (12.12.2026). Seule South Garden reste, sans tarif : entrée
-  libre, rien à vendre.
+- **À retirer de la vente avant d'ouvrir** : les sept « Soirée club »
+  d'exemple (« DJ Exemple », prévente 15 CHF) sont « disponible » dans
+  Sanity. Supprimées le matin du 12.12.2026, elles ont été remises
+  l'après-midi à la demande d'Eliott, pour la page Musique. Caisse ouverte,
+  on pourrait payer un billet pour une soirée qui n'existe pas. South Garden
+  est sans tarif : entrée libre, rien à vendre.
 - Aucune séance à venir dans la Planification : rien à vendre au cinéma tant
   qu'elle n'est pas remplie.
 

@@ -146,11 +146,14 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
   flyer (Accroche « #southgardenlovesyou », Qui d'où « DJ collective » et
   « Neuchâtel », Prix « Entrée libre ») est encore vide dans Sanity : il se
   tape dans le Studio, l'outil de la session de Claude refuse ces champs.
-- **Exemples supprimés** (12.12.2026, demande d'Eliott) : les 7 « Soirée
-  club », les 4 lives et les 3 artistes « DJ Exemple » ne sont plus dans
-  Sanity (leurs images venaient du Bureau d'Eliott, pas de Minimum). La page
-  Musique ne montre donc que South Garden, et aucun live tant qu'il n'y en a
-  pas. Ils restent dans `js/demo/` pour `DEMONSTRATION = true`.
+- **Exemples remis** : les 7 « Soirée club » (prévente 15 CHF, en vente), les
+  4 lives et les 3 artistes « DJ Exemple ». Supprimés le matin du 12.12.2026,
+  ils ont été remis l'après-midi, à l'identique (mêmes fiches, mêmes images),
+  à la demande d'Eliott, pour que la page Musique ne montre pas que South
+  Garden. Le site ne montre que ce qui est à venir : au 12.12.2026, la
+  soirée du 12, celle du 18 à 23 h (après South Garden) et le live du 24.
+  Leurs images viennent du Bureau d'Eliott, pas de Minimum (droits
+  d'auteur) : **à supprimer ou remplacer avant la mise en ligne**.
 
 `DEMONSTRATION = true` remet le programme de démonstration de `js/demo/`
 (la semaine du 2 au 8 décembre 2026, South Garden, les essais), comme au
@@ -170,7 +173,8 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
 3. Billetterie : construite et essayée, en mode démonstration. Le compte
    SumUp de Minimum est branché et essayé, les jauges sont à 50 places
    (12.12.2026). Avant de l'ouvrir : hébergement, séances dans la
-   Planification, e-mail de confirmation. Tout est listé dans `BILLETTERIE.md`.
+   Planification, soirées d'exemple à retirer de la vente, e-mail de
+   confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
    « UC… ») et l'adresse YouTube de chaque live : Eliott la demande au client.
    Instagram et Facebook sont faits ; l'adresse Facebook
