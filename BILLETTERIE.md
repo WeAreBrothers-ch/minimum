@@ -32,10 +32,23 @@ Dans `js/config.js`, la ligne `BILLETTERIE` :
 
 ## Avant d'ouvrir : la liste
 
-### 1. Un compte SumUp au nom de Minimum
+### 1. Un compte SumUp au nom de Minimum : fait (12.12.2026)
 
-Pas celui de Zinéma : l'argent doit arriver sur le compte de Minimum. Il faut
-la clé API (`sup_sk_…`, sur developer.sumup.com) et le code marchand (`M…`).
+Pas celui de Zinéma : l'argent doit arriver sur le compte de Minimum.
+
+- Compte : **ASSOCIATION CINEMA MINIMUM**, code marchand **`MH4TJYGC`**
+  (Suisse, CHF).
+- Clé API secrète (`sup_sk_…`) créée par Eliott le 12.12.2026 dans
+  me.sumup.com → Paramètres → Développeurs → Clés API. Il la garde ; elle
+  n'est ni dans le dépôt ni dans ce document. Ne pas prendre la « clé
+  publique » (`sup_pk_…`) affichée sur la même page.
+- Essayée le 12.12.2026 avec la requête même de `api/_sumup.php` : SumUp
+  accepte de créer la page de paiement (1 CHF), la relit « en attente »,
+  puis l'annule. Rien n'a été encaissé.
+- Moyens de paiement en ligne ouverts sur ce compte : carte, Apple Pay,
+  Google Pay. Pas TWINT (à demander à SumUp si Minimum le veut en ligne).
+- La page de paiement porte le nom de l'association mais pas encore de logo :
+  me.sumup.com → Paramètres → Valorisation de la marque.
 
 ### 2. Sanity (projet de Minimum, `hvxsup1j`)
 
@@ -55,6 +68,19 @@ la page et le serveur s'en servent pour reconnaître le tarif.
 
 Sans tarif ou sans jauge, le serveur refuse de vendre : mieux vaut une caisse
 fermée qu'une salle vendue deux fois.
+
+État dans Sanity au 12.12.2026 :
+
+- Tarifs du cinéma remplis (Ordinaire 16, AVS/AI 14, Réduit 10).
+- **Manquent** : « Nombre de places de la salle de cinéma » et « Jauge du
+  club » (Studio → Réglages, groupe Tarifs). Tant qu'ils sont vides, la caisse
+  ne vend rien.
+- **À retirer de la vente avant d'ouvrir** : les sept « Soirée club »
+  d'exemple (« Artiste à annoncer », prévente 15 CHF) sont « disponible »
+  dans Sanity. Caisse ouverte, on pourrait payer un billet pour une soirée qui
+  n'existe pas.
+- Aucune séance à venir dans la Planification : rien à vendre au cinéma tant
+  qu'elle n'est pas remplie.
 
 Un jeton Sanity réservé à la caisse (projet `minimum`, droits « Editor ») : on
 pourra le retirer sans rien couper d'autre.

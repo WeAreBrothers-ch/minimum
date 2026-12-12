@@ -24,11 +24,12 @@
 
 return [
     /* SumUp : compte AU NOM DE MINIMUM (pas celui de Zinéma).
-       Clé sur https://developer.sumup.com → API keys (« sup_sk_… »),
-       code marchand dans SumUp → Profil → Paramètres (« MXXXXXXX »). */
+       Clé secrète « sup_sk_… » : me.sumup.com → Paramètres → Développeurs
+       → Clés API (Eliott l'a créée le 12.12.2026 et la garde ; pas la
+       clé publique « sup_pk_… »). Le code marchand n'est pas secret. */
     'sumup' => [
         'cle_api' => 'sup_sk_XXXXXXXXXXXXXXXXXXXXXXXXXXXX',
-        'code_marchand' => 'MXXXXXXX',
+        'code_marchand' => 'MH4TJYGC',
     ],
 
     /* Sanity : le projet de Minimum (indépendant de celui de Zinéma).

@@ -146,8 +146,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    Zinéma (même Planification, même menu), avec la Musique et les posts
    Instagram en plus.
 2. Brancher `donnees.js` sur Sanity, puis `DEMONSTRATION = false`.
-3. Billetterie : construite et essayée, en mode démonstration. Avant de
-   l'ouvrir : compte SumUp au nom de Minimum, champs Sanity, e-mail de
+3. Billetterie : construite et essayée, en mode démonstration. Le compte
+   SumUp de Minimum est branché et essayé (12.12.2026). Avant de l'ouvrir :
+   hébergement, jauges et soirées d'exemple dans Sanity, e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
    « UC… ») et l'adresse YouTube de chaque live : Eliott la demande au client.
@@ -163,7 +164,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
    l'ancienne copie du schéma et refuse ces champs : ils se tapent dans le
    Studio.
 6. Les vraies affiches des soirées : plus tard, quand le client les aura.
-7. Paiement par carte : à faire par Eliott (voir `BILLETTERIE.md`).
+7. Paiement par carte : compte SumUp et clé faits (12.12.2026) ; reste
+   l'hébergement, à faire par Eliott (voir `BILLETTERIE.md`).
 8. Matière à fournir par le client : voir `DIRECTION-ARTISTIQUE.md`.
 9. Avant la mise en ligne : ajouter l'adresse définitive aux origines autorisées
    (CORS) du projet Sanity, sinon le contenu ne se charge pas ; favicon à partir
