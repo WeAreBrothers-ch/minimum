@@ -23,7 +23,7 @@ import { monterPanneau } from "../billetterie/panneau.js";
 import { chargerProgrammeComplet, estAnnonce, filmParId, seancesAVenir } from "../donnees.js";
 import { duree, echapper, heureCourte, jourCourt, jourLong, jourLongMajuscule } from "../format.js";
 import { bandeAnnonceHTML } from "./bande-annonce.js";
-import { afficheHTML, afficherErreur, allerALAncre, nommerPage, zoneAremplir } from "./commun.js";
+import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { caseBilletsHTML, faitsHTML, retourHTML } from "./detail-cases.js";
 import { liensHTML, photosHTML } from "./film-commun.js";
 
@@ -179,6 +179,7 @@ export function initFilm() {
         `${film.titre}, de ${film.realisation} (${film.pays}, ${film.annee}). Séances et billets au cinéma Minimum, à Neuchâtel.`
       );
       zone.innerHTML = ficheHTML(film, programme, options);
+      appliquerProportions(zone);
       monterPanneau(zone, options, fin.signal);
       allerALAncre();
     })

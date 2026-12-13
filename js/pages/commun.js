@@ -43,10 +43,25 @@ export function afficheHTML(image, titre, reglages = {}) {
   const dimensions = naturelle ? `width="${image.largeur}" height="${image.hauteur}"` : 'width="360" height="540"';
   const chargement = detail || reglages.prioritaire === true ? 'fetchpriority="high"' : 'loading="lazy"';
   return (
-    `<div class="fiche__affiche${naturelle ? ` fiche__affiche--naturelle" style="--proportion: ${image.largeur} / ${image.hauteur}` : ""}">` +
+    `<div class="fiche__affiche${naturelle ? ` fiche__affiche--naturelle" data-proportion="${image.largeur} / ${image.hauteur}` : ""}">` +
     `<img src="${echapper(src)}"${variantes} ` +
     `${dimensions} alt="${echapper(image.alt)}" ${chargement} decoding="async"></div>`
   );
+}
+
+/**
+ * Donne à chaque affiche « naturelle » ses proportions, une fois la fiche
+ * insérée. Par le script et non par un attribut style : la politique de
+ * sécurité du site (.htaccess, style-src 'self') refuse les styles écrits
+ * dans le HTML, et la case de l’affiche s’écrasait à 0 px (13.12.2026).
+ * @param {ParentNode} zone
+ */
+export function appliquerProportions(zone) {
+  for (const affiche of zone.querySelectorAll("[data-proportion]")) {
+    if (affiche instanceof HTMLElement && affiche.dataset.proportion) {
+      affiche.style.setProperty("--proportion", affiche.dataset.proportion);
+    }
+  }
 }
 
 /**

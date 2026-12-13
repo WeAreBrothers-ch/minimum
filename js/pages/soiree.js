@@ -9,7 +9,7 @@ import { caisseHTML } from "../billetterie/panneau-html.js";
 import { monterPanneau } from "../billetterie/panneau.js";
 import { chargerProgramme, soireeParId } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
-import { afficheHTML, afficherErreur, allerALAncre, nommerPage, zoneAremplir } from "./commun.js";
+import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { heureFlyer } from "../flyer-heures.js";
 import { caseBilletsHTML, retourHTML } from "./detail-cases.js";
 
@@ -195,6 +195,7 @@ export function initSoiree() {
       const options = optionsAchat(soiree);
       nommerPage(`${soiree.titre}, ${horaire(soiree)} : Minimum Neuchâtel`, `${soiree.titre} au club Minimum, ${horaire(soiree)}. Line-up, horaires et billets.`);
       zone.innerHTML = ficheHTML(soiree, options);
+      appliquerProportions(zone);
       ajusterTitre(zone, fin.signal);
       monterPanneau(zone, options, fin.signal);
       allerALAncre();
