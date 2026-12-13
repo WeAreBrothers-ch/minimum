@@ -57,7 +57,7 @@ export const JOUR_DE_DEMONSTRATION = "2026-12-02";
     SumUp. Il faut le compte SumUp de Minimum et les clés (LISEZ-MOI.md).
     « fermee » : pas de vente en ligne, seulement la buvette.
     @type {"demonstration" | "ouverte" | "fermee"} */
-export const BILLETTERIE = "demonstration";
+export const BILLETTERIE = "ouverte";
 
 /** Au-delà, on demande d’écrire au lieu (même limite que le serveur). */
 export const MAX_BILLETS = 10;

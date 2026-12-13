@@ -3,12 +3,12 @@
    Minimum : clés secrètes de la billetterie.
 
    ATTENTION : CE FICHIER NE DOIT JAMAIS ÊTRE ACCESSIBLE DEPUIS INTERNET.
-   Sur Infomaniak, le site public est le dossier « web/ ». Ce
-   fichier se dépose À CÔTÉ de « web/ », jamais dedans :
+   Sur Infomaniak, le site public est le dossier « sites/cineminimum.ch/ ».
+   Ce fichier se dépose UN CRAN AU-DESSUS, dans « sites/ », jamais dedans :
 
-       /home/clients/xxxx/sites/cineminimum.ch/
-       ├── config.php      ←  ce fichier, renommé (secret)
-       └── web/            ←  le site public
+       /home/clients/xxxx/sites/
+       ├── config.php          ←  ce fichier, renommé (secret)
+       └── cineminimum.ch/     ←  le site public
            ├── index.html
            ├── api/
            └── …
@@ -16,7 +16,7 @@
    Marche à suivre :
      1. copier ce fichier en « config.php » au bon endroit ;
      2. remplir les valeurs ci-dessous ;
-     3. ne JAMAIS le mettre sur GitHub ni dans le dossier web/.
+     3. ne JAMAIS le mettre sur GitHub ni dans le dossier du site.
 
    Si une clé fuite, quelqu'un peut encaisser ou rembourser à la
    place de Minimum : la régénérer depuis SumUp ou Sanity.

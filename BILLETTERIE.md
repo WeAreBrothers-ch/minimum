@@ -24,10 +24,13 @@ adresse de billet à la main ne fabrique pas de billet.
 
 Dans `js/config.js`, la ligne `BILLETTERIE` :
 
-- `"demonstration"` (aujourd'hui) : le panneau d'achat fonctionne, et « Payer »
+- `"demonstration"` : le panneau d'achat fonctionne, et « Payer »
   mène directement au billet (référence MIN-000000), sans paiement. Rien n'est
   envoyé au serveur.
-- `"ouverte"` : la vraie vente. À n'activer que quand tout ce qui suit est prêt.
+- `"ouverte"` (depuis le 13.12.2026, demande d'Eliott : « je veux que la caisse
+  fonctionne ») : la vraie vente. Tant que `config.php` n'est pas sur le
+  serveur, celui-ci refuse de vendre (« La billetterie n'est pas encore
+  configurée. ») : aucun billet, vrai ou faux, ne sort.
 - `"fermee"` : plus de panneau d'achat, seulement les infos de vente à la buvette.
 
 ## Avant d'ouvrir : la liste
@@ -104,18 +107,30 @@ pourra le retirer sans rien couper d'autre.
 
 ### 3. L'hébergement
 
-PHP 8.1 ou plus, avec cURL (tous les hébergements web Infomaniak). Le site
-public va dans `web/`, la configuration secrète **à côté**, jamais dedans :
+PHP 8.1 ou plus, avec cURL (tous les hébergements web Infomaniak).
+
+En ligne depuis le 13.12.2026 : hébergement « zinema.ch » de l'organisation
+Zinéma, site **cineminimum.ch** à part (avec www.cineminimum.ch), dont le
+dossier public est `/sites/cineminimum.ch` lui-même (pas de sous-dossier
+`web/`). La configuration secrète va donc **un cran au-dessus**, dans `/sites/` :
 
 ```
-/home/clients/xxxx/sites/cineminimum.ch/
-├── config.php      ← copie remplie de serveur/config.exemple.php
-└── web/            ← le site : index.html, api/, billet/, film/, soiree/…
+/home/clients/xxxx/
+├── web/                     ← le site zinema.ch (ne pas y toucher)
+└── sites/
+    ├── config.php           ← copie remplie de serveur/config.exemple.php
+    └── cineminimum.ch/      ← le site public : index.html, api/, billet/, film/…
 ```
 
-Ne pas envoyer en ligne : `serveur/`, `node_modules/`, les fichiers `.md`,
-`package.json`, `tsconfig.json`. Le serveur refuse de lire un `config.php` posé
-dans le dossier public.
+`api/_socle.php` remonte depuis `api/` et trouve `sites/config.php` (deuxième
+niveau) ; il refuse un `config.php` posé dans le dossier public. Ne pas le
+poser à la racine de l'hébergement : le site de Zinéma, dans `web/`, pourrait
+le trouver en remontant les dossiers.
+
+Le site est envoyé à chaque push sur `main` par `.github/workflows/deploy.yml`
+(utilisateur FTP `azsa_deploy_cineminimum`, limité à `/sites/cineminimum.ch` :
+il ne voit pas `config.php`). Le workflow n'envoie pas `serveur/`, `studio/`,
+`outils/`, `node_modules/`, les fichiers `.md`, `package.json`, `tsconfig.json`.
 
 ### 4. Ouvrir
 

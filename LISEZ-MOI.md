@@ -183,10 +183,12 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    Zinéma (même Planification, même menu), avec la Musique et les posts
    Instagram en plus.
 2. Fait le 12.12.2026 : le site lit Sanity (voir plus haut ce qui y manque).
-3. Billetterie : construite et essayée, en mode démonstration. Le compte
-   SumUp de Minimum est branché et essayé, les jauges sont à 50 places
-   (12.12.2026). Avant de l'ouvrir : hébergement, séances dans la
-   Planification, soirées d'exemple à retirer de la vente, e-mail de
+3. Billetterie : construite et essayée. Le compte SumUp de Minimum est
+   branché et essayé, les jauges sont à 50 places (12.12.2026). Le site est
+   en ligne sur Infomaniak (https://cineminimum.ch, 13.12.2026) et la caisse
+   y est `"ouverte"` (demande d'Eliott) : elle vend dès que `config.php` est
+   posé dans `/sites/` sur le serveur. Avant de le poser : soirées d'exemple
+   et séance d'essai à retirer de la vente. Reste aussi l'e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
    « UC… ») et l'adresse YouTube de chaque live : Eliott la demande au client.
