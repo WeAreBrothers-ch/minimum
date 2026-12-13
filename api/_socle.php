@@ -51,7 +51,7 @@ set_exception_handler(static function (Throwable $e): void {
 /* ---------------- Configuration secrète ---------------- */
 
 /* Le fichier config.php vit HORS du dossier public (voir
-   serveur/config.exemple.php). On remonte jusqu'à quatre niveaux
+   serveur/config.exemple.php). On remonte de deux niveaux au plus
    au-dessus de /api et on écarte toute piste située dans le dossier
    public : y déposer les clés reviendrait à les publier. */
 function config(): array
@@ -61,8 +61,13 @@ function config(): array
         return $config;
     }
     $racinePublique = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+    /* Deux niveaux seulement : sites/config.php (le site est sites/cineminimum.ch)
+       ou, si le site public est un sous-dossier web/, celui qui le contient.
+       Plus haut, c'est la racine de l'hébergement, partagée avec Zinéma : son
+       config.php à elle s'y trouve (constaté le 13.12.2026), il ne doit jamais
+       être lu ici. */
     $pistes = [];
-    for ($niveau = 1; $niveau <= 4; $niveau++) {
+    for ($niveau = 1; $niveau <= 2; $niveau++) {
         $pistes[] = dirname(__DIR__, $niveau) . '/config.php';
     }
     foreach ($pistes as $piste) {
@@ -74,7 +79,14 @@ function config(): array
             error_log('[minimum-billetterie] config.php ignoré : il est dans le dossier public (' . $reel . ')');
             continue;
         }
-        $config = require $reel;
+        $candidat = require $reel;
+        /* Seul le config.php du projet Sanity de Minimum compte : jamais les
+           clés d'un autre site du même hébergement. */
+        if (!is_array($candidat) || ($candidat['sanity']['projet'] ?? null) !== 'hvxsup1j') {
+            error_log('[minimum-billetterie] config.php ignoré : ce n’est pas celui de Minimum (' . $reel . ')');
+            continue;
+        }
+        $config = $candidat;
         break;
     }
     if (!is_array($config)) {

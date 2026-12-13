@@ -122,10 +122,12 @@ dossier public est `/sites/cineminimum.ch` lui-même (pas de sous-dossier
     └── cineminimum.ch/      ← le site public : index.html, api/, billet/, film/…
 ```
 
-`api/_socle.php` remonte depuis `api/` et trouve `sites/config.php` (deuxième
-niveau) ; il refuse un `config.php` posé dans le dossier public. Ne pas le
-poser à la racine de l'hébergement : le site de Zinéma, dans `web/`, pourrait
-le trouver en remontant les dossiers.
+`api/_socle.php` remonte depuis `api/` de deux niveaux au plus et trouve
+`sites/config.php` ; il refuse un `config.php` posé dans le dossier public,
+et tout `config.php` dont le projet Sanity n'est pas `hvxsup1j`. La racine de
+l'hébergement contient le `config.php` de la billetterie de **Zinéma**
+(constaté le 13.12.2026 : avant ce garde-fou, la caisse de Minimum le lisait
+au troisième niveau). Ne jamais y poser celui de Minimum, ni l'en retirer.
 
 Le site est envoyé à chaque push sur `main` par `.github/workflows/deploy.yml`
 (utilisateur FTP `azsa_deploy_cineminimum`, limité à `/sites/cineminimum.ch` :
