@@ -29,6 +29,15 @@ de style et des modules (`outils/versionner.mjs`, lancé par
 `.github/workflows/deploy.yml` sur la copie envoyée, jamais sur le dépôt) :
 un navigateur ne réutilise jamais une copie d'un déploiement précédent.
 
+## L'image d'un lien partagé
+
+Quand on envoie un lien du site (WhatsApp, Facebook, Messages…), l'aperçu
+montre `assets/img/apercu-lien.jpg` : la salle, les carrés Cinéma et Musique
+et le grand MINIMUM du pied de page. Le dessin est dans
+`outils/apercu/apercu.html` ; `node outils/apercu-lien.mjs` le redessine
+(il faut Playwright). Après un changement, renommer le fichier dans les pages
+(`og:image`) : WhatsApp et Facebook gardent longtemps l'image d'une adresse.
+
 ## Vérifier
 
 ```

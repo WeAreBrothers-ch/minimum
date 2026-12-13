@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- Minimum : l'image qui accompagne un lien vers le site (WhatsApp,
+     Facebook, Instagram, Messages…), dessinée comme le site : des cases
+     jointes d'un trait noir, la salle aux fauteuils rouges, les carrés
+     Cinéma et Musique de l'accueil, et le grand MINIMUM du pied de page.
+     Dessinée à 600 × 315, rendue au double (1200 × 630) par
+     outils/apercu-lien.mjs. Les couleurs sont celles de css/jetons.css. -->
+<html lang="fr-CH">
+<head>
+<meta charset="UTF-8" />
+<style>
+  @font-face {
+    font-family: "Archivo";
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    src: url("{{POLICE}}") format("woff2-variations");
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html, body { width: 600px; height: 315px; }
+
+  body {
+    display: grid;
+    /* La photo, puis deux carrés : 256 + 170 + 170, et les deux traits. */
+    grid-template-columns: minmax(0, 1fr) 170px 170px;
+    grid-template-rows: 170px minmax(0, 1fr);
+    gap: 2px;
+    font-family: "Archivo", sans-serif;
+    background: #000;
+  }
+
+  .salle {
+    background: url("{{SALLE}}") center / cover no-repeat;
+  }
+
+  .carre {
+    padding: 4%;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .carre--cinema { color: #fff; background: #a72920; }
+  .carre--musique { color: #000; background: #f48fbf; }
+
+  .pied {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 0 16px 14px;
+    color: #fff;
+    background: #000;
+  }
+
+  .marque {
+    font-size: 116px;
+    font-weight: 900;
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .devise {
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="salle"></div>
+  <div class="carre carre--cinema">Cinéma</div>
+  <div class="carre carre--musique">Musique</div>
+  <div class="pied">
+    <p class="marque">Minimum</p>
+    <p class="devise">Cinéma, club et radio à La Case à Chocs, Neuchâtel</p>
+  </div>
+</body>
+</html>
