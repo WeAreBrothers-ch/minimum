@@ -84,19 +84,14 @@ fermée qu'une salle vendue deux fois.
   transmis par Eliott, 12.12.2026 ; Studio → Réglages du cinéma → Tarifs &
   salles). La caisse ne compte que les billets vendus en ligne : pour garder
   des places à la buvette, baisser ces chiffres.
-- **À retirer de la vente avant d'ouvrir** : les deux « Soirée club »
-  d'exemple (19 et 26.12.2026, « DJ Exemple », prévente 15 CHF) sont
-  « disponible » dans Sanity. Il n'en reste que deux depuis le soir du
-  12.12.2026 (un exemple par forme de photo, à la demande d'Eliott). Caisse ouverte,
-  on pourrait payer un billet pour une soirée qui n'existe pas. South Garden
-  est sans tarif : entrée libre, rien à vendre.
-- Une seule séance à venir, **une séance d'essai** : Nicole Nicole, mardi
-  15.12.2026 à 20 h (`seance-essai-2026-12-15-nicole-nicole`), ajoutée le
-  12.12.2026 à la demande d'Eliott pour essayer la réservation. Son champ
-  « Salle » est vide (l'outil Sanity de la session de Claude ne le connaît
-  pas) : le site et la caisse ne s'en servent pas. **À supprimer avant
-  d'ouvrir** si elle n'a pas vraiment lieu (Studio → la séance → « … » →
-  Supprimer).
+- **Dépubliées le 13.12.2026** (Eliott : « fais tout toi-même ») : les deux
+  « Soirée club » d'exemple (19 et 26.12.2026, « DJ Exemple », prévente
+  15 CHF) et la séance d'essai Nicole Nicole du 15.12.2026
+  (`seance-essai-2026-12-15-nicole-nicole`). Caisse ouverte, on aurait pu
+  payer un billet pour un événement qui n'existe pas. Elles restent en
+  brouillon dans le Studio : « Publier » les remet. South Garden est sans
+  tarif : entrée libre, rien à vendre. Le live « DJ Exemple 3 » (24.12.2026,
+  rien à vendre) est encore publié, avec son image d'exemple.
 - L'argent des ventes : SumUp le verse tout seul sur le compte bancaire
   du compte SumUp (un compte PostFinance, vérifié chez SumUp le
   12.12.2026), au rythme de versement choisi dans me.sumup.com ; rien à
