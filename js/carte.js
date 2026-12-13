@@ -3,7 +3,8 @@
 
    - Un film : son affiche, telle quelle.
    - Un live, une soirée : un flyer, sans cadre (flyer.js, demandes du
-     client des 09 et 11.12.2026).
+     client des 09 et 11.12.2026), en 2:3 ou carré selon sa photo
+     (flyer-forme.js).
    - Une rubrique, Instagram, Facebook : un bouton, une bande basse en
      noir et blanc, son nom écrit dessus (Eliott, 11.12.2026). Instagram
      et Facebook mènent aux comptes de Minimum (config.js, RESEAUX). Plus
@@ -16,6 +17,7 @@ import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
 import { reseauHTML, rubriqueHTML } from "./carte-boutons.js";
 import { flyerHTML, flyerSoireeHTML } from "./flyer.js";
+import { formatDuFlyer } from "./flyer-forme.js";
 import { sourcesImage } from "./images.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
@@ -88,7 +90,7 @@ export function cartesMusique(programme) {
       image: s.affiche,
       ligne: `${jourLongMajuscule(s.date)}, ${heureCourte(s.heure)}`,
       etat: "Soirée",
-      format: "23",
+      format: formatDuFlyer(s.affiche),
       soiree: s,
     }));
 
@@ -104,7 +106,7 @@ export function cartesMusique(programme) {
       image: e.visuel,
       ligne: `${jourLongMajuscule(e.date)}, ${heureCourte(e.heure)}`,
       etat: e.enDirect ? "En direct" : "Live à venir",
-      format: "23",
+      format: formatDuFlyer(e.visuel),
       live: e,
     }));
 

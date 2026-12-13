@@ -87,17 +87,24 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Sans
-  cadre (11.12.2026), toujours en 2:3, la forme d'une affiche de film
-  (12.12.2026, Eliott : « les cases musique doivent avoir la même taille
-  que celles du cinéma »), et selon la forme de la photo, comme le client
-  l'a demandé (« modèle analogique » du 09.12.2026 ; Eliott, 12.12.2026 au
-  soir : « mets la barre de couleur en bas, fais tout comme il a
-  demandé ») : une photo en hauteur remplit le flyer et porte tout le
-  texte, en bas, en blanc sur un voile sombre (« faut que ce soit bien
-  lisible ») ; une photo carrée ou en largeur reste entière en haut, et
-  la bande verte, en bas, complète le flyer en 2:3, avec tout le texte en
-  noir, le nom en haut, le jour, les heures et le prix en bas. Tout le
-  texte à une seule taille, en capitales (`js/flyer-forme.js`).
+  cadre (11.12.2026), selon la forme de la photo, comme le client l'a
+  écrit (« modèle analogique » du 09.12.2026 : « si l'image est en
+  portrait, on écrit dessus ; si l'image est carrée, on met une bande de
+  couleur avec le texte dessus ; si l'image est en paysage, Sanity en fait
+  un carré en rajoutant une bande en bas de l'image avec le texte ») :
+  une photo en hauteur fait un flyer en 2:3, la forme d'une affiche de
+  film, qu'elle remplit, avec tout le texte en bas, en blanc sur un voile
+  sombre (« faut que ce soit bien lisible ») ; une photo carrée ou en
+  largeur fait un flyer carré, la photo entière en haut, la bande verte en
+  bas avec tout le texte en noir, le nom en haut, le jour, les heures et
+  le prix en bas : sous une photo en largeur, elle complète le carré ; si
+  le texte demande plus de place (une photo carrée, une en 4:3), elle se
+  pose sur le bas de la photo, sans la rogner. Du 12 au 13.12.2026, tous
+  les flyers étaient en 2:3 (« les cases musique doivent avoir la même
+  taille que celles du cinéma ») : sous une photo en largeur, la bande
+  était plus haute que la photo, à moitié vide (Eliott, 13.12.2026 :
+  « est-ce que c'est comme il a demandé ? […] c'est un peu bizarre »).
+  Tout le texte à une seule taille, en capitales (`js/flyer-forme.js`).
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors

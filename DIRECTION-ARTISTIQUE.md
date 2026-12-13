@@ -126,8 +126,9 @@ autour des lettres (des taches).
 vert du site, texte noir 7:1). Le matin, en haut, il faisait au moins la
 moitié de la largeur du flyer ; Eliott, le même jour : « elle est trop
 épaisse, il y a trop d'espace inutile » (juste haut comme son texte
-l'après-midi) ; le soir, en bas, il complète le flyer en 2:3, comme le
-client l'avait demandé (voir « La machine à flyers »). Le client : « il ne faut pas que la couleur utilisée pour les
+l'après-midi) ; le soir, en bas, il complète le flyer en 2:3 ; depuis le
+13.12.2026, en bas d'un flyer carré, comme le client l'avait demandé (voir
+« La machine à flyers »). Le client : « il ne faut pas que la couleur utilisée pour les
 flyers soit le rose, qui est une des trois couleurs du lieu : essaie avec le
 vert et des grands aplats de couleurs [...] il faut aller jusqu'au bout des
 idées ». Avant, rose (choix d'Eliott du 11.12.2026). **Tout le texte d'un
@@ -150,31 +151,43 @@ l'Agenda. Le flyer du live en cours reste au programme, à sa date, et mène
 
 **La machine à flyers, selon l'image** (`js/flyer-forme.js`,
 `js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le
-texte, et le flyer est en ligne. **Le flyer a la forme d'une affiche de
-film, 2:3, partout** : sur l'accueil, il a la taille des affiches du
-cinéma (Eliott, 12.12.2026 : « les cases musique doivent avoir la même
-taille que celles du cinéma, toutes »). **La forme de la photo décide,
-comme le client l'a demandé** (« modèle analogique », 09.12.2026 : « si
-l'image est en portrait, on écrit dessus ; si l'image est carrée, on met
-une bande de couleur avec le texte » ; une photo en largeur entière, et une
-bande en bas ; le 11.12.2026, pour South Garden : « il ne faut pas le
-croper davantage, mais en faire un format portrait : la machine complète
-le format original en ajoutant une bande ») :
-- **en hauteur** (plus haute que 6:7) : pas de bande ; la photo remplit
-  le flyer (moins haute qu'une affiche, elle perd un peu de ses côtés ;
-  plus haute, un peu en haut et en bas), et tout le texte, du nom au prix,
-  s'écrit dessus, **en bas**, en blanc sur un voile sombre qui monte du
-  bas et s'efface (« faut que ce soit bien lisible », Eliott) ;
+texte, et le flyer est en ligne. **La forme de la photo décide de celle
+du flyer, comme le client l'a écrit** (« modèle analogique »,
+09.12.2026 : « on entre une photo carrée ou portrait dans Sanity avec le
+texte et hop on a le flyer en ligne : si l'image est en portrait, on
+écrit dessus ; si l'image est carrée, on met une bande de couleur avec le
+texte dessus ; si l'image est en paysage, Sanity en fait un carré en
+rajoutant une bande en bas de l'image avec le texte » ; le 11.12.2026,
+pour South Garden : « il ne faut pas le croper davantage : la machine
+complète le format original en ajoutant une bande ») :
+- **en hauteur** (plus haute que 6:7) : **un flyer en 2:3**, la forme
+  d'une affiche de film. Pas de bande ; la photo remplit le flyer (moins
+  haute qu'une affiche, elle perd un peu de ses côtés ; plus haute, un peu
+  en haut et en bas), et tout le texte, du nom au prix, s'écrit dessus,
+  **en bas**, en blanc sur un voile sombre qui monte du bas et s'efface
+  (« faut que ce soit bien lisible », Eliott) ;
 - **carrée** (de 0,87 à 6:7) et **en largeur** (sous 0,87, comme la photo
-  de South Garden en 4:3) : la photo **entière, en haut**, sans rien
-  dessus ; **en bas, la bande verte**, qui complète le flyer en 2:3, avec
-  tout le texte en noir : le nom, qui et d'où, « @MINIMUM » en haut de la
-  bande, le jour, les heures et le prix en bas. Plus la photo est large,
-  plus la bande est grande (« des grands aplats de couleurs », le client).
-  Si le texte ne tient pas sous une photo presque en hauteur, la photo
-  perd un peu en haut et en bas : le texte n'est jamais coupé ;
-- **sans image** : la bande fait tout le flyer, le nom en haut, le reste
-  en bas.
+  de South Garden en 4:3) : **un flyer carré**. La photo **entière, en
+  haut** ; **en bas, la bande verte**, avec tout le texte en noir : le
+  nom, qui et d'où, « @MINIMUM » en haut de la bande, le jour, les heures
+  et le prix en bas. Sous une photo en largeur, la bande complète le
+  carré ; quand son texte demande plus de place que la photo n'en laisse
+  (une photo carrée, une en 4:3), la bande **se pose sur le bas de la
+  photo** : la photo n'est jamais rognée pour elle, le texte jamais
+  coupé. Une photo un peu plus haute que large perd un peu en haut et en
+  bas pour tenir dans le carré ;
+- **sans image** : la bande fait tout le flyer, en 2:3, le nom en haut,
+  le reste en bas.
+Sur l'accueil, un flyer carré a la taille des carrés de couleur ; un
+flyer en hauteur, celle des affiches du cinéma. Du 12 au 13.12.2026, tous
+les flyers étaient en 2:3 (Eliott, 12.12.2026 : « les cases musique
+doivent avoir la même taille que celles du cinéma, toutes ») : sous une
+photo en largeur, la bande devenait plus haute que la photo, à moitié
+vide. Eliott, le 13.12.2026, devant le message du client : « est-ce que
+la machine à flyers c'est comme il a demandé ? […] j'ai l'impression que
+c'est un peu bizarre ». Le début du message (« écritures (le texte) de la
+même couleur que le cadre ») ne vaut plus : les cadres sont retirés
+depuis le 11.12.2026.
 Eliott, le 12.12.2026 au soir : « fais comme il a demandé finalement.
 Mets la barre de couleur en bas [...] fais tout comme il a demandé ».
 Essayés le même jour et retirés : la bande en haut, juste haute comme le

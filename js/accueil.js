@@ -68,9 +68,9 @@ function onglets() {
      téléphone, le second de chaque colonne y commence au moins. Sur un
      écran trop bas pour tout, c’est cette règle qui cède : un onglet peut
      dépasser en bas, jamais s’aligner sur son voisin.
-   Les mesures sont en largeurs de colonne ; une affiche de film ou un
-   flyer fait 1,5, un onglet 1 : un carré (12.12.2026 ; PROPORTIONS,
-   flyer-forme.js). */
+   Les mesures sont en largeurs de colonne ; une affiche de film fait 1,5,
+   un onglet 1 : un carré (12.12.2026), un flyer l'un ou l'autre selon sa
+   photo (13.12.2026 ; PROPORTIONS, formatDuFlyer, flyer-forme.js). */
 
 /** La hauteur d’un onglet : un carré, aussi haut que la colonne est large (12.12.2026). */
 const ONGLET = PROPORTIONS.carre;

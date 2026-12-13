@@ -57,12 +57,16 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   entrée, et la formule d'un live), et le site fait le flyer tout seul,
-  en 2:3, la forme d'une affiche de film, selon le format de la photo, lu
-  tout seul : en hauteur, la photo remplit le flyer et tout le texte
-  s'écrit dessus, en bas ; carrée ou en largeur, la photo entière en haut,
-  et en bas la bande verte, qui complète le 2:3, avec tout le texte en noir
-  (12.12.2026, comme le client l'a demandé ; le cadre dessiné du 09.12.2026
-  est retiré depuis le 11.12.2026). Les champs l'expliquent
+  selon le format de la photo, lu tout seul : en hauteur, un flyer en 2:3,
+  la forme d'une affiche de film, la photo le remplit et tout le texte
+  s'écrit dessus, en bas ; carrée ou en largeur, un flyer carré, la photo
+  entière en haut, et en bas la bande verte avec tout le texte en noir,
+  qui complète le carré sous une photo en largeur et se pose sur le bas
+  d'une photo carrée (13.12.2026, comme le client l'a écrit ; du 12 au
+  13.12.2026, tous les flyers étaient en 2:3 ; le cadre dessiné du
+  09.12.2026 est retiré depuis le 11.12.2026). Ces aides sont à jour dans
+  `studio/`, pas encore dans le Studio en ligne (à redéployer si Eliott le
+  demande). Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a

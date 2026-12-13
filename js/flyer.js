@@ -3,22 +3,24 @@
    revu le 04.12.2026 avec celui de South Garden). Le site compose le
    flyer tout seul.
 
-   - Le flyer a la forme d’une affiche de film, 2:3, partout (Eliott,
-     12.12.2026 : « les cases musique doivent avoir la même taille que
-     celles du cinéma, toutes »).
-   - La forme de la photo décide, comme le client l’a demandé (« modèle
+   - La forme de la photo décide, comme le client l’a écrit (« modèle
      analogique », 09.12.2026 : « si l’image est en portrait, on écrit
      dessus ; si l’image est carrée, on met une bande de couleur avec le
-     texte » ; une photo en largeur, entière, avec une bande en bas ; et le
-     11.12.2026 pour South Garden : « il ne faut pas le croper davantage,
-     mais en faire un format portrait : la machine complète le format
-     original en ajoutant une bande ». Eliott, le 12.12.2026 au soir :
-     « mets la barre de couleur en bas, fais tout comme il a demandé ») :
-       en hauteur  pas de bande : la photo remplit le flyer, tout le texte
-                   s’écrit dessus, en bas, en blanc sur un voile sombre ;
-       carrée,     la photo entière en haut ; en bas, la bande verte, qui
-       en largeur  complète le flyer en 2:3, avec tout le texte en noir :
-                   le nom en haut, le jour, les heures et le prix en bas.
+     texte dessus ; si l’image est en paysage, Sanity en fait un carré en
+     rajoutant une bande en bas de l’image avec le texte » ; le 11.12.2026,
+     pour South Garden : « il ne faut pas le croper davantage : la machine
+     complète le format original en ajoutant une bande ». Eliott, le
+     13.12.2026 : « est-ce que la machine à flyers c’est comme il a
+     demandé ? ») :
+       en hauteur  un flyer en 2:3, comme une affiche de film : la photo le
+                   remplit, tout le texte s’écrit dessus, en bas, en blanc
+                   sur un voile sombre ;
+       carrée,     un flyer carré : la photo entière en haut ; en bas, la
+       en largeur  bande verte avec tout le texte en noir, le nom en haut,
+                   le jour, les heures et le prix en bas. Sous une photo en
+                   largeur, la bande complète le carré ; quand son texte
+                   demande plus de place (une photo carrée, une en 4:3),
+                   elle se pose sur le bas de la photo, sans la rogner.
      Sans photo, la bande fait tout le flyer.
    - La bande est verte, en grand aplat (le client, 12.12.2026 : « pas le
      rose, qui est une des trois couleurs du lieu : essaie avec le vert et
@@ -39,7 +41,7 @@
    noir et blanc ; l’affiche d’une soirée garde ses couleurs. */
 
 import { echapper } from "./format.js";
-import { formeDeLaPhoto, taillePourLeNom } from "./flyer-forme.js";
+import { formatDuFlyer, formeDeLaPhoto, taillePourLeNom } from "./flyer-forme.js";
 import { dateLongueFlyer, heuresFlyer, heuresLues, jourEtDateFlyer } from "./flyer-heures.js";
 import { sourcesImage } from "./images.js";
 
@@ -106,9 +108,9 @@ function photoHTML(photo, racine, reglages, infos) {
 }
 
 /**
- * Un flyer, en lien, selon la forme de la photo : en hauteur, tout le
- * texte sur la photo ; carrée ou en largeur, la photo entière, puis la
- * bande verte en bas, avec tout le texte.
+ * Un flyer, en lien, selon la forme de la photo : en hauteur, en 2:3, tout
+ * le texte sur la photo ; carrée ou en largeur, un carré, la photo entière
+ * en haut et la bande verte en bas, avec tout le texte.
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -121,6 +123,8 @@ function composer(contenu, racine, reglages) {
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (surLaPhoto) classes.push("flyer--en-hauteur");
+  const format = formatDuFlyer(image);
+  if (format === "carre") classes.push("flyer--carre");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc([...contenu.presentation, LIEU]);
   const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
@@ -134,7 +138,7 @@ function composer(contenu, racine, reglages) {
      comme des autres lignes, tient dans la largeur. */
   const tout = [contenu.nom, ...contenu.presentation, LIEU, ...quand, contenu.entree].filter(Boolean).join(" ");
   return (
-    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="23"` +
+    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${format}"` +
     ` data-em="${taillePourLeNom(tout)}"` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
     photo +

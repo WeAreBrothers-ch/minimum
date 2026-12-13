@@ -1,25 +1,26 @@
 /* Minimum : la machine à flyers (js/flyer.js).
 
-   Comme le client l'a demandé (« modèle analogique », 09.12.2026, et
-   11.12.2026 ; Eliott, 12.12.2026 au soir : « mets la barre de couleur
-   en bas, fais tout comme il a demandé ») :
+   Comme le client l'a écrit (« modèle analogique », 09.12.2026 : « si
+   l'image est en portrait, on écrit dessus ; si l'image est carrée, on met
+   une bande de couleur avec le texte dessus ; si l'image est en paysage,
+   Sanity en fait un carré en rajoutant une bande en bas de l'image avec
+   le texte » ; Eliott, 13.12.2026 : « est-ce que c'est comme il a
+   demandé ? ») :
 
-   - Le flyer a la forme d'une affiche de film, 2:3, partout : sur
-     l'accueil, il a la taille des affiches du cinéma (Eliott, 12.12.2026).
-   - Une photo en hauteur : pas de bande, la photo remplit le flyer, et
-     tout le texte s'écrit dessus, en bas (« si l'image est en portrait,
-     on écrit dessus »). En blanc, sur un voile sombre qui monte du bas et
-     s'efface : il se lit sur n'importe quelle photo (Eliott, 12.12.2026 :
-     « faut que ce soit bien lisible »).
-   - Une photo carrée ou en largeur : la photo entière en haut, et en bas
-     la bande verte, qui complète le flyer en 2:3, avec tout le texte en
-     noir : le nom en haut, le jour, les heures et le prix en bas (« si
-     l'image est carrée, on met une bande de couleur avec le texte » ;
-     « il ne faut pas le croper davantage : la machine complète le format
-     original en ajoutant une bande »). Si le texte ne tient pas sous la
-     photo, elle perd un peu en haut et en bas : le texte n'est jamais
-     coupé.
-   - Sans image, la bande fait tout le flyer.
+   - Une photo en hauteur : un flyer en 2:3, la forme d'une affiche de
+     film. Pas de bande, la photo remplit le flyer, et tout le texte
+     s'écrit dessus, en bas. En blanc, sur un voile sombre qui monte du bas
+     et s'efface : il se lit sur n'importe quelle photo (Eliott,
+     12.12.2026 : « faut que ce soit bien lisible »).
+   - Une photo carrée ou en largeur : un flyer carré (.flyer--carre). La
+     photo entière en haut ; en bas, la bande verte avec tout le texte en
+     noir : le nom en haut, le jour, les heures et le prix en bas. Sous une
+     photo en largeur, la bande complète le carré. Quand son texte demande
+     plus de place que la photo n'en laisse (une photo carrée, une en 4:3),
+     la bande se pose sur le bas de la photo : la photo n'est jamais
+     rognée pour lui faire place (« il ne faut pas le croper davantage »,
+     le client, 11.12.2026), et le texte n'est jamais coupé.
+   - Sans image, la bande fait tout le flyer, en 2:3.
    - Le vert, en grand aplat (le client, 12.12.2026 : « pas le rose, qui
      est une des trois couleurs du lieu : essaie avec le vert et des grands
      aplats »). Tout le texte à une seule taille, en capitales (le même
@@ -49,9 +50,6 @@
 }
 
 /* ---------- La photo ---------- */
-/* Carrée ou en largeur : entière, à sa forme, en haut. Elle ne cède de la
-   place (un peu de son haut et de son bas) que si le texte de la bande ne
-   tiendrait pas dessous. */
 .flyer__photo {
   position: relative;
   display: flex;
@@ -100,10 +98,40 @@
   background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0));
 }
 
+/* Carrée ou en largeur : un carré. La photo, entière, à sa forme, occupe
+   la première rangée (au plus le carré entier : un peu plus haute que
+   large, elle perd un peu en haut et en bas) ; la bande, la seconde, tout
+   ce que la photo laisse. Si son texte demande plus, la bande monte sur la
+   photo (alignée en bas, elle déborde vers le haut) au lieu de la rogner. */
+.flyer--carre {
+  display: grid;
+  grid-template-rows: minmax(0, auto) minmax(0, 1fr);
+  aspect-ratio: 1;
+}
+
+.flyer--carre .flyer__photo {
+  grid-row: 1;
+  max-height: 100%;
+}
+
+.flyer--carre .flyer__image {
+  height: 100%;
+}
+
+/* Positionnée comme la photo, et après elle : la bande passe dessus,
+   avec son propre vert. */
+.flyer--carre .flyer__bande {
+  position: relative;
+  background: var(--vert-flyer);
+  grid-row: 2;
+  align-self: end;
+  min-height: 100%;
+}
+
 /* ---------- La bande ---------- */
 /* En bas, verte : elle prend toute la place que la photo laisse, jamais
    moins que son texte. Le nom en haut, le jour, les heures et le prix en
-   bas. */
+   bas. Sans photo, elle fait tout le flyer. */
 .flyer__bande {
   display: flex;
   flex: 1 0 auto;

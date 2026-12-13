@@ -121,7 +121,8 @@
 
 /**
  * La place d’une case dans une colonne du mur : un carré (un onglet,
- * Instagram, Facebook) ou 2:3 (une affiche, un flyer). colonne.js en tire
+ * Instagram, Facebook, le flyer d’une photo carrée ou en largeur) ou 2:3
+ * (une affiche, le flyer d’une photo en hauteur). colonne.js en tire
  * des hauteurs en pixels entiers.
  * @typedef {"carre" | "23"} FormatCase
  */

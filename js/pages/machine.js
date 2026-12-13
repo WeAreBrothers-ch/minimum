@@ -4,11 +4,13 @@
    le flyer en ligne ». La machine, c'est js/flyer.js : la page s'en sert
    telle quelle, rien n'est recopié.
 
-   - Quatre photos : le même texte sur une photo en hauteur (le texte
-     dessus, sans bande), une carrée, une en 4:3 et une en largeur (la
-     photo entière, la bande verte en bas), pour voir d'un coup d'œil ce
-     que fait la machine (« modèle analogique » du client, 09.12.2026 ;
-     Eliott, 12.12.2026 : « fais tout comme il a demandé »).
+   - Quatre photos : le même texte sur une photo en hauteur (un flyer en
+     2:3, le texte dessus, sans bande), une carrée, une en 4:3 et une en
+     largeur (un flyer carré, la photo entière en haut, la bande verte en
+     bas), pour voir d'un coup d'œil ce que fait la machine (« modèle
+     analogique » du client, 09.12.2026 ; Eliott, 12.12.2026 : « fais tout
+     comme il a demandé », et le 13.12.2026 : « est-ce que c'est comme il
+     a demandé ? »).
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
      navigateur) et le texte ; le flyer se fait à chaque frappe.
    - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
@@ -42,8 +44,8 @@ const EXEMPLE = Object.freeze({
   entree: "Entrée libre",
 });
 
-/** La photo du vernissage, en 4:3 : la machine la garde entière, la bande
-    verte dessous (demandes du client, 09, 11 et 12.12.2026). */
+/** La photo du vernissage, en 4:3 : la machine la garde entière dans un
+    carré, la bande verte en bas (demandes du client, 09, 11 et 12.12.2026). */
 const PHOTO_SOUTH_GARDEN = Object.freeze({ url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 1200, hauteur: 900 });
 
 /** Les quatre photos des exemples, une par forme. */
@@ -56,16 +58,16 @@ const PHOTOS = Object.freeze([
 
 /** Ce que le flyer fait d’une photo, selon sa forme (formeDeLaPhoto). @type {Readonly<Record<import("../flyer-forme.js").FormePhoto, string>>} */
 const MISES_EN_PAGE = Object.freeze({
-  hauteur: "pas de bande : la photo remplit le flyer, et tout le texte, du nom au prix, s’écrit dessus, en bas.",
-  carree: "en haut, la photo entière, sans rien dessus ; en bas, la bande verte avec tout le texte, du nom au prix.",
-  largeur: "en haut, la photo entière, sans rien dessus ; en bas, la bande verte, plus grande, avec tout le texte.",
+  hauteur: "un flyer en 2:3, sans bande : la photo le remplit, et tout le texte, du nom au prix, s’écrit dessus, en bas.",
+  carree: "un flyer carré : la bande verte se pose sur le bas de la photo, avec tout le texte, du nom au prix.",
+  largeur: "un flyer carré : la photo entière en haut ; en bas, la bande verte complète le carré, avec tout le texte. Si le texte demande plus de place, la bande monte sur le bas de la photo.",
 });
 
 /** Ce qu’elle perd, si elle dépasse (cadrageDe). @type {Readonly<Record<Cadrage, string>>} */
 const RECADRAGES = Object.freeze({
   entiere: "",
   cotes: " Moins haute qu’une affiche (2:3), elle perd un peu de ses côtés.",
-  hauteur: " Plus haute qu’une affiche (2:3), elle perd un peu en haut et en bas.",
+  hauteur: " Plus haute que son flyer, elle perd un peu en haut et en bas.",
 });
 
 /**
@@ -157,10 +159,11 @@ function pageHTML(racine) {
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>Chaque flyer a la forme d’une affiche de film (2:3). La forme de la photo décide. ` +
-    `<strong>En hauteur</strong> : la photo remplit le flyer, et tout le texte s’écrit dessus, en bas. ` +
-    `<strong>Carrée ou en largeur</strong> : la photo, entière, en haut ; en bas, une bande verte complète le flyer, ` +
-    `avec tout le texte : le nom, qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas.</p>` +
+    `<p>La forme de la photo décide. ` +
+    `<strong>En hauteur</strong> : un flyer en 2:3, comme une affiche de film ; la photo le remplit, et tout le texte s’écrit dessus, en bas. ` +
+    `<strong>Carrée ou en largeur</strong> : un flyer carré ; la photo, entière, en haut ; en bas, une bande verte ` +
+    `avec tout le texte : le nom, qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas. ` +
+    `Sous une photo en largeur, la bande complète le carré ; sur une photo carrée, elle se pose sur son bas.</p>` +
     `<p>Tout le texte est à la même taille, en capitales. Sur la photo, il est blanc, sur un voile sombre qui monte du bas : ` +
     `il se lit sur n’importe quelle photo.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
