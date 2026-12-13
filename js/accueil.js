@@ -301,8 +301,10 @@ export function initAccueil() {
   /**
    * Les quatre (ou deux) colonnes de l’accueil, tirées au sort une fois.
    * Le mur Musique (le client et Eliott, 12.12.2026) : le flyer du 18,
-   * puis les autres flyers à venir, à tour de rôle entre les six carrés de
-   * couleur (les quatre rubriques, Instagram et Facebook). Le mur Cinéma :
+   * puis les autres flyers à venir, à tour de rôle entre les carrés de
+   * couleur (les quatre rubriques, Instagram et Facebook ; sur ordinateur,
+   * pas Facebook dans la deuxième colonne, Eliott, 13.12.2026 : il est déjà
+   * dans la troisième). Le mur Cinéma :
    * les films, Cinéma et Infos en tête de colonne, Facebook parmi eux. Plus de case YouTube (11.12.2026).
    * @param {Carte[]} musique
    * @param {Carte[]} cinema
@@ -317,8 +319,8 @@ export function initAccueil() {
     const largeurMur = moitieMusique?.clientWidth || window.innerWidth / 2;
     const largeur = ordinateur ? largeurMur / 2 : largeurMur;
     const ecran = (moitieMusique?.clientHeight || window.innerHeight) / Math.max(1, largeur);
-    /* Le mur Musique : le flyer du 18, puis les autres, entre les six
-       carrés de couleur (12.12.2026). Le mur Cinéma ne change pas. */
+    /* Le mur Musique : le flyer du 18, puis les autres, entre les carrés
+       de couleur (12.12.2026). Le mur Cinéma ne change pas. */
     const flyers = flyersDeLAccueil(musique);
     const c = melanger(cinema);
     /** @type {Colonne[]} */
@@ -327,7 +329,9 @@ export function initAccueil() {
       const tirage = tirerOrdinateur(ecran);
       const cases = [
         entrecouper([o.agenda, o.cinema, reseaux.instagram], flyers),
-        entrecouper([o.musique, o.infos, reseaux.facebook], flyers, 3),
+        /* Pas de Facebook ici (Eliott, 13.12.2026) : la colonne voisine,
+           la première du mur Cinéma, a déjà le sien. */
+        entrecouper([o.musique, o.infos], flyers, 3),
         poserEntreAffiches([o.cinema, ...c], reseaux.facebook),
         [o.infos, ...decaler(c)],
       ];
