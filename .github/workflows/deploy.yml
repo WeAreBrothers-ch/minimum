@@ -148,6 +148,7 @@ jobs:
           if [ "$DEPLOY_DELETE" = "true" ]; then suppression="--delete"; fi
           lftp --env-password -u "$FTP_USERNAME" "$url" -e "
             set net:max-retries 3; set net:timeout 30; set net:reconnect-interval-base 5;
+            set xfer:use-temp-file yes;
             $reglages
             mirror --reverse --verbose=1 --parallel=4 --no-perms $suppression \
               --exclude-glob .git/ --exclude-glob .github/ --exclude-glob node_modules/ --exclude-glob .DS_Store \

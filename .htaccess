@@ -12,11 +12,18 @@
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# Les polices et les feuilles de style changent rarement : cache long.
+# Les polices ne changent pas : cache long.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType font/woff2 "access plus 1 year"
-  ExpiresByType text/css "access plus 1 week"
-  ExpiresByType application/javascript "access plus 1 week"
-  ExpiresByType text/javascript "access plus 1 week"
+</IfModule>
+
+# Pages, scripts et feuilles de style : le navigateur garde sa copie mais
+# redemande à chaque visite si elle a changé (réponse 304, presque gratuite).
+# Avec un cache d'une semaine, chaque déploiement laissait les visiteurs
+# avec un mélange d'anciens et de nouveaux modules (constaté le 13.12.2026).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
