@@ -60,8 +60,6 @@ const PHOTOS = Object.freeze([
  * @returns {string}
  */
 function miseEnPage(forme) {
-  if (forme.format === "carre")
-    return "un flyer carré : la photo entière en haut ; dessous, la bande de couleur complète le carré, avec tout le texte, qui mord sur le bas de la photo.";
   if (forme.largeur >= 0.99)
     return "un flyer en 2:3, comme une affiche de film : la photo entière en haut ; dessous, la bande de couleur complète le format, avec tout le texte, qui mord sur le bas de la photo.";
   return "un flyer en 2:3, comme une affiche de film : la photo, entière, rapetisse un peu pour laisser sa place au texte ; la couleur l’entoure à droite et dessous, et le texte mord sur le bas de la photo.";
@@ -151,9 +149,8 @@ function pageHTML(racine) {
     `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Dessous, une bande de couleur ` +
     `avec tout le texte : le nom, qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas. ` +
     `Sa première ligne <strong>mord sur le bas de la photo</strong> : la photo et la bande font un tout.</p>` +
-    `<p>La photo décide de la forme. <strong>Carré</strong> quand la photo, bien plus large que haute, et son texte y tiennent ; ` +
-    `sinon <strong>en 2:3</strong>, comme une affiche de film. La bande complète la forme. Une photo en hauteur rapetisse un peu ` +
-    `pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
+    `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
+    `Une photo en hauteur rapetisse un peu pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
     `<p>Tout le texte est à la même taille, en capitales, en noir, sur le vert acide.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +

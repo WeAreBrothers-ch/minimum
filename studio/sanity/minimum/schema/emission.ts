@@ -13,7 +13,7 @@ const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|
    de l'heure et d'une photo. Sans cadre (11.12.2026) ; revu avec le
    client le 13.12.2026 : la photo entière, jamais rognée, en haut ; la
    bande de couleur dessous avec tout le texte, qui mord sur le bas de la
-   photo ; carré pour une photo bien plus large que haute, sinon 2:3 ;
+   photo ; toujours en 2:3, comme les affiches des films ;
    vert acide ; tout le texte à la même taille. Les
    lignes du flyer
    (accroche, qui et d'où, formule, prix) suivent le texte du client pour
@@ -64,7 +64,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre (rien à choisir). La photo n'est jamais rognée : elle est en haut, entière ; dessous, une bande de couleur avec tout le texte en noir, dont la première ligne mord sur le bas de la photo. La photo décide de la forme : une photo bien plus large que haute fait un flyer carré ; les autres, un flyer en 2:3, comme une affiche de film, la bande complétant la forme (une photo en hauteur rapetisse un peu pour laisser sa place au texte). Tout le texte est à la même taille, en capitales. Les flyers sont vert acide. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre (rien à choisir). La photo n'est jamais rognée : elle est en haut, entière ; dessous, une bande de couleur avec tout le texte en noir, dont la première ligne mord sur le bas de la photo. Le flyer est toujours en 2:3, de la taille des affiches de film, la bande complétant la forme (une photo en hauteur rapetisse un peu pour laisser sa place au texte). Tout le texte est à la même taille, en capitales. Les flyers sont vert acide. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",

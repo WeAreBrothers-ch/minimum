@@ -13,8 +13,8 @@
      l'entoure à droite et dessous.
    - Dessous, la bande de couleur, avec tout le texte en noir : le nom en
      haut, le jour, les heures et le prix en bas. Elle prend toute la place
-     que la photo laisse : le flyer garde sa forme, carré ou 2:3 comme une
-     affiche de film (js/flyer-forme.js choisit, data-format).
+     que la photo laisse : le flyer garde sa forme, 2:3 comme une affiche
+     de film, de la taille des affiches du mur (le client, 13.12.2026).
    - La morsure : le texte remonte sur le bas de la photo, sa première
      ligne à cheval sur la photo et la couleur, comme les titres du Temps
      (le modèle du client). La bande elle-même est transparente : seul le
@@ -51,11 +51,6 @@
   /* De combien la bande remonte sur la photo : la marge, et la moitié
      d'une ligne. */
   --morsure: calc(var(--air) + var(--taille-texte) * 0.5);
-}
-
-/* Carré : une photo bien plus large que haute, et son texte. */
-.flyer--carre {
-  aspect-ratio: 1;
 }
 
 /* ---------- La photo ---------- */
@@ -121,9 +116,7 @@
   overflow-wrap: break-word;
 }
 
-/* La largeur du plus long mot du flyer, en cadratins, ou plus dans un
-   flyer carré dont le texte rapetisse pour tenir sous la photo
-   (js/flyer-forme.js). Un attribut et non un style : la politique de
+/* La largeur du plus long mot du flyer, en cadratins (js/flyer-forme.js). Un attribut et non un style : la politique de
    sécurité du site (.htaccess) refuse les attributs style. */
 [data-em="8"] { --nom-em: 8; }
 [data-em="9"] { --nom-em: 9; }

@@ -89,11 +89,12 @@ Cette section remplace ce qui la contredit plus bas.
   Cinéma, Infos, et dessous « Site par WeAreBrothers » (wearebrothers.ch) :
   « toutes les autres infos sont des doublons ». Plus de grand MINIMUM, de
   devise, d'adresse ni de contact en bas (ils sont sur la page Infos).
-- **En haut des pages Cinéma, Agenda et Musique, seulement le nom de la
+- **En haut des pages Cinéma, Agenda, Musique et Infos, seulement le nom de la
   rubrique, en énorme** (« uniquement Cinéma en énorme ») : la plus grande
   taille où le mot tient dans la largeur, 10 rem au plus. Plus de texte
   au-dessus ni au-dessous. Le petit « Minimum » qui ramène à l'accueil
-  reste en haut (Eliott : « garde celui du haut »).
+  reste en haut (Eliott : « garde celui du haut ») ; retiré d'Infos par
+  erreur le même jour, il y est revenu le soir.
 - **Page Cinéma** : « À l'affiche » et « Prochainement » sont des cases
   collées, jointes d'un trait, comme sur Zinéma (« pas en forme de
   cartouches : plus géo »). La grande case qui mène à l'agenda dit
@@ -122,13 +123,15 @@ Cette section remplace ce qui la contredit plus bas.
     site tout en lignes et en cases, pour que ça soit un tout, pas juste
     deux bandes »). La bande est transparente : seules les lettres passent
     sur la photo ;
-  - « c'est les photos que les djays nous envoient qui déterminent la
-    forme du flyer » : **carré** pour une photo bien plus large que haute
-    (16:9), le texte rapetissant un peu au besoin, jamais sous 4,5 % de la
-    largeur ; sinon **2:3**, comme une affiche de film, la bande complétant
-    la forme (South Garden en 4:3, une photo carrée). Une photo en hauteur
-    rapetisse un peu pour laisser sa place au texte, calée en haut à
-    gauche : la couleur l'entoure à droite et dessous ;
+  - **toujours en 2:3, de la taille des affiches de film** (le soir, le
+    client veut « que les flyers aient la même taille que les images de
+    cinéma »), la bande complétant la forme. Une photo en hauteur rapetisse
+    un peu pour laisser sa place au texte, calée en haut à gauche : la
+    couleur l'entoure à droite et dessous. L'après-midi, une photo bien
+    plus large que haute faisait encore un flyer **carré** (« c'est les
+    photos que les djays nous envoient qui déterminent la forme du
+    flyer ») : sur le mur et la page Musique, il était plus petit que les
+    affiches ;
   - plus de texte blanc sur un voile sombre.
 - **Le vert des flyers, plus acide** : `--vert-flyer` #a8e61d (« plus
   acide, moins garden center »), texte noir 14:1. **Une seule couleur pour

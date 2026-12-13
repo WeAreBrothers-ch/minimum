@@ -107,11 +107,10 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   avec le client le 13.12.2026 (« il ne faut pas croper les photos ») :
   la photo entière, jamais rognée, en haut ; dessous, la bande de couleur
   avec tout le texte en noir, dont la première ligne mord sur le bas de la
-  photo (« pour que ça soit un tout : pas juste deux bandes »). La photo
-  décide de la forme (`js/flyer-forme.js`) : carré pour une photo bien
-  plus large que haute, sinon 2:3 comme une affiche de film, la bande
-  complétant la forme ; une photo en hauteur rapetisse un peu, calée en
-  haut à gauche. Les flyers sont vert acide, tous (une seule couleur pour
+  photo (« pour que ça soit un tout : pas juste deux bandes »). Le flyer
+  est toujours en 2:3, de la taille des affiches de film (le client,
+  13.12.2026 au soir), la bande complétant la forme ; une photo en hauteur
+  rapetisse un peu, calée en haut à gauche (`js/flyer-forme.js`). Les flyers sont vert acide, tous (une seule couleur pour
   l'instant). Tout le texte à une seule taille, en capitales.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).

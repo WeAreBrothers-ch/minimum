@@ -3,7 +3,7 @@
 
    - Un film : son affiche, telle quelle.
    - Un live, une soirée : un flyer, sans cadre (flyer.js, demandes du
-     client des 09 et 11.12.2026), en 2:3 ou carré selon sa photo
+     client des 09 et 11.12.2026), en 2:3 comme les affiches des films
      (flyer-forme.js), vert acide.
    - Une rubrique, un réseau : un carré uni de sa couleur, son nom écrit
      dessus (carte-boutons.js). Instagram et Facebook mènent aux comptes

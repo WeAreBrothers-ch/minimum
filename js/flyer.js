@@ -9,9 +9,9 @@
      heures et le prix en bas. La première ligne mord sur le bas de la
      photo (« c’est important que le texte morde un peu sur l’image […]
      pour que ça soit un tout : pas juste deux bandes », cf. les titres du
-     Temps). Le flyer est carré ou en 2:3 comme une affiche de cinéma,
-     selon la photo et son texte (flyer-forme.js) : la bande complète le
-     format. Sans photo, la bande fait tout le flyer.
+     Temps). Le flyer est en 2:3 comme une affiche de cinéma, toujours
+     (le client, 13.12.2026 : « que les flyers aient la même taille que
+     les images de cinéma ») : la bande complète le format. Sans photo, la bande fait tout le flyer.
    - Une seule couleur, le vert acide (le client, 13.12.2026 : « un vert
      plus acide, moins garden center »). Le rose fluo en alternance, ajouté
      le même jour, est retiré le soir même (Eliott : « pour l’instant laisse
@@ -114,7 +114,7 @@ function lignesDu(contenu) {
 /**
  * Un flyer, en lien : la photo entière en haut, la bande de couleur dessous
  * avec tout le texte, sa première ligne à cheval sur le bas de la photo ;
- * carré ou en 2:3 selon la photo et le texte (flyer-forme.js).
+ * en 2:3, comme une affiche de film (flyer-forme.js).
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -126,7 +126,6 @@ function composer(contenu, racine, reglages) {
   const { format, em } = ceQueFaitLaMachine(image, toutes);
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
-  if (format === "carre") classes.push("flyer--carre");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc(haut);
   const infos = bloc(quand) + bloc([contenu.entree]);
@@ -135,8 +134,7 @@ function composer(contenu, racine, reglages) {
   /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
      « il faut que les caractères soient tous de la même taille sur les
      flyers et tous en majuscules ») : celle où le plus long mot, du nom
-     comme des autres lignes, tient dans la largeur, et où, dans un flyer
-     carré, tout le texte tient sous la photo (flyer-forme.js). */
+     comme des autres lignes, tient dans la largeur (flyer-forme.js). */
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${format}"` +
     ` data-em="${em}"` +
@@ -230,7 +228,7 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
 }
 
 /**
- * La forme d’un flyer : carré ou 2:3, et la part de la largeur que garde
+ * La forme d’un flyer : 2:3, et la part de la largeur que garde
  * sa photo (1 : toute ; moins : elle a rapetissé pour laisser sa place au
  * texte).
  * @typedef {{ format: FormatCase, largeur: number }} Forme

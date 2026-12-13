@@ -11,35 +11,37 @@
    - « c’est important que le texte morde un peu sur l’image […] pour que
      ça soit un tout : pas juste deux bandes » (comme les titres du Temps).
 
+   Le soir du 13.12.2026, le client veut « que les flyers aient la même
+   taille que les images de cinéma » : plus de flyer carré, tous en 2:3.
+
    La machine fait donc, pour toutes les photos :
      la photo entière, à sa forme, en haut, jamais rognée ;
      dessous, la bande de couleur, avec tout le texte ; sa première ligne
      est à cheval sur le bas de la photo (la morsure) ;
-     le flyer est carré si la photo et le texte y tiennent : une photo bien
-     plus large que haute (le client, 09.12.2026 : « si l’image est en
-     paysage, […] un carré en rajoutant une bande en bas de l’image avec le
-     texte »), le texte rapetissant un peu au besoin, jamais sous 4,5 % de
-     la largeur ; sinon en 2:3, la forme d’une affiche de film : la bande
-     complète alors le format. Une photo trop haute pour laisser
-     sa place au texte, même en 2:3 (une photo en hauteur), rapetisse, sans
-     être rognée : elle reste calée en haut à gauche, la bande l’entoure à
-     droite et dessous.
-   Sans photo, la bande fait tout le flyer, en 2:3.
+     le flyer est toujours en 2:3, la forme d’une affiche de film, comme
+     les affiches des films à côté de lui : la bande complète le format.
+     Une photo trop haute pour laisser sa place au texte (une photo en
+     hauteur) rapetisse, sans être rognée : elle reste calée en haut à
+     gauche, la bande l’entoure à droite et dessous.
+   Sans photo, la bande fait tout le flyer.
+
+   Du 09 au 13.12.2026, une photo bien plus large que haute faisait un
+   flyer carré (le client, 09.12.2026 : « si l’image est en paysage, […]
+   un carré en rajoutant une bande en bas de l’image avec le texte ») :
+   sur le mur et la page Musique, il était plus petit que les affiches.
 
    Avant (du 09 au 13.12.2026), une photo en hauteur remplissait le flyer,
    le texte écrit dessus, et la bande d’un flyer carré passait sur le bas
    d’une photo carrée ou en 4:3 : la photo de South Garden en perdait le
    bas (« on dirait qu’ils présentent des cartons à chaussures »).
 
-   Ici, on prévoit la hauteur du texte pour choisir la forme : le mur de
-   l’accueil doit connaître la hauteur de chaque case (data-format).
-   css/flyer.css fait la mise en page avec les mêmes mesures ; si la
-   prévision se trompe un peu, c’est la photo qui rapetisse, jamais le
-   texte qui est coupé. Tout le texte du flyer est à une seule taille (le
+   Ici, on prévoit la hauteur du texte pour savoir si la photo doit
+   rapetisser (la page de la machine le dit en clair). css/flyer.css fait
+   la mise en page avec les mêmes mesures ; si la prévision se trompe un
+   peu, c’est la photo qui rapetisse, jamais le texte qui est coupé. Tout le texte du flyer est à une seule taille (le
    client, 12.12.2026), sans couper un mot : on mesure le plus long mot de
    tout le texte (taillePourLeNom) ; data-em le dit à css/flyer.css, qui en
-   tire la taille. Un flyer carré peut demander plus petit : data-em monte
-   alors d’autant. */
+   tire la taille. */
 
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
@@ -47,8 +49,7 @@
 /** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
     c’est un onglet ou un réseau, un carré uni de sa couleur (le client,
     12.12.2026 : « entrecoupé de carrés unis »), toute la largeur de la
-    colonne comme les autres cases, ou un flyer carré ; 2:3, une affiche de
-    film, ou un flyer en 2:3.
+    colonne comme les autres cases ; 2:3, une affiche de film, ou un flyer.
     @type {Readonly<Record<FormatCase, number>>} */
 export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5 });
 
@@ -66,10 +67,6 @@ const ECART = 0.6;
 const MORSURE = 0.5;
 /** Une espace, en cadratins. */
 const ESPACE = 0.25;
-/** Le data-em le plus grand d’un flyer carré, quand son texte rapetisse pour
-    y tenir : un texte à 4,5 % de la largeur du flyer. Plus petit, le
-    flyer passe en 2:3. */
-const EM_CARRE_MAX = 20;
 
 /* La chasse des capitales d’Archivo (graisse 900, interlettrage compris),
    en cadratins, mesurée dans le navigateur le 04.12.2026. Une lettre
@@ -166,11 +163,10 @@ function rapportDe(image) {
 }
 
 /**
- * Ce que la machine fait d’un flyer : sa forme (carré si la photo, entière
- * et de toute la largeur, et le texte y tiennent ; sinon 2:3, comme une
- * affiche de film ; sans photo, 2:3), la taille de son texte (data-em), et
- * la part de la largeur que garde la photo (1 : toute la largeur ; moins :
- * elle a rapetissé pour laisser sa place au texte).
+ * Ce que la machine fait d’un flyer : sa forme (toujours 2:3, comme une
+ * affiche de film), la taille de son texte (data-em), et la part de la
+ * largeur que garde la photo (1 : toute la largeur ; moins : elle a
+ * rapetissé pour laisser sa place au texte).
  * @param {Image | null} image
  * @param {string[]} lignes  Toutes les lignes du flyer, du nom au prix.
  * @returns {{ format: FormatCase, em: number, largeur: number }}
@@ -179,20 +175,6 @@ export function ceQueFaitLaMachine(image, lignes) {
   const em = taillePourLeNom(lignes.join(" "));
   if (!image) return { format: "23", em, largeur: 1 };
   const photo = rapportDe(image) * 100;
-  /* Carré, si le texte y tient, à sa taille ou un peu plus petit. */
-  for (let plus = em; plus <= Math.max(em, EM_CARRE_MAX); plus++) {
-    if (photo + placeDeLaBande(lignes, plus) <= 100 * PROPORTIONS.carre) return { format: "carre", em: plus, largeur: 1 };
-  }
   const hauteurPossible = 100 * PROPORTIONS["23"] - placeDeLaBande(lignes, em);
   return { format: "23", em, largeur: Math.min(1, hauteurPossible / photo) };
-}
-
-/**
- * La forme du flyer : la colonne du mur lui donne sa hauteur (data-format).
- * @param {Image | null} image
- * @param {string[]} lignes  Toutes les lignes du flyer, du nom au prix.
- * @returns {FormatCase}
- */
-export function formatDuFlyer(image, lignes) {
-  return ceQueFaitLaMachine(image, lignes).format;
 }
