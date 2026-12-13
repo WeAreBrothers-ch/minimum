@@ -64,9 +64,8 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   qui complète le carré sous une photo en largeur et se pose sur le bas
   d'une photo carrée (13.12.2026, comme le client l'a écrit ; du 12 au
   13.12.2026, tous les flyers étaient en 2:3 ; le cadre dessiné du
-  09.12.2026 est retiré depuis le 11.12.2026). Ces aides sont à jour dans
-  `studio/`, pas encore dans le Studio en ligne (à redéployer si Eliott le
-  demande). Les champs l'expliquent
+  09.12.2026 est retiré depuis le 11.12.2026). Le Studio en ligne a ces
+  aides depuis son redéploiement du 13.12.2026 (demandé par Eliott). Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a
