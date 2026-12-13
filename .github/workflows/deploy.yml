@@ -1,0 +1,164 @@
+# Déploiement automatique sur Infomaniak à chaque push sur main.
+#
+# Secrets du repo (créés par l'outil infomaniak_setup_deploy) :
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+#
+# Variables du repo, toutes facultatives (Settings → Secrets and variables → Actions → Variables) :
+#   DEPLOY_DIR      dossier à envoyer (sinon : dist, out, build ou _site après le build, ou la racine du repo s'il n'y a pas de package.json)
+#   FTP_PROTOCOL    sftp (défaut), ftps, ou ftp pour un hébergement Starter
+#   FTP_SERVER_DIR  dossier distant (défaut « . » : le dossier du site, puisque l'utilisateur FTP y est limité)
+#   DEPLOY_DELETE   true pour supprimer sur le serveur les fichiers qui ne sont plus dans le build
+#   NODE_VERSION    version de Node pour le build (défaut 20)
+#   SITE_URL        adresse du site, vérifiée après l'envoi
+# Toutes les variables du repo sont aussi passées au build (pratique pour les ID Sanity, par exemple).
+
+name: Déploiement Infomaniak
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [contenu-mis-a-jour]
+
+concurrency:
+  group: deploiement-infomaniak
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+      FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'sftp' }}
+      FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '.' }}
+      DEPLOY_DELETE: ${{ vars.DEPLOY_DELETE || 'false' }}
+      SITE_URL: ${{ vars.SITE_URL }}
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Passer les variables du repo au build
+        env:
+          REPO_VARS: ${{ toJSON(vars) }}
+        run: |
+          echo "$REPO_VARS" | jq -r '
+            to_entries[]
+            | select(.key | test("^[A-Za-z_][A-Za-z0-9_]*$"))
+            | select(.key | test("^(GITHUB_|RUNNER_|ACTIONS_)|^(PATH|HOME|NODE_OPTIONS)$") | not)
+            | "\(.key)<<__FIN__\n\(.value)\n__FIN__"' >> "$GITHUB_ENV"
+
+      - name: Installer Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ vars.NODE_VERSION || '20' }}
+
+      - name: Installer les dépendances et construire
+        if: hashFiles('package.json') != ''
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          corepack enable
+          if [ -f pnpm-lock.yaml ]; then
+            pnpm install --frozen-lockfile
+            pnpm run --if-present build
+          elif [ -f yarn.lock ]; then
+            yarn install --frozen-lockfile
+            if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then yarn run build; fi
+          elif [ -f package-lock.json ]; then
+            npm ci
+            npm run build --if-present
+          else
+            npm install
+            npm run build --if-present
+          fi
+
+      # Minimum n'a pas d'étape de construction : le site, c'est le repo, moins
+      # les fichiers de travail. On garde api/ (la caisse en PHP) et les
+      # .htaccess (en-têtes de sécurité). config.php ne vient jamais du repo :
+      # il se pose à la main, à côté du dossier public (voir BILLETTERIE.md).
+      - name: Préparer le dossier public (sans les fichiers de travail)
+        run: |
+          rsync -a --delete \
+            --exclude '.git/' --exclude '.github/' --exclude 'node_modules/' --exclude '_site/' \
+            --exclude 'serveur/' --exclude 'studio/' --exclude 'outils/' \
+            --exclude '*.md' --exclude 'package.json' --exclude 'package-lock.json' \
+            --exclude 'tsconfig.json' --exclude 'paires.txt' --exclude '.anti-slop-exceptions' \
+            --exclude '.gitignore' --exclude '.nojekyll' --exclude 'config.php' --exclude '.env' --exclude '.env.*' \
+            ./ _site/
+          echo "Envoyé sur le serveur :"; ls -A _site
+
+      - name: Choisir le dossier à envoyer
+        id: dossier
+        run: |
+          dir="$DEPLOY_DIR"
+          if [ -z "$dir" ]; then
+            if [ -f package.json ]; then
+              for d in dist out build _site; do
+                if [ -d "$d" ]; then dir="$d"; break; fi
+              done
+              if [ -z "$dir" ]; then
+                echo "::error::Aucun dossier de build trouvé (dist, out, build, _site). Ajoute la variable DEPLOY_DIR au repo."
+                exit 1
+              fi
+            else
+              dir="."
+            fi
+          fi
+          if [ ! -d "$dir" ]; then
+            echo "::error::Le dossier « $dir » n'existe pas."
+            exit 1
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "Dossier envoyé : $dir"
+
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Envoyer sur Infomaniak
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          SOURCE_DIR: ${{ steps.dossier.outputs.dir }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::Il manque un des secrets FTP_SERVER, FTP_USERNAME ou FTP_PASSWORD."
+            exit 1
+          fi
+          case "$FTP_PROTOCOL" in
+            sftp) url="sftp://$FTP_SERVER"; reglages="set sftp:auto-confirm yes;" ;;
+            ftps) url="ftp://$FTP_SERVER";  reglages="set ftp:ssl-force true; set ftp:ssl-protect-data true;" ;;
+            ftp)  url="ftp://$FTP_SERVER";  reglages="set ftp:ssl-allow false;" ;;
+            *) echo "::error::FTP_PROTOCOL doit valoir sftp, ftps ou ftp."; exit 1 ;;
+          esac
+          for chemin in "$SOURCE_DIR" "$FTP_SERVER_DIR"; do
+            if ! printf '%s' "$chemin" | grep -Eq '^[A-Za-z0-9._/-]+$'; then
+              echo "::error::Chemin refusé : « $chemin » (lettres, chiffres, . _ / - uniquement)."
+              exit 1
+            fi
+          done
+          suppression=""
+          if [ "$DEPLOY_DELETE" = "true" ]; then suppression="--delete"; fi
+          lftp --env-password -u "$FTP_USERNAME" "$url" -e "
+            set net:max-retries 3; set net:timeout 30; set net:reconnect-interval-base 5;
+            $reglages
+            mirror --reverse --verbose=1 --parallel=4 --no-perms $suppression \
+              --exclude-glob .git/ --exclude-glob .github/ --exclude-glob node_modules/ --exclude-glob .DS_Store \
+              $SOURCE_DIR $FTP_SERVER_DIR;
+            bye"
+
+      - name: Vérifier que le site répond
+        if: env.SITE_URL != ''
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "$SITE_URL" || echo "000")
+          echo "Le site répond avec le code HTTP $code"
+          if [ "$code" -ge 400 ] || [ "$code" = "000" ]; then
+            echo "::warning::Le site ne répond pas correctement ($code). Vérifie le DNS et le dossier distant."
+          fi
