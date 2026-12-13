@@ -39,6 +39,17 @@ export const RESEAUX = Object.freeze({
     des lives d’essai), comme au 2 décembre. */
 export const DEMONSTRATION = false;
 
+/** La salle sur Google Maps (le client, 13.12.2026 : « un lien Google Maps
+    comme sur le site de Zinéma » ; le plan d’OpenStreetMap ne nommait même
+    pas le cinéma). `carte` : la carte posée dans la page Infos ; `lien` : la
+    fiche « Cinéma Minimum », ouverte dans Google Maps (l’app, sur
+    téléphone). La page Infos les écrit telles quelles (infos/index.html) :
+    les changer aussi là. */
+export const GOOGLE_MAPS = Object.freeze({
+  carte: "https://www.google.com/maps?q=Cin%C3%A9ma%20Minimum%2C%20Quai%20Philippe-Godet%2020%2C%202000%20Neuch%C3%A2tel&hl=fr&z=16&output=embed",
+  lien: "https://www.google.com/maps/search/?api=1&query=Cin%C3%A9ma%20Minimum%2C%20Quai%20Philippe-Godet%2020%2C%202000%20Neuch%C3%A2tel",
+});
+
 /** Le premier flyer du mur Musique de l’accueil, entre les carrés de
     couleur (le client, 12.12.2026 : « mets uniquement à gauche le flyer
     du 18, quitte à le répéter, entrecoupé de carrés unis ») : la soirée de

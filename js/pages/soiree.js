@@ -11,6 +11,7 @@ import { chargerProgramme, soireeParId } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
 import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { heureFlyer } from "../flyer-heures.js";
+import { GOOGLE_MAPS } from "../config.js";
 import { caseBilletsHTML, retourHTML } from "./detail-cases.js";
 
 /** @typedef {import("../types.js").Soiree} Soiree */
@@ -26,8 +27,8 @@ function horaire(soiree) {
   return `${jourLongMajuscule(soiree.date)}, ${heureCourte(soiree.heure)}${fin}`;
 }
 
-/** Le plan : la même adresse que la page Infos. */
-const PLAN = "https://www.openstreetmap.org/search?query=Quai%20Philippe-Godet%2020%2C%202000%20Neuch%C3%A2tel";
+/** Le plan : la fiche du cinéma sur Google Maps, comme la page Infos. */
+const PLAN = GOOGLE_MAPS.lien;
 
 /**
  * La case du titre, sur le rose de la musique : le nom en très grand, et

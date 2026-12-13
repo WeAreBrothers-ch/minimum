@@ -1,11 +1,12 @@
 # Minimum : en-têtes de sécurité (hébergement Apache, ex. Infomaniak).
 # Sources extérieures : le contenu et les images Sanity, le flux audio de
-# la radio (HTTPS), et les bandes-annonces YouTube (sans cookie) ou Vimeo,
-# chargées seulement quand le visiteur clique dessus. Le paiement se fait
+# la radio (HTTPS), les bandes-annonces YouTube (sans cookie) ou Vimeo,
+# chargées seulement quand le visiteur clique dessus, et la carte Google Maps
+# de la page Infos (www.google.com, demandée par le client le 13.12.2026). Le paiement se fait
 # sur la page de SumUp : le site y envoie le visiteur, rien n'est intégré.
 
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.sanity.io data:; font-src 'self'; connect-src 'self' https://hvxsup1j.apicdn.sanity.io https://hvxsup1j.api.sanity.io; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.sanity.io data:; font-src 'self'; connect-src 'self' https://hvxsup1j.apicdn.sanity.io https://hvxsup1j.api.sanity.io; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
   Header always set X-Frame-Options "DENY"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
