@@ -108,6 +108,15 @@ Cette section remplace ce qui la contredit plus bas.
 - **Accueil : un carré rouge YouTube** dans la colonne de gauche
   (`--rouge-youtube`, #ff0000, texte blanc en grand), qui mène à la chaîne
   @radiominimum (`js/config.js`, `CHAINE_YOUTUBE`).
+- **Accueil : une case Budgette dans chaque mur**, pour la location de la
+  salle (« pour la promo des locations tu peux faire une case Budgette à
+  gauche et à droite ça nous aidera »). Le haut de l'annonce du client
+  (le nom en bleu, la bande orange, « Rent your own Private Cinema »),
+  complété en blanc en bas jusqu'au carré (« garder juste le haut et
+  compléter en blanc en bas jusqu'à ce que tu obtiennes un carré »). Un
+  carré comme les rubriques ; sur ordinateur, dans la deuxième et la
+  quatrième colonne, jamais collé à un autre carré dans le mur Cinéma.
+  Elle mène à « Location de la salle », sur la page Infos.
 - **La machine à flyers ne rogne plus jamais une photo** (« la photo de
   South Garden, on dirait qu'ils présentent des cartons à chaussures !
   Merci de remettre le format d'origine et de faire en sorte que le flyer

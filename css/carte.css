@@ -1,5 +1,5 @@
 /* Minimum : une case du mur d'accueil : l'affiche d'un film (ou son
-   affiche typographique), une rubrique, un réseau. Les flyers ont leur
+   affiche typographique), une rubrique, un réseau, la case Budgette. Les flyers ont leur
    feuille (flyer.css) ; la hauteur de chaque case dans le mur, mur.css. */
 
 /* Une case du mur. */
@@ -168,14 +168,23 @@
 
 /* Au clavier, un contour noir et un blanc dedans : l'un se voit sur les
    couleurs claires, l'autre sur les foncées. */
+/* La case Budgette (la location de la salle, 13.12.2026) : l'annonce du
+   client, carrée, sur le blanc qui la complète en bas. */
+.carte--location {
+  aspect-ratio: 1;
+  background: var(--blanc);
+}
+
 .carte--rubrique:focus-visible,
-.reseau:focus-visible {
+.reseau:focus-visible,
+.carte--location:focus-visible {
   outline-color: var(--noir);
   box-shadow: inset 0 0 0 calc(var(--trait) * 4) var(--blanc);
 }
 
 .carte--rubrique:active,
-a.reseau:active {
+a.reseau:active,
+.carte--location:active {
   scale: 0.98;
   transition: scale var(--duree-pression) var(--ease-out);
 }

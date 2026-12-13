@@ -10,13 +10,15 @@
      de Minimum, YouTube à la chaîne @radiominimum (le client, 13.12.2026 :
      « un carré rouge youtube à gauche qui pointe sur la chaîne youtube du
      minimum directement »).
+   - Budgette : la location de la salle, l’annonce du client en carré
+     blanc (carte-boutons.js, 13.12.2026).
 
    Chaque case dit sa forme (data-format) : la colonne du mur lui donne une
    hauteur entière en pixels (colonne.js). */
 
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
-import { reseauHTML, rubriqueHTML } from "./carte-boutons.js";
+import { locationHTML, reseauHTML, rubriqueHTML } from "./carte-boutons.js";
 import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "./flyer.js";
 import { sourcesImage } from "./images.js";
 
@@ -146,6 +148,7 @@ export function carteHTML(carte, racine, accessible, prioritaire) {
   const lien = adresse(carte.lien, racine);
   if (carte.genre === "rubrique") return rubriqueHTML(carte, lien, cache);
   if (carte.genre === "reseau") return reseauHTML(carte, lien, cache);
+  if (carte.genre === "location") return locationHTML(carte, lien, cache, racine);
   const reglages = { lien, attributs: cache, prioritaire };
   if (carte.live) return flyerHTML(carte.live, racine, reglages);
   if (carte.soiree) return flyerSoireeHTML(carte.soiree, racine, reglages);

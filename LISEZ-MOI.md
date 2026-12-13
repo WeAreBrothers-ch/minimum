@@ -127,6 +127,11 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »). Un carré
   rouge YouTube, dans la colonne de gauche, mène à la chaîne @radiominimum
   (le client, 13.12.2026 ; `CHAINE_YOUTUBE` dans `js/config.js`).
+  La case Budgette (la location de la salle, le client, 13.12.2026), dans
+  les deux murs, mène à « Location de la salle » sur la page Infos :
+  `carteLocation` dans `js/carte-boutons.js`, l'image dans
+  `assets/img/location/` (360 et 720 px, le haut de l'annonce du client
+  complété en blanc jusqu'au carré).
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.

@@ -1,7 +1,7 @@
 // @ts-check
 /* Minimum : l’accueil, deux murs (Musique et Cinéma) dont chaque colonne défile seule. */
 
-import { cartesReseaux } from "./carte-boutons.js";
+import { carteLocation, cartesReseaux } from "./carte-boutons.js";
 import { cartesCinema, cartesMusique } from "./carte.js";
 import { PROPORTIONS } from "./flyer-forme.js";
 import { FLYER_DE_L_ACCUEIL } from "./config.js";
@@ -307,6 +307,10 @@ export function initAccueil() {
    * il est déjà dans la troisième ; YouTube dans la première, le client,
    * 13.12.2026 : « un carré rouge youtube à gauche »). Le mur Cinéma :
    * les films, Cinéma et Infos en tête de colonne, Facebook parmi eux.
+   * La case Budgette, la location de la salle, dans les deux murs (le
+   * client, 13.12.2026 : « une case Budgette à gauche et à droite ») :
+   * sur ordinateur, dans la deuxième et la quatrième colonne, qui avaient
+   * le moins de carrés.
    * @param {Carte[]} musique
    * @param {Carte[]} cinema
    * @param {ReturnType<typeof cartesReseaux>} reseaux
@@ -324,6 +328,7 @@ export function initAccueil() {
        de couleur (12.12.2026). Le mur Cinéma ne change pas. */
     const flyers = flyersDeLAccueil(musique);
     const c = melanger(cinema);
+    const budgette = carteLocation();
     /** @type {Colonne[]} */
     let liste;
     if (ordinateur) {
@@ -333,9 +338,9 @@ export function initAccueil() {
         entrecouper([o.agenda, o.cinema, reseaux.instagram, reseaux.youtube], flyers),
         /* Pas de Facebook ici (Eliott, 13.12.2026) : la colonne voisine,
            la première du mur Cinéma, a déjà le sien. */
-        entrecouper([o.musique, o.infos], flyers, 3),
+        entrecouper([o.musique, o.infos, budgette], flyers, 3),
         poserEntreAffiches([o.cinema, ...c], reseaux.facebook),
-        [o.infos, ...decaler(c)],
+        poserEntreAffiches([o.infos, ...decaler(c)], budgette),
       ];
       liste = cases.map((cartes, i) => ({
         cartes,
@@ -349,12 +354,16 @@ export function initAccueil() {
       const tirage = tirerTelephone(ecran, [[hauteur(flyers[0])], [hauteur(c[0]), hauteur(c[1])]]);
       const { haut: hautGauche = 0, inverse: inverseGauche = false } = tirage[0] ?? {};
       const [a, b] = inverseGauche ? [o.musique, o.agenda] : [o.agenda, o.musique];
-      const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.youtube, reseaux.facebook], flyers);
+      const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, budgette, reseaux.youtube, reseaux.facebook], flyers);
       const { haut = 0, inverse = false, entre: n = 1 } = tirage[1] ?? {};
       const [premier, second] = inverse ? [o.infos, o.cinema] : [o.cinema, o.infos];
       /* Facebook après le second onglet, entre deux affiches : la tête de
          la colonne reste celle que le tirage a placée dans l’écran. */
-      const droite = poserEntreAffiches(deuxOnglets(premier, second, c, n), reseaux.facebook, n + 3);
+      const droite = poserEntreAffiches(
+        poserEntreAffiches(deuxOnglets(premier, second, c, n), reseaux.facebook, n + 3),
+        budgette,
+        n + 3
+      );
       liste = [
         { cartes: gauche, depart: -hautGauche },
         { cartes: droite, depart: -haut },
