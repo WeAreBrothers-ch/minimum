@@ -70,7 +70,8 @@ function onglets() {
      dépasser en bas, jamais s’aligner sur son voisin.
    Les mesures sont en largeurs de colonne ; une affiche de film fait 1,5,
    un onglet 1 : un carré (12.12.2026), un flyer l'un ou l'autre selon sa
-   photo (13.12.2026 ; PROPORTIONS, formatDuFlyer, flyer-forme.js). */
+   photo et son texte (13.12.2026 ; PROPORTIONS, formatDuFlyer,
+   flyer-forme.js). */
 
 /** La hauteur d’un onglet : un carré, aussi haut que la colonne est large (12.12.2026). */
 const ONGLET = PROPORTIONS.carre;
@@ -302,10 +303,11 @@ export function initAccueil() {
    * Les quatre (ou deux) colonnes de l’accueil, tirées au sort une fois.
    * Le mur Musique (le client et Eliott, 12.12.2026) : le flyer du 18,
    * puis les autres flyers à venir, à tour de rôle entre les carrés de
-   * couleur (les quatre rubriques, Instagram et Facebook ; sur ordinateur,
-   * pas Facebook dans la deuxième colonne, Eliott, 13.12.2026 : il est déjà
-   * dans la troisième). Le mur Cinéma :
-   * les films, Cinéma et Infos en tête de colonne, Facebook parmi eux. Plus de case YouTube (11.12.2026).
+   * couleur (les quatre rubriques, Instagram, YouTube et Facebook ; sur
+   * ordinateur, pas Facebook dans la deuxième colonne, Eliott, 13.12.2026 :
+   * il est déjà dans la troisième ; YouTube dans la première, le client,
+   * 13.12.2026 : « un carré rouge youtube à gauche »). Le mur Cinéma :
+   * les films, Cinéma et Infos en tête de colonne, Facebook parmi eux.
    * @param {Carte[]} musique
    * @param {Carte[]} cinema
    * @param {ReturnType<typeof cartesReseaux>} reseaux
@@ -328,7 +330,8 @@ export function initAccueil() {
     if (ordinateur) {
       const tirage = tirerOrdinateur(ecran);
       const cases = [
-        entrecouper([o.agenda, o.cinema, reseaux.instagram], flyers),
+        /* YouTube à gauche, dans le mur Musique (le client, 13.12.2026). */
+        entrecouper([o.agenda, o.cinema, reseaux.instagram, reseaux.youtube], flyers),
         /* Pas de Facebook ici (Eliott, 13.12.2026) : la colonne voisine,
            la première du mur Cinéma, a déjà le sien. */
         entrecouper([o.musique, o.infos], flyers, 3),
@@ -347,7 +350,7 @@ export function initAccueil() {
       const tirage = tirerTelephone(ecran, [[hauteur(flyers[0])], [hauteur(c[0]), hauteur(c[1])]]);
       const { haut: hautGauche = 0, inverse: inverseGauche = false } = tirage[0] ?? {};
       const [a, b] = inverseGauche ? [o.musique, o.agenda] : [o.agenda, o.musique];
-      const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.facebook], flyers);
+      const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, reseaux.youtube, reseaux.facebook], flyers);
       const { haut = 0, inverse = false, entre: n = 1 } = tirage[1] ?? {};
       const [premier, second] = inverse ? [o.infos, o.cinema] : [o.cinema, o.infos];
       /* Facebook après le second onglet, entre deux affiches : la tête de

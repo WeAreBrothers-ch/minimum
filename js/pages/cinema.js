@@ -2,16 +2,18 @@
 /* Minimum : la page Cinéma, en tableau de cases (même mécanique que la
    page Films de Zinéma, surface de Minimum).
 
-   - Un interrupteur dans une barre : À l’affiche, Prochainement. Il ne
-     s’aligne pas sur les colonnes de films, pour ne pas s’y lire comme
-     une tête de colonne.
+   - Au-dessus, deux cases collées : À l’affiche, Prochainement, chacune
+     de la largeur d’une colonne de films (le client, 13.12.2026 : « des
+     cases collées pas en forme de cartouches : plus géo »).
    - Chaque film est une colonne de cases : l’affiche, puis dessous une case
      avec sa prochaine séance (ou sa date de sortie), son titre et sa
      réalisation, puis une case avec ses faits. Toute la colonne mène à la
      fiche du film, où l’on prend son billet. Au survol, les cases de texte
      prennent le rouge du cinéma.
-   - Une grande case « Toutes les séances » ferme le tableau : elle absorbe
-     la place qui reste sur la dernière rangée, jamais de trou.
+   - Une grande case « Agenda » ferme le tableau (le client, 13.12.2026 :
+     « Toutes les séances mène à l’agenda : merci donc de mentionner
+     AGENDA ») : elle absorbe la place qui reste sur la dernière rangée,
+     jamais de trou.
    (Billets et paiement sont sur la page Infos.) */
 
 import { chargerProgramme, estAnnonce, filmsALAffiche, filmsAnnonces, seancesAVenir } from "../donnees.js";
@@ -122,7 +124,7 @@ export function initCinema() {
             .join("") +
           `</div>` +
           `<div class="films">${liste.map((f, i) => filmHTML(f, programme, racine, i < 2)).join("")}` +
-          `<a class="films__agenda" href="${racine}agenda/"><span>Toutes les séances</span></a></div></div>`;
+          `<a class="films__agenda" href="${racine}agenda/"><span>Agenda</span></a></div></div>`;
       };
 
       auClic = (e) => {

@@ -1,34 +1,36 @@
 /* Minimum : la machine à flyers (js/flyer.js).
 
-   Comme le client l'a écrit (« modèle analogique », 09.12.2026 : « si
-   l'image est en portrait, on écrit dessus ; si l'image est carrée, on met
-   une bande de couleur avec le texte dessus ; si l'image est en paysage,
-   Sanity en fait un carré en rajoutant une bande en bas de l'image avec
-   le texte » ; Eliott, 13.12.2026 : « est-ce que c'est comme il a
-   demandé ? ») :
+   Revue le 13.12.2026 avec le client (Laurent, par message : « il ne faut
+   pas croper les photos […] merci de remettre le format d'origine et de
+   faire en sorte que le flyer soit complété par la bande de couleur pour
+   obtenir le même format qu'en affiche de cinéma » ; « c'est important que
+   le texte morde un peu sur l'image : vu la physionomie du site tout en
+   lignes et en cases : pour que ça soit un tout : pas juste deux bandes »).
 
-   - Une photo en hauteur : un flyer en 2:3, la forme d'une affiche de
-     film. Pas de bande, la photo remplit le flyer, et tout le texte
-     s'écrit dessus, en bas. En blanc, sur un voile sombre qui monte du bas
-     et s'efface : il se lit sur n'importe quelle photo (Eliott,
-     12.12.2026 : « faut que ce soit bien lisible »).
-   - Une photo carrée ou en largeur : un flyer carré (.flyer--carre). La
-     photo entière en haut ; en bas, la bande verte avec tout le texte en
-     noir : le nom en haut, le jour, les heures et le prix en bas. Sous une
-     photo en largeur, la bande complète le carré. Quand son texte demande
-     plus de place que la photo n'en laisse (une photo carrée, une en 4:3),
-     la bande se pose sur le bas de la photo : la photo n'est jamais
-     rognée pour lui faire place (« il ne faut pas le croper davantage »,
-     le client, 11.12.2026), et le texte n'est jamais coupé.
+   - La photo, entière, à sa forme, en haut, de toute la largeur ; jamais
+     rognée. Trop haute pour laisser sa place au texte (une photo en
+     hauteur), elle rapetisse et reste calée en haut à gauche : la couleur
+     l'entoure à droite et dessous.
+   - Dessous, la bande de couleur, avec tout le texte en noir : le nom en
+     haut, le jour, les heures et le prix en bas. Elle prend toute la place
+     que la photo laisse : le flyer garde sa forme, carré ou 2:3 comme une
+     affiche de film (js/flyer-forme.js choisit, data-format).
+   - La morsure : le texte remonte sur le bas de la photo, sa première
+     ligne à cheval sur la photo et la couleur, comme les titres du Temps
+     (le modèle du client). La bande elle-même est transparente : seul le
+     texte passe sur la photo.
    - Sans image, la bande fait tout le flyer, en 2:3.
-   - Le vert, en grand aplat (le client, 12.12.2026 : « pas le rose, qui
-     est une des trois couleurs du lieu : essaie avec le vert et des grands
-     aplats »). Tout le texte à une seule taille, en capitales (le même
-     jour : « il faut que les caractères soient tous de la même taille sur
-     les flyers et tous en majuscules »).
+   - Deux couleurs en grands aplats, à tour de rôle (js/flyer.js,
+     couleursDesFlyers) : le vert acide, et le rose fluo de réserve
+     (.flyer--rose ; le client, 13.12.2026, la pochette de Songs About
+     Fucking de Big Black en modèle). Tout le texte à une seule taille, en
+     capitales (le client, 12.12.2026).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
-   colonne du mur et sur la page Musique. Au survol, rien. */
+   colonne du mur et sur la page Musique. Les mesures (--air, la taille du
+   texte, l'interligne, l'écart, la morsure) sont aussi dans
+   js/flyer-forme.js, qui prévoit la forme : elles doivent rester les
+   mêmes. Au survol, rien. */
 
 .flyer {
   position: relative;
@@ -39,24 +41,39 @@
   overflow: hidden;
   text-decoration: none;
   color: var(--noir);
-  background: var(--vert-flyer);
+  background: var(--fond-flyer);
   container-type: inline-size;
+  --fond-flyer: var(--vert-flyer);
   /* Une seule taille pour tout le texte du flyer, grande (7 % de sa
      largeur), sauf si son plus long mot ne tiendrait pas : alors tout le
      texte rapetisse ensemble (data-em, la largeur de ce mot en cadratins,
-     calculée par js/flyer.js). */
+     calculée par js/flyer-forme.js). */
   --air: 4cqi;
   --taille-texte: max(0.5625rem, min(7cqi, calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))));
+  /* De combien la bande remonte sur la photo : la marge, et la moitié
+     d'une ligne. */
+  --morsure: calc(var(--air) + var(--taille-texte) * 0.5);
+}
+
+/* Carré : une photo bien plus large que haute, et son texte. */
+.flyer--carre {
+  aspect-ratio: 1;
+}
+
+/* La couleur de réserve : un flyer sur deux. */
+.flyer--rose {
+  --fond-flyer: var(--rose-flyer);
 }
 
 /* ---------- La photo ---------- */
+/* De toute la largeur, à sa hauteur ; elle ne rapetisse que si la bande
+   manque de place, sans jamais être rognée (contain), calée en haut à
+   gauche. */
 .flyer__photo {
-  position: relative;
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
   min-height: 0;
-  overflow: hidden;
 }
 
 .flyer__image {
@@ -65,79 +82,33 @@
   width: 100%;
   height: auto;
   min-height: 0;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: left top;
 }
 
 .flyer--noir-et-blanc .flyer__image {
   filter: grayscale(1) contrast(1.1);
 }
 
-/* En hauteur : la photo remplit tout le flyer (un peu rognée sur les côtés
-   si elle est moins haute qu'une affiche, en haut et en bas si elle l'est
-   plus), le texte en bas, dessus. */
-.flyer--en-hauteur .flyer__photo {
-  flex: 1 1 auto;
-  justify-content: flex-end;
-}
-
-.flyer--en-hauteur .flyer__image {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-
-/* Le texte sur la photo : en blanc, sur un voile noir qui couvre toute la
-   largeur sous le texte et s'efface vers le haut. Pas un aplat : la photo
-   reste visible dessous. */
-.flyer__infos {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: calc(var(--air) * 3) var(--air) var(--air);
-  color: var(--blanc);
-  background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.5) 55%, rgb(0 0 0 / 0));
-}
-
-/* Carrée ou en largeur : un carré. La photo, entière, à sa forme, occupe
-   la première rangée (au plus le carré entier : un peu plus haute que
-   large, elle perd un peu en haut et en bas) ; la bande, la seconde, tout
-   ce que la photo laisse. Si son texte demande plus, la bande monte sur la
-   photo (alignée en bas, elle déborde vers le haut) au lieu de la rogner. */
-.flyer--carre {
-  display: grid;
-  grid-template-rows: minmax(0, auto) minmax(0, 1fr);
-  aspect-ratio: 1;
-}
-
-.flyer--carre .flyer__photo {
-  grid-row: 1;
-  max-height: 100%;
-}
-
-.flyer--carre .flyer__image {
-  height: 100%;
-}
-
-/* Positionnée comme la photo, et après elle : la bande passe dessus,
-   avec son propre vert. */
-.flyer--carre .flyer__bande {
-  position: relative;
-  background: var(--vert-flyer);
-  grid-row: 2;
-  align-self: end;
-  min-height: 100%;
-}
-
 /* ---------- La bande ---------- */
-/* En bas, verte : elle prend toute la place que la photo laisse, jamais
-   moins que son texte. Le nom en haut, le jour, les heures et le prix en
+/* Toute la place que la photo laisse, jamais moins que son texte. Elle
+   remonte sur la photo (--morsure) et passe devant ; sans fond, seul son
+   texte mord sur l'image. Le nom en haut, le jour, les heures et le prix en
    bas. Sans photo, elle fait tout le flyer. */
 .flyer__bande {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
   justify-content: space-between;
+  gap: calc(var(--taille-texte) * 0.6);
+  margin-top: calc(var(--morsure) * -1);
   padding: var(--air);
+}
+
+.flyer--sans-image .flyer__bande {
+  margin-top: 0;
 }
 
 .flyer__groupe {
@@ -157,9 +128,10 @@
   overflow-wrap: break-word;
 }
 
-/* La largeur du plus long mot du flyer, en cadratins. Un attribut et non
-   un style : la politique de sécurité du site (.htaccess) refuse les
-   attributs style. */
+/* La largeur du plus long mot du flyer, en cadratins, ou plus dans un
+   flyer carré dont le texte rapetisse pour tenir sous la photo
+   (js/flyer-forme.js). Un attribut et non un style : la politique de
+   sécurité du site (.htaccess) refuse les attributs style. */
 [data-em="8"] { --nom-em: 8; }
 [data-em="9"] { --nom-em: 9; }
 [data-em="10"] { --nom-em: 10; }
@@ -199,7 +171,7 @@
 }
 
 /* Au clavier : un trait noir au bord, un blanc juste dedans. L'un se voit
-   sur la bande, l'autre sur la photo la plus sombre. */
+   sur la couleur, l'autre sur la photo la plus sombre. */
 .flyer:focus-visible {
   outline: var(--trait) solid var(--noir);
   outline-offset: calc(var(--trait) * -1);

@@ -12,11 +12,12 @@ export const SANITY = Object.freeze({
 });
 
 /** La radio, ce sont des lives YouTube. L’identifiant de la chaîne
-    (« UC… », dans l’adresse youtube.com/channel/UC…) : la page Musique
-    mène à la chaîne. null tant que le client ne l’a pas fourni : pas de
-    lien vers la chaîne.
+    (« UC… », dans l’adresse youtube.com/channel/UC…) : le carré rouge
+    YouTube de l’accueil et la page Musique mènent à la chaîne. C’est
+    youtube.com/@radiominimum, « Radio minimum » (confirmée par Eliott le
+    13.12.2026). null : pas de lien vers la chaîne.
     @type {string | null} */
-export const CHAINE_YOUTUBE = null;
+export const CHAINE_YOUTUBE = "UC-jkkdtROekb3mpeHU29-SQ";
 
 /** Les réseaux de Minimum, en cases permanentes sur le mur de l’accueil
     (demande du client, 09.12.2026) : Instagram et Facebook, de simples

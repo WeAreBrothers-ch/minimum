@@ -40,8 +40,14 @@
     animation: 820ms var(--ease-entree) both titre-monte;
   }
 
-  .page__titre + .page__intro,
-  .page__chapeau {
+  /* Les titres en énorme des rubriques : plus d'air dessous, pour la queue
+     du Q de MUSIQUE. */
+  .page__tete .masque {
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
+  }
+
+  .page__titre + .page__intro {
     animation: var(--duree-entree) var(--ease-entree) 180ms both apparaitre;
   }
 

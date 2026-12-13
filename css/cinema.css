@@ -1,12 +1,14 @@
 /* Minimum : la page Cinéma, en tableau de cases. Chaque film est une colonne
    de cases : l'affiche, puis dessous sa séance, son titre, sa réalisation,
    et ses faits. Au survol, les cases de texte prennent le rouge du cinéma.
-   Une grande case « Toutes les séances » ferme le tableau et absorbe la
-   place restante de la dernière rangée : jamais de trou.
+   Une grande case « Agenda » ferme le tableau et absorbe la place
+   restante de la dernière rangée : jamais de trou (le client, 13.12.2026 :
+   « Toutes les séances mène à l'agenda : merci donc de mentionner
+   AGENDA »).
 
-   Deux films par rangée sur téléphone et tablette, quatre sur ordinateur :
-   les colonnes tombent sur les moitiés puis les quarts de la barre du haut.
-   Les filtres sont un interrupteur, dans une barre au-dessus. */
+   Deux films par rangée sur téléphone et tablette, quatre sur ordinateur.
+   Au-dessus, À l'affiche et Prochainement, deux cases collées de la
+   largeur d'une colonne (13.12.2026). */
 
 .cinema {
   --par-rangee: 2;
@@ -126,8 +128,9 @@
   min-width: 0;
   min-height: 10rem;
   padding: var(--espace-3) var(--marge);
-  /* Assez petit pour que « SÉANCES » tienne dans une colonne (la moitié de
-     l'écran, puis le quart) : la case ne passe jamais seule à la ligne. */
+  /* Assez petit pour qu'un mot de sept lettres tienne dans une colonne (la
+     moitié de l'écran, puis le quart) : la case ne passe jamais seule à la
+     ligne. */
   font-size: min(clamp(1.25rem, 0.9rem + 2.2vw, 3.25rem), calc((100vw / var(--par-rangee) - var(--marge) * 2) / 6.2));
   font-weight: var(--graisse-nom);
   line-height: 0.95;
@@ -155,38 +158,22 @@
   }
 }
 
-/* Les filtres : une barre au-dessus des films, avec un interrupteur en
-   retrait (deux cases jointes, la choisie en rouge). Ils ne s'alignent pas
-   sur les colonnes : on ne les lit pas comme des têtes de colonne (un film
-   à l'affiche ne semble jamais « prochainement »), et la barre n'a pas de
-   case vide. */
-.cinema .filtres {
-  display: flex;
-  gap: 0;
-  padding: var(--espace-2) var(--marge);
-  background: var(--fond);
-}
+/* Les filtres : deux cases collées, jointes au trait comme tout le
+   tableau, la choisie en rouge (le client, 13.12.2026 : « je préfère des
+   cases collées pas en forme de cartouches : plus géo comme sur le site de
+   Zinéma »). Chacune a la largeur d'une colonne de films ; sur ordinateur,
+   une case vide ferme la rangée (pas de trou noir). */
+@media (min-width: 56rem) {
+  .cinema .filtres {
+    grid-template-columns: repeat(var(--par-rangee), minmax(0, 1fr));
+  }
 
-.cinema .filtres::after {
-  content: none;
-}
+  .cinema .filtres--1::after {
+    grid-column: 2 / -1;
+  }
 
-.cinema .filtre {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-inline: var(--espace-1);
-  border: var(--trait) solid var(--encre);
-}
-
-.cinema .filtre + .filtre {
-  border-left: 0;
-}
-
-@media (min-width: 40rem) {
-  .cinema .filtre {
-    flex: 0 1 auto;
-    min-width: 12rem;
-    padding-inline: var(--espace-3);
+  .cinema .filtres--2::after {
+    grid-column: 3 / -1;
   }
 }
 

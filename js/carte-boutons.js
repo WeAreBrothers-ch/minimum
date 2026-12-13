@@ -1,12 +1,15 @@
 // @ts-check
 /* Minimum : les boutons du mur de l’accueil, les quatre rubriques et les
-   deux réseaux (Instagram, Facebook). Des carrés unis, chacun de sa
-   couleur, leur nom écrit dessus (le client, 12.12.2026 : « des carrés
+   trois réseaux (Instagram, Facebook, YouTube). Des carrés unis, chacun de
+   sa couleur, leur nom écrit dessus (le client, 12.12.2026 : « des carrés
    unis : jaune, rose, rouge et grenat, bleu pour FB et orange/violet pour
-   Insta » ; css/carte.css). carte.js les place dans le mur. */
+   Insta » ; le 13.12.2026 : « un carré rouge youtube à gauche qui pointe
+   sur la chaîne youtube du minimum directement » ; css/carte.css).
+   carte.js les place dans le mur. */
 
 import { RESEAUX } from "./config.js";
 import { echapper } from "./format.js";
+import { lienChaine } from "./youtube.js";
 
 /** @typedef {import("./types.js").Carte} Carte */
 
@@ -15,9 +18,10 @@ import { echapper } from "./format.js";
  * Instagram et Facebook, un lien vers le compte ; pas de lien tant que le
  * client n’a pas donné l’adresse (config.js). Le titre s’écrit sur la
  * case ; la ligne (le nom du compte) n’est lue qu’aux lecteurs d’écran.
- * La case YouTube, avec la fenêtre du live, est retirée le 11.12.2026
- * (Eliott : « enlève ça, ça rime à rien » ; toute la case rouge).
- * @returns {{ instagram: Carte, facebook: Carte }}
+ * YouTube (13.12.2026) : un carré rouge, un simple lien vers la chaîne
+ * de la radio. L’ancienne case YouTube, avec la fenêtre du live, avait été
+ * retirée le 11.12.2026 (Eliott : « enlève ça, ça rime à rien »).
+ * @returns {{ instagram: Carte, facebook: Carte, youtube: Carte }}
  */
 export function cartesReseaux() {
   /**
@@ -36,7 +40,19 @@ export function cartesReseaux() {
     format: "carre",
   });
 
-  return { instagram: lienVers("instagram", "Instagram"), facebook: lienVers("facebook", "Facebook") };
+  /** @type {Carte} */
+  const youtube = {
+    genre: "reseau",
+    id: "reseau-youtube",
+    titre: "YouTube",
+    lien: lienChaine() ?? "",
+    image: null,
+    ligne: "la radio, @radiominimum",
+    etat: "",
+    format: "carre",
+  };
+
+  return { instagram: lienVers("instagram", "Instagram"), facebook: lienVers("facebook", "Facebook"), youtube };
 }
 
 /**
@@ -67,8 +83,8 @@ export function rubriqueHTML(carte, lien, cache) {
 }
 
 /**
- * Instagram ou Facebook : un bouton comme ceux des rubriques, un lien vers
- * le compte. Tant que l’adresse manque, la case est là, sans lien.
+ * Instagram, Facebook ou YouTube : un bouton comme ceux des rubriques, un
+ * lien vers le compte. Tant que l’adresse manque, la case est là, sans lien.
  * @param {Carte} carte
  * @param {string} lien
  * @param {string} cache

@@ -79,8 +79,9 @@ const POLICE = '"Archivo", "Helvetica Neue", Arial, sans-serif';
 const GRAS = 900;
 /** Le trait du site (2 px), à l'échelle d'une image de 1080 px. */
 const TRAIT = 6;
-/** Le vert des flyers du site (--vert-flyer, css/jetons.css) : le texte noir s'y lit à 7:1. */
-const VERT_FLYER = "#3cab64";
+/** Le vert des flyers du site (--vert-flyer, css/jetons.css), le vert acide voulu par le client le
+    13.12.2026 (« plus acide, moins garden center ») : le texte noir s'y lit à 14:1. */
+const VERT_FLYER = "#a8e61d";
 /** La marge d'un flyer : 4 % de sa largeur (--air, css/flyer.css). */
 const AIR_FLYER = 0.04;
 /** Tout le texte d'un flyer à une seule taille : au plus 7 % de la largeur utile (css/flyer.css). */

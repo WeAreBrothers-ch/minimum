@@ -1,7 +1,8 @@
 /* Minimum : la page Agenda (simplifiée le 26.11.2026 : « le client aime les
-   choses simples »). Une semaine à la fois, jour par jour : le jour en
-   titre, qui reste en haut de l'écran pendant qu'on lit ses rendez-vous, une
-   ligne par rendez-vous. Noir et blanc ; la couleur d'un monde n'est qu'un
+   choses simples »). Une semaine à la fois, jour par jour, toute la semaine
+   sur téléphone aussi (13.12.2026) : le jour en titre, son nom puis sa date
+   sur deux lignes, qui reste en haut de l'écran pendant qu'on lit ses
+   rendez-vous, une ligne par rendez-vous. Noir et blanc ; la couleur d'un monde n'est qu'un
    petit carré au bout de la ligne, comme dans les filtres qui servent de
    légende, et le jaune de l'agenda marque aujourd'hui. Chargée seulement
    sur cette page. */
@@ -76,97 +77,6 @@
   color: var(--gris-filtre);
 }
 
-/* ---------- Téléphone : les sept jours, un jour à la fois ---------- */
-.jours {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--trait);
-  background: var(--encre);
-  border-bottom: var(--trait) solid var(--encre);
-}
-
-.jour {
-  display: grid;
-  justify-items: center;
-  gap: 0.125rem;
-  padding: var(--espace-2) 0;
-  font: inherit;
-  color: var(--encre);
-  background: var(--fond);
-  border: 0;
-  cursor: pointer;
-}
-
-.jour__nom {
-  font-size: 0.75rem;
-  font-weight: var(--graisse-nom);
-  text-transform: uppercase;
-}
-
-.jour__num {
-  font-size: 1.375rem;
-  font-weight: var(--graisse-nom);
-  line-height: 1;
-}
-
-/* Sans rendez-vous : le jour reste là, en gris clair (pas de transparence
-   sur la case : le noir des joints passerait au travers). */
-.jour:disabled {
-  color: var(--gris-filtre);
-  cursor: default;
-}
-
-.jour:disabled > * {
-  opacity: 0.4;
-}
-
-/* Le jour choisi : plein du jaune de l'agenda. */
-.jour[aria-pressed="true"] {
-  color: var(--texte-agenda);
-  background: var(--pastille-agenda);
-}
-
-.jour:focus-visible,
-.jour-suivant:focus-visible {
-  outline: var(--trait) solid var(--encre);
-  outline-offset: calc(var(--trait) * -3);
-}
-
-.journee:not(.journee--choisie) {
-  display: none;
-}
-
-/* En bas du jour : le jour suivant, sur toute la largeur ; « Jour
-   suivant » à gauche, son nom à droite. */
-.jour-suivant {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-3);
-  width: 100%;
-  min-height: 3.5rem;
-  padding: var(--espace-2) var(--marge);
-  font: inherit;
-  font-weight: var(--graisse-nom);
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  color: var(--encre);
-  background: var(--fond);
-  border: 0;
-  cursor: pointer;
-}
-
-.jour-suivant__terme {
-  font-size: 0.8125rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .jour-suivant:hover {
-    color: var(--fond);
-    background: var(--encre);
-  }
-}
-
 /* ---------- Un jour ---------- */
 /* Chaque jour est une case fermée, le dernier aussi : un trait dessous,
    même quand il n'a pas de suivant (un seul jour en Cinéma ou en Musique). */
@@ -174,12 +84,12 @@
   border-bottom: var(--trait) solid var(--encre);
 }
 
-/* Le jour : son nom, puis la date. */
+/* Le jour : son nom, puis sa date dessous, sur deux lignes, chaque jour
+   pareil, sur téléphone comme sur ordinateur (le client, 13.12.2026). */
 .journee__tete {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--espace-2);
+  flex-direction: column;
+  gap: 0.125rem;
   padding: var(--espace-3) var(--marge);
   font-size: var(--taille-texte);
   font-weight: var(--graisse-nom);
@@ -197,6 +107,10 @@
 .journee--auj .journee__tete {
   color: var(--texte-agenda);
   background: var(--pastille-agenda);
+}
+
+.journee__nom {
+  font-size: 1.25rem;
 }
 
 /* ---------- Une ligne : l'heure, le titre, le carré du monde ---------- */
@@ -277,15 +191,6 @@
 
 /* ---------- Grand écran : toute la semaine, le jour à gauche ---------- */
 @media (min-width: 56rem) {
-  .jours,
-  .jour-suivant {
-    display: none;
-  }
-
-  .journee:not(.journee--choisie) {
-    display: grid;
-  }
-
   .journee {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
@@ -294,7 +199,6 @@
   /* Le jour dans la colonne de gauche, en haut de l'écran tant qu'on lit sa
      journée ; le trait de la colonne est porté par la liste. */
   .journee__tete {
-    flex-direction: column;
     align-self: start;
     gap: var(--espace-1);
     border-bottom: 0;

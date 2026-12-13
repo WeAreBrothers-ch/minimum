@@ -10,12 +10,12 @@ const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|
 /* La radio de Minimum, ce sont des lives YouTube, sur la page Musique.
    Le site compose le flyer de chaque live tout seul (js/flyer.js, « la
    machine à flyers » du client, 09.12.2026) : il suffit du nom, du jour,
-   de l'heure et d'une photo. Sans cadre (11.12.2026), selon la forme de
-   la photo (comme le client l'a demandé, 12 et 13.12.2026) : en hauteur,
-   un flyer en 2:3, tout le texte sur la photo, en bas, en blanc sur un
-   voile sombre ; carrée ou en largeur, un flyer carré, la photo entière
-   en haut, la bande verte en bas avec tout le texte ; tout le texte à la
-   même taille. Les lignes du flyer
+   de l'heure et d'une photo. Sans cadre (11.12.2026) ; revu avec le
+   client le 13.12.2026 : la photo entière, jamais rognée, en haut ; la
+   bande de couleur dessous avec tout le texte, qui mord sur le bas de la
+   photo ; carré pour une photo bien plus large que haute, sinon 2:3 ;
+   vert ou rose à tour de rôle ; tout le texte à la même taille. Les
+   lignes du flyer
    (accroche, qui et d'où, formule, prix) suivent le texte du client pour
    South Garden, le 04.12.2026 :
 
@@ -64,7 +64,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre, selon la forme de la photo (rien à choisir). Photo en hauteur : pas de bande, la photo remplit le flyer, et tout le texte, du nom au prix, s'écrit dessus, en bas, en blanc sur un voile sombre : il se lit sur n'importe quelle photo. Photo carrée ou en largeur : un flyer carré ; en haut, la photo, entière ; en bas, une bande verte avec tout le texte en noir, qui complète le carré sous une photo en largeur et se pose sur le bas d'une photo carrée. Un flyer en hauteur a la forme d'une affiche de film (2:3). Tout le texte est à la même taille, en capitales. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre (rien à choisir). La photo n'est jamais rognée : elle est en haut, entière ; dessous, une bande de couleur avec tout le texte en noir, dont la première ligne mord sur le bas de la photo. La photo décide de la forme : une photo bien plus large que haute fait un flyer carré ; les autres, un flyer en 2:3, comme une affiche de film, la bande complétant la forme (une photo en hauteur rapetisse un peu pour laisser sa place au texte). Tout le texte est à la même taille, en capitales. Les flyers sont verts ou roses, à tour de rôle dans l'ordre des dates. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",

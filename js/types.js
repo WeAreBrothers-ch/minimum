@@ -151,6 +151,7 @@
  * @property {FormatCase} format  Sa place dans la colonne.
  * @property {Emission} [live]    Un live : de quoi composer son flyer.
  * @property {Soiree} [soiree]    Une soirée : de quoi composer son flyer.
+ * @property {import("./flyer.js").CouleurFlyer} [couleur]  La couleur d’un flyer (vert ou rose, à tour de rôle).
  */
 
 export {};

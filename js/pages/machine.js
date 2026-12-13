@@ -4,13 +4,11 @@
    le flyer en ligne ». La machine, c'est js/flyer.js : la page s'en sert
    telle quelle, rien n'est recopié.
 
-   - Quatre photos : le même texte sur une photo en hauteur (un flyer en
-     2:3, le texte dessus, sans bande), une carrée, une en 4:3 et une en
-     largeur (un flyer carré, la photo entière en haut, la bande verte en
-     bas), pour voir d'un coup d'œil ce que fait la machine (« modèle
-     analogique » du client, 09.12.2026 ; Eliott, 12.12.2026 : « fais tout
-     comme il a demandé », et le 13.12.2026 : « est-ce que c'est comme il
-     a demandé ? »).
+   - Quatre photos : le même texte sur une photo en hauteur, une carrée,
+     une en 4:3 et une en largeur, vertes et roses à tour de rôle, pour
+     voir d'un coup d'œil ce que fait la machine : la photo jamais rognée,
+     la bande de couleur qui complète le format, le texte qui mord sur la
+     photo (revu avec le client le 13.12.2026).
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
      navigateur) et le texte ; le flyer se fait à chaque frappe.
    - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
@@ -23,14 +21,13 @@
    (studio/sanity/minimum/flyer). La page n'est pas dans le menu. */
 
 import { echapper } from "../format.js";
-import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
-import { cadrageDe, formeDeLaPhoto } from "../flyer-forme.js";
+import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "../flyer.js";
 import { zoneAremplir } from "./commun.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
 /** @typedef {import("../types.js").Soiree} Soiree */
 /** @typedef {import("../types.js").Image} Image */
-/** @typedef {import("../flyer-forme.js").Cadrage} Cadrage */
+/** @typedef {import("../flyer.js").Forme} Forme */
 
 /** Le texte des exemples : celui que le client a donné pour South Garden, sans « Set+stream » :
     ils jouent sur place, sans stream (Eliott, 10.12.2026). */
@@ -44,8 +41,9 @@ const EXEMPLE = Object.freeze({
   entree: "Entrée libre",
 });
 
-/** La photo du vernissage, en 4:3 : la machine la garde entière dans un
-    carré, la bande verte en bas (demandes du client, 09, 11 et 12.12.2026). */
+/** La photo du vernissage, en 4:3 : la machine la garde entière, en haut
+    d’un flyer en 2:3 (le client, 13.12.2026 : « il ne faut pas croper les
+    photos »). */
 const PHOTO_SOUTH_GARDEN = Object.freeze({ url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 1200, hauteur: 900 });
 
 /** Les quatre photos des exemples, une par forme. */
@@ -56,37 +54,28 @@ const PHOTOS = Object.freeze([
   { titre: "Photo en largeur", image: { url: "assets/img/exemples/soiree-exemple-6.webp", alt: "", largeur: 640, hauteur: 360 } },
 ]);
 
-/** Ce que le flyer fait d’une photo, selon sa forme (formeDeLaPhoto). @type {Readonly<Record<import("../flyer-forme.js").FormePhoto, string>>} */
-const MISES_EN_PAGE = Object.freeze({
-  hauteur: "un flyer en 2:3, sans bande : la photo le remplit, et tout le texte, du nom au prix, s’écrit dessus, en bas.",
-  carree: "un flyer carré : la bande verte se pose sur le bas de la photo, avec tout le texte, du nom au prix.",
-  largeur: "un flyer carré : la photo entière en haut ; en bas, la bande verte complète le carré, avec tout le texte. Si le texte demande plus de place, la bande monte sur le bas de la photo.",
-});
-
-/** Ce qu’elle perd, si elle dépasse (cadrageDe). @type {Readonly<Record<Cadrage, string>>} */
-const RECADRAGES = Object.freeze({
-  entiere: "",
-  cotes: " Moins haute qu’une affiche (2:3), elle perd un peu de ses côtés.",
-  hauteur: " Plus haute que son flyer, elle perd un peu en haut et en bas.",
-});
-
 /**
  * Ce que la machine fait de cette photo, en clair.
- * @param {Image} image
+ * @param {Forme} forme
  * @returns {string}
  */
-function miseEnPage(image) {
-  return MISES_EN_PAGE[formeDeLaPhoto(image)] + RECADRAGES[cadrageDe(image)];
+function miseEnPage(forme) {
+  if (forme.format === "carre")
+    return "un flyer carré : la photo entière en haut ; dessous, la bande de couleur complète le carré, avec tout le texte, qui mord sur le bas de la photo.";
+  if (forme.largeur >= 0.99)
+    return "un flyer en 2:3, comme une affiche de film : la photo entière en haut ; dessous, la bande de couleur complète le format, avec tout le texte, qui mord sur le bas de la photo.";
+  return "un flyer en 2:3, comme une affiche de film : la photo, entière, rapetisse un peu pour laisser sa place au texte ; la couleur l’entoure à droite et dessous, et le texte mord sur le bas de la photo.";
 }
 
 /**
  * Ce que la machine a fait de cette photo, en clair.
  * @param {Image | null} image
+ * @param {Forme} forme
  * @returns {string}
  */
-function regleDe(image) {
-  if (!image) return "Pas encore de photo : le flyer n’a que le texte, sur le vert.";
-  return `Avec cette photo : ${miseEnPage(image)}`;
+function regleDe(image, forme) {
+  if (!image) return "Pas encore de photo : le flyer n’a que le texte, sur la couleur.";
+  return `Avec cette photo : ${miseEnPage(forme)} Elle n’est jamais rognée.`;
 }
 
 /**
@@ -149,23 +138,24 @@ const HEURE = /^\d{2}:\d{2}$/;
  */
 function pageHTML(racine) {
   const formats = PHOTOS.map(
-    (p) =>
+    (p, i) =>
       `<li class="machine__format"><figure>` +
-      flyerHTML(live(p.image), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 23vw, 90vw" }) +
-      `<figcaption><strong>${p.titre}</strong> : ${miseEnPage(p.image)}</figcaption></figure></li>`
+      flyerHTML(live(p.image), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 23vw, 90vw", couleur: i % 2 ? "rose" : "vert" }) +
+      `<figcaption><strong>${p.titre}</strong> : ${miseEnPage(formeDuFlyerLive(live(p.image)))}</figcaption></figure></li>`
   ).join("");
   return (
     `<h1 class="rubrique">La machine à flyers</h1>` +
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>La forme de la photo décide. ` +
-    `<strong>En hauteur</strong> : un flyer en 2:3, comme une affiche de film ; la photo le remplit, et tout le texte s’écrit dessus, en bas. ` +
-    `<strong>Carrée ou en largeur</strong> : un flyer carré ; la photo, entière, en haut ; en bas, une bande verte ` +
+    `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Dessous, une bande de couleur ` +
     `avec tout le texte : le nom, qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas. ` +
-    `Sous une photo en largeur, la bande complète le carré ; sur une photo carrée, elle se pose sur son bas.</p>` +
-    `<p>Tout le texte est à la même taille, en capitales. Sur la photo, il est blanc, sur un voile sombre qui monte du bas : ` +
-    `il se lit sur n’importe quelle photo.</p>` +
+    `Sa première ligne <strong>mord sur le bas de la photo</strong> : la photo et la bande font un tout.</p>` +
+    `<p>La photo décide de la forme. <strong>Carré</strong> quand la photo, bien plus large que haute, et son texte y tiennent ; ` +
+    `sinon <strong>en 2:3</strong>, comme une affiche de film. La bande complète la forme. Une photo en hauteur rapetisse un peu ` +
+    `pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
+    `<p>Tout le texte est à la même taille, en capitales, en noir. Deux couleurs, à tour de rôle dans l’ordre des dates : ` +
+    `le vert acide et le rose fluo.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
@@ -274,7 +264,7 @@ function brancherEssai(zone, racine) {
       img.setAttribute("src", locale);
     }
     sortie.replaceChildren(modele.content);
-    regle.textContent = regleDe(visuel);
+    regle.textContent = regleDe(visuel, formeDuFlyerLive(essai));
   };
 
   /** @param {Event} e */
@@ -342,44 +332,47 @@ function apercuHTML(p, racine) {
   const nom = texte("titre") || (manque.push(soiree ? "le nom" : "le nom de l’artiste"), "Nom");
   const lignes = p.getAll("ligne").map((l) => l.trim()).filter(Boolean);
   const reglages = { lien: "#", tailles: "(min-width: 40rem) 22rem, 90vw" };
-  const flyer = soiree
-    ? flyerSoireeHTML(
-        {
-          id: "apercu",
-          titre: nom,
-          date,
-          heure,
-          fin: HEURE.test(texte("fin")) ? texte("fin") : null,
-          description: null,
-          lineUp: [],
-          age: null,
-          tarifs: [],
-          affiche: image,
-          presentation: lignes,
-          ...texteDeSoiree(texte),
-        },
-        racine,
-        reglages
-      )
-    : flyerHTML(
-        {
-          id: "apercu",
-          titre: nom,
-          presentation: lignes,
-          date,
-          heure,
-          couleur: texte("couleur") === "1",
-          ...facultatif(texte),
-          enDirect: false,
-          video: null,
-          visuel: image,
-        },
-        racine,
-        reglages
-      );
+  let flyer = "";
+  /** @type {Forme} */
+  let forme;
+  if (soiree) {
+    /** @type {Soiree} */
+    const fiche = {
+      id: "apercu",
+      titre: nom,
+      date,
+      heure,
+      fin: HEURE.test(texte("fin")) ? texte("fin") : null,
+      description: null,
+      lineUp: [],
+      age: null,
+      tarifs: [],
+      affiche: image,
+      presentation: lignes,
+      ...texteDeSoiree(texte),
+    };
+    flyer = flyerSoireeHTML(fiche, racine, reglages);
+    forme = formeDuFlyerSoiree(fiche);
+  } else {
+    /** @type {Emission} */
+    const fiche = {
+      id: "apercu",
+      titre: nom,
+      presentation: lignes,
+      date,
+      heure,
+      couleur: texte("couleur") === "1",
+      ...facultatif(texte),
+      enDirect: false,
+      video: null,
+      visuel: image,
+    };
+    flyer = flyerHTML(fiche, racine, reglages);
+    forme = formeDuFlyerLive(fiche);
+  }
 
   /** Pourquoi le flyer a cette tête, case par case. @type {string[]} */
-  const pourquoi = [regleDe(image)];
+  const pourquoi = [regleDe(image, forme)];
   if (!soiree && image && texte("couleur") !== "1")
     pourquoi.push("En noir et blanc : cochez « Garder les couleurs de l’image » pour la garder en couleur.");
   if (!texte("accroche"))
@@ -390,6 +383,7 @@ function apercuHTML(p, racine) {
     pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");
   if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
   if (manque.length) pourquoi.push(`Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.`);
+  pourquoi.push("Vert ou rose : sur le site, les flyers prennent les deux couleurs à tour de rôle, dans l’ordre des dates.");
 
   return (
     `<div class="machine__apercu">` +

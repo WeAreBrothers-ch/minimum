@@ -26,7 +26,7 @@ Même famille que Zinéma (Lausanne) : mêmes exploitants, même catalogue de fi
 
 **À FOURNIR par le client**
 - Les vraies affiches des soirées, plus tard (côté Musique, il n'y a encore que des exemples, sauf South Garden).
-- La chaîne YouTube de la radio (son identifiant « UC… ») et les noms des lives : Eliott la demande au client.
+- Les noms des lives (la chaîne YouTube, @radiominimum, est branchée depuis le 13.12.2026).
 - L'adresse YouTube de chaque live, pour « À revoir ».
 - La police exacte du logo (graphisme : Karen Ichters) et le logo en vectoriel.
 - Des photos du lieu (salle, club, studio radio).
@@ -82,6 +82,63 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
+### Retours du client du 13.12.2026 (Laurent, par message)
+Cette section remplace ce qui la contredit plus bas.
+
+- **Le pied de page n'a plus que les quatre cases** Agenda, Musique,
+  Cinéma, Infos, et dessous « Site par WeAreBrothers » (wearebrothers.ch) :
+  « toutes les autres infos sont des doublons ». Plus de grand MINIMUM, de
+  devise, d'adresse ni de contact en bas (ils sont sur la page Infos).
+- **En haut des pages Cinéma, Agenda et Musique, seulement le nom de la
+  rubrique, en énorme** (« uniquement Cinéma en énorme ») : la plus grande
+  taille où le mot tient dans la largeur, 10 rem au plus. Plus de texte
+  au-dessus ni au-dessous. Le petit « Minimum » qui ramène à l'accueil
+  reste en haut (Eliott : « garde celui du haut »).
+- **Page Cinéma** : « À l'affiche » et « Prochainement » sont des cases
+  collées, jointes d'un trait, comme sur Zinéma (« pas en forme de
+  cartouches : plus géo »). La grande case qui mène à l'agenda dit
+  « Agenda » (avant : « Toutes les séances »).
+- **Page Agenda** : plus de « Jour suivant » ni de rangée des sept jours
+  sur téléphone. Tous les jours s'écrivent pareil, sur deux lignes
+  (« MARDI » / « 15 DÉCEMBRE ») : « un film peut passer X fois par
+  semaine, ça change chaque semaine ».
+- **Page Musique** : plus de bande « Au programme » (« ça ne sert à
+  rien »). Le titre reste pour les lecteurs d'écran.
+- **Accueil : un carré rouge YouTube** dans la colonne de gauche
+  (`--rouge-youtube`, #ff0000, texte blanc en grand), qui mène à la chaîne
+  @radiominimum (`js/config.js`, `CHAINE_YOUTUBE`).
+- **La machine à flyers ne rogne plus jamais une photo** (« la photo de
+  South Garden, on dirait qu'ils présentent des cartons à chaussures !
+  Merci de remettre le format d'origine et de faire en sorte que le flyer
+  soit complété par la bande de couleur pour obtenir le même format qu'en
+  affiche de cinéma ») :
+  - la photo, entière, à sa forme, en haut, de toute la largeur ;
+  - dessous, la bande de couleur avec tout le texte en noir (le nom, qui
+    et d'où, « @MINIMUM » en haut ; le jour, les heures, le prix en bas) ;
+  - **le texte mord sur la photo** : la première ligne est à cheval sur le
+    bas de la photo et la couleur, comme les titres du Temps et les posts
+    du ciné-club Simone Weil que le client a donnés en modèle (« c'est
+    important que le texte morde un peu sur l'image : vu la physionomie du
+    site tout en lignes et en cases, pour que ça soit un tout, pas juste
+    deux bandes »). La bande est transparente : seules les lettres passent
+    sur la photo ;
+  - « c'est les photos que les djays nous envoient qui déterminent la
+    forme du flyer » : **carré** pour une photo bien plus large que haute
+    (16:9), le texte rapetissant un peu au besoin, jamais sous 4,5 % de la
+    largeur ; sinon **2:3**, comme une affiche de film, la bande complétant
+    la forme (South Garden en 4:3, une photo carrée). Une photo en hauteur
+    rapetisse un peu pour laisser sa place au texte, calée en haut à
+    gauche : la couleur l'entoure à droite et dessous ;
+  - plus de texte blanc sur un voile sombre.
+- **Deux couleurs de flyer, à tour de rôle dans l'ordre des dates** :
+  un vert acide, `--vert-flyer` #a8e61d (« plus acide, moins garden
+  center »), et un rose fluo, `--rose-flyer` #ff48b0 (« une couleur de
+  réserve […] pour pas que les flyers soient tous de la même couleur, ce
+  qui est boring a bit »). Le modèle : la pochette de Songs About Fucking
+  de Big Black, vert et rose (« je m'inspire beaucoup des anciennes
+  pochettes de vinyles »). Texte noir : 14:1 sur le vert, 7:1 sur le rose.
+  Un flyer a la même couleur sur l'accueil et sur la page Musique.
+
 ### Magasin de posters : flyers, machine à flyers, réseaux (demande du client, 09.12.2026)
 Cette section remplace ce qui la contredit plus bas (texte du flyer « jamais
 par-dessus » l'image, flèches, soulignements). Le client : « il faut que le
@@ -123,7 +180,8 @@ regardait la photo, `js/flyer-ton.js`, retiré) : sur une photo chargée,
 ni l'un ni l'autre ne se lisait. Essayé le même soir et écarté : un halo
 autour des lettres (des taches).
 **La bande est un aplat vert** depuis le 12.12.2026 (`--vert-flyer`, le
-vert du site, texte noir 7:1). Le matin, en haut, il faisait au moins la
+vert du site, texte noir 7:1 ; depuis le 13.12.2026, un vert acide ou un
+rose fluo, à tour de rôle : voir « Retours du client du 13.12.2026 »). Le matin, en haut, il faisait au moins la
 moitié de la largeur du flyer ; Eliott, le même jour : « elle est trop
 épaisse, il y a trop d'espace inutile » (juste haut comme son texte
 l'après-midi) ; le soir, en bas, il complète le flyer en 2:3 ; depuis le
@@ -150,7 +208,8 @@ l'Agenda. Le flyer du live en cours reste au programme, à sa date, et mène
 à la chaîne YouTube.
 
 **La machine à flyers, selon l'image** (`js/flyer-forme.js`,
-`js/flyer.js`, `css/flyer.css`). On entre dans Sanity une photo et le
+`js/flyer.js`, `css/flyer.css` ; revue le 13.12.2026, voir « Retours du
+client du 13.12.2026 » : ce qui suit est l'état du 12 au 13.12.2026). On entre dans Sanity une photo et le
 texte, et le flyer est en ligne. **La forme de la photo décide de celle
 du flyer, comme le client l'a écrit** (« modèle analogique »,
 09.12.2026 : « on entre une photo carrée ou portrait dans Sanity avec le
@@ -358,9 +417,9 @@ page énorme, et sur mobile ce n'est pas lisible ») :
 - **sur ordinateur**, toute la semaine, jour par jour : le jour dans une
   colonne à gauche (aujourd'hui sur le jaune de l'agenda), qui reste en haut
   de l'écran pendant qu'on lit ses rendez-vous ;
-- **sur téléphone, un jour à la fois** : les sept jours de la semaine en
-  cases (le jour choisi en jaune, un jour sans rien en gris clair), le jour
-  choisi dessous, et en bas le jour suivant, sur toute la largeur ;
+- **sur téléphone**, toute la semaine aussi, jour par jour, chaque jour
+  écrit sur deux lignes (« MARDI » / « 15 DÉCEMBRE ») ; plus de rangée des
+  sept jours ni de « Jour suivant » (le client, 13.12.2026) ;
 - une ligne par rendez-vous : l'heure, le titre et sa ligne en gris, un
   petit carré de la couleur de son monde. Toute la ligne mène à la fiche,
   sans mot d'action ni flèche ; au survol, elle s'inverse ;
@@ -537,8 +596,8 @@ Minimum. La parenté se voit en regardant de près, pas au premier coup d'œil.
   Prochainement) ; chaque film est une colonne de cases (l'affiche ; la
   prochaine séance ou la date de sortie, le titre en très gras, la réalisation ;
   les faits sur une ligne), entièrement cliquable vers sa fiche ; au survol, ses
-  cases prennent le jaune du cinéma. Une grande case « Toutes les séances »
-  ferme le tableau et absorbe la place restante de la dernière rangée. Pas de
+  cases prennent le jaune du cinéma. Une grande case « Agenda » (« Toutes
+  les séances » jusqu'au 13.12.2026) ferme le tableau et absorbe la place restante de la dernière rangée. Pas de
   bandeau défilant, pas de grande image à la une : rien qui ne soit du tableau.
 - **Page Agenda** (même date) : la mécanique de l'agenda de Zinéma. Filtres par
   monde (Tout, Cinéma, Nuit, Radio ; une pastille de couleur sert de légende) ;

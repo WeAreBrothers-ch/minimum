@@ -3,7 +3,9 @@
    - sur l'accueil, une case de la couleur de chaque rubrique, dans le
      défilement des murs (carte.css) ;
    - en haut de chaque page, le nom MINIMUM, qui ramène à l'accueil, dans la
-     case du titre, elle-même de la couleur de la rubrique ;
+     case du titre, elle-même de la couleur de la rubrique (gardé le
+     13.12.2026, Eliott : le client « a jamais dit qu'il le voulait plus » ;
+     la page Infos n'a que son titre, à sa demande) ;
    - en bas, dans le pied de page, une rangée de cases vers les rubriques,
      en noir et blanc, la page où l'on est en blanc.
    Couleurs : jetons.css (rouge le cinéma, rose la musique et la radio, jaune
@@ -60,13 +62,14 @@
 /* ---------- Le pied de page : une case par rubrique ---------- */
 /* Sur le noir du pied, chaque rubrique est une case au trait blanc, son nom
    en blanc : pas de couleur ici (revu le 26.11.2026 : « on voit rien »).
-   La rangée est sous le nom, l'adresse et le contact, cernée de noir ; la
-   page où l'on est, et la case survolée, y sont pleines de blanc.
+   Depuis le 13.12.2026, c'est tout le pied avec la signature (le client :
+   « ne laisse que les 4 cases ») ; la page où l'on est, et la case
+   survolée, y sont pleines de blanc.
    Quatre rubriques, dans l'ordre de l'accueil : Agenda, Musique, Cinéma,
    Infos (la radio est dans Musique). Deux par ligne sur téléphone, les
    quatre en ligne ensuite. */
 .pied .pied__rubriques {
-  /* Après l'adresse et le contact, avant la signature : cernée de noir. */
+  /* Avant la signature. */
   order: 1;
   grid-column: 1 / -1;
   display: grid;

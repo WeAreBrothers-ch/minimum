@@ -33,7 +33,7 @@ un navigateur ne réutilise jamais une copie d'un déploiement précédent.
 
 Quand on envoie un lien du site (WhatsApp, Facebook, Messages…), l'aperçu
 montre `assets/img/apercu-lien.jpg` : la salle, les carrés Cinéma et Musique
-et le grand MINIMUM du pied de page. Le dessin est dans
+et un grand MINIMUM. Le dessin est dans
 `outils/apercu/apercu.html` ; `node outils/apercu-lien.mjs` le redessine
 (il faut Playwright). Après un changement, renommer le fichier dans les pages
 (`og:image`) : WhatsApp et Facebook gardent longtemps l'image d'une adresse.
@@ -52,8 +52,10 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   TypeScript (`// @ts-check` et annotations JSDoc, `tsconfig.json` en mode strict).
 - `js/main.js` lance la page affichée. `js/navigation.js` change de page sans
   recharger. Pas de barre de menu : on circule par les rectangles de l'accueil,
-  le nom MINIMUM en haut de chaque page et la rangée des rubriques du pied de
-  page (`css/acces.css`).
+  le petit « Minimum » en haut des pages et les quatre rubriques du pied de
+  page (`css/acces.css`). Le pied de page n'a plus que ces quatre cases et
+  « Site par WeAreBrothers » (le client, 13.12.2026 : « toutes les autres
+  infos sont des doublons »).
 - `js/mur.js` : un mur d'affiches par moitié de l'accueil (Musique, Cinéma), fait de
   colonnes qui défilent chacune seule et sans fin (`js/colonne.js`) : 1 colonne
   par mur sur téléphone, 2 sur ordinateur, soit 4 colonnes indépendantes.
@@ -95,30 +97,23 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   (`js/pages/musique.js`, `css/musique.css`, `css/programme.css`) : soirées et lives à venir en
   flyers, puis les lives à revoir, qui s'ouvrent dans
   un lecteur en haut de la page. Le direct n'est dit nulle part sur le site
-  (la case rouge YouTube de l'accueil est retirée le 11.12.2026). Chaque live a son nom d'artiste
+  (la case rouge YouTube de l'accueil, retirée le 11.12.2026, revient le
+  13.12.2026 comme simple lien vers la chaîne). Chaque live a son nom d'artiste
   (`titre`), son portrait (`visuel`) et son adresse YouTube (`video`).
   `radio/` renvoie vers `musique/`.
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
-  celui d'une soirée, pour le mur de l'accueil et la page Musique. Sans
-  cadre (11.12.2026), selon la forme de la photo, comme le client l'a
-  écrit (« modèle analogique » du 09.12.2026 : « si l'image est en
-  portrait, on écrit dessus ; si l'image est carrée, on met une bande de
-  couleur avec le texte dessus ; si l'image est en paysage, Sanity en fait
-  un carré en rajoutant une bande en bas de l'image avec le texte ») :
-  une photo en hauteur fait un flyer en 2:3, la forme d'une affiche de
-  film, qu'elle remplit, avec tout le texte en bas, en blanc sur un voile
-  sombre (« faut que ce soit bien lisible ») ; une photo carrée ou en
-  largeur fait un flyer carré, la photo entière en haut, la bande verte en
-  bas avec tout le texte en noir, le nom en haut, le jour, les heures et
-  le prix en bas : sous une photo en largeur, elle complète le carré ; si
-  le texte demande plus de place (une photo carrée, une en 4:3), elle se
-  pose sur le bas de la photo, sans la rogner. Du 12 au 13.12.2026, tous
-  les flyers étaient en 2:3 (« les cases musique doivent avoir la même
-  taille que celles du cinéma ») : sous une photo en largeur, la bande
-  était plus haute que la photo, à moitié vide (Eliott, 13.12.2026 :
-  « est-ce que c'est comme il a demandé ? […] c'est un peu bizarre »).
-  Tout le texte à une seule taille, en capitales (`js/flyer-forme.js`).
+  celui d'une soirée, pour le mur de l'accueil et la page Musique. Revue
+  avec le client le 13.12.2026 (« il ne faut pas croper les photos ») :
+  la photo entière, jamais rognée, en haut ; dessous, la bande de couleur
+  avec tout le texte en noir, dont la première ligne mord sur le bas de la
+  photo (« pour que ça soit un tout : pas juste deux bandes »). La photo
+  décide de la forme (`js/flyer-forme.js`) : carré pour une photo bien
+  plus large que haute, sinon 2:3 comme une affiche de film, la bande
+  complétant la forme ; une photo en hauteur rapetisse un peu, calée en
+  haut à gauche. Les flyers sont verts (vert acide) ou roses (rose fluo),
+  à tour de rôle dans l'ordre des dates (`couleursDesFlyers`). Tout le
+  texte à une seule taille, en capitales.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
@@ -131,8 +126,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   et Facebook (« Cinéma Minimum Neuchâtel », facebook.com/cineminimum.ch),
   en bandes basses noir et blanc, leur nom écrit dessus (Eliott,
   11.12.2026). Instagram et Facebook sont de simples liens (`RESEAUX` dans `js/config.js`, et dans
-  Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »). La case
-  rouge YouTube est retirée (11.12.2026).
+  Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »). Un carré
+  rouge YouTube, dans la colonne de gauche, mène à la chaîne @radiominimum
+  (le client, 13.12.2026 ; `CHAINE_YOUTUBE` dans `js/config.js`).
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.
@@ -205,8 +201,9 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    remboursé pour essayer SumUp de bout en bout. Soirées d'exemple
    et séance d'essai dépubliées le 13.12.2026. Reste aussi l'e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
-4. Chaîne YouTube de la radio (`CHAINE_YOUTUBE` dans `config.js`, l'identifiant
-   « UC… ») et l'adresse YouTube de chaque live : Eliott la demande au client.
+4. Chaîne YouTube de la radio : @radiominimum, `CHAINE_YOUTUBE` dans
+   `config.js` (confirmée par Eliott le 13.12.2026). Reste l'adresse YouTube
+   de chaque live, pour « À revoir ».
    Instagram et Facebook sont faits ; l'adresse Facebook
    (facebook.com/cineminimum.ch) est confirmée par Eliott (10.12.2026).
 5. Le Studio en ligne a été redéployé le 10.12.2026 (à la demande

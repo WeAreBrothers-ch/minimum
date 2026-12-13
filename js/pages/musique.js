@@ -3,7 +3,9 @@
    sur une seule page (revu le 26.11.2026 : « une seule page pour la
    musique, mais vraiment clean »).
 
-   - Au programme : soirées et lives ensemble, dans l’ordre des dates,
+   - Au programme (le titre n’est plus écrit, le client, 13.12.2026 : « ça
+     ne sert à rien » ; seuls les lecteurs d’écran l’entendent) : soirées
+     et lives ensemble, dans l’ordre des dates,
      chacun en flyer (js/flyer.js), sans cadre (revu le 11.12.2026).
      Une soirée mène à sa fiche (line-up,
      billets), un live à la chaîne YouTube. Les flyers sont accrochés côte
@@ -24,7 +26,7 @@
 
 import { chargerProgramme } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
-import { flyerHTML, flyerSoireeHTML } from "../flyer.js";
+import { couleursDesFlyers, flyerHTML, flyerSoireeHTML } from "../flyer.js";
 import { lecteurDe, lienChaine } from "../youtube.js";
 import { afficherErreur, zoneAremplir } from "./commun.js";
 
@@ -81,8 +83,9 @@ function lecteurHTML(live) {
 const TAILLES = "(min-width: 56rem) 25vw, (min-width: 40rem) 50vw, 100vw";
 
 /**
- * Au programme : soirées et lives, dans l’ordre des dates, chacun en flyer ;
- * la page met le noir entre les flyers.
+ * Au programme : soirées et lives, dans l’ordre des dates, chacun en flyer,
+ * vert ou rose à tour de rôle (couleursDesFlyers) ; la page met le noir
+ * entre les flyers.
  * @param {Soiree[]} soirees
  * @param {Emission[]} lives
  * @param {string} racine
@@ -101,14 +104,15 @@ function programmeHTML(soirees, lives, racine) {
     cases.push({ cle: e.date + e.heure, id: e.id, html: (reglages) => flyerHTML(e, racine, { lien, ...reglages }) });
   }
   if (cases.length === 0) return `<p class="page__vide">Aucune date annoncée pour l’instant.</p>`;
-  cases.sort((a, b) => a.cle.localeCompare(b.cle));
+  cases.sort((a, b) => a.cle.localeCompare(b.cle) || a.id.localeCompare(b.id));
+  const couleurs = couleursDesFlyers([...soirees, ...lives]);
   return (
-    `<section class="programme" aria-labelledby="au-programme"><h2 class="rubrique" id="au-programme">Au programme</h2>` +
+    `<section class="programme" aria-labelledby="au-programme"><h2 class="visuellement-cache" id="au-programme">Au programme</h2>` +
     `<ul class="flyers">${cases
       .map(
         (c, i) =>
           `<li id="${echapper(c.id)}">` +
-          c.html({ prioritaire: i < 4, tailles: TAILLES }) +
+          c.html({ prioritaire: i < 4, tailles: TAILLES, couleur: couleurs.get(c.id) ?? "vert" }) +
           `</li>`
       )
       .join("")}</ul></section>`

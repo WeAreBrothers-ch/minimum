@@ -50,21 +50,22 @@ main [data-remplir]:empty {
   font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
 }
 
-/* Le titre de la page et sa ligne de présentation, dans la même case. */
+/* La case du titre : le petit MINIMUM qui ramène à l'accueil, puis le nom
+   de la rubrique, en énorme, seul (le client, 13.12.2026 : « en haut
+   uniquement Cinéma en énorme », de même pour Agenda, Musique et Infos ;
+   les lignes de présentation sont retirées). Tous les titres à la même
+   taille, celle où « MUSIQUE », le plus long (5,43 cadratins), remplit la
+   largeur de la case ; au plus 10 rem sur un grand écran. Ici, cqi, c'est
+   la largeur de la case sans ses marges. */
 .page--cases .page__tete {
   padding: var(--espace-4) var(--marge) var(--espace-3);
+  container-type: inline-size;
 }
 
 .page--cases .page__tete .page__titre {
   padding: 0;
-}
-
-.page__chapeau {
-  margin-top: var(--espace-2);
-  font-size: var(--taille-petite);
-  font-weight: var(--graisse-nom);
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
+  font-size: min(calc(100cqi / 5.5), 10rem);
+  line-height: 0.9;
 }
 
 .page--cases .page__intro {
@@ -480,25 +481,27 @@ main [data-remplir]:empty {
 
 /* ---------- Le pied de page : la fin de la page, sans doute possible ---------- */
 /* Une surface noire, comme la musique, aux cases jointes d'un trait blanc :
-   rien d'autre sur le site ne lui ressemble. En tête, le nom MINIMUM en
-   très grand, d'un bord à l'autre ; puis l'adresse et le contact côte à
-   côte ; la signature. Il remonte d'une épaisseur de trait (règle de
-   Zinéma) : il recouvre le dernier trait de la page. */
+   rien d'autre sur le site ne lui ressemble. Seulement les quatre
+   rubriques et la signature (le client, 13.12.2026 : « en bas ne laisse
+   que les 4 cases Agenda Musique Cinéma Infos + le lien vers votre site :
+   toutes les autres infos sont des doublons » ; le nom MINIMUM, l'adresse
+   et le contact sont retirés, ils sont sur la page Infos). Il remonte
+   d'une épaisseur de trait (règle de Zinéma) : il recouvre le dernier
+   trait de la page. */
 .pied {
   position: relative;
   margin-top: calc(var(--trait) * -1);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--joint);
   color: var(--blanc);
   background: var(--blanc);
 }
 
 /* La démarcation : un trait blanc entre la page et le pied, visible même
-   sur une page noire (la bande de couleurs est retirée le 26.11.2026). */
+   sur une page noire. */
 .pied::before {
   content: "";
-  grid-column: 1 / -1;
   height: 0;
 }
 
@@ -512,64 +515,20 @@ main [data-remplir]:empty {
   text-decoration: none;
 }
 
-/* Le nom, d'un bord à l'autre de sa case (sa taille suit la largeur). */
-.pied__tete {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: var(--espace-2);
-  padding: var(--espace-4) var(--marge) var(--espace-3);
-  container-type: inline-size;
-}
-
-.pied__marque {
-  display: block;
-  width: fit-content;
-  font-size: calc((100cqi - var(--marge) * 2) / 4.85);
-  font-weight: var(--graisse-nom);
-  line-height: 0.82;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-}
-
-.pied__devise {
+/* La signature, un lien vers le site de WeAreBrothers. Le pavé du survol
+   déborde un peu de chaque côté : le texte ne bouge pas. */
+.pied__signature {
+  order: 2;
+  padding: var(--espace-2) var(--marge) calc(var(--espace-2) + env(safe-area-inset-bottom));
   font-size: 0.75rem;
-  font-weight: var(--graisse-nom);
-  line-height: 1.3;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
 }
 
-.pied__case {
-  display: grid;
-  align-content: start;
-  gap: var(--espace-1);
-  padding: var(--espace-3) var(--marge);
-  font-size: var(--taille-petite);
-  line-height: 1.5;
-}
-
-.pied__terme {
-  font-size: 0.6875rem;
-  font-weight: var(--graisse-nom);
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-}
-
-/* Chaque lien du pied, une cible d'au moins 24 px de haut. Le pavé du
-   survol déborde un peu de chaque côté : le texte ne bouge pas. */
-.pied__case a {
-  display: inline-block;
+.pied__signature a {
+  display: inline-flex;
+  align-items: center;
   min-height: 1.5rem;
   margin-inline: calc(var(--espace-1) * -1);
   padding-inline: var(--espace-1);
-  font-weight: var(--graisse-moyenne);
-}
-
-.pied__signature {
-  order: 2;
-  grid-column: 1 / -1;
-  padding: var(--espace-2) var(--marge) calc(var(--espace-2) + env(safe-area-inset-bottom));
-  font-size: 0.75rem;
 }
 
 /* Ni soulignement ni flèche (demande du client, 09.12.2026) : au survol,
@@ -586,22 +545,6 @@ main [data-remplir]:empty {
   .page--cases,
   .pied {
     --marge: var(--espace-4);
-  }
-}
-
-/* Ordinateur : le nom sur deux quarts, l'adresse et le contact sur les
-   deux autres, la signature dessous. */
-@media (min-width: 56rem) {
-  .pied {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .pied__tete {
-    grid-column: 1 / 3;
-  }
-
-  .pied__case {
-    padding-top: var(--espace-4);
   }
 }
 

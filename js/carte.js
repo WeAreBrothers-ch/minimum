@@ -4,11 +4,12 @@
    - Un film : son affiche, telle quelle.
    - Un live, une soirée : un flyer, sans cadre (flyer.js, demandes du
      client des 09 et 11.12.2026), en 2:3 ou carré selon sa photo
-     (flyer-forme.js).
-   - Une rubrique, Instagram, Facebook : un bouton, une bande basse en
-     noir et blanc, son nom écrit dessus (Eliott, 11.12.2026). Instagram
-     et Facebook mènent aux comptes de Minimum (config.js, RESEAUX). Plus
-     de case YouTube (11.12.2026).
+     (flyer-forme.js), vert ou rose à tour de rôle (13.12.2026).
+   - Une rubrique, un réseau : un carré uni de sa couleur, son nom écrit
+     dessus (carte-boutons.js). Instagram et Facebook mènent aux comptes
+     de Minimum, YouTube à la chaîne @radiominimum (le client, 13.12.2026 :
+     « un carré rouge youtube à gauche qui pointe sur la chaîne youtube du
+     minimum directement »).
 
    Chaque case dit sa forme (data-format) : la colonne du mur lui donne une
    hauteur entière en pixels (colonne.js). */
@@ -16,8 +17,7 @@
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
 import { reseauHTML, rubriqueHTML } from "./carte-boutons.js";
-import { flyerHTML, flyerSoireeHTML } from "./flyer.js";
-import { formatDuFlyer } from "./flyer-forme.js";
+import { couleursDesFlyers, flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "./flyer.js";
 import { sourcesImage } from "./images.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
@@ -73,14 +73,18 @@ export function cartesCinema(programme) {
 /**
  * Le mur Musique : les soirées à venir et les flyers des lives (celui en
  * cours, puis ceux à venir), mêlés un à un pour que la radio ne disparaisse
- * pas sous les affiches.
+ * pas sous les affiches. Chaque flyer a la couleur qu’il a sur la page
+ * Musique (couleursDesFlyers).
  * @param {Programme} programme
  * @returns {Carte[]}
  */
 export function cartesMusique(programme) {
+  const aVenir = programme.soirees.filter((s) => s.date >= programme.aujourdhui);
+  const livesAVenir = programme.emissions.filter((e) => e.enDirect || e.date >= programme.aujourdhui);
+  const couleurs = couleursDesFlyers([...aVenir, ...livesAVenir]);
+
   /** @type {Carte[]} */
-  const soirees = programme.soirees
-    .filter((s) => s.date >= programme.aujourdhui)
+  const soirees = aVenir
     .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure))
     .map((s) => ({
       genre: "soiree",
@@ -90,13 +94,13 @@ export function cartesMusique(programme) {
       image: s.affiche,
       ligne: `${jourLongMajuscule(s.date)}, ${heureCourte(s.heure)}`,
       etat: "Soirée",
-      format: formatDuFlyer(s.affiche),
+      format: formeDuFlyerSoiree(s).format,
       soiree: s,
+      couleur: couleurs.get(s.id) ?? "vert",
     }));
 
   /** @type {Carte[]} */
-  const lives = programme.emissions
-    .filter((e) => e.enDirect || e.date >= programme.aujourdhui)
+  const lives = livesAVenir
     .sort((a, b) => Number(b.enDirect) - Number(a.enDirect) || (a.date + a.heure).localeCompare(b.date + b.heure))
     .map((e) => ({
       genre: "emission",
@@ -106,8 +110,9 @@ export function cartesMusique(programme) {
       image: e.visuel,
       ligne: `${jourLongMajuscule(e.date)}, ${heureCourte(e.heure)}`,
       etat: e.enDirect ? "En direct" : "Live à venir",
-      format: formatDuFlyer(e.visuel),
+      format: formeDuFlyerLive(e).format,
       live: e,
+      couleur: couleurs.get(e.id) ?? "vert",
     }));
 
   /** @type {Carte[]} */
@@ -145,7 +150,7 @@ export function carteHTML(carte, racine, accessible, prioritaire) {
   const lien = adresse(carte.lien, racine);
   if (carte.genre === "rubrique") return rubriqueHTML(carte, lien, cache);
   if (carte.genre === "reseau") return reseauHTML(carte, lien, cache);
-  const reglages = { lien, attributs: cache, prioritaire };
+  const reglages = { lien, attributs: cache, prioritaire, couleur: carte.couleur ?? "vert" };
   if (carte.live) return flyerHTML(carte.live, racine, reglages);
   if (carte.soiree) return flyerSoireeHTML(carte.soiree, racine, reglages);
 

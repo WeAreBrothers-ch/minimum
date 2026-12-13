@@ -107,9 +107,15 @@
   --orange-vif: #ff7a2f;
 
   /* Les flyers (12.12.2026, le client : « pas le rose, qui est une des
-     trois couleurs du lieu : essaie avec le vert et des grands aplats »).
-     Le vert franc du site, texte noir dessus (7:1). */
-  --vert-flyer: var(--vert);
+     trois couleurs du lieu : essaie avec le vert et des grands aplats » ;
+     13.12.2026 : « un vert plus acide, moins garden center, et une couleur
+     de réserve (rose fluo) : pour pas que les flyers soient tous de la même
+     couleur », la pochette de Songs About Fucking de Big Black en modèle).
+     Un vert acide, et un rose fluo, plus vif que le rose de la musique pour
+     ne pas s'y confondre ; à tour de rôle (js/flyer.js). Texte noir
+     dessus : 14:1 sur le vert, 7:1 sur le rose (paires.txt). */
+  --vert-flyer: #a8e61d;
+  --rose-flyer: #ff48b0;
 
   /* Les carrés unis de l'accueil (le client, 12.12.2026 : « des carrés
      unis : jaune, rose, rouge et grenat, bleu pour FB et orange/violet
@@ -117,6 +123,10 @@
      réseaux. Texte blanc sur le bleu et le violet (7:1 au moins). */
   --bleu-facebook: #1b3fa6;
   --violet-instagram: #6a1fb0;
+  /* YouTube (13.12.2026, le client : « un carré rouge youtube ») : le rouge
+     de YouTube, plus vif que le rouge du cinéma pour ne pas s'y confondre ;
+     texte blanc, en grand (4:1, assez pour un texte de cette taille). */
+  --rouge-youtube: #ff0000;
 
   --pastille-texte: var(--noir);
   --pastille-argent: var(--vert);

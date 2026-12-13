@@ -129,6 +129,11 @@
   --texte-bouton: var(--blanc);
 }
 
+.carte--reseau-youtube {
+  --fond-bouton: var(--rouge-youtube);
+  --texte-bouton: var(--blanc);
+}
+
 /* Instagram : un dégradé du violet, en haut, à l'orange, en bas, qui
    passe par le rose comme celui d'Instagram. Avant, deux aplats coupés en
    biais (Eliott, 12.12.2026 : « j'aime pas du tout comment c'est coupé,

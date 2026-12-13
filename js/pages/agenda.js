@@ -7,10 +7,15 @@
    et la suivante ; les semaines vides sont sautées. Dans la semaine, une liste
    jour par jour : le jour en titre, puis une ligne par rendez-vous (l’heure,
    le titre, un petit carré de la couleur de son monde). Toute la ligne mène
-   à la fiche. Sur téléphone, un jour à la fois : les sept jours de la
-   semaine en cases, le jour choisi dessous, et le jour suivant en bas ;
-   sur ordinateur, toute la semaine. Au-dessus, trois filtres : Tout, Cinéma, Musique (les lives de la
-   radio font partie de la musique). */
+   à la fiche. Toute la semaine d’un coup, sur téléphone comme sur
+   ordinateur, chaque jour écrit de la même manière, sur deux lignes : son
+   nom, puis sa date (le client, 13.12.2026 : « je n’aime pas trop la
+   mention JOUR SUIVANT, je préfère que les dates soient toutes
+   mentionnées de la même manière : sur deux lignes ; un film peut passer
+   X fois par semaine, ça change chaque semaine ») ; plus de jour à la
+   fois sur téléphone, ni de cases des sept jours. Au-dessus, trois
+   filtres : Tout, Cinéma, Musique (les lives de la radio font partie de
+   la musique). */
 
 import { chargerProgramme, filmParId } from "../donnees.js";
 import { decalerDate, echapper, heureCourte, jourCourt, jourLongMajuscule, lireDate } from "../format.js";
@@ -189,62 +194,19 @@ function semaineHTML(rang, avant, apres, aujourdhui) {
   );
 }
 
-const ABREGES = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
-
 /**
- * Téléphone : les sept jours de la semaine en cases. Un jour sans
- * rendez-vous reste visible, en gris, sans qu’on puisse le choisir.
- * @param {number} rang
- * @param {string} jour        Le jour choisi.
- * @param {string[]} pleins    Les jours qui ont des rendez-vous.
- * @param {string} aujourdhui
- * @returns {string}
- */
-function joursHTML(rang, jour, pleins, aujourdhui) {
-  const debut = decalerDate(aujourdhui, rang * 7);
-  const cases = Array.from({ length: 7 }, (_, i) => {
-    const j = decalerDate(debut, i);
-    const d = lireDate(j);
-    const plein = pleins.includes(j);
-    return (
-      `<button type="button" class="jour" data-jour="${j}" aria-pressed="${j === jour}"` +
-      ` aria-label="${echapper(jourLongMajuscule(j))}${plein ? "" : ", rien"}"${plein ? "" : " disabled"}>` +
-      `<span class="jour__nom">${j === aujourdhui ? "Auj." : ABREGES[d.getDay()]}</span>` +
-      `<b class="jour__num">${d.getDate()}</b></button>`
-    );
-  });
-  return `<div class="jours" role="group" aria-label="Jour">${cases.join("")}</div>`;
-}
-
-/**
- * Téléphone : en bas du jour, le jour suivant de la semaine.
- * @param {string | undefined} suivant
- * @param {string} aujourdhui
- * @returns {string}
- */
-function suivantHTML(suivant, aujourdhui) {
-  if (!suivant) return "";
-  const nom = suivant === aujourdhui ? "Aujourd’hui" : jourLongMajuscule(suivant);
-  return (
-    `<button type="button" class="jour-suivant" data-jour="${suivant}">` +
-    `<span class="jour-suivant__terme">Jour suivant</span><span>${echapper(nom)}</span></button>`
-  );
-}
-
-/**
- * Un jour : son nom en titre, puis ses rendez-vous.
+ * Un jour : son nom, puis sa date, en titre, puis ses rendez-vous.
  * @param {string} jour
  * @param {Rendez[]} liste
  * @param {string} aujourdhui
  * @param {string} racine
- * @param {boolean} choisi  Le jour montré sur téléphone.
  * @returns {string}
  */
-function jourHTML(jour, liste, aujourdhui, racine, choisi) {
+function jourHTML(jour, liste, aujourdhui, racine) {
   const [nom = "", ...date] = jourLongMajuscule(jour).split(" ");
   const auj = jour === aujourdhui;
   return (
-    `<section class="journee${auj ? " journee--auj" : ""}${choisi ? " journee--choisie" : ""}" aria-label="${echapper(jourLongMajuscule(jour))}">` +
+    `<section class="journee${auj ? " journee--auj" : ""}" aria-label="${echapper(jourLongMajuscule(jour))}">` +
     `<h2 class="journee__tete"><span class="journee__nom">${auj ? "Aujourd’hui" : echapper(nom)}</span>` +
     `<span class="journee__date">${echapper(date.join("\u00a0"))}</span></h2>` +
     `<ul class="rdvs">${liste.map((r) => ligneHTML(r, racine)).join("")}</ul></section>`
@@ -273,7 +235,6 @@ export function initAgenda() {
       /** @type {Filtre} */
       let filtre = "tout";
       let semaine = 0;
-      let jour = "";
 
       const dessiner = () => {
         const liste = filtre === "tout" ? tous : tous.filter((r) => r.monde === filtre);
@@ -283,20 +244,17 @@ export function initAgenda() {
         const rang = semaines.indexOf(semaine);
         const cette = liste.filter((r) => semaineDe(r.date, aujourdhui) === semaine);
         const jours = [...new Set(cette.map((r) => r.date))];
-        if (!jours.includes(jour)) jour = jours[0] ?? "";
         zone.innerHTML =
           `<div class="agenda" data-filtre="${filtre}">` +
           filtresHTML(filtre) +
           semaineHTML(semaine, semaines[rang - 1], semaines[rang + 1], aujourdhui) +
-          joursHTML(semaine, jour, jours, aujourdhui) +
-          jours.map((j) => jourHTML(j, cette.filter((r) => r.date === j), aujourdhui, racine, j === jour)).join("") +
-          suivantHTML(jours[jours.indexOf(jour) + 1], aujourdhui) +
+          jours.map((j) => jourHTML(j, cette.filter((r) => r.date === j), aujourdhui, racine)).join("") +
           `</div>`;
       };
 
       auClic = (e) => {
         const cible = e.target instanceof Element ? e.target : null;
-        const bouton = cible?.closest("[data-filtre], [data-semaine], [data-jour]");
+        const bouton = cible?.closest("[data-filtre], [data-semaine]");
         if (!(bouton instanceof HTMLElement)) return;
         let selecteur = "";
         if (bouton.dataset.filtre) {
@@ -305,9 +263,6 @@ export function initAgenda() {
         } else if (bouton.dataset.semaine) {
           semaine = Number(bouton.dataset.semaine);
           selecteur = bouton.dataset.pas ? `.semaine__pas[data-pas="${bouton.dataset.pas}"]` : "";
-        } else if (bouton.dataset.jour) {
-          jour = bouton.dataset.jour;
-          selecteur = `.jour[data-jour="${jour}"]`;
         } else return;
         dessiner();
         const actif = selecteur ? zone.querySelector(selecteur) : null;
@@ -316,8 +271,8 @@ export function initAgenda() {
         const repli = zone.querySelector(".semaine__pas:not([disabled])");
         if (actif instanceof HTMLButtonElement && !actif.disabled) actif.focus({ preventScroll: true });
         else if (repli instanceof HTMLElement && bouton.dataset.semaine) repli.focus({ preventScroll: true });
-        /* Semaine ou jour suivant : on remonte voir le début de la liste. */
-        if (bouton.dataset.semaine || bouton.classList.contains("jour-suivant")) {
+        /* Autre semaine : on remonte voir le début de la liste. */
+        if (bouton.dataset.semaine) {
           zone.querySelector(".semaine")?.scrollIntoView({ block: "nearest" });
         }
       };
