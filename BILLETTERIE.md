@@ -117,6 +117,10 @@ dossier public est `/sites/cineminimum.ch` lui-même (pas de sous-dossier
     └── cineminimum.ch/      ← le site public : index.html, api/, billet/, film/…
 ```
 
+**Posé le 13.12.2026** par Eliott (WebFTP) : `sites/config.php`, avec une
+nouvelle clé SumUp et un jeton Sanity « caisse cineminimum.ch » (Editor).
+Vérifié en ligne : la caisse le lit et retrouve les événements de Minimum.
+
 `api/_socle.php` remonte depuis `api/` de deux niveaux au plus et trouve
 `sites/config.php` ; il refuse un `config.php` posé dans le dossier public,
 et tout `config.php` dont le projet Sanity n'est pas `hvxsup1j`. La racine de
