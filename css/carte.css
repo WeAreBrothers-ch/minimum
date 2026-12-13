@@ -157,14 +157,9 @@
   letter-spacing: var(--interlettre-capitales);
 }
 
-/* Au survol, le carré passe au noir, comme toute case-lien du site. */
-@media (hover: hover) and (pointer: fine) {
-  .carte--rubrique:hover,
-  a.reseau:hover {
-    color: var(--blanc);
-    background: var(--noir);
-  }
-}
+/* Au survol, rien : le carré garde sa couleur (Eliott, 13.12.2026 : « je
+   veux pas qu'en hover la case devienne noire »). Avant, il passait au
+   noir, comme les cases-liens des autres pages. */
 
 /* Au clavier, un contour noir et un blanc dedans : l'un se voit sur les
    couleurs claires, l'autre sur les foncées. */

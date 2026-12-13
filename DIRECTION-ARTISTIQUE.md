@@ -266,7 +266,9 @@ supprimée sur tout le site. On circule par :
   haut** : Agenda jaune, Musique rose, Cinéma rouge, Infos grenat, Facebook
   bleu, Instagram en dégradé du violet (en haut, le nom en blanc) à
   l'orange (format `carre` ; d'abord deux aplats coupés en biais, « pas
-  clean », Eliott, le même jour). Tous exactement de la même taille : les
+  clean », Eliott, le même jour). **Au survol, un carré garde sa
+  couleur** (Eliott, 13.12.2026 : « je veux pas qu'en hover la case
+  devienne noire » ; avant, il passait au noir). Tous exactement de la même taille : les
   traits entre les colonnes sont des écarts de la grille, plus des
   bordures qui rétrécissaient les colonnes de deux pixels sauf la première.
   Toute la largeur de la colonne, comme les autres cases : essayés le
