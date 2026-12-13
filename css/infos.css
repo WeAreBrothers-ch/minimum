@@ -117,12 +117,13 @@
   object-fit: cover;
 }
 
-/* La carte : Google Maps, d'un bord à l'autre de sa brique, sur toute la
-   largeur, et dessous une bande qui l'ouvre dans Google Maps (le client,
-   13.12.2026 : « un lien Google Maps comme sur le site de Zinéma »). */
+/* La carte : Google Maps, d'un bord à l'autre de sa brique, et dessous une
+   bande qui l'ouvre dans Google Maps (le client, 13.12.2026 : « un lien
+   Google Maps comme sur le site de Zinéma »). Sur téléphone, à droite de
+   la photo, à la hauteur de la photo, à la place de l'ancienne case « Plan »
+   (Eliott, le même jour) ; sur ordinateur, sur toute la largeur. */
 .brique--carte {
   position: relative;
-  height: clamp(18rem, 70vw, 24rem);
   min-height: 0;
   padding: 0;
   overflow: hidden;
