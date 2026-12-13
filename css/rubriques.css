@@ -168,12 +168,10 @@
 }
 
 /* ---------- Un jour ---------- */
+/* Chaque jour est une case fermée, le dernier aussi : un trait dessous,
+   même quand il n'a pas de suivant (un seul jour en Cinéma ou en Musique). */
 .journee {
   border-bottom: var(--trait) solid var(--encre);
-}
-
-.journee:last-child {
-  border-bottom: 0;
 }
 
 /* Le jour : son nom, puis la date. */
@@ -306,8 +304,22 @@
     align-self: stretch;
   }
 
+  /* Les lignes se partagent toute la hauteur du jour : au survol, le noir
+     remplit la case jusqu'au trait, sans bande blanche dessous quand le
+     nom du jour est plus haut que ses rendez-vous. */
   .journee .rdvs {
+    display: flex;
+    flex-direction: column;
     border-left: var(--trait) solid var(--encre);
+  }
+
+  .journee .rdvs > li {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  .journee .rdv {
+    flex: 1;
   }
 
   .journee__nom {

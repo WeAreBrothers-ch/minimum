@@ -24,6 +24,11 @@ sont annoncés dans son HTML pour arriver tous ensemble. Chaque page ne charge
 aussi que ses feuilles de style ; en changeant de page, `js/navigation.js`
 ajoute celles qui manquent.
 
+En ligne, chaque déploiement ajoute `?v=<commit>` aux adresses des feuilles
+de style et des modules (`outils/versionner.mjs`, lancé par
+`.github/workflows/deploy.yml` sur la copie envoyée, jamais sur le dépôt) :
+un navigateur ne réutilise jamais une copie d'un déploiement précédent.
+
 ## Vérifier
 
 ```

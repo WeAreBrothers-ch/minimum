@@ -94,6 +94,13 @@ jobs:
             ./ _site/
           echo "Envoyé sur le serveur :"; ls -A _site
 
+      # Chaque déploiement donne une adresse neuve à chaque feuille de style
+      # et à chaque module (« detail.css?v=… », outils/versionner.mjs) : un
+      # navigateur ne peut plus réutiliser une vieille copie, ni mélanger les
+      # fichiers de deux déploiements (affiche recadrée, 13.12.2026).
+      - name: Versionner les feuilles de style et les modules
+        run: node outils/versionner.mjs _site "${GITHUB_SHA::8}"
+
       - name: Choisir le dossier à envoyer
         id: dossier
         run: |
