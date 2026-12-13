@@ -4,7 +4,7 @@
    - Un film : son affiche, telle quelle.
    - Un live, une soirée : un flyer, sans cadre (flyer.js, demandes du
      client des 09 et 11.12.2026), en 2:3 ou carré selon sa photo
-     (flyer-forme.js), vert ou rose à tour de rôle (13.12.2026).
+     (flyer-forme.js), vert acide.
    - Une rubrique, un réseau : un carré uni de sa couleur, son nom écrit
      dessus (carte-boutons.js). Instagram et Facebook mènent aux comptes
      de Minimum, YouTube à la chaîne @radiominimum (le client, 13.12.2026 :
@@ -17,7 +17,7 @@
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
 import { reseauHTML, rubriqueHTML } from "./carte-boutons.js";
-import { couleursDesFlyers, flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "./flyer.js";
+import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "./flyer.js";
 import { sourcesImage } from "./images.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
@@ -73,15 +73,13 @@ export function cartesCinema(programme) {
 /**
  * Le mur Musique : les soirées à venir et les flyers des lives (celui en
  * cours, puis ceux à venir), mêlés un à un pour que la radio ne disparaisse
- * pas sous les affiches. Chaque flyer a la couleur qu’il a sur la page
- * Musique (couleursDesFlyers).
+ * pas sous les affiches.
  * @param {Programme} programme
  * @returns {Carte[]}
  */
 export function cartesMusique(programme) {
   const aVenir = programme.soirees.filter((s) => s.date >= programme.aujourdhui);
   const livesAVenir = programme.emissions.filter((e) => e.enDirect || e.date >= programme.aujourdhui);
-  const couleurs = couleursDesFlyers([...aVenir, ...livesAVenir]);
 
   /** @type {Carte[]} */
   const soirees = aVenir
@@ -96,7 +94,6 @@ export function cartesMusique(programme) {
       etat: "Soirée",
       format: formeDuFlyerSoiree(s).format,
       soiree: s,
-      couleur: couleurs.get(s.id) ?? "vert",
     }));
 
   /** @type {Carte[]} */
@@ -112,7 +109,6 @@ export function cartesMusique(programme) {
       etat: e.enDirect ? "En direct" : "Live à venir",
       format: formeDuFlyerLive(e).format,
       live: e,
-      couleur: couleurs.get(e.id) ?? "vert",
     }));
 
   /** @type {Carte[]} */
@@ -150,7 +146,7 @@ export function carteHTML(carte, racine, accessible, prioritaire) {
   const lien = adresse(carte.lien, racine);
   if (carte.genre === "rubrique") return rubriqueHTML(carte, lien, cache);
   if (carte.genre === "reseau") return reseauHTML(carte, lien, cache);
-  const reglages = { lien, attributs: cache, prioritaire, couleur: carte.couleur ?? "vert" };
+  const reglages = { lien, attributs: cache, prioritaire };
   if (carte.live) return flyerHTML(carte.live, racine, reglages);
   if (carte.soiree) return flyerSoireeHTML(carte.soiree, racine, reglages);
 

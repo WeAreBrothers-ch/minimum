@@ -20,11 +20,9 @@
      (le modèle du client). La bande elle-même est transparente : seul le
      texte passe sur la photo.
    - Sans image, la bande fait tout le flyer, en 2:3.
-   - Deux couleurs en grands aplats, à tour de rôle (js/flyer.js,
-     couleursDesFlyers) : le vert acide, et le rose fluo de réserve
-     (.flyer--rose ; le client, 13.12.2026, la pochette de Songs About
-     Fucking de Big Black en modèle). Tout le texte à une seule taille, en
-     capitales (le client, 12.12.2026).
+   - Une seule couleur en grand aplat, le vert acide (le rose fluo en
+     alternance, essayé le 13.12.2026, est retiré le soir même). Tout le
+     texte à une seule taille, en capitales (le client, 12.12.2026).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
    colonne du mur et sur la page Musique. Les mesures (--air, la taille du
@@ -58,11 +56,6 @@
 /* Carré : une photo bien plus large que haute, et son texte. */
 .flyer--carre {
   aspect-ratio: 1;
-}
-
-/* La couleur de réserve : un flyer sur deux. */
-.flyer--rose {
-  --fond-flyer: var(--rose-flyer);
 }
 
 /* ---------- La photo ---------- */

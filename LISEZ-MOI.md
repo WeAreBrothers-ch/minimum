@@ -111,9 +111,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   décide de la forme (`js/flyer-forme.js`) : carré pour une photo bien
   plus large que haute, sinon 2:3 comme une affiche de film, la bande
   complétant la forme ; une photo en hauteur rapetisse un peu, calée en
-  haut à gauche. Les flyers sont verts (vert acide) ou roses (rose fluo),
-  à tour de rôle dans l'ordre des dates (`couleursDesFlyers`). Tout le
-  texte à une seule taille, en capitales.
+  haut à gauche. Les flyers sont vert acide, tous (une seule couleur pour
+  l'instant). Tout le texte à une seule taille, en capitales.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors

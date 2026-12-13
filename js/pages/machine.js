@@ -5,7 +5,7 @@
    telle quelle, rien n'est recopié.
 
    - Quatre photos : le même texte sur une photo en hauteur, une carrée,
-     une en 4:3 et une en largeur, vertes et roses à tour de rôle, pour
+     une en 4:3 et une en largeur, pour
      voir d'un coup d'œil ce que fait la machine : la photo jamais rognée,
      la bande de couleur qui complète le format, le texte qui mord sur la
      photo (revu avec le client le 13.12.2026).
@@ -138,9 +138,9 @@ const HEURE = /^\d{2}:\d{2}$/;
  */
 function pageHTML(racine) {
   const formats = PHOTOS.map(
-    (p, i) =>
+    (p) =>
       `<li class="machine__format"><figure>` +
-      flyerHTML(live(p.image), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 23vw, 90vw", couleur: i % 2 ? "rose" : "vert" }) +
+      flyerHTML(live(p.image), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 23vw, 90vw" }) +
       `<figcaption><strong>${p.titre}</strong> : ${miseEnPage(formeDuFlyerLive(live(p.image)))}</figcaption></figure></li>`
   ).join("");
   return (
@@ -154,8 +154,7 @@ function pageHTML(racine) {
     `<p>La photo décide de la forme. <strong>Carré</strong> quand la photo, bien plus large que haute, et son texte y tiennent ; ` +
     `sinon <strong>en 2:3</strong>, comme une affiche de film. La bande complète la forme. Une photo en hauteur rapetisse un peu ` +
     `pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
-    `<p>Tout le texte est à la même taille, en capitales, en noir. Deux couleurs, à tour de rôle dans l’ordre des dates : ` +
-    `le vert acide et le rose fluo.</p>` +
+    `<p>Tout le texte est à la même taille, en capitales, en noir, sur le vert acide.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
@@ -383,7 +382,6 @@ function apercuHTML(p, racine) {
     pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");
   if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
   if (manque.length) pourquoi.push(`Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.`);
-  pourquoi.push("Vert ou rose : sur le site, les flyers prennent les deux couleurs à tour de rôle, dans l’ordre des dates.");
 
   return (
     `<div class="machine__apercu">` +

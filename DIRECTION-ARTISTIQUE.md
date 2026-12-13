@@ -130,14 +130,17 @@ Cette section remplace ce qui la contredit plus bas.
     rapetisse un peu pour laisser sa place au texte, calée en haut à
     gauche : la couleur l'entoure à droite et dessous ;
   - plus de texte blanc sur un voile sombre.
-- **Deux couleurs de flyer, à tour de rôle dans l'ordre des dates** :
-  un vert acide, `--vert-flyer` #a8e61d (« plus acide, moins garden
-  center »), et un rose fluo, `--rose-flyer` #ff48b0 (« une couleur de
-  réserve […] pour pas que les flyers soient tous de la même couleur, ce
-  qui est boring a bit »). Le modèle : la pochette de Songs About Fucking
-  de Big Black, vert et rose (« je m'inspire beaucoup des anciennes
-  pochettes de vinyles »). Texte noir : 14:1 sur le vert, 7:1 sur le rose.
-  Un flyer a la même couleur sur l'accueil et sur la page Musique.
+- **Le vert des flyers, plus acide** : `--vert-flyer` #a8e61d (« plus
+  acide, moins garden center »), texte noir 14:1. **Une seule couleur pour
+  l'instant.** Le client voulait aussi un rose fluo de réserve (#ff48b0,
+  « pour pas que les flyers soient tous de la même couleur, ce qui est
+  boring a bit », la pochette de Songs About Fucking de Big Black en
+  modèle) : en ligne le 13.12.2026 en alternance avec le vert, retiré le
+  soir même. Essayées aussi le soir, puis écartées sans être mises en
+  ligne : trois variantes du même flyer, comme les affiches des Mutins
+  (vert, rose, bleu ; photo en couleur, en noir ou en deux tons). Eliott :
+  « oublie le truc des différentes couleurs […] pour l'instant laisse une
+  couleur pour les flyers ».
 - **Page Infos** (le même jour, plus tard) : plus d'intitulé « Adresse »
   au-dessus de l'adresse (« on voit que c'est une adresse »), plus de case
   « Voir sur Google Maps » sous la carte (« c'est redondant ») ; les
@@ -194,8 +197,8 @@ regardait la photo, `js/flyer-ton.js`, retiré) : sur une photo chargée,
 ni l'un ni l'autre ne se lisait. Essayé le même soir et écarté : un halo
 autour des lettres (des taches).
 **La bande est un aplat vert** depuis le 12.12.2026 (`--vert-flyer`, le
-vert du site, texte noir 7:1 ; depuis le 13.12.2026, un vert acide ou un
-rose fluo, à tour de rôle : voir « Retours du client du 13.12.2026 »). Le matin, en haut, il faisait au moins la
+vert du site, texte noir 7:1 ; depuis le 13.12.2026, un vert acide : voir
+« Retours du client du 13.12.2026 »). Le matin, en haut, il faisait au moins la
 moitié de la largeur du flyer ; Eliott, le même jour : « elle est trop
 épaisse, il y a trop d'espace inutile » (juste haut comme son texte
 l'après-midi) ; le soir, en bas, il complète le flyer en 2:3 ; depuis le

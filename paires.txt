@@ -13,10 +13,8 @@
 #000 | #3cab64 | ui
 #000 | #ffc394 | courant
 #000 | #ff7a2f | courant
-# Les flyers (13.12.2026) : le vert acide et le rose fluo, a tour de role,
-# le texte noir dessus, jusqu a 9 px
+# Les flyers (13.12.2026) : le vert acide, le texte noir dessus, jusqu a 9 px
 #000 | #a8e61d | courant
-#000 | #ff48b0 | courant
 # Le carre YouTube de l accueil (13.12.2026) : texte blanc, en grand
 #fff | #ff0000 | ui
 # Les carres reseaux de l accueil (12.12.2026) : Facebook bleu, Instagram

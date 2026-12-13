@@ -12,11 +12,10 @@
      Temps). Le flyer est carré ou en 2:3 comme une affiche de cinéma,
      selon la photo et son texte (flyer-forme.js) : la bande complète le
      format. Sans photo, la bande fait tout le flyer.
-   - Deux couleurs, à tour de rôle dans l’ordre des dates : un vert acide
-     et un rose fluo (le client, 13.12.2026 : « un vert plus acide, moins
-     garden center, et une couleur de réserve (rose fluo) : pour pas que
-     les flyers soient tous de la même couleur » ; la pochette de Songs
-     About Fucking de Big Black en modèle). couleursDesFlyers.
+   - Une seule couleur, le vert acide (le client, 13.12.2026 : « un vert
+     plus acide, moins garden center »). Le rose fluo en alternance, ajouté
+     le même jour, est retiré le soir même (Eliott : « pour l’instant laisse
+     une couleur pour les flyers »).
    - Tout le texte est à la même taille, en capitales (le client,
      12.12.2026 : « il faut que les caractères soient tous de la même
      taille sur les flyers et tous en majuscules »).
@@ -41,7 +40,6 @@ import { sourcesImage } from "./images.js";
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").Soiree} Soiree */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
-/** La couleur de la bande : le vert acide, ou le rose fluo de réserve. @typedef {"vert" | "rose"} CouleurFlyer */
 
 /** Où tout se passe : la ligne « @MINIMUM » de chaque flyer. */
 const LIEU = "@Minimum";
@@ -52,7 +50,6 @@ const LIEU = "@Minimum";
  * @property {string} [attributs] Attributs en plus (aria-hidden pour les copies du mur).
  * @property {boolean} [prioritaire]  Image à charger en priorité.
  * @property {string} [tailles]   Attribut sizes de l’image.
- * @property {CouleurFlyer} [couleur]  La couleur de la bande (vert par défaut).
  */
 
 /**
@@ -130,7 +127,6 @@ function composer(contenu, racine, reglages) {
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (format === "carre") classes.push("flyer--carre");
-  if (reglages.couleur === "rose") classes.push("flyer--rose");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc(haut);
   const infos = bloc(quand) + bloc([contenu.entree]);
@@ -267,15 +263,3 @@ export function formeDuFlyerSoiree(soiree) {
   return formeDu(contenuSoiree(soiree));
 }
 
-/**
- * La couleur de chaque flyer à venir : vert, rose, vert… dans l’ordre des
- * dates, soirées et lives mêlés (le client, 13.12.2026 : « pour pas que
- * les flyers soient tous de la même couleur »). Le même flyer a la même
- * couleur sur l’accueil et sur la page Musique.
- * @param {Array<{ id: string, date: string, heure: string }>} rendezVous  Les soirées et les lives à venir.
- * @returns {Map<string, CouleurFlyer>}
- */
-export function couleursDesFlyers(rendezVous) {
-  const tries = [...rendezVous].sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure) || a.id.localeCompare(b.id));
-  return new Map(tries.map((r, i) => [r.id, i % 2 === 0 ? "vert" : "rose"]));
-}
