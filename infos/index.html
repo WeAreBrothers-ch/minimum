@@ -34,7 +34,6 @@
   <link rel="stylesheet" href="../css/animations.css" />
   <!-- modules : npm run precharger -->
   <link rel="modulepreload" href="../js/main.js" />
-  <link rel="modulepreload" href="../js/pages/infos.js" />
   <link rel="modulepreload" href="../js/navigation.js" />
   <!-- /modules -->
 </head>
@@ -46,8 +45,7 @@
     </header>
 
     <div class="briques">
-      <section class="brique brique--m6 brique--o7" aria-labelledby="b-adresse">
-        <h2 class="brique__terme" id="b-adresse">Adresse</h2>
+      <section class="brique brique--m6 brique--o7" aria-label="Adresse">
         <p class="brique__valeur brique__valeur--grand">Quai Philippe&#8209;Godet&nbsp;20<br />2000 Neuchâtel</p>
         <p class="brique__detail">Cinéma Minimum, salle Anaïs Emery, à La Case à Chocs, ancienne Brasserie Müller.</p>
       </section>
@@ -55,9 +53,6 @@
       <figure class="brique brique--carte brique--m2 brique--o12">
         <iframe class="brique__carte" src="https://www.google.com/maps?q=Cin%C3%A9ma%20Minimum%2C%20Quai%20Philippe-Godet%2020%2C%202000%20Neuch%C3%A2tel&amp;hl=fr&amp;z=16&amp;output=embed" title="Plan : le Cinéma Minimum, quai Philippe-Godet 20 à Neuchâtel, sur Google Maps" loading="lazy" allowfullscreen></iframe>
       </figure>
-      <a class="brique brique--lien brique--bande brique--m6 brique--o12" href="https://www.google.com/maps/search/?api=1&amp;query=Cin%C3%A9ma%20Minimum%2C%20Quai%20Philippe-Godet%2020%2C%202000%20Neuch%C3%A2tel" rel="noopener">
-        <span class="brique__valeur">Voir sur Google Maps</span>
-      </a>
 
       <a class="brique brique--lien brique--m3 brique--o3" href="tel:+41765671291">
         <span class="brique__terme">Bureau</span>
@@ -116,15 +111,33 @@
         <p class="brique__detail">Laurent Toplitsch, <a href="tel:+41765671291">076&nbsp;567&nbsp;12&nbsp;91</a></p>
       </section>
 
-      <section class="merci" aria-labelledby="b-merci">
-        <h2 class="merci__titre" id="b-merci">Merci</h2>
-        <div class="merci__defile" role="region" aria-label="Remerciements : à faire glisser, ou avec les flèches du clavier" tabindex="0">
-          <div class="merci__piste">
+      <section class="brique brique--m6 brique--o12 merci" aria-labelledby="b-merci">
+        <h2 class="brique__terme" id="b-merci">Merci</h2>
         <ul class="merci__liste">
-          <li>Delphine Jeanneret</li><li>Auriol Zima</li><li>Mélanie Courvoisier</li><li>Victor Toplitsch</li><li>Sibylle Koessler</li><li>Etienne Gillabert</li><li>Patrick Aiassa</li><li>Patrice Neuenschwander</li><li>Thomas Facchinetti</li><li>Gaëlle Métrailler</li><li>Jean-Marc Lehmann</li><li>Xavière Sennac</li><li>Yves Blésche</li><li>Anaïs Emery</li><li>Carine Maillard</li><li>Thomas Rosa</li><li>Manuel Fuste</li><li>Eric Bouzigon</li><li>Karen Ichters</li><li>Stevan Haener</li><li>Loterie Romande</li><li>Ville de Neuchâtel</li><li>OFC (Succès-Cinéma)</li>
+          <li>Delphine Jeanneret</li>
+          <li>Auriol Zima</li>
+          <li>Mélanie Courvoisier</li>
+          <li>Victor Toplitsch</li>
+          <li>Sibylle Koessler</li>
+          <li>Etienne Gillabert</li>
+          <li>Patrick Aiassa</li>
+          <li>Patrice Neuenschwander</li>
+          <li>Thomas Facchinetti</li>
+          <li>Gaëlle Métrailler</li>
+          <li>Jean-Marc Lehmann</li>
+          <li>Xavière Sennac</li>
+          <li>Yves Blösche</li>
+          <li>Anaïs Emery</li>
+          <li>Carine Maillard</li>
+          <li>Thomas Rosa</li>
+          <li>Manuel Fuste</li>
+          <li>Eric Bouzigon</li>
+          <li>Karen Ichters</li>
+          <li>Stevan Haener</li>
+          <li>Loterie Romande</li>
+          <li>Ville de Neuchâtel</li>
+          <li>OFC (Succès-Cinéma)</li>
         </ul>
-          </div>
-        </div>
       </section>
 
       <section class="brique brique--m6 brique--o5" aria-labelledby="b-architecture">

@@ -138,6 +138,20 @@ Cette section remplace ce qui la contredit plus bas.
   de Big Black, vert et rose (« je m'inspire beaucoup des anciennes
   pochettes de vinyles »). Texte noir : 14:1 sur le vert, 7:1 sur le rose.
   Un flyer a la même couleur sur l'accueil et sur la page Musique.
+- **Page Infos** (le même jour, plus tard) : plus d'intitulé « Adresse »
+  au-dessus de l'adresse (« on voit que c'est une adresse »), plus de case
+  « Voir sur Google Maps » sous la carte (« c'est redondant ») ; les
+  remerciements en **simple liste** (une brique, un nom par ligne, en
+  colonnes) à la place du bandeau qu'on lançait ; « Yves Blösche » (Filmcoopi)
+  remis avec son tréma.
+- **Fiche d'une soirée élaguée** (« là aussi tu peux élaguer, y a beaucoup
+  de doublons et de répétitions ») : plus de lien « Toutes les soirées »
+  en haut (la case Musique du pied de page y mène) ; plus d'intitulé
+  « Adresse » ; pas de line-up quand il ne fait que répéter la soirée (un
+  seul nom, celui de la soirée). Photo en largeur, sur ordinateur : la
+  photo seule à gauche, les heures, l'adresse et le texte à droite.
+  L'affiche n'est plus jamais rognée : une case plus haute qu'elle la
+  laisse entière, en haut, sur le noir.
 
 ### Magasin de posters : flyers, machine à flyers, réseaux (demande du client, 09.12.2026)
 Cette section remplace ce qui la contredit plus bas (texte du flyer « jamais
@@ -487,8 +501,9 @@ l'e-mail sont des briques qu'on presse (noires au survol). La photo de la
 salle est en couleur ; les prix sont surlignés du vert de l'argent (remis à
 la demande du client). Sur un grand écran, les textes grandissent avec
 l'écran, et la rangée de l'adresse suit l'adresse (la photo la remplit) :
-plus de grand vide sous l'adresse. Les remerciements sont **une boucle sans fin
-qu'on lance** (revu le 27.11.2026, après un mur de noms puis un bloc grenat) :
+plus de grand vide sous l'adresse. Les remerciements ont été, du 27.11 au
+13.12.2026, **une boucle sans fin qu'on lance** (depuis, une simple liste :
+voir « Retours du client du 13.12.2026 ») ; après un mur de noms puis un bloc grenat :
 la case grenat MERCI, puis les noms **à la même taille que MERCI**, séparés
 d'un simple trait noir. On tire le bandeau (doigt, souris) et on le lâche :
 il garde son élan et ralentit peu à peu ; les noms restent droits (l'effet
@@ -497,7 +512,7 @@ flèches du clavier le poussent aussi ; au doigt, un geste vertical fait
 toujours défiler la page. La première fois qu'il arrive dans l'écran, il
 part d'une petite poussée, pour montrer qu'il bouge, puis s'arrête. Avec
 « mouvement réduit », on le tire sans élan
-(`js/pages/infos.js`).
+(`js/pages/infos.js`, retiré le 13.12.2026).
 
 ### Couleur
 - `--noir` #000 et `--blanc` #fff, relevés sur le logo (D1), pour tout le site.
@@ -533,8 +548,8 @@ tomate.
   Nuit rose, Radio bleu, Agenda et Infos cadrés d'un trait. Il sert de légende au code.
   La page où l'on est porte un anneau noir détaché de sa pastille, et la
   couleur ne change pas. La barre « en cases » reprise de Zinéma (R1) disparaît.
-- Les liens de retour (« Tous les films », « Toutes les soirées ») restent du
-  texte souligné.
+- Les liens de retour (« Tous les films » ; « Toutes les soirées » jusqu'au
+  13.12.2026) restent du texte souligné.
 - Bouton indisponible (« Écouter » sans son) : contour pointillé de sa couleur,
   fond vide, texte lisible.
 - Forme : tout est à angle droit, pastilles et messages de problème compris

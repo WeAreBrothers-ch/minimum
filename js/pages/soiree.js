@@ -3,7 +3,14 @@
    nom en très grand sur le rose de la musique, l’affiche entière, les
    heures en rose, qui joue quand, et la caisse. Adresse : soiree/?id=…
    Des cases jointes d’un trait, comme la fiche d’un film ; leur
-   disposition et leur échelle sont propres à la soirée (css/soiree.css). */
+   disposition et leur échelle sont propres à la soirée (css/soiree.css).
+
+   Élaguée le 13.12.2026 (le client : « là aussi tu peux élaguer, y a
+   beaucoup de doublons et de répétitions ») : plus de lien « Toutes les
+   soirées » en haut (la case Musique du pied de page y mène), plus
+   d’intitulé « Adresse » (« on voit que c’est une adresse »), et pas de
+   line-up quand il ne fait que répéter le nom de la soirée (South Garden
+   à 18 h, qui ouvre à 18 h). */
 
 import { caisseHTML } from "../billetterie/panneau-html.js";
 import { monterPanneau } from "../billetterie/panneau.js";
@@ -12,7 +19,7 @@ import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.j
 import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { heureFlyer } from "../flyer-heures.js";
 import { GOOGLE_MAPS } from "../config.js";
-import { caseBilletsHTML, retourHTML } from "./detail-cases.js";
+import { caseBilletsHTML } from "./detail-cases.js";
 
 /** @typedef {import("../types.js").Soiree} Soiree */
 /** @typedef {import("../billetterie/panneau-html.js").OptionsPanneau} OptionsPanneau */
@@ -46,7 +53,8 @@ function teteHTML(soiree) {
 
 /**
  * Les repères, en très grand et en rose, comme la date d’un flyer :
- * l’ouverture, la fermeture, l’âge. Puis l’adresse, qui ouvre le plan.
+ * l’ouverture, la fermeture, l’âge. Puis l’adresse, sans intitulé, qui
+ * ouvre le plan.
  * @param {Soiree} soiree
  * @returns {string}
  */
@@ -63,18 +71,35 @@ function reperesHTML(soiree) {
     .join("");
   return (
     `<div class="soiree__reperes"><dl class="soiree__faits">${cases}</dl>` +
-    `<a class="soiree__lieu" href="${PLAN}" rel="noopener"><span class="soiree__lieu-terme">Adresse</span>` +
+    `<a class="soiree__lieu" href="${PLAN}" rel="noopener">` +
     `<span class="soiree__lieu-valeur">Quai Philippe&#8209;Godet&nbsp;20, 2000&nbsp;Neuchâtel</span></a></div>`
   );
 }
 
 /**
+ * Un nom, pour comparer : sans capitales, accents ni espaces.
+ * @param {string} nom
+ * @returns {string}
+ */
+function pourComparer(nom) {
+  return nom
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("fr")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+/**
  * Qui joue, à quelle heure : une grande ligne par passage, l’heure en rose.
+ * Rien quand le line-up n’est que la soirée elle-même (un seul nom, celui
+ * de la soirée) : il ne ferait que répéter le titre et l’ouverture.
  * @param {Soiree} soiree
  * @returns {string}
  */
 function lineUpHTML(soiree) {
   if (soiree.lineUp.length === 0) return "";
+  const [seul] = soiree.lineUp;
+  if (soiree.lineUp.length === 1 && seul && pourComparer(seul.nom) === pourComparer(soiree.titre)) return "";
   return (
     `<h2 class="soiree__titre-suite">Line-up</h2><ul class="soiree__passages">${soiree.lineUp
       .map(
@@ -89,7 +114,7 @@ function lineUpHTML(soiree) {
 }
 
 /**
- * Le retour, le titre (rose) et la case Billets (verte) ; l’affiche en
+ * Le titre (rose) et la case Billets ; l’affiche en
  * grand ; les repères ; puis le texte et le line-up. La caisse s’ouvre en
  * fenêtre. La grille est dans css/soiree.css : elle se range selon que
  * l’affiche est en hauteur ou en largeur.
@@ -98,14 +123,12 @@ function lineUpHTML(soiree) {
  * @returns {string}
  */
 function ficheHTML(soiree, options) {
-  const racine = document.body.dataset.racine ?? "";
   const suite = `${soiree.description ? `<p class="soiree__texte">${echapper(soiree.description)}</p>` : ""}${lineUpHTML(soiree)}`;
   const { affiche } = soiree;
   /* Sans dimensions connues, on la range comme une affiche, en hauteur. */
   const enLargeur = (affiche?.largeur ?? 0) > 0 && (affiche?.largeur ?? 0) >= (affiche?.hauteur ?? Infinity);
   return (
     `<article class="detail detail--soiree${enLargeur ? " detail--paysage" : ""}">` +
-    `${retourHTML(`${racine}musique/`, "Toutes les soirées")}` +
     `${teteHTML(soiree)}${caseBilletsHTML(options, soiree.entree ?? "Pas de vente en ligne")}` +
     `<div class="detail__affiche">${afficheHTML(affiche, soiree.titre, { detail: true, tailles: "(min-width: 56rem) 50vw, 100vw" })}</div>` +
     reperesHTML(soiree) +

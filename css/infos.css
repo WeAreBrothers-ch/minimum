@@ -8,7 +8,9 @@
    Une grille de six colonnes sur téléphone, de douze sur ordinateur ; la
    largeur de chaque brique est fixée dans la page (brique--m3 : trois
    sixièmes sur téléphone ; brique--o5 : cinq douzièmes sur ordinateur).
-   Les remerciements : une boucle sans fin qu'on lance (js/pages/infos.js). */
+   Les remerciements : une simple liste (le client, 13.12.2026 : « pour les
+   remerciements je préfère une simple liste »), avant : un bandeau qu'on
+   lançait. */
 
 .briques {
   display: grid;
@@ -117,11 +119,13 @@
   object-fit: cover;
 }
 
-/* La carte : Google Maps, d'un bord à l'autre de sa brique, et dessous une
-   bande qui l'ouvre dans Google Maps (le client, 13.12.2026 : « un lien
-   Google Maps comme sur le site de Zinéma »). Sur téléphone, à droite de
-   la photo, à la hauteur de la photo, à la place de l'ancienne case « Plan »
-   (Eliott, le même jour) ; sur ordinateur, sur toute la largeur. */
+/* La carte : Google Maps, d'un bord à l'autre de sa brique (le client,
+   13.12.2026 : « un lien Google Maps comme sur le site de Zinéma ») ; son
+   lien « Agrandir le plan » l'ouvre dans Google Maps. Plus de bande « Voir
+   sur Google Maps » dessous (le même jour : « c'est redondant »), ni
+   d'intitulé « Adresse » (« on voit que c'est une adresse »). Sur
+   téléphone, à droite de la photo, à la hauteur de la photo (Eliott) ; sur
+   ordinateur, sur toute la largeur. */
 .brique--carte {
   position: relative;
   min-height: 0;
@@ -138,13 +142,7 @@
   border: 0;
 }
 
-/* Une bande d'un seul mot, centrée dans sa hauteur. */
-.brique--bande {
-  justify-content: center;
-  min-height: 5rem;
-}
-
-/* Une brique qu'on presse (plan, téléphones, e-mail) : toute la brique
+/* Une brique qu'on presse (téléphones, e-mail) : toute la brique
    est le lien ; elle se remplit de noir au survol. */
 .brique--lien {
   text-decoration: none;
@@ -161,82 +159,18 @@
   background: var(--encre);
 }
 
-/* ---------- Les remerciements : une boucle sans fin qu'on lance ---------- */
-/* La case grenat MERCI, puis les noms, à la même taille que MERCI, séparés
-   d'un simple trait noir (revu le 27.11.2026). Le bandeau est une boucle :
-   on le tire et on le lance, il garde son élan (js/pages/infos.js). Sur téléphone, MERCI au-dessus,
-   sur toute la largeur ; sur ordinateur, sur la même ligne. */
-.merci {
-  --taille-merci: clamp(3rem, 19vw, 6rem);
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--joint);
-  min-width: 0;
-  background: var(--encre);
-}
-
-.merci__titre {
-  display: flex;
-  flex: none;
-  align-items: center;
-  padding: var(--espace-3) var(--marge);
-  font-size: var(--taille-merci);
-  font-weight: var(--graisse-nom);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  color: var(--texte-infos);
-  background: var(--pastille-infos);
-}
-
-.merci__defile {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  background: var(--fond);
-  cursor: grab;
-  /* Le doigt fait défiler la page de haut en bas ; de gauche à droite, il
-     tire le bandeau. */
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.merci__defile[data-tire="true"] {
-  cursor: grabbing;
-}
-
-.merci__defile:focus-visible {
-  outline: var(--trait) solid var(--encre);
-  outline-offset: calc(var(--trait) * -3);
-}
-
-.merci__piste {
-  display: flex;
-  width: max-content;
-  height: 100%;
-  will-change: transform;
-}
-
+/* ---------- Les remerciements : une simple liste ---------- */
+/* Une brique comme les autres, sur toute la largeur : un nom par ligne, en
+   colonnes (deux sur téléphone, quatre sur ordinateur). */
 .merci__liste {
-  display: flex;
-  flex: none;
+  columns: 2;
+  column-gap: var(--espace-4);
+  font-weight: var(--graisse-moyenne);
+  line-height: 1.45;
 }
 
 .merci__liste li {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  padding: var(--espace-3) var(--espace-4);
-  font-size: var(--taille-merci);
-  font-weight: var(--graisse-nom);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  white-space: nowrap;
-  border-right: var(--trait) solid var(--encre);
+  break-inside: avoid;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -274,14 +208,9 @@
     height: clamp(22rem, 30vw, 36rem);
   }
 
-  /* Ordinateur : MERCI et le bandeau sur la même ligne. */
-  .merci {
-    --taille-merci: clamp(4rem, 1rem + 5.5vw, 9rem);
-    flex-direction: row;
-  }
-
-  .merci__titre {
-    padding-block: var(--espace-4);
+  .merci__liste {
+    columns: 4;
+    font-size: clamp(1rem, 0.75rem + 0.35vw, 1.375rem);
   }
 
   /* L'adresse et la photo : la rangée suit l'adresse, la photo la remplit
@@ -316,10 +245,5 @@
 
   .brique {
     padding-block: clamp(1.75rem, 1rem + 0.8vw, 2.75rem);
-  }
-
-  .brique--bande {
-    min-height: 6rem;
-    padding-block: var(--espace-4);
   }
 }
