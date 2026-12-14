@@ -16,7 +16,7 @@
    l'exemple du Temps et les caractères un peu plus petits que ça respire
    mieux : au final avec un pied de page un peu plus grand ». Le haut des
    capitales touche donc le bas de la photo, sans mordre dessus, et le
-   texte fait 90 % de la taille où le nom irait de bout en bout : le vert
+   texte fait 83 % de la taille où le nom irait de bout en bout : le vert
    qui reste, en bas, grandit d'autant. Avant (le 14.12.2026, quelques
    heures), le bord de la photo coupait le quart du haut des capitales,
    et le nom allait de bout en bout.
@@ -34,7 +34,7 @@
    La machine fait donc, pour toutes les photos :
      la photo entière, à sa forme, en haut, jamais rognée ;
      dessous, la bande de couleur, avec tout le texte ; le nom en premier,
-     en noir comme le reste, presque de bout en bout (90 %) : le haut de
+     en noir comme le reste, presque de bout en bout (83 %) : le haut de
      ses capitales touche le bord de la photo, comme le titre du Temps que
      le client a donné en modèle (avant midi le 14.12.2026, le bord coupait
      le haut des lettres ; Eliott, 14.12.2026 : « le titre des flyers doit couper
@@ -115,8 +115,9 @@ const INTERLIGNE = 1.05;
     Temps ») ; avant, 0,34 : le bord coupait le quart du haut des lettres. */
 const MORSURE = 0.16;
 /** La part de la taille « de bout en bout » que prend le texte : un peu
-    plus petit, « que ça respire mieux » (le client, 14.12.2026). */
-const RESPIRATION = 0.9;
+    plus petit, « que ça respire mieux » (le client, 14.12.2026, midi :
+    0,9), puis « encore un poil plus petit » (le client, 14.12.2026). */
+const RESPIRATION = 0.83;
 /** Une espace, en cadratins (mesurée le 14.12.2026). */
 const ESPACE = 0.2;
 /** Ce qu’on laisse en plus au bout d’une ligne qui doit tenir, en
@@ -324,7 +325,7 @@ function auCentieme(n) {
  * - les lignes du nom (lignesDuNom) : une s’il tient de bout en bout à 7 %
  *   au moins, sinon deux ou trois (voir leNom) ;
  * - la taille de tout le texte, le nom compris (taille, en pour cent de la
- *   largeur) : 90 % de celle où le nom va de bout en bout, chaque mot
+ *   largeur) : 83 % de celle où le nom va de bout en bout, chaque mot
  *   tenant dans la largeur, tant que la photo n’y perd rien (voir plus bas) ;
  * - la part de la largeur que garde la photo (largeur ; 1 : toute ; moins :
  *   elle a rapetissé pour laisser sa place à la bande).

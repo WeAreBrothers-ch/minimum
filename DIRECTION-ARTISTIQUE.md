@@ -95,7 +95,9 @@ du 13.12.2026.
   au lieu de 0,34) ; tout le texte fait 90 % de la taille où le nom irait
   de bout en bout (`RESPIRATION`, `js/flyer-forme.js`) : 9,06 % de la
   largeur pour South Garden au lieu de 10,07 %, et le vert du bas passe
-  d'environ 4 % à 10 % de la largeur. Remplace la morsure d'un quart du
+  d'environ 4 % à 10 % de la largeur. Puis, à 12 h 30, « pour le flyer le
+  texte encore un poil plus petit » : 83 % (8,36 % de la largeur pour
+  South Garden). Remplace la morsure d'un quart du
   point suivant.
 - **Accueil : Budgette en bande** (« Budgette va falloir l'ajuster à
   l'image, c'est moche comme ça » ; « plus petit avec juste le Budgette,
