@@ -1,6 +1,6 @@
 /**
- * Une case sans film dans la grille : « Projection privée » ou
- * « Vacances », posée à la place d'un film.
+ * Une case sans film dans la grille : « Projection privée »,
+ * « Vacances » ou « Fermé pour travaux », posée à la place d'un film.
  *
  * Elle se distingue d'une séance au premier coup d'œil — fond hachuré,
  * aucun liseré ni couleur de film — et ne s'attrape pas à la souris :

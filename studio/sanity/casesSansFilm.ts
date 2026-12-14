@@ -10,15 +10,19 @@
    voient donc jamais. Seuls la grille et l'agenda du site
    l'affichent.
 
-   Deux genres :
+   Trois genres :
      - « Projection privée » tient sa salle, à son heure, comme
        un film le ferait ;
-     - « Vacances » ferme toute la journée : aucun assistant n'y
-       pose de film, dans aucune salle, et l'agenda l'annonce une
-       seule fois, sans heure ni salle.
+     - « Vacances » et « Fermé pour travaux » (demande du cinéma,
+       14 décembre 2026 : « lundi, mardi, mercredi et jeudi le cinéma
+       est fermé pour travaux : comment l'annoncer sur le planning ? »)
+       ferment toute la journée : aucun assistant n'y pose de film,
+       dans aucune salle, et l'agenda du site l'annonce une seule
+       fois, sans heure ni salle : « Cinéma fermé — Fermé pour
+       travaux ».
 
    Pour en ajouter un, une ligne ici suffit côté Studio. Côté site,
-   assets/js/agenda-jours.js tient la liste des genres qui prennent
+   js/programme-sanity.js tient la liste des genres qui prennent
    toute la journée : verifications/cases-sans-film.mjs vérifie que
    les deux disent la même chose.
    ============================================================ */
@@ -33,6 +37,7 @@ export interface GenreSansFilm {
 export const GENRES_SANS_FILM = [
   {libelle: 'Projection privée', toutLeJour: false},
   {libelle: 'Vacances', toutLeJour: true},
+  {libelle: 'Fermé pour travaux', toutLeJour: true},
 ] as const satisfies readonly GenreSansFilm[]
 
 export type LibelleSansFilm = (typeof GENRES_SANS_FILM)[number]['libelle']

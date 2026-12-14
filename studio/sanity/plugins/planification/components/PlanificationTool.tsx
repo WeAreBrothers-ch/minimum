@@ -2,7 +2,7 @@
  * Onglet « Planification » du Studio.
  *
  * La semaine de cinéma, du mercredi au mardi, affichée comme une
- * grille de créneaux : 19 h et 21 h (17 h et 19 h le dimanche),
+ * grille de créneaux : 19 h et 21 h (17 h et 19 h le dimanche, 15 h en plus l'hiver),
  * Salle 1 et Salle 2. On y déplace
  * une séance à la souris, on clique une case libre pour y poser un
  * film, et des assistants font le gros du travail — programmer un
@@ -58,7 +58,7 @@ export function PlanificationTool(): React.JSX.Element {
   const [suppressionEnCours, setSuppressionEnCours] = useState(false)
 
   const finSemaine = useMemo(() => finDeSemaine(debutSemaine), [debutSemaine])
-  const {films, seances, casesSansFilm, chargement, erreur, recharger} = useDonneesPlanning(
+  const {films, seances, casesSansFilm, soirees, chargement, erreur, recharger} = useDonneesPlanning(
     debutSemaine,
     finSemaine,
   )
@@ -153,6 +153,7 @@ export function PlanificationTool(): React.JSX.Element {
             couleurSemaine={couleurDeLaSemaine(debutSemaine)}
             seances={seances}
             casesSansFilm={casesSansFilm}
+            soirees={soirees}
             conflits={conflits}
             chargement={chargement}
             actions={actions}
@@ -161,8 +162,10 @@ export function PlanificationTool(): React.JSX.Element {
 
           <Text size={1} muted>
             Glissez une séance pour la déplacer (sur une case occupée, les deux films échangent),
-            cliquez une case vide pour la remplir — d'un film, ou de « Vacances », « Projection
-            privée ». Menu ⋮ d'une séance pour changer son film. Tout est publié immédiatement sur
+            cliquez une case vide pour la remplir — d'un film, ou de « Vacances », « Fermé pour
+            travaux », « Projection privée » (les deux premiers ferment la journée : l'agenda du
+            site annonce « Cinéma fermé »). Les soirées du Club se créent dans Musique › « Soirées à venir » et
+            apparaissent ici à leur jour, sous « Club » ; un clic ouvre leur fiche. Menu ⋮ d'une séance pour changer son film. Tout est publié immédiatement sur
             le site.
           </Text>
         </Stack>

@@ -9,7 +9,8 @@
      1. la grille compte quatorze cases (deux vagues par jour) ;
      2. une semaine tirée au sort la remplit, toujours dans « Salle » ;
      3. jamais deux séances qui se chevauchent ;
-     4. 19 h puis 21 h au plus tôt ; le dimanche 17 h puis 19 h ;
+     4. 19 h puis 21 h au plus tôt ; le dimanche 17 h puis 19 h, et
+        cet hiver 15 h, 17 h, 19 h (du 20 décembre au printemps) ;
      5. chaque film reçoit à peu près le même nombre de séances ;
      6. ce qui est déjà programmé n'est ni déplacé ni recouvert ;
      7. aucune « autre salle » n'est proposée : le Club n'est pas une
@@ -37,7 +38,7 @@ async function chargerModule(chemin) {
 
 const {SALLES} = await chargerModule('../sanity/salles.ts')
 const {composerLaSemaine} = await chargerModule('../sanity/plugins/planification/utils/generation-semaine.ts')
-const {CRENEAUX_PAR_SEMAINE, SALLES_STANDARD, SALLE_EVENEMENT, vagueDeLaSeance} = await chargerModule(
+const {CRENEAUX_PAR_SEMAINE, SALLES_STANDARD, SALLE_EVENEMENT, vagueDeLaSeance, vaguesDuJour} = await chargerModule(
   '../sanity/plugins/planification/utils/creneaux-standards.ts',
 )
 const {intervallesSeChevauchent} = await chargerModule('../sanity/plugins/planification/utils/conflits.ts')
@@ -153,6 +154,35 @@ for (let graine = 1; graine <= TIRAGES; graine += 1) {
     `${detail} : ${apresLeLong?.heure}`,
   )
   verifier('Rien n’est tiré au sort dans le Club', semaine.every((s) => s.salle === 'Salle'), detail)
+}
+
+/* Les dimanches d'hiver : une séance de 15 h, dans la grille. */
+const DIMANCHE_D_HIVER = '2026-12-20'
+verifier('Le 6 décembre, le dimanche reste à 17 h et 19 h', vaguesDuJour(DIMANCHE).map((v) => v.heureAuPlusTot).join(' ') === '17:00 19:00')
+verifier('Le 20 décembre, le dimanche a 15 h, 17 h et 19 h', vaguesDuJour(DIMANCHE_D_HIVER).map((v) => v.heureAuPlusTot).join(' ') === '15:00 17:00 19:00')
+verifier('Le 14 mars 2027 aussi', vaguesDuJour('2027-03-14').length === 3)
+verifier('Le 21 mars 2027, c’est le printemps : 17 h et 19 h', vaguesDuJour('2027-03-21').length === 2)
+verifier('Le samedi 19 décembre ne change pas', vaguesDuJour('2026-12-19').map((v) => v.heureAuPlusTot).join(' ') === '19:00 21:00')
+verifier(
+  'Une séance de 15 h le dimanche d’hiver est dans la grille, pas dans les séances particulières',
+  vagueDeLaSeance({date: DIMANCHE_D_HIVER, heure: '15:00', salle: 'Salle'}) === 0,
+)
+verifier('Celle de 17 h est la deuxième vague', vagueDeLaSeance({date: DIMANCHE_D_HIVER, heure: '17:00', salle: 'Salle'}) === 1)
+verifier('Celle de 19 h, la troisième', vagueDeLaSeance({date: DIMANCHE_D_HIVER, heure: '19:15', salle: 'Salle'}) === 2)
+for (let graine = 1; graine <= TIRAGES; graine += 1) {
+  const films = [1, 2, 3, 4].map(film)
+  const semaine = composerLaSemaine({debutSemaine: '2026-12-16', films, seancesExistantes: [], dejaProgrammees: {}}, hasard(graine))
+  const detail = `graine ${graine}`
+  verifier('La semaine du 16 décembre compte quinze séances', semaine.length === CRENEAUX_PAR_SEMAINE + 1, `${detail} : ${semaine.length} séances`)
+  const dimanche = semaine.filter((s) => s.date === DIMANCHE_D_HIVER).sort((a, b) => a.heure.localeCompare(b.heure))
+  verifier('Le dimanche part à 15 h', dimanche[0]?.heure === '15:00', `${detail} : ${dimanche.map((s) => s.heure).join(' ')}`)
+  let ok = dimanche.length === 3
+  for (let i = 1; i < dimanche.length; i += 1) {
+    const fin = minutes(dimanche[i - 1].heure) + dureeDe(dimanche[i - 1].filmId)
+    const auPlusTot = [15, 17, 19][i] * 60
+    if (minutes(dimanche[i].heure) < Math.max(fin, auPlusTot) || minutes(dimanche[i].heure) % 15 !== 0) ok = false
+  }
+  verifier('Puis 17 h et 19 h au plus tôt, chacune après la fin du film d’avant', ok, `${detail} : ${dimanche.map((s) => `${s.heure} (${dureeDe(s.filmId)} min)`).join(', ')}`)
 }
 
 verifier('Sans film, rien n’est créé', composerLaSemaine({debutSemaine: MERCREDI, films: [], seancesExistantes: []}).length === 0)

@@ -9,7 +9,8 @@
    (21:15) laisse partir la suite à cette minute-là.
 
    Le dimanche, la même règle s'applique deux heures plus tôt : 17 h,
-   puis 19 h au plus tôt (voir creneaux-standards.ts).
+   puis 19 h au plus tôt — et, les dimanches d'hiver, 15 h, puis 17 h
+   au plus tôt, puis 19 h (voir creneaux-standards.ts).
 
    La détection des conflits, elle, reste à la minute exacte de fin
    du film (voir conflits.ts, qui dit pourquoi) : l'arrondi ne sert

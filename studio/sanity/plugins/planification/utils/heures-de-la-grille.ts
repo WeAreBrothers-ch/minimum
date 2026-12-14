@@ -5,7 +5,7 @@
    une vague. Il ne décide pas à quelle minute. C'est ici que chaque
    case reçoit son heure, en appliquant la règle d'enchainement.ts :
    19 h pour la première vague, 21 h pour la seconde (17 h et 19 h le
-   dimanche) — ou la fin exacte du premier film s'il déborde.
+   dimanche, précédées de 15 h l'hiver) — ou la fin exacte du premier film s'il déborde.
 
    On y répond aussi à la question inverse : ce film TIENT-IL dans
    cette case ? Un film de 2 h 20 ne peut pas être posé à 19 h si une

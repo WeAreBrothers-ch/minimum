@@ -25,7 +25,7 @@ export const schemaTypes = [
   // Contenu courant
   film,
   screening,
-  // Vacances, projection privée : posées dans la grille à la place d'un film
+  // Vacances, fermé pour travaux, projection privée : posées dans la grille à la place d'un film
   sansFilm,
   evenement,
 

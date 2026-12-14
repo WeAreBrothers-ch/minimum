@@ -3,8 +3,8 @@
 
    Une seule requête pour tout le site : les séances de la Planification,
    les films qu’elles projettent et ceux que Minimum annonce
-   (« Prochainement »), les tarifs du cinéma, les soirées du club et les
-   lives de la radio. Seul le contenu publié est lu, jamais un brouillon.
+   (« Prochainement »), les tarifs du cinéma, les soirées du club, les
+   lives de la radio et les jours où le cinéma est fermé. Seul le contenu publié est lu, jamais un brouillon.
 
    Les identifiants sont ceux de Sanity : c’est par eux que la caisse
    (api/creer-paiement.php) retrouve la séance ou la soirée vendue. Une
@@ -22,6 +22,13 @@ import { lireFiche, lireImage, lireTexte, lireAdresseWeb, requeteSanity } from "
 /** @typedef {import("./types.js").Soiree} Soiree */
 /** @typedef {import("./types.js").Passage} Passage */
 /** @typedef {import("./types.js").Emission} Emission */
+/** @typedef {import("./types.js").Fermeture} Fermeture */
+
+/** Les cases sans film qui ferment toute la journée, posées dans la grille
+    de la Planification (« Pas de film »). La même liste que dans le Studio
+    (studio/sanity/casesSansFilm.ts, toutLeJour) :
+    studio/verifications/cases-sans-film.mjs vérifie qu’elles s’accordent. */
+export const LIBELLES_FERMETURE = ["Vacances", "Fermé pour travaux"];
 
 /** Jusqu’où remonter dans le passé : assez pour qu’un lien vers une séance
     ou une soirée récente s’ouvre encore, sans tout l’historique. */
@@ -67,6 +74,7 @@ const REQUETE = `{
     "tarifs": tarifs[]{cle, libelle, detail, prix},
     ${image("affiche", "affiche", '"Affiche de la soirée " + ^.title')}
   },
+  "fermetures": *[_type == "sansFilm" && libelle in $fermetures && defined(date) && date >= $depuis]{date, libelle},
   "emissions": *[_type == "emission" && defined(date) && defined(heure) && (date >= $depuis || defined(video))]{
     "id": _id, "titre": title, date, heure, duree, video, couleur, accroche, presentation, formule, entree,
     ${image("visuel", "visuel", '"Portrait de " + ^.title')}
@@ -304,13 +312,33 @@ function lireEmission(ligne, maintenant) {
 }
 
 /**
+ * Les jours de fermeture, un par date (deux cases « Fermé pour travaux » le
+ * même jour, une par vague, ne s’annoncent qu’une fois), dans l’ordre.
+ * @param {unknown} valeur
+ * @returns {Fermeture[]}
+ */
+function lireFermetures(valeur) {
+  /** @type {Map<string, Fermeture>} */
+  const parJour = new Map();
+  for (const ligne of lignes(valeur)) {
+    const date = lireDateIso(ligne.date);
+    const libelle = lireTexte(ligne.libelle);
+    if (date && libelle && !parJour.has(date)) parJour.set(date, { date, libelle });
+  }
+  return [...parJour.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/**
  * Le programme du lieu, tel qu’il est publié dans Sanity.
  * @param {Date} [maintenant]
  * @returns {Promise<Programme>}
  */
 export async function programmeDeSanity(maintenant = new Date()) {
   const aujourdhui = isoLocal(maintenant);
-  const brut = await requeteSanity(REQUETE, { depuis: decalerDate(aujourdhui, -JOURS_PASSES) });
+  const brut = await requeteSanity(REQUETE, {
+    depuis: decalerDate(aujourdhui, -JOURS_PASSES),
+    fermetures: LIBELLES_FERMETURE,
+  });
   if (!brut || typeof brut !== "object") throw new Error("Sanity n’a pas renvoyé de programme.");
   const r = /** @type {Record<string, unknown>} */ (brut);
   return {
@@ -328,6 +356,7 @@ export async function programmeDeSanity(maintenant = new Date()) {
     emissions: lignes(r.emissions)
       .map((l) => lireEmission(l, maintenant))
       .filter((e) => e !== null),
+    fermetures: lireFermetures(r.fermetures),
     aujourdhui,
   };
 }

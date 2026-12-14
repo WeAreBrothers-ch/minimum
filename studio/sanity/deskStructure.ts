@@ -133,11 +133,11 @@ export const deskStructure: StructureResolver = (S) =>
                  cette liste sert à les retrouver et à les corriger. */
               S.listItem()
                 .id("agenda-sans-film")
-                .title("Vacances et projections privées")
+                .title("Fermetures et projections privées")
                 .icon(RemoveCircleIcon)
                 .child(
                   S.documentTypeList("sansFilm")
-                    .title("Vacances et projections privées")
+                    .title("Fermetures et projections privées")
                     .filter('_type == "sansFilm" && date >= $debut')
                     .params({ debut: aujourdhui() })
                     .defaultOrdering([

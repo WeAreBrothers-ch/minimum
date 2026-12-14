@@ -8,7 +8,13 @@
    fait vérifier ces séances avant de les créer.
    ============================================================ */
 import type {SeanceCandidate, SeancePlanning} from '../types'
-import {HORS_GRILLE, SALLES_STANDARD, creneauDeLaSeance, vagueDeLaSeance} from './creneaux-standards'
+import {
+  HORS_GRILLE,
+  SALLES_STANDARD,
+  creneauDeLaSeance,
+  vagueDeLaSeance,
+  vagueExiste,
+} from './creneaux-standards'
 import {ajouterJours} from './dates'
 import {poserLesHeures} from './heures-de-la-grille'
 import {type Place, affecterFilms} from './repartition'
@@ -53,7 +59,14 @@ export function rebattreLesCartes(
 
   const affectations: Place[] = []
   for (const salle of SALLES_STANDARD) {
-    const deLaSalle = ordinaires.filter((seance) => seance.salle === salle)
+    /* Le dernier dimanche d'hiver a trois vagues, le premier du
+       printemps deux : la case de 15 h n'a pas de pendant et reste
+       vide plutôt que de tomber sur celle de 17 h. */
+    const deLaSalle = ordinaires.filter(
+      (seance) =>
+        seance.salle === salle &&
+        vagueExiste(vagueDeLaSeance(seance), ajouterJours(seance.date, decalage * 7)),
+    )
     const creneaux = deLaSalle.map((seance) => ({
       ...creneauDeLaSeance(seance),
       date: ajouterJours(seance.date, decalage * 7),

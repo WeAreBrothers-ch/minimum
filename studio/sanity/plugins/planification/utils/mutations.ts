@@ -8,7 +8,14 @@ import type {SanityClient} from 'sanity'
 
 import type {LibelleSansFilm} from '../../../casesSansFilm'
 import {ordonnerSeances} from '../../../salles'
-import type {CaseSansFilm, CreneauDate, FilmPlanning, NouvelleSeance, SeancePlanning} from '../types'
+import type {
+  CaseSansFilm,
+  CreneauDate,
+  FilmPlanning,
+  NouvelleSeance,
+  SeancePlanning,
+  SoireeDuClub,
+} from '../types'
 
 const CHAMPS_SEANCE = `{
   _id, date,
@@ -128,6 +135,24 @@ export async function chargerCasesSansFilm(
     {debut, fin},
   )
   return sansDoublonDeBrouillon(cases ?? [])
+}
+
+/** Les soirées du Club entre deux dates (incluses), pour les montrer dans la grille. */
+export async function chargerSoirees(
+  client: SanityClient,
+  debut: string,
+  fin: string,
+): Promise<SoireeDuClub[]> {
+  const soirees = await client.fetch<SoireeDuClub[]>(
+    `*[_type == "soiree" && defined(date) && date >= $debut && date <= $fin]{
+      _id, date,
+      "titre": coalesce(title, "Soirée"),
+      "ouverture": coalesce(ouverture, ""),
+      "fin": coalesce(fin, "")
+    } | order(date asc, ouverture asc)`,
+    {debut, fin},
+  )
+  return sansDoublonDeBrouillon(soirees ?? [])
 }
 
 /** Pose une case sans film sur une case libre, publiée aussitôt. */

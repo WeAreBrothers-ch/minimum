@@ -85,9 +85,22 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 
 - **Une salle au lieu de deux.** La grille de la Planification tient la
   « Salle » (19 h et 21 h, 17 h et 19 h le dimanche : quatorze cases par
-  semaine). Le « Club » joue le rôle du Hall-Bar : ses séances s'affichent
+  semaine). Du 20 décembre 2026 au printemps (20 mars 2027), le dimanche a
+  une case de plus, 15 h (demande du cinéma, 14.12.2026) :
+  `DIMANCHES_A_15_HEURES` dans `utils/creneaux-standards.ts` pour prolonger.
+  Le « Club » joue le rôle du Hall-Bar : ses séances s'affichent
   sous la grille et aucun assistant n'en invente. Le menu « Passer ce film en
   Salle 2 » n'existe donc pas.
+- **Les soirées dans la grille.** Les soirées du Club (fiches « Soirée »)
+  s'affichent en bas de leur jour, sous « Club » ; un clic ouvre la fiche.
+  Elles ne se programment pas depuis la grille (14.12.2026 : South Garden
+  n'y apparaissait pas).
+- **Fermé pour travaux.** Une case « Pas de film » de plus, à côté de
+  « Vacances » : elle ferme la journée, et l'agenda du site annonce
+  « Cinéma fermé — Fermé pour travaux » (14.12.2026). Le site garde la liste
+  des genres qui ferment la journée (`LIBELLES_FERMETURE`,
+  `js/programme-sanity.js`) ; `verifications/cases-sans-film.mjs` vérifie
+  qu'elle s'accorde avec `sanity/casesSansFilm.ts`.
 - **Tarifs** : une liste (Ordinaire, AVS, Réduit) au lieu de plein tarif et
   tarif réduit, et deux nombres (places de la salle, jauge du club). Ce sont
   les champs que lit la caisse du site (`api/_evenement.php`). La fiche des
@@ -312,9 +325,10 @@ Essayé dans le Studio, dans un navigateur, le 26.11.2026, sur les exemples :
 - l'onglet Posts : 34 posts composés, « Post » et « Story » (image
   enregistrée, légende copiée).
 
-Vérifié par `npm test` : 6206 vérifications de la Planification à une salle
+Vérifié par `npm test` : 6814 vérifications de la Planification à une salle
 (semaine remplie, aucun chevauchement, 21 h après la fin du film de 19 h,
-dimanche à 17 h, rien d'écrasé, rien au Club), 17 sur la séance d'une
+dimanche à 17 h, 15 h les dimanches d'hiver, rien d'écrasé, rien au Club),
+4 sur les jours de fermeture, 17 sur la séance d'une
 avant-première, 67 sur les films partagés, et celles de Zinéma sur l'historique, la feuille à imprimer
 et les actions du Studio.
 

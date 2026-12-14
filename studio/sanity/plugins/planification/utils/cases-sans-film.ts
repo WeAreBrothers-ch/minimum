@@ -4,7 +4,8 @@
    Les assistants — remplir au hasard, dupliquer, programmer un
    film — ne posent jamais de film sur une case sans film :
 
-     - « Vacances » ferme toute la journée, dans toutes les salles ;
+     - « Vacances » et « Fermé pour travaux » ferment toute la
+       journée, dans toutes les salles ;
      - « Projection privée » tient sa salle à son heure, comme un
        film dont on ignore la durée (deux heures, voir conflits.ts).
 

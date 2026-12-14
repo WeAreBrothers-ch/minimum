@@ -15,7 +15,10 @@
    X fois par semaine, ça change chaque semaine ») ; plus de jour à la
    fois sur téléphone, ni de cases des sept jours. Au-dessus, trois
    filtres : Tout, Cinéma, Musique (les lives de la radio font partie de
-   la musique). */
+   la musique). Un jour où le cinéma est fermé (vacances, travaux, posés
+   dans la Planification) s’annonce dans la journée, avec le cinéma :
+   « Cinéma fermé — Fermé pour travaux », sans heure ni lien (le client,
+   14.12.2026 : « le cinéma est fermé pour travaux : comment l’annoncer ? »). */
 
 import { chargerProgramme, filmParId } from "../donnees.js";
 import { decalerDate, echapper, heureCourte, jourCourt, jourLongMajuscule, lireDate } from "../format.js";
@@ -33,7 +36,7 @@ import { lienFilm } from "./film-commun.js";
  * @property {string} heure
  * @property {string} titre
  * @property {string} sous     Une ligne de plus : réalisation, horaires, live.
- * @property {string} lien
+ * @property {string} lien     Vide pour un jour de fermeture : la ligne ne mène nulle part.
  * @property {Monde} monde
  */
 
@@ -106,6 +109,9 @@ function rendezVous(programme) {
       monde: "musique",
     });
   }
+  for (const f of programme.fermetures) {
+    liste.push({ date: f.date, heure: "", titre: "Cinéma fermé", sous: f.libelle, lien: "", monde: "cinema" });
+  }
   return liste
     .filter((r) => r.date >= programme.aujourdhui)
     .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
@@ -118,13 +124,18 @@ function rendezVous(programme) {
  * @returns {string}
  */
 function ligneHTML(r, racine) {
+  /* Un jour de fermeture n’est pas un lien : une ligne simple, sans heure. */
+  const ouverture = r.lien
+    ? `<a class="rdv rdv--${r.monde}" href="${echapper(racine + r.lien)}">`
+    : `<div class="rdv rdv--${r.monde} rdv--ferme">`;
+  const fermeture = r.lien ? "</a>" : "</div>";
   return (
-    `<li><a class="rdv rdv--${r.monde}" href="${echapper(racine + r.lien)}">` +
-    `<span class="rdv__heure">${heureCourte(r.heure).replace(" ", "\u00a0")}</span>` +
+    `<li>${ouverture}` +
+    `<span class="rdv__heure">${r.heure ? heureCourte(r.heure).replace(" ", "\u00a0") : ""}</span>` +
     `<span class="rdv__texte"><span class="rdv__titre">${echapper(r.titre)}</span>` +
     (r.sous ? `<span class="rdv__sous">${echapper(r.sous)}</span>` : "") +
     `</span>` +
-    `<span class="rdv__monde" title="${NOMS[r.monde]}"><span class="visuellement-cache">${NOMS[r.monde]}</span></span></a></li>`
+    `<span class="rdv__monde" title="${NOMS[r.monde]}"><span class="visuellement-cache">${NOMS[r.monde]}</span></span>${fermeture}</li>`
   );
 }
 

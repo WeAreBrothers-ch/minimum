@@ -178,13 +178,18 @@
   outline-offset: calc(var(--trait) * -3);
 }
 
+/* Un jour de fermeture : une ligne, pas un lien — rien ne s'inverse. */
+.rdv--ferme .rdv__titre {
+  color: var(--gris-filtre);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .rdv:hover {
+  .rdv:not(.rdv--ferme):hover {
     color: var(--fond);
     background: var(--encre);
   }
 
-  .rdv:hover .rdv__sous {
+  .rdv:not(.rdv--ferme):hover .rdv__sous {
     color: inherit;
   }
 }

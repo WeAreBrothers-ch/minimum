@@ -1,7 +1,8 @@
 /**
  * La grille de la semaine : 7 colonnes (mercredi → mardi, la semaine
  * de cinéma), et dans chaque colonne les deux vagues du soir — celle
- * de 19 h et celle de 21 h (17 h et 19 h le dimanche) — en Salle 1
+ * de 19 h et celle de 21 h (17 h et 19 h le dimanche, avec 15 h en plus les
+ * dimanches d'hiver) — en Salle 1
  * et en Salle 2.
  *
  * Montrer les cases LIBRES change tout : c'est là qu'on dépose une
@@ -17,19 +18,24 @@
  * d'un soir d'événement, une avant-première à 18 h — s'affichent en bas
  * de leur journée, sous un trait. Elles se déplacent comme les autres.
  *
- * Une case sans film (vacances, projection privée) occupe sa case comme
- * une séance. Le rangement est fait dans utils/rangement-du-jour.ts.
+ * Une case sans film (vacances, fermé pour travaux, projection privée)
+ * occupe sa case comme une séance. Le rangement est fait dans
+ * utils/rangement-du-jour.ts.
+ *
+ * Les soirées du Club (South Garden…) s'affichent en bas de leur jour,
+ * sous « Club » : elles ont leur propre fiche, on les ouvre d'un clic.
  */
 import {Box, Card, Flex, Grid, Spinner, Stack, Text} from '@sanity/ui'
 import {useMemo} from 'react'
 
-import type {ActionsPlanning, CaseSansFilm, GlisserDeposer, SeancePlanning} from '../types'
+import type {ActionsPlanning, CaseSansFilm, GlisserDeposer, SeancePlanning, SoireeDuClub} from '../types'
 import {SALLES_STANDARD, vaguesDuJour} from '../utils/creneaux-standards'
 import {DUREE_SEMAINE_JOURS, ajouterJours, aujourdHui, formatJourCourt} from '../utils/dates'
 import {heureDeDepart} from '../utils/enchainement'
 import {clefDeCase, rangerLaJournee} from '../utils/rangement-du-jour'
 import {CarteSansFilm} from './CarteSansFilm'
 import {CelluleCreneau} from './CelluleCreneau'
+import {CarteSoiree} from './CarteSoiree'
 
 interface Props {
   /** Le mercredi qui ouvre la semaine affichée. */
@@ -38,6 +44,8 @@ interface Props {
   couleurSemaine: string
   seances: SeancePlanning[]
   casesSansFilm: CaseSansFilm[]
+  /** Les soirées du Club de la semaine : montrées, pas programmées ici. */
+  soirees: SoireeDuClub[]
   /** Les identifiants des séances qui se chevauchent : elles s'affichent en rouge. */
   conflits: ReadonlySet<string>
   chargement: boolean
@@ -50,6 +58,7 @@ export function GrilleSemaine({
   couleurSemaine,
   seances,
   casesSansFilm,
+  soirees,
   conflits,
   chargement,
   actions,
@@ -79,6 +88,7 @@ export function GrilleSemaine({
               casesSansFilm.filter((caseSansFilm) => caseSansFilm.date === jour),
             )
           const estAujourdHui = jour === dateDuJour
+          const soireesDuJour = soirees.filter((soiree) => soiree.date === jour)
           return (
             <Card
               key={jour}
@@ -124,6 +134,19 @@ export function GrilleSemaine({
                     })}
                   </Stack>
                 ))}
+
+                {soireesDuJour.length > 0 && (
+                  <Stack space={2} role="list" aria-label={`Soirées du ${formatJourCourt(jour)}`}>
+                    <Card borderTop paddingTop={2} tone="inherit">
+                      <Text size={0} muted weight="semibold">
+                        Club
+                      </Text>
+                    </Card>
+                    {soireesDuJour.map((soiree) => (
+                      <CarteSoiree key={soiree._id} soiree={soiree} />
+                    ))}
+                  </Stack>
+                )}
 
                 {horsGrille.length + casesHorsGrille.length > 0 && (
                   <Stack

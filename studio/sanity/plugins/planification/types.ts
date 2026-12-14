@@ -39,7 +39,7 @@ export interface SeancePlanning {
 }
 
 /**
- * Une case sans film — « Projection privée », « Vacances » — posée dans
+ * Une case sans film — « Projection privée », « Vacances », « Fermé pour travaux » — posée dans
  * la grille à la place d'un film. Voir sanity/casesSansFilm.ts.
  */
 export interface CaseSansFilm {
@@ -48,6 +48,23 @@ export interface CaseSansFilm {
   heure: string
   salle: string
   libelle: string
+}
+
+/**
+ * Une soirée du Club (South Garden…), telle que la grille la montre : on
+ * ne la programme pas ici — elle a sa propre fiche, « Soirée » — mais on
+ * la voit à son jour, à côté des films (demande du cinéma, 14 décembre
+ * 2026 : « je n'arrive pas à inscrire South Garden dans la
+ * planification »).
+ */
+export interface SoireeDuClub {
+  _id: string
+  date: string
+  titre: string
+  /** HH:MM, ouverture des portes ; vide si la fiche ne le dit pas. */
+  ouverture: string
+  /** HH:MM, fermeture ; vide si la fiche ne le dit pas. */
+  fin: string
 }
 
 /** Une séance à créer (pas encore enregistrée). */

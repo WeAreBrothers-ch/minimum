@@ -5,7 +5,8 @@ import { formatJourLong } from "../plugins/planification/utils/dates";
 import { listeDesSalles, SALLES } from "../salles";
 
 /* ============================================================
-   Une case sans film : « Projection privée » ou « Vacances »,
+   Une case sans film : « Projection privée », « Vacances » ou
+   « Fermé pour travaux »,
    posée dans la grille de la Planification à la place d'un film.
    Elle s'affiche sur l'agenda du site, et rien ne s'y vend.
 
@@ -24,12 +25,12 @@ export const sansFilm = defineType({
       title: "Quoi ?",
       type: "string",
       description:
-        "« Vacances » ferme toute la journée : l'agenda l'annonce sans heure ni salle. « Projection privée » s'affiche à son heure, dans sa salle.",
+        "« Vacances » et « Fermé pour travaux » ferment toute la journée : l'agenda du site annonce « Cinéma fermé » ce jour-là, sans heure ni salle. « Projection privée » s'affiche à son heure, dans sa salle.",
       options: {
         list: LIBELLES_SANS_FILM.map((libelle) => ({ title: libelle, value: libelle })),
         layout: "radio",
       },
-      validation: (Rule) => Rule.required().error("Choisissez « Projection privée » ou « Vacances »."),
+      validation: (Rule) => Rule.required().error("Choisissez « Projection privée », « Vacances » ou « Fermé pour travaux »."),
     }),
     defineField({
       name: "date",
@@ -42,7 +43,7 @@ export const sansFilm = defineType({
       name: "time",
       title: "Heure",
       type: "string",
-      description: "Sur 24 heures, avec deux points. Ex. 19:00. Pour les vacances, elle ne s'affiche pas.",
+      description: "Sur 24 heures, avec deux points. Ex. 19:00. Pour les vacances ou les travaux, elle ne s'affiche pas.",
       validation: (Rule) =>
         Rule.required()
           .regex(/^([01]\d|2[0-3]):[0-5]\d$/, { name: "heure (HH:MM)" })
@@ -52,7 +53,7 @@ export const sansFilm = defineType({
       name: "room",
       title: "Salle",
       type: "string",
-      description: "Pour les vacances, elle ne s'affiche pas : tout le cinéma est fermé.",
+      description: "Pour les vacances ou les travaux, elle ne s'affiche pas : tout le cinéma est fermé.",
       options: { list: listeDesSalles, layout: "radio" },
       initialValue: SALLES[0],
       validation: (Rule) => Rule.required(),

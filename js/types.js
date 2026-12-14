@@ -116,7 +116,16 @@
  * @property {Tarif[]} tarifsCinema
  * @property {Soiree[]} soirees
  * @property {Emission[]} emissions
+ * @property {Fermeture[]} fermetures  Les jours où le cinéma est fermé.
  * @property {string} aujourdhui   La date de référence (AAAA-MM-JJ).
+ */
+
+/**
+ * Un jour où le cinéma est fermé : une case « Vacances » ou « Fermé pour
+ * travaux » posée dans la grille de la Planification.
+ * @typedef {Object} Fermeture
+ * @property {string} date      AAAA-MM-JJ.
+ * @property {string} libelle   « Fermé pour travaux », « Vacances ».
  */
 
 /**

@@ -34,6 +34,7 @@ function programmeDeDemonstration() {
     tarifsCinema: TARIFS_CINEMA_DEMO,
     soirees: SOIREES_DEMO,
     emissions: EMISSIONS_DEMO,
+    fermetures: [],
     aujourdhui: JOUR_DE_DEMONSTRATION,
   };
 }

@@ -172,6 +172,7 @@ site lit le programme publié dans le projet Sanity de Minimum
 | Films | ceux d'une séance de la Planification, et ceux cochés « Prochainement » ; affiche, photos, presse, invité·e |
 | Tarifs du cinéma | Réglages, `tarifsCinema` |
 | Soirées | `soiree` : ouverture, fin, line-up (fiches d'artiste), tarifs, affiche, texte du flyer, état de la vente |
+| Jours de fermeture | `sansFilm` « Vacances » ou « Fermé pour travaux » posé dans la Planification : l'agenda écrit « Cinéma fermé » ce jour-là, sans heure ni lien |
 | Lives | `emission` : heure, durée (la fin du flyer), vidéo, visuel, texte du flyer ; « En direct » pendant sa durée |
 
 Les identifiants sont ceux de Sanity : la caisse (`api/`) retrouve par eux la
