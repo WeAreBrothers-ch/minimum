@@ -99,6 +99,18 @@ du 13.12.2026.
   texte encore un poil plus petit » : 83 % (8,36 % de la largeur pour
   South Garden). Remplace la morsure d'un quart du
   point suivant.
+- **Flyer : le texte collé au bord gauche** (« tu arrives à justifier le
+  texte à gauche ? le long du bord : comme en haut, à ras la ligne »). Plus
+  de marge à gauche de la bande, et chaque ligne recule du blanc de sa
+  première lettre (`approcheGauche`, `js/flyer-forme.js` ; mesuré sur
+  Archivo 900, de 0 pour A et V à 6/64 pour le 1) : le trait des lettres
+  touche le bord du flyer, au pixel près sur le JPEG. La taille du texte ne
+  change pas.
+- **Fiche d'une soirée : Instagram en grand** (« juste mettre Instagram en
+  aussi gros caractères que Télécharger… et virer la case Réseaux
+  sociaux »). Plus de titre « Réseaux sociaux » : une case par compte, le
+  nom du réseau aussi gros que le bouton du flyer, toute la case en lien,
+  rose au survol.
 - **Accueil : l'affiche de Noël** (« tu peux choisir la couleur de ce
   flyer de Noël ou mettre les trois comme tu veux dans une case sur le
   site » ; Eliott : « choisis-en un seul »). La jaune : le rose est déjà

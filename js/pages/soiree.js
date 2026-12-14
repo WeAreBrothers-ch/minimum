@@ -15,7 +15,7 @@
    Le 14.12.2026 (le client) : une case Réseaux sociaux, comme les liens
    d’un film (« j'ai rajouté à la main l'insta du collectif de djays mais
    il est pas actif ») : les comptes des artistes du line-up, une case
-   chacun ; et une adresse écrite dans le texte devient un lien. La case
+   chacun (sans titre depuis midi, « Instagram » écrit en grand) ; et une adresse écrite dans le texte devient un lien. La case
    du flyer en JPEG est le bouton tout entier (« le bouton Télécharger le
    flyer en jpeg est top mais il faut que tu actives toute la case :
    c'est plus beau que ces stickers »). */
@@ -30,7 +30,6 @@ import { flyerSoireeHTML } from "../flyer.js";
 import { boutonFlyerHTML, brancherFlyerJpeg } from "../flyer-jpeg.js";
 import { GOOGLE_MAPS } from "../config.js";
 import { caseBilletsHTML } from "./detail-cases.js";
-import { liensHTML } from "./film-commun.js";
 
 /** @typedef {import("../types.js").Soiree} Soiree */
 /** @typedef {import("../billetterie/panneau-html.js").OptionsPanneau} OptionsPanneau */
@@ -156,15 +155,23 @@ function texteAvecLiens(texte) {
 }
 
 /**
- * La case Réseaux sociaux : les comptes du line-up, une case chacun, comme
- * les liens d’un film (le client, 14.12.2026).
+ * Les comptes du line-up : une case chacun, le nom du réseau écrit aussi
+ * gros que le bouton du flyer, toute la case en lien (le client,
+ * 14.12.2026 : « juste mettre Instagram en aussi gros caractères que
+ * Télécharger… et virer la case Réseaux sociaux »). Le compte
+ * (@southgardenlovesyou) n’est plus lu qu’aux lecteurs d’écran ; avant, un
+ * titre « Réseaux sociaux » et les cases de liens d’un film.
  * @param {Soiree} soiree
  * @returns {string}
  */
 function reseauxHTML(soiree) {
-  const liens = soiree.reseaux ?? [];
-  if (liens.length === 0) return "";
-  return `<h2 class="soiree__titre-suite">Réseaux sociaux</h2>${liensHTML(liens)}`;
+  return (soiree.reseaux ?? [])
+    .map(
+      (l) =>
+        `<a class="soiree__reseau" href="${echapper(l.url)}" target="_blank" rel="noopener">${echapper(l.genre)}` +
+        `<span class="visuellement-cache"> ${echapper(l.source)} (nouvel onglet)</span></a>`
+    )
+    .join("");
 }
 
 /**

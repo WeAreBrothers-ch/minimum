@@ -185,8 +185,20 @@
   flex: 1 0 auto;
   flex-direction: column;
   margin-top: calc(var(--morsure) * -1);
-  padding: var(--air);
+  /* Rien à gauche : le texte est collé au bord du flyer, à ras, comme le
+     haut des capitales au bord de la photo (le client, 14.12.2026 : « tu
+     arrives à justifier le texte à gauche ? le long du bord »). */
+  padding: var(--air) var(--air) var(--air) 0;
 }
+
+/* Chaque ligne recule du blanc de sa première lettre (en 64es de la taille,
+   js/flyer-forme.js, approcheGauche) : le trait de la lettre touche le bord. */
+.flyer__bande [data-approche="1"] { margin-left: calc(-1em / 64); }
+.flyer__bande [data-approche="2"] { margin-left: calc(-2em / 64); }
+.flyer__bande [data-approche="3"] { margin-left: calc(-3em / 64); }
+.flyer__bande [data-approche="4"] { margin-left: calc(-4em / 64); }
+.flyer__bande [data-approche="5"] { margin-left: calc(-5em / 64); }
+.flyer__bande [data-approche="6"] { margin-left: calc(-6em / 64); }
 
 .flyer--sans-image .flyer__bande {
   margin-top: 0;

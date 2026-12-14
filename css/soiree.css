@@ -272,11 +272,13 @@
   outline-offset: 2px;
 }
 
-/* ---------- Réseaux sociaux : une case par compte (14.12.2026) ----------
-   Les cases de liens d'un film (.lien-sortie, detail.css) : sous le
-   titre, la première ne redouble pas son trait. */
-.soiree__titre-suite + .detail__liens li:first-child {
-  border-top: 0;
+/* ---------- Les réseaux : une case par compte (14.12.2026) ----------
+   « Instagram », aussi gros que le bouton du flyer, toute la case en lien
+   (le client : « juste mettre Instagram en aussi gros caractères que
+   Télécharger… et virer la case Réseaux sociaux »). Mêmes mesures et même
+   rose au survol que le bouton du flyer, plus bas. */
+.soiree__reseau:not(:first-child) {
+  border-top: var(--trait) solid var(--encre);
 }
 
 .soiree__passages + .soiree__titre-suite {
@@ -308,7 +310,8 @@
   border-top: var(--trait) solid var(--encre);
 }
 
-.soiree__flyer-bouton {
+.soiree__flyer-bouton,
+.soiree__reseau {
   display: flex;
   flex: 1;
   align-items: flex-start;
@@ -332,24 +335,38 @@
   transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 
+/* Un lien, pas un bouton : il ne grandit pas (c'est la case du flyer,
+   plus bas, qui prend la hauteur qui reste), et ne se souligne pas. */
+.soiree__reseau {
+  flex: none;
+  text-decoration: none;
+}
+
+.page .soiree__reseau:hover {
+  text-decoration: none;
+}
+
 .soiree__flyer-bouton:disabled {
   color: var(--gris-filtre);
   cursor: progress;
 }
 
-.soiree__flyer-bouton:focus-visible {
+.soiree__flyer-bouton:focus-visible,
+.soiree__reseau:focus-visible {
   outline: none;
   color: var(--texte-musique);
   background: var(--pastille-musique);
 }
 
-.soiree__flyer-bouton:not(:disabled):active {
+.soiree__flyer-bouton:not(:disabled):active,
+.soiree__reseau:active {
   color: var(--texte-musique);
   background: var(--pastille-musique);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .soiree__flyer-bouton:not(:disabled):hover {
+  .soiree__flyer-bouton:not(:disabled):hover,
+  .soiree__reseau:hover {
     color: var(--texte-musique);
     background: var(--pastille-musique);
   }

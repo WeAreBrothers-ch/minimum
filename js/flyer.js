@@ -46,7 +46,7 @@
    noir et blanc ; l’affiche d’une soirée garde ses couleurs. */
 
 import { echapper } from "./format.js";
-import { ceQueFaitLaMachine } from "./flyer-forme.js";
+import { approcheGauche, ceQueFaitLaMachine } from "./flyer-forme.js";
 import { dateLongueFlyer, heuresFlyer, heuresLues, jourEtDateFlyer } from "./flyer-heures.js";
 import { sourcesImage } from "./images.js";
 
@@ -89,7 +89,18 @@ const LIEU = "@Minimum";
 function bloc(lignes) {
   const pleines = lignes.filter((l) => l !== null && l !== "");
   if (pleines.length === 0) return "";
-  return `<span class="flyer__lignes">${pleines.map((l) => `<span>${echapper(String(l))}</span>`).join("")}</span>`;
+  return `<span class="flyer__lignes">${pleines.map((l) => ligneHTML(String(l))).join("")}</span>`;
+}
+
+/**
+ * Une ligne du flyer, qui recule du blanc de sa première lettre pour
+ * coller au bord gauche (flyer-forme.js, approcheGauche).
+ * @param {string} ligne
+ * @returns {string}
+ */
+function ligneHTML(ligne) {
+  const approche = approcheGauche(ligne);
+  return `<span${approche ? ` data-approche="${approche}"` : ""}>${echapper(ligne)}</span>`;
 }
 
 /**
@@ -164,7 +175,7 @@ function composer(contenu, racine, reglages) {
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   /* Sur la bande, le nom, puis, collés dessous, qui et où, le jour, les
      heures et le prix. */
-  const nom = forme.lignesDuNom.map((ligne) => `<span>${echapper(ligne)}</span>`).join("");
+  const nom = forme.lignesDuNom.map(ligneHTML).join("");
   const texte = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__nom">${nom}</span>${bloc([...haut, ...quand])}</span>`;
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${forme.format}"${mesuresHTML(forme)}` +

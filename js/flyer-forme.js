@@ -363,3 +363,30 @@ export function ceQueFaitLaMachine(image, nom, lignesBande) {
   while (taille > TAILLE_MIN && partDeLaPhoto(taille) < cible) taille = dixiemeEnDessous(taille);
   return forme(Math.max(0.2, partDeLaPhoto(taille)));
 }
+
+/* ---------- Le bord gauche ----------
+   Le texte est collé au bord gauche du flyer, « à ras », comme le haut des
+   capitales l’est au bord de la photo (le client, 14.12.2026 : « tu arrives
+   à justifier le texte à gauche ? le long du bord : comme en haut, à ras
+   la ligne »). Chaque lettre garde un peu de blanc à sa gauche (rien pour
+   le A ou le V, presque un dixième de la taille pour le 1) : chaque ligne
+   recule d’autant, selon sa première lettre (css/flyer.css,
+   [data-approche]). En 64es de la taille du texte, mesurés le 14.12.2026
+   sur Archivo en graisse 900, capitales. */
+/** @type {Readonly<Record<string, number>>} */
+const APPROCHE_GAUCHE = Object.freeze({
+  A: 0, B: 4, C: 2, D: 4, E: 4, F: 4, G: 2, H: 4, I: 4, J: 1, K: 4, L: 4, M: 4,
+  N: 4, O: 2, P: 4, Q: 2, R: 4, S: 2, T: 1, U: 4, V: 1, W: 0, X: 0, Y: 0, Z: 1,
+  0: 2, 1: 6, 2: 3, 3: 2, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, "@": 2, "#": 1,
+});
+
+/**
+ * Le blanc à gauche de la première lettre d’une ligne, en 64es de la
+ * taille du texte (0 pour une lettre inconnue).
+ * @param {string} ligne
+ * @returns {number}
+ */
+export function approcheGauche(ligne) {
+  const premiere = ligne.trimStart().normalize("NFD").charAt(0).toLocaleUpperCase("fr");
+  return APPROCHE_GAUCHE[premiere] ?? 0;
+}

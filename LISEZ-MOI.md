@@ -177,7 +177,7 @@ site lit le programme publié dans le projet Sanity de Minimum
 | Séances | la Planification (`screening`) : film, jour, heure ; « Complet » et « Annulée » |
 | Films | ceux d'une séance de la Planification, et ceux cochés « Prochainement » ; affiche, photos, presse, invité·e |
 | Tarifs du cinéma | Réglages, `tarifsCinema` |
-| Soirées | `soiree` : ouverture, fin, line-up (fiches d'artiste, dont l'Instagram et « Où l'écouter » : la case Réseaux sociaux de la fiche), tarifs, affiche, texte du flyer, état de la vente |
+| Soirées | `soiree` : ouverture, fin, line-up (fiches d'artiste, dont l'Instagram et « Où l'écouter » : une case par compte sur la fiche, « Instagram » écrit en grand), tarifs, affiche, texte du flyer, état de la vente |
 | Jours de fermeture | `sansFilm` « Vacances » ou « Fermé pour travaux » posé dans la Planification : l'agenda écrit « Cinéma fermé » ce jour-là, sans heure ni lien ; la newsletter et le programme à imprimer écrivent « Fermé pour travaux » sous la barre du jour (coche « L'annoncer », cochée d'office) |
 | Lives | `emission` : heure, durée (la fin du flyer), vidéo, visuel, texte du flyer ; « En direct » pendant sa durée |
 
