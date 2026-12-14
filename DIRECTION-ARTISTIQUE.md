@@ -86,6 +86,21 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
 
+- **Le flyer reste en noir, la date sur trois lignes** (« tout en noir
+  marche mieux : mets le 18 après vendredi et le décembre à la ligne, et
+  2026 à la ligne », après deux essais : le haut des lettres coupé par la
+  photo comme Le Temps, ou la première ligne en blanc sur la photo). Le
+  flyer garde le nom noir dont le haut mord d'un quart sur la photo ; la
+  date s'écrit « VENDREDI 18 », « DÉCEMBRE », « 2026 », aussi sur les
+  visuels Instagram du Studio.
+- **Le flyer en JPEG** (« quand le flyer sera fini il faut que les
+  visiteurs du site puissent le copier facilement sous forme de Jpeg pour
+  alimenter leurs réseaux (idem pour nous) : c'est à ça que sert la
+  machine à flyers ») : sur la fiche de chaque soirée, le flyer en petit
+  et un bouton rose « Télécharger le flyer (JPEG) », « Partager le
+  flyer » sur téléphone ; le même bouton, vert, sous l'essai de la
+  machine à flyers et dans l'onglet « Flyer » du Studio. 1080 × 1620 px,
+  le flyer du site à l'identique.
 - **L'agenda en blanc cassé** (« le carré jaune (agenda) tu peux le
   mettre en blanc cassé : RAL 9010 : je pense que ça sera plus beau ») :
   `--pastille-agenda` passe du jaune au RAL 9010 (#f1ece1), partout où

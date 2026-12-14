@@ -18,6 +18,8 @@ import { chargerProgramme, soireeParId } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
 import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { heureFlyer } from "../flyer-heures.js";
+import { flyerSoireeHTML } from "../flyer.js";
+import { boutonFlyerHTML, brancherFlyerJpeg } from "../flyer-jpeg.js";
 import { GOOGLE_MAPS } from "../config.js";
 import { caseBilletsHTML } from "./detail-cases.js";
 
@@ -119,6 +121,24 @@ function lineUpHTML(soiree) {
 }
 
 /**
+ * Le flyer de la soirée, en petit, et le bouton qui le donne en JPEG pour
+ * les réseaux (le client, 14.12.2026 : « il faut que les visiteurs du site
+ * puissent le copier facilement sous forme de Jpeg pour alimenter leurs
+ * réseaux (idem pour nous) »). Le flyer lui-même fait la même chose que le
+ * bouton.
+ * @param {Soiree} soiree
+ * @param {string} racine
+ * @returns {string}
+ */
+function flyerDeLaSoireeHTML(soiree, racine) {
+  const flyer = flyerSoireeHTML(soiree, racine, { lien: "#flyer", tailles: "14rem", attributs: " data-flyer-jpeg-aussi" });
+  return (
+    `<div class="soiree__flyer" id="flyer"><div class="soiree__flyer-modele">${flyer}</div>` +
+    `${boutonFlyerHTML("soiree__flyer-bouton")}</div>`
+  );
+}
+
+/**
  * Le titre (rose) et la case Billets ; l’affiche en
  * grand ; les repères ; puis le texte et le line-up. La caisse s’ouvre en
  * fenêtre. La grille est dans css/soiree.css : elle se range selon que
@@ -128,7 +148,8 @@ function lineUpHTML(soiree) {
  * @returns {string}
  */
 function ficheHTML(soiree, options) {
-  const suite = `${soiree.description ? `<p class="soiree__texte">${echapper(soiree.description)}</p>` : ""}${lineUpHTML(soiree)}`;
+  const racine = document.body.dataset.racine ?? "../";
+  const suite = `${soiree.description ? `<p class="soiree__texte">${echapper(soiree.description)}</p>` : ""}${lineUpHTML(soiree)}${flyerDeLaSoireeHTML(soiree, racine)}`;
   const { affiche } = soiree;
   /* Sans dimensions connues, on la range comme une affiche, en hauteur. */
   const enLargeur = (affiche?.largeur ?? 0) > 0 && (affiche?.largeur ?? 0) >= (affiche?.hauteur ?? Infinity);
@@ -228,6 +249,7 @@ export function initSoiree() {
       appliquerProportions(zone);
       ajusterTitre(zone, fin.signal);
       monterPanneau(zone, options, fin.signal);
+      brancherFlyerJpeg(zone, flyerSoireeHTML(soiree, document.body.dataset.racine ?? "../", { lien: "#", tailles: "540px" }), soiree.titre, fin.signal);
       allerALAncre();
     })
     .catch((/** @type {unknown} */ erreur) => afficherErreur(zone, erreur));

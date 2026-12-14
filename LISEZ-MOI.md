@@ -126,6 +126,17 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   applique.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
+- Le flyer en JPEG, pour les réseaux (le client, 14.12.2026) :
+  `js/flyer-jpeg.js` pose le flyer hors de l'écran à 540 px, relève où la
+  page a mis la photo et chaque lettre, et redessine tout sur une toile de
+  1080 × 1620. Le bouton est sur la fiche d'une soirée (avec le flyer en
+  petit, qui fait la même chose), sous l'essai de la machine à flyers et
+  dans l'onglet « Flyer » du Studio. Sur téléphone, il ouvre le partage
+  (Instagram, WhatsApp, enregistrer l'image) ; ailleurs, il télécharge
+  `nom-minimum.jpg`. La photo est relue depuis la CDN de Sanity, qui
+  répond avec l'en-tête CORS de l'origine qui la demande (vérifié le
+  14.12.2026 pour cineminimum.ch, www et GitHub Pages) ; si une photo ne
+  se laisse pas relire, le bouton disparaît de la fiche.
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
   du menu, pas indexée) montre la machine : le même texte sur quatre photos
   (en hauteur, carrée, en 4:3, en largeur), un essai avec une photo de son

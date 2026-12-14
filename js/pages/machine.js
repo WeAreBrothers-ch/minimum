@@ -25,6 +25,7 @@
 import { echapper } from "../format.js";
 import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "../flyer.js";
 import { zoneAremplir } from "./commun.js";
+import { boutonFlyerHTML, brancherSurDemande } from "../flyer-jpeg.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
 /** @typedef {import("../types.js").Soiree} Soiree */
@@ -164,6 +165,7 @@ function pageHTML(racine) {
     `<div class="machine__essai">` +
     formulaireHTML() +
     `<div class="machine__resultat"><div class="machine__flyer" data-flyer></div>` +
+    boutonFlyerHTML("machine__jpeg") +
     `<p class="machine__regle" data-regle aria-live="polite"></p></div>` +
     `</div>` +
     `<h2 class="rubrique">Dans Sanity</h2>` +
@@ -284,10 +286,17 @@ function brancherEssai(zone, racine) {
 
   const photo = formulaire.querySelector('input[name="photo"]');
   photo?.addEventListener("change", photoChoisie);
+  /* Le flyer de l'essai en JPEG, tel qu'il est au moment du clic (le
+     client, 14.12.2026 : « c'est à ça que sert la machine à flyers »). */
+  const jpeg = zone.querySelector("[data-flyer-jpeg]");
+  const fin = new AbortController();
+  if (jpeg instanceof HTMLButtonElement)
+    brancherSurDemande(jpeg, () => ({ html: sortie.innerHTML, titre: String(new FormData(formulaire).get("titre") ?? "") }), fin.signal);
   formulaire.addEventListener("input", refaire);
   formulaire.addEventListener("submit", (e) => e.preventDefault());
   refaire();
   return () => {
+    fin.abort();
     photo?.removeEventListener("change", photoChoisie);
     formulaire.removeEventListener("input", refaire);
     if (locale) URL.revokeObjectURL(locale);
@@ -391,7 +400,7 @@ function apercuHTML(p, racine) {
 
   return (
     `<div class="machine__apercu">` +
-    `<div class="machine__apercu-flyer">${flyer}</div>` +
+    `<div class="machine__apercu-flyer">${flyer}${boutonFlyerHTML("machine__jpeg")}</div>` +
     `<ul class="machine__pourquoi">${pourquoi.map((t) => `<li>${echapper(insecables(t))}</li>`).join("")}</ul>` +
     `</div>`
   );
@@ -413,6 +422,12 @@ export function initMachine() {
       if (e.target instanceof Element && e.target.closest("a")) e.preventDefault();
     };
     zone.addEventListener("click", bloquer);
+    /* L'onglet « Flyer » du Studio : le flyer de la fiche en JPEG, pour
+       nos réseaux (le client, 14.12.2026 : « idem pour nous »). */
+    const jpeg = zone.querySelector("[data-flyer-jpeg]");
+    const modele = zone.querySelector(".machine__apercu-flyer .flyer");
+    if (jpeg instanceof HTMLButtonElement && modele)
+      brancherSurDemande(jpeg, () => ({ html: modele.outerHTML, titre: parametres.get("titre") ?? "" }));
     /* Dans l'onglet du Studio : la page lui dit sa hauteur, il s'y ajuste. */
     const page = zone.closest("main");
     /** @type {ResizeObserver | null} */

@@ -233,6 +233,16 @@
   max-width: 100%;
 }
 
+/* Le flyer posé hors de l'écran pour en faire un JPEG (js/flyer-jpeg.js) :
+   à 540 px de large, comme sur une page, mais invisible. */
+.flyer-jpeg {
+  position: fixed;
+  top: 0;
+  left: -200vw;
+  width: 540px;
+  pointer-events: none;
+}
+
 /* Au clavier : un trait noir au bord, un blanc juste dedans. L'un se voit
    sur la couleur, l'autre sur la photo la plus sombre. */
 .flyer:focus-visible {

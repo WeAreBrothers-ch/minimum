@@ -234,7 +234,57 @@
   letter-spacing: var(--interlettre-capitales);
 }
 
+/* ---------- Le flyer, en petit, et son JPEG pour les réseaux ----------
+   (le client, 14.12.2026 : « il faut que les visiteurs du site puissent le
+   copier facilement sous forme de Jpeg pour alimenter leurs réseaux »).
+   En bas de la case, sous le texte et le line-up. */
+.soiree__flyer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espace-3);
+  margin-top: auto;
+  padding: var(--espace-3) var(--marge-case);
+}
+
+.soiree__flyer:not(:first-child) {
+  border-top: var(--trait) solid var(--encre);
+}
+
+.soiree__flyer-modele {
+  width: min(12rem, 50%);
+}
+
+.soiree__flyer-bouton {
+  padding: var(--espace-2) var(--espace-3);
+  font: inherit;
+  font-weight: var(--graisse-nom);
+  line-height: 1.1;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-capitales);
+  color: var(--texte-musique);
+  background: var(--pastille-musique);
+  border: 0;
+  cursor: pointer;
+}
+
+.soiree__flyer-bouton:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.soiree__flyer-bouton:focus-visible {
+  outline: var(--trait) solid var(--encre);
+  outline-offset: var(--trait);
+}
+
 @media (hover: hover) and (pointer: fine) {
+  .soiree__flyer-bouton:not(:disabled):hover {
+    color: var(--noir);
+    background: var(--blanc);
+  }
+
   .soiree__lieu:hover {
     color: var(--texte-musique);
     background: var(--pastille-musique);

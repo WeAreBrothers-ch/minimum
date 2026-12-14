@@ -134,7 +134,35 @@
 }
 
 .machine__apercu-flyer {
+  display: grid;
+  gap: var(--espace-2);
   max-width: 22rem;
+}
+
+/* Le flyer en JPEG (js/flyer-jpeg.js) : sous le flyer, à l'essai comme
+   dans l'aperçu du Studio. */
+.machine__jpeg {
+  justify-self: start;
+  margin-top: var(--espace-2);
+  padding: var(--espace-2) var(--espace-3);
+  font: inherit;
+  font-weight: var(--graisse-nom);
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-capitales);
+  color: var(--noir);
+  background: var(--vert-flyer);
+  border: 0;
+  cursor: pointer;
+}
+
+.machine__jpeg:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.machine__jpeg:focus-visible {
+  outline: var(--trait) solid var(--encre);
+  outline-offset: var(--trait);
 }
 
 /* Une raison par paragraphe, sans liseré de couleur (anti-slop CO-06,
