@@ -266,10 +266,19 @@
    En bas de la case, sous le texte, le line-up et les réseaux. Toute la
    case est le bouton (le client, le même jour : « il faut que tu actives
    toute la case : c'est plus beau que ces stickers ») : au survol, elle se
-   remplit du rose de la musique ; avant, une pastille rose dans la case. */
+   remplit du rose de la musique ; avant, une pastille rose dans la case.
+   Elle suit les réseaux et prend toute la hauteur qui reste quand la photo
+   d'à côté rend la case plus haute que son texte (Eliott, 14.12.2026 :
+   « c'est quoi ce gros espace vide ? » : elle était poussée en bas, un
+   vide encadré entre elle et Instagram). */
 .soiree__flyer {
   display: flex;
-  margin-top: auto;
+  flex: 1 0 auto;
+}
+
+/* Avec un line-up, ce sont ses lignes qui se partagent la hauteur. */
+.soiree__passages ~ .soiree__flyer {
+  flex: none;
 }
 
 .soiree__flyer:not(:first-child) {
@@ -277,7 +286,9 @@
 }
 
 .soiree__flyer-bouton {
+  display: flex;
   flex: 1;
+  align-items: flex-start;
   min-height: 3.5rem;
   padding: var(--espace-3) var(--marge-case);
   font: inherit;
