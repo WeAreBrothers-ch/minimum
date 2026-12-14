@@ -108,6 +108,13 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   case sans la coche compte comme cochée
   (`plugins/planification/newsletter/fermetures.ts`, vérifié par
   `verifications/impression.mjs`).
+- **Les soirées du club dans la newsletter et sur le programme à
+  imprimer** (14.12.2026). Une soirée prend sa ligne dans le programme de
+  son jour : l'heure d'ouverture, le nom (lien vers sa page), le style
+  musical, « CLUB ». Coche « L'annoncer dans la newsletter et sur le
+  programme à imprimer » sur la fiche, cochée d'office ; une soirée sans la
+  coche compte comme cochée ; une soirée annulée n'y entre pas
+  (`plugins/planification/newsletter/soirees.ts`).
 - **Tarifs** : une liste (Ordinaire, AVS, Réduit) au lieu de plein tarif et
   tarif réduit, et deux nombres (places de la salle, jauge du club). Ce sont
   les champs que lit la caisse du site (`api/_evenement.php`). La fiche des

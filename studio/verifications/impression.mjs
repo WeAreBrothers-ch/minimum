@@ -356,6 +356,44 @@ verifier(
   )
 }
 
+/* ---- Les soirées du club, demandées le 14 décembre 2026 ---- */
+{
+  const {soireesAnnoncees, avecLeClub} = await chargerModule('../sanity/plugins/planification/newsletter/soirees.ts')
+  const {lignesDuProgramme} = await chargerModule('../sanity/plugins/planification/newsletter/programme.ts')
+  const lues = [
+    {_id: 'sg', date: '2026-10-02', titre: 'South Garden', ouverture: '18:00', genre: 'House', statut: 'disponible', annoncer: true},
+    {_id: 'drafts.sg', date: '2026-10-02', titre: 'South Garden', ouverture: '18:00', genre: 'House', statut: 'disponible', annoncer: true},
+    {_id: 'x', date: '2026-10-03', titre: 'Décochée', ouverture: '23:00', genre: null, statut: 'disponible', annoncer: false},
+    {_id: 'y', date: '2026-10-03', titre: 'Annulée', ouverture: '23:00', genre: null, statut: 'annule', annoncer: true},
+    {_id: 'z', date: '2026-10-03', titre: 'Pleine', ouverture: '23:00', genre: null, statut: 'complet', annoncer: true},
+  ]
+  const club = soireesAnnoncees(lues)
+  verifier(
+    "Les soirées cochées s'annoncent une fois ; ni les décochées, ni les annulées",
+    club.map((s) => s.titre).join() === 'South Garden,Pleine' && club[0].salle === 'Club' && club[1].statut === 'complet',
+    club.map((s) => s.titre).join(),
+  )
+  verifier(
+    'Une soirée mène à sa page sur le site',
+    club[0].lien === 'https://www.cineminimum.ch/soiree/?id=sg',
+    club[0].lien,
+  )
+  const programme = avecLeClub(semaine(2), club, DEBUT, FIN)
+  const vendredi = programme.filter((s) => s.date === '2026-10-02')
+  verifier(
+    'La soirée prend sa ligne dans son jour, à son heure',
+    vendredi.map((s) => s.heure).join() === '18:00,19:00,19:00' && vendredi[0].titre === 'South Garden',
+    vendredi.map((s) => `${s.heure} ${s.titre}`).join(' | '),
+  )
+  const ligne = lignesDuProgramme(programme)
+  verifier(
+    'La newsletter écrit la soirée, son style et « CLUB »',
+    /SOUTH GARDEN<\/a>, HOUSE/.test(ligne) && ligne.includes('>CLUB<'),
+  )
+  const feuille = construireFeuille({debutSemaine: DEBUT, finSemaine: FIN, programme, lundiEtMardi: []}, 'logo.png')
+  verifier('La feuille écrit la soirée et le Club', feuille.includes('South Garden, ') && feuille.includes('>Club<'))
+}
+
 console.log(
   `\n${reussites} vérification${reussites > 1 ? 's' : ''} passée${reussites > 1 ? 's' : ''}` +
     (echecs ? `, ${echecs} en échec.\n` : '.\n'),

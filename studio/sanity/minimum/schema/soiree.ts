@@ -93,6 +93,15 @@ export const soiree = defineType({
         "La dernière ligne du flyer, ex. « Entrée libre ». Sans billets en vente en ligne, il s'écrit aussi dans la case Billets de la fiche.",
     }),
     defineField({
+      name: "annoncerNewsletter",
+      title: "L'annoncer dans la newsletter et sur le programme à imprimer",
+      type: "boolean",
+      group: "soiree",
+      initialValue: true,
+      description:
+        "Cochée, la soirée prend sa ligne dans le programme de son jour, comme une séance : l'heure d'ouverture, le nom, le style musical et « Club ». Décochée, elle reste sur le site seulement.",
+    }),
+    defineField({
       name: "genreMusical",
       title: "Style musical",
       type: "string",

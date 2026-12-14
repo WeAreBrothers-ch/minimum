@@ -15,6 +15,7 @@ import type {SanityClient} from 'sanity'
 import {ordonnerSeances} from '../../../salles'
 import {ajouterJours, debutDeSemaine, finDeSemaine} from '../utils/dates'
 import {JOURS_D_AVANCE_DU_RAPPEL, REQUETE_EVENEMENTS, avecLesSoirees, evenementsAnnonces, uneVersionParEvenement} from './evenements'
+import {REQUETE_SOIREES, avecLeClub, soireesAnnoncees, type SoireeLue} from './soirees'
 import {REQUETE_FERMETURES, fermeturesAnnoncees, type CaseSansFilmLue} from './fermetures'
 import {CHAMPS_FILM, REQUETE_REGLAGES, filmsLus, reglagesDuCinema, type ReglagesLus} from './lecture'
 import {particulariteDeLaSeance, texteParticularite} from './particularite'
@@ -86,12 +87,14 @@ export async function chargerNewsletter(
     films: FilmNewsletter[] | null
     evenements: EvenementNewsletter[] | null
     fermetures: CaseSansFilmLue[] | null
+    soirees: SoireeLue[] | null
     reglages: ReglagesLus | null
   }>(
     `{
       "films": *[_type == "film" && status != "passe"]{${CHAMPS_FILM}},
       "evenements": ${REQUETE_EVENEMENTS},
       "fermetures": ${REQUETE_FERMETURES},
+      "soirees": ${REQUETE_SOIREES},
       "reglages": ${REQUETE_REGLAGES}
     }`,
     {fenetreDebut, fenetreFin, fin, envoi: jourDeLEnvoi(debut), horizon: ajouterJours(fin, JOURS_D_AVANCE_DU_RAPPEL)},
@@ -102,7 +105,10 @@ export async function chargerNewsletter(
   /* Les soirées des événements prennent leur ligne dans le programme de leur
      jour, entre les séances (demande du cinéma, 4 novembre 2026). */
   const evenements = uneVersionParEvenement(reponse.evenements ?? [])
-  const programme = avecLesSoirees(programmeEntre(films, debut, fin), evenements, debut, fin)
+  /* Les soirées du club aussi, si elles sont cochées « L'annoncer »
+     (14.12.2026, voir soirees.ts). */
+  const club = soireesAnnoncees(reponse.soirees ?? [])
+  const programme = avecLeClub(avecLesSoirees(programmeEntre(films, debut, fin), evenements, debut, fin), club, debut, fin)
 
   /* La newsletter part le lundi, mais la semaine qu'elle annonce n'ouvre que
      le mercredi : le soir même et le lendemain restaient sans programme. Le
@@ -110,7 +116,12 @@ export async function chargerNewsletter(
      comptent pas parmi les films de la semaine : seulement dans la grille. */
   const envoi = jourDeLEnvoi(debut)
   const veille = ajouterJours(debut, -1)
-  const lundiEtMardi = avecLesSoirees(programmeEntre(films, envoi, veille), evenements, envoi, veille)
+  const lundiEtMardi = avecLeClub(
+    avecLesSoirees(programmeEntre(films, envoi, veille), evenements, envoi, veille),
+    club,
+    envoi,
+    veille,
+  )
 
   /* Les films de la semaine se suivent dans l'ordre où le programme les
      annonce : celui qui ouvre la semaine ouvre la liste. Le lecteur vient de
