@@ -211,6 +211,11 @@ du 13.12.2026.
   sur blanc, le même en vert (#00984B) à gauche et rouge (#D71A21) à droite,
   et le négatif, blanc sur noir, avec le fin cadre noir de son fichier (sans
   lui, sur le fond blanc du message, le M blanc disparaissait).
+  À midi, le client se ravise (« je rétropédale sorry c'est moche le noir
+  négatif avec le filet : on va faire du full portugal M vert M bicolore M
+  rouge ») : le M / INIMUM tout vert, le bicolore, tout rouge, aux mêmes
+  couleurs. Le noir et le négatif ne servent plus
+  (`assets/img/logos/minimum-vert.png`, `-portugal.png`, `-rouge.png`).
 - **Programme à imprimer : « INIMUM » seul en bandeau** (« comme s'il
   manquait une lettre : ça sera plus joli que de le dilater ») : le logo
   entier, en hauteur, était étiré dans la case d'un logo en largeur. Le

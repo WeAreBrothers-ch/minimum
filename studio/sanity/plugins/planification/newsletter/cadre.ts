@@ -18,10 +18,13 @@ import type {ReglagesNewsletter} from './types'
  * (22 septembre 2026) : l'ancienne version blanche sur l'encre ne passait
  * ni à l'écran ni à l'impression, où le fond noir sortait en gris.
  */
-/* Les trois logos de Minimum (le grand M au-dessus de INIMUM), côte à côte :
-   noir, vert et rouge (« Portugal »), négatif (le client, 14.12.2026 :
-   « 3 logos alignés au lieu de un seul centré : noir/portugal/négatif »).
-   Tirés des fichiers du client, mêmes dimensions (834 × 1028), et déposés
+/* Les trois logos de Minimum (le grand M au-dessus de INIMUM), côte à côte,
+   « full Portugal » : vert, vert et rouge, rouge (le client, 14.12.2026 à
+   midi : « je rétropédale sorry c'est moche le noir négatif avec le filet :
+   on va faire du full portugal M vert M bicolore M rouge »). Le matin, noir,
+   vert et rouge, négatif (« 3 logos alignés au lieu de un seul centré »).
+   Tirés des fichiers du client, mêmes dimensions (834 × 1028) et mêmes
+   couleurs (vert 0 152 75, rouge 215 26 33), et déposés
    une fois dans le projet Sanity de Minimum : une adresse fixe, que toute
    messagerie peut aller chercher, et qui ne dépend pas de la mise en ligne
    du site. Les originaux sont dans assets/img/logos/. Avant, un seul logo
@@ -29,9 +32,10 @@ import type {ReglagesNewsletter} from './types'
    « MINIMUM » s'écrit une fois, à la place du premier. */
 const CDN = 'https://cdn.sanity.io/images/hvxsup1j/production/'
 const LOGOS = [
-  {src: `${CDN}4bad69c33973b903baaf8699245d6fedc6fa9f74-834x1028.png?w=300`, alt: 'MINIMUM'},
+  /* Vert, bicolore, rouge (minimum-vert, -portugal, -rouge). */
+  {src: `${CDN}4e6e14d0a4bd3a03dde8230131943b81c3058e6e-834x1028.png?w=300`, alt: 'MINIMUM'},
   {src: `${CDN}a21427b05c40fa8ca77538190f745beba64aca7a-834x1028.png?w=300`, alt: ''},
-  {src: `${CDN}5b0d20d7b73687c9a97a3c35a6a18ce456c4292b-834x1028.png?w=300`, alt: ''},
+  {src: `${CDN}26c0e4111d3a9d223b55569adc0b671c8f46bcf2-834x1028.png?w=300`, alt: ''},
 ]
 const MARGE_LOGO = 16
 /* Chaque logo est en hauteur : il garde une largeur de logo, 150 px au
