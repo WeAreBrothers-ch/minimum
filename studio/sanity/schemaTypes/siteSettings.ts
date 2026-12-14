@@ -232,7 +232,7 @@ export const siteSettings = defineType({
       title: "Nom de la radio",
       type: "string",
       group: "musique",
-      initialValue: "Minimum Radio",
+      initialValue: "MinimumNeuch",
     }),
     defineField({
       name: "compteInstagram",

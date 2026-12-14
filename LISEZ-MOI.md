@@ -107,19 +107,23 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Revue
   avec le client le 13.12.2026 (« il ne faut pas croper les photos ») :
   la photo entière, jamais rognée, en haut ; dessous, la bande de couleur
-  avec tout le texte : le nom en blanc, de toute la largeur (le client,
-  14.12.2026 : « SOUTH GARDEN doit prendre toute la largeur »), coupé en
-  haut par le bord de la photo comme un titre du Temps, puis le reste en
-  noir. Le flyer
+  avec tout le texte, en noir : le nom de bout en bout (le client,
+  14.12.2026 : « SOUTH GARDEN doit prendre toute la largeur » ; Eliott :
+  « encore plus gros et en noir, faut qu'il remplisse de bout en bout »),
+  coupé en haut par le bord de la photo comme un titre du Temps, puis le
+  reste. Le flyer
   est toujours en 2:3, de la taille des affiches de film (le client,
   13.12.2026 au soir), la bande complétant la forme ; une photo en hauteur
   rapetisse un peu, calée en haut à gauche (`js/flyer-forme.js`). Les flyers sont vert acide, tous (une seule couleur pour
-  l'instant). Tout le texte à une seule taille, en capitales : au plus
-  celle où le nom tient sur une ligne, tant que la photo n'y perd rien
-  (« il faut que tu fasses les caractères plus grands », 14.12.2026). `js/flyer-forme.js` calcule cette
-  taille et la largeur de la photo ; `js/flyer.js` les écrit sur le flyer
-  en attributs, un chiffre chacun (`data-taille-u`, `data-taille-d`,
-  `data-photo-d`, `data-photo-u`), que `css/flyer.css` applique.
+  l'instant). Tout en capitales. Le nom va de bout en bout (trop long, il
+  passe sur deux lignes) ; le reste est à une seule taille, à 85 % du
+  nom au plus, tant que la photo n'y perd rien (« il faut que tu
+  fasses les caractères plus grands », 14.12.2026). `js/flyer-forme.js`
+  calcule ces tailles (avec la largeur exacte de chaque lettre
+  d'Archivo) et la largeur de la photo ; `js/flyer.js` les écrit sur le
+  flyer en attributs, un chiffre chacun (`data-nom-u`, `data-nom-d`,
+  `data-nom-c`, `data-taille-u`, `data-taille-d`, `data-photo-d`,
+  `data-photo-u`), que `css/flyer.css` applique.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
@@ -134,8 +138,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   « j'aimerais que les gens découvrent par eux-mêmes la fonction cachée de
   ces carrés » ; leur nom n'est lu qu'aux lecteurs d'écran). Instagram et Facebook sont de simples liens (`RESEAUX` dans `js/config.js`, et dans
   Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »). Un carré
-  rouge YouTube, dans la colonne de gauche, mène à la chaîne @radiominimum
-  (le client, 13.12.2026 ; `CHAINE_YOUTUBE` dans `js/config.js`).
+  rouge YouTube, dans la colonne de gauche, mène à la chaîne @MinimumNeuch
+  (le client, 13 et 14.12.2026 ; `CHAINE_YOUTUBE` dans `js/config.js`).
   La case Budgette (la location de la salle, le client, 13.12.2026), dans
   les deux murs, mène à « Location de la salle » sur la page Infos :
   `carteLocation` dans `js/carte-boutons.js`, l'image dans
@@ -218,8 +222,10 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    remboursé pour essayer SumUp de bout en bout. Soirées d'exemple
    et séance d'essai dépubliées le 13.12.2026. Reste aussi l'e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
-4. Chaîne YouTube de la radio : @radiominimum, `CHAINE_YOUTUBE` dans
-   `config.js` (confirmée par Eliott le 13.12.2026). Reste l'adresse YouTube
+4. Chaîne YouTube de la radio : @MinimumNeuch, `CHAINE_YOUTUBE` dans
+   `config.js` (donnée par le client le 14.12.2026 : « radio minimum
+   n'existe pas » ; aussi dans Sanity, Réglages, avec le nom de la radio
+   pour les posts Instagram). Reste l'adresse YouTube
    de chaque live, pour « À revoir ».
    Instagram et Facebook sont faits ; l'adresse Facebook
    (facebook.com/cineminimum.ch) est confirmée par Eliott (10.12.2026).
@@ -234,8 +240,8 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    À taper sur la soirée South Garden : Prix « Entrée libre » (sans
    Accroche, voir plus haut). L'outil d'édition de Sanity utilisé ici lit
    encore l'ancienne copie du schéma et refuse ces champs : ils se tapent
-   dans le Studio. Les aides du Studio sur le flyer (le nom en blanc sur la
-   photo, 14.12.2026) sont à jour dans `studio/`, pas encore en ligne.
+   dans le Studio. Les aides du Studio sur le flyer (le nom de bout en
+   bout, 14.12.2026) sont à jour dans `studio/`, pas encore en ligne.
 6. Les vraies affiches des soirées : plus tard, quand le client les aura.
 7. Paiement par carte : compte SumUp et clé faits (12.12.2026) ; reste
    l'hébergement, à faire par Eliott (voir `BILLETTERIE.md`).

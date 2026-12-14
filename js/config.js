@@ -14,10 +14,12 @@ export const SANITY = Object.freeze({
 /** La radio, ce sont des lives YouTube. L’identifiant de la chaîne
     (« UC… », dans l’adresse youtube.com/channel/UC…) : le carré rouge
     YouTube de l’accueil et la page Musique mènent à la chaîne. C’est
-    youtube.com/@radiominimum, « Radio minimum » (confirmée par Eliott le
-    13.12.2026). null : pas de lien vers la chaîne.
+    youtube.com/@MinimumNeuch, la chaîne de Minimum (le client, 14.12.2026 :
+    « merci de faire pointer le carré youtube sur notre chaîne MinimumNeuch
+    (radio minimum n’existe pas) »). Du 13 au 14.12.2026, c’était
+    @radiominimum, qui n’est pas à eux. null : pas de lien vers la chaîne.
     @type {string | null} */
-export const CHAINE_YOUTUBE = "UC-jkkdtROekb3mpeHU29-SQ";
+export const CHAINE_YOUTUBE = "UCYGf5B2nbpJZCTUeqGapZ6Q";
 
 /** Les réseaux de Minimum, en cases permanentes sur le mur de l’accueil
     (demande du client, 09.12.2026) : Instagram et Facebook, de simples

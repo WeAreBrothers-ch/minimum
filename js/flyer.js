@@ -5,29 +5,31 @@
 
    - La photo, entière, à sa forme, en haut : jamais rognée (le client,
      13.12.2026 : « il ne faut pas croper les photos »). Dessous, la bande
-     de couleur, avec tout le texte. En premier le nom, en blanc, de toute
-     la largeur (le client, 14.12.2026 : « SOUTH GARDEN doit prendre toute
-     la largeur : la première ligne en blanc mord toujours dans l’image du
-     haut ») : le bord de la photo coupe le haut de ses lettres, comme le
-     titre du Temps que le client a donné en modèle (Eliott : « le titre
-     des flyers doit couper l’image comme sur cet exemple, pas directement
-     sur l’image »). Puis, en noir, qui et d’où, « @MINIMUM » en haut ; le
-     jour, les heures et le prix en bas.
+     de couleur, avec tout le texte, en noir. En premier le nom, de bout en
+     bout (le client, 14.12.2026 : « SOUTH GARDEN doit prendre toute la
+     largeur » ; Eliott, le même jour : « mets south garden encore plus
+     gros et en noir, faut qu’il remplisse de bout en bout ») : le bord de
+     la photo coupe le haut de ses lettres, comme le titre du Temps que le
+     client a donné en modèle (Eliott : « le titre des flyers doit couper
+     l’image comme sur cet exemple, pas directement sur l’image »). Puis
+     qui et d’où, « @MINIMUM » en haut ; le jour, les heures et le prix en
+     bas.
      Le flyer est en 2:3 comme une affiche de cinéma, toujours (le client,
      13.12.2026 : « que les flyers aient la même taille que les images de
      cinéma ») : la bande complète le format. Sans photo, la bande fait
-     tout le flyer, le nom en noir en haut.
+     tout le flyer, le nom en haut.
    - Une seule couleur, le vert acide (le client, 13.12.2026 : « un vert
      plus acide, moins garden center »). Le rose fluo en alternance, ajouté
      le même jour, est retiré le soir même (Eliott : « pour l’instant laisse
      une couleur pour les flyers »).
-   - Tout le texte est à la même taille, en capitales (le client,
-     12.12.2026 : « il faut que les caractères soient tous de la même
-     taille sur les flyers et tous en majuscules ») : la plus grande où le
-     nom tient sur une ligne (14.12.2026 : « il faut que tu fasses les
-     caractères plus grands » ; flyer-forme.js).
+   - Tout le texte en capitales (le client, 12.12.2026 : « il faut que les
+     caractères soient tous de la même taille sur les flyers et tous en
+     majuscules »). Le nom, de bout en bout, est plus grand que le reste,
+     qui est à une seule taille, à 85 % du nom au plus (14.12.2026 ;
+     flyer-forme.js). Un nom trop long passe sur deux
+     lignes, la plus large de bout en bout.
 
-     SOUTH GARDEN                en blanc, coupé par la photo : le nom (ou l’accroche)
+     SOUTH GARDEN                de bout en bout, coupé par la photo : le nom (ou l’accroche)
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où
      @MINIMUM                    où
      VENDREDI                    quand, et quoi
@@ -120,17 +122,21 @@ function lignesDu(contenu) {
 }
 
 /**
- * Les attributs qui disent à css/flyer.css la taille du texte (en pour
- * cent de la largeur du flyer, un chiffre par attribut : 9,8 → « 9 » et
- * « 8 ») et la part de la largeur que garde la photo (en pour cent, quand
- * elle a rapetissé). Des attributs et non un style : la politique de
- * sécurité du site (.htaccess) refuse les attributs style.
- * @param {{ taille: number, largeur: number }} forme
+ * Les attributs qui disent à css/flyer.css la taille du nom (en pour cent
+ * de la largeur du flyer, au centième : 10,07 → « 10 », « 0 » et « 7 »),
+ * celle du texte dessous (au dixième : 9,8 → « 9 » et « 8 ») et la part
+ * de la largeur que garde la photo (en pour cent, quand elle a
+ * rapetissé). Des attributs et non un style : la politique de sécurité du
+ * site (.htaccess) refuse les attributs style.
+ * @param {{ tailleNom: number, taille: number, largeur: number }} forme
  * @returns {string}
  */
 function mesuresHTML(forme) {
+  const centiemes = Math.round(forme.tailleNom * 100);
   const dixiemes = Math.round(forme.taille * 10);
-  let attributs = ` data-taille-u="${Math.floor(dixiemes / 10)}" data-taille-d="${dixiemes % 10}"`;
+  let attributs =
+    ` data-nom-u="${Math.floor(centiemes / 100)}" data-nom-d="${Math.floor(centiemes / 10) % 10}" data-nom-c="${centiemes % 10}"` +
+    ` data-taille-u="${Math.floor(dixiemes / 10)}" data-taille-d="${dixiemes % 10}"`;
   if (forme.largeur < 1) {
     const pourCent = Math.max(20, Math.floor(forme.largeur * 100));
     attributs += ` data-photo-d="${Math.floor(pourCent / 10)}" data-photo-u="${pourCent % 10}"`;
@@ -140,8 +146,9 @@ function mesuresHTML(forme) {
 
 /**
  * Un flyer, en lien : la photo entière en haut, la bande de couleur
- * dessous avec tout le texte, le nom en premier, en blanc, coupé par le
- * bord de la photo ; en 2:3, comme une affiche de film (flyer-forme.js).
+ * dessous avec tout le texte, le nom en premier, de bout en bout, coupé
+ * par le bord de la photo ; en 2:3, comme une affiche de film
+ * (flyer-forme.js).
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -156,7 +163,8 @@ function composer(contenu, racine, reglages) {
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   /* Sur la bande, le nom, qui et où en haut, le jour, les heures et le
      prix en bas. */
-  const dessus = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc(haut);
+  const nom = forme.lignesDuNom.map((ligne) => `<span>${echapper(ligne)}</span>`).join("");
+  const dessus = `<span class="flyer__nom">${nom}</span>` + bloc(haut);
   const texte = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__groupe">${dessus}</span><span class="flyer__groupe">${bloc(quand)}</span></span>`;
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${forme.format}"${mesuresHTML(forme)}` +
@@ -250,10 +258,11 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
 }
 
 /**
- * La forme d’un flyer : 2:3, la taille de son texte (en pour cent de sa
- * largeur), et la part de la largeur que garde sa photo (1 : toute ;
- * moins : elle a rapetissé pour laisser sa place au texte).
- * @typedef {{ format: FormatCase, taille: number, largeur: number, nomSurUneLigne: boolean }} Forme
+ * La forme d’un flyer : 2:3, les lignes du nom et sa taille, la taille du
+ * texte dessous (en pour cent de sa largeur), et la part de la largeur que
+ * garde sa photo (1 : toute ; moins : elle a rapetissé pour laisser sa
+ * place au texte).
+ * @typedef {{ format: FormatCase, lignesDuNom: string[], tailleNom: number, taille: number, largeur: number }} Forme
  */
 
 /**

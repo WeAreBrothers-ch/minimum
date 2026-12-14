@@ -25,7 +25,7 @@ import { lienChaine } from "./youtube.js";
  * client n’a pas donné l’adresse (config.js). Le titre s’écrit sur la
  * case ; la ligne (le nom du compte) n’est lue qu’aux lecteurs d’écran.
  * YouTube (13.12.2026) : un carré rouge, un simple lien vers la chaîne
- * de la radio. L’ancienne case YouTube, avec la fenêtre du live, avait été
+ * de Minimum, MinimumNeuch (14.12.2026). L’ancienne case YouTube, avec la fenêtre du live, avait été
  * retirée le 11.12.2026 (Eliott : « enlève ça, ça rime à rien »).
  * @returns {{ instagram: Carte, facebook: Carte, youtube: Carte }}
  */
@@ -53,7 +53,7 @@ export function cartesReseaux() {
     titre: "YouTube",
     lien: lienChaine() ?? "",
     image: null,
-    ligne: "la radio, @radiominimum",
+    ligne: "la chaîne MinimumNeuch",
     etat: "",
     format: "carre",
   };

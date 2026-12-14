@@ -7,7 +7,7 @@
      (flyer-forme.js), vert acide.
    - Une rubrique, un réseau : un carré uni de sa couleur, son nom écrit
      dessus (carte-boutons.js). Instagram et Facebook mènent aux comptes
-     de Minimum, YouTube à la chaîne @radiominimum (le client, 13.12.2026 :
+     de Minimum, YouTube à la chaîne @MinimumNeuch (le client, 13.12.2026 :
      « un carré rouge youtube à gauche qui pointe sur la chaîne youtube du
      minimum directement »).
    - Budgette : la location de la salle, l’annonce du client en carré

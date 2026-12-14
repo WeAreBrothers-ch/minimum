@@ -130,7 +130,7 @@ const LIEU = "Minimum, La Case à Chocs, Neuchâtel";
 export const REGLAGES_PAR_DEFAUT: Required<Pick<Reglages, "hashtags" | "mentionBillets" | "nomRadio">> = {
   hashtags: ["minimum", "caseachocs", "neuchatel"],
   mentionBillets: "Billets : cineminimum.ch (lien en bio)",
-  nomRadio: "Minimum Radio",
+  nomRadio: "MinimumNeuch",
 };
 const PIED = "La Case à Chocs · Neuchâtel";
 
@@ -443,7 +443,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
   const artiste = live.artiste ?? {};
   const titre = texte(live.title) ?? texte(artiste.nom) ?? "Live";
   const jour = jourEnLettres(live.date);
-  const radio = texte(reglages.nomRadio) ?? "Minimum Radio";
+  const radio = texte(reglages.nomRadio) ?? "MinimumNeuch";
   const passe = typeof live.date === "string" && live.date < aujourdhui();
   const aRevoir = passe && texte(live.video) !== null;
   const formule = texte(live.formule);

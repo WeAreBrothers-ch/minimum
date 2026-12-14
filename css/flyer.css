@@ -12,15 +12,16 @@
    espace vert entre l'écriture du haut et celle du bas » ; avec, en
    modèle, un titre du Temps, que le bord de la photo coupe en haut :
    Eliott, « le titre des flyers doit couper l'image comme sur cet
-   exemple, pas directement sur l'image »).
+   exemple, pas directement sur l'image », puis « mets south garden
+   encore plus gros et en noir, faut qu'il remplisse de bout en bout »).
 
    - La photo, entière, à sa forme, en haut, de toute la largeur ; jamais
      rognée. Trop haute pour laisser sa place au texte (une photo en
      hauteur), elle rapetisse et reste calée en haut à gauche : la couleur
      l'entoure à droite et dessous.
-   - Dessous, la bande de couleur, avec tout le texte : le nom en premier,
-     en blanc, de toute la largeur ; puis en noir qui et où en haut, le
-     jour, les heures et le prix en bas. Elle prend toute
+   - Dessous, la bande de couleur, avec tout le texte, en noir : le nom en
+     premier, de bout en bout ; puis qui et où en haut, le jour, les
+     heures et le prix en bas. Elle prend toute
      la place que la photo laisse : le flyer garde sa forme, 2:3 comme une
      affiche de film, de la taille des affiches du mur (le client,
      13.12.2026).
@@ -28,17 +29,17 @@
      coupe le haut des lettres du nom, au quart de leur hauteur, comme le
      titre du Temps. La bande elle-même est transparente : seul le texte
      passe sur la photo.
-   - Sans image, la bande fait tout le flyer, en 2:3, le nom en noir en
-     haut.
+   - Sans image, la bande fait tout le flyer, en 2:3, le nom en haut.
    - Une seule couleur en grand aplat, le vert acide (le rose fluo en
-     alternance, essayé le 13.12.2026, est retiré le soir même). Tout le
-     texte à une seule taille, en capitales (le client, 12.12.2026), la
-     plus grande où le nom tient sur une ligne.
+     alternance, essayé le 13.12.2026, est retiré le soir même). Tout en
+     capitales (le client, 12.12.2026) ; le nom de bout en bout, le reste
+     à une seule taille, plus petit que lui (85 % au plus).
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
    colonne du mur et sur la page Musique. js/flyer-forme.js calcule la
-   taille du texte et la part de la largeur que garde la photo ; js/flyer.js
-   les écrit en attributs (data-taille-*, data-photo-*), un chiffre chacun.
+   taille du nom, celle du texte dessous et la part de la largeur que garde
+   la photo ; js/flyer.js les écrit en attributs (data-nom-*, data-taille-*,
+   data-photo-*), un chiffre chacun.
    Les autres mesures (--air, l'interligne, l'écart, la morsure) sont
    aussi dans flyer-forme.js : elles doivent rester les mêmes. Au survol,
    rien. */
@@ -63,13 +64,67 @@
   /* La part de la largeur que garde la photo, en pour cent (toute, sans
      les attributs). */
   --part-photo: calc((var(--photo-d, 10) * 10 + var(--photo-u, 0)) * 1%);
-  /* De combien la bande remonte sur la photo : la marge, et le haut de la
-     première ligne jusqu'au quart des capitales (0,34 de la taille). */
-  --morsure: calc(var(--air) + var(--taille-texte) * 0.34);
+  /* La taille du nom, de bout en bout : les unités, les dixièmes et les
+     centièmes, en pour cent de la largeur du flyer (js/flyer-forme.js) ;
+     la taille du texte sans eux. */
+  --taille-nom: max(
+    0.5625rem,
+    calc((var(--nom-u, 7) + var(--nom-d, 0) / 10 + var(--nom-c, 0) / 100) * 1cqi)
+  );
+  /* De combien la bande remonte sur la photo : la marge, et le haut du nom
+     jusqu'au quart des capitales (0,34 de sa taille). */
+  --morsure: calc(var(--air) + var(--taille-nom) * 0.34);
 }
 
 /* Les chiffres, un par attribut. Des attributs et non un style : la
    politique de sécurité du site (.htaccess) refuse les attributs style. */
+[data-nom-u="4"] { --nom-u: 4; }
+[data-nom-u="5"] { --nom-u: 5; }
+[data-nom-u="6"] { --nom-u: 6; }
+[data-nom-u="7"] { --nom-u: 7; }
+[data-nom-u="8"] { --nom-u: 8; }
+[data-nom-u="9"] { --nom-u: 9; }
+[data-nom-u="10"] { --nom-u: 10; }
+[data-nom-u="11"] { --nom-u: 11; }
+[data-nom-u="12"] { --nom-u: 12; }
+[data-nom-u="13"] { --nom-u: 13; }
+[data-nom-u="14"] { --nom-u: 14; }
+[data-nom-u="15"] { --nom-u: 15; }
+[data-nom-u="16"] { --nom-u: 16; }
+[data-nom-u="17"] { --nom-u: 17; }
+[data-nom-u="18"] { --nom-u: 18; }
+[data-nom-u="19"] { --nom-u: 19; }
+[data-nom-u="20"] { --nom-u: 20; }
+[data-nom-u="21"] { --nom-u: 21; }
+[data-nom-u="22"] { --nom-u: 22; }
+[data-nom-u="23"] { --nom-u: 23; }
+[data-nom-u="24"] { --nom-u: 24; }
+[data-nom-u="25"] { --nom-u: 25; }
+[data-nom-u="26"] { --nom-u: 26; }
+[data-nom-u="27"] { --nom-u: 27; }
+[data-nom-u="28"] { --nom-u: 28; }
+[data-nom-u="29"] { --nom-u: 29; }
+[data-nom-u="30"] { --nom-u: 30; }
+[data-nom-d="0"] { --nom-d: 0; }
+[data-nom-d="1"] { --nom-d: 1; }
+[data-nom-d="2"] { --nom-d: 2; }
+[data-nom-d="3"] { --nom-d: 3; }
+[data-nom-d="4"] { --nom-d: 4; }
+[data-nom-d="5"] { --nom-d: 5; }
+[data-nom-d="6"] { --nom-d: 6; }
+[data-nom-d="7"] { --nom-d: 7; }
+[data-nom-d="8"] { --nom-d: 8; }
+[data-nom-d="9"] { --nom-d: 9; }
+[data-nom-c="0"] { --nom-c: 0; }
+[data-nom-c="1"] { --nom-c: 1; }
+[data-nom-c="2"] { --nom-c: 2; }
+[data-nom-c="3"] { --nom-c: 3; }
+[data-nom-c="4"] { --nom-c: 4; }
+[data-nom-c="5"] { --nom-c: 5; }
+[data-nom-c="6"] { --nom-c: 6; }
+[data-nom-c="7"] { --nom-c: 7; }
+[data-nom-c="8"] { --nom-c: 8; }
+[data-nom-c="9"] { --nom-c: 9; }
 [data-taille-u="4"] { --taille-u: 4; }
 [data-taille-u="5"] { --taille-u: 5; }
 [data-taille-u="6"] { --taille-u: 6; }
@@ -162,13 +217,17 @@
 }
 
 /* ---------- Le texte ---------- */
-/* Le nom, à la taille du reste, jamais plus grand ni plus petit (le
-   client, 12.12.2026). Un mot n'est jamais coupé. En blanc quand il y a
-   une photo (le client, 14.12.2026 : « la première ligne en blanc ») ;
-   sans photo, en noir. */
+/* Le nom, de bout en bout, en noir (Eliott, 14.12.2026 : « mets south
+   garden encore plus gros et en noir, faut qu'il remplisse de bout en
+   bout ») : une ligne par span, coupée par js/flyer-forme.js. Un mot
+   n'est jamais coupé ; si la prévision se trompe, la ligne passe à la
+   ligne plutôt que de sortir du flyer. Avant, le 14.12.2026, il était en
+   blanc, à la taille du reste (« la première ligne en blanc »). */
 .flyer__nom {
-  color: var(--blanc);
-  font-size: var(--taille-texte);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--taille-nom);
   font-weight: var(--graisse-nom);
   line-height: 1.05;
   text-transform: uppercase;
@@ -196,8 +255,8 @@
   max-width: 100%;
 }
 
-.flyer--sans-image .flyer__nom {
-  color: var(--noir);
+.flyer__nom > span {
+  max-width: 100%;
 }
 
 /* Au clavier : un trait noir au bord, un blanc juste dedans. L'un se voit

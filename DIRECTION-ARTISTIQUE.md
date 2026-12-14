@@ -26,7 +26,7 @@ Même famille que Zinéma (Lausanne) : mêmes exploitants, même catalogue de fi
 
 **À FOURNIR par le client**
 - Les vraies affiches des soirées, plus tard (côté Musique, il n'y a encore que des exemples, sauf South Garden).
-- Les noms des lives (la chaîne YouTube, @radiominimum, est branchée depuis le 13.12.2026).
+- Les noms des lives (la chaîne YouTube, @MinimumNeuch, est branchée depuis le 14.12.2026).
 - L'adresse YouTube de chaque live, pour « À revoir ».
 - La police exacte du logo (graphisme : Karen Ichters) et le logo en vectoriel.
 - Des photos du lieu (salle, club, studio radio).
@@ -86,8 +86,25 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
 
+- **Le flyer, en fin de matinée (Eliott, en relayant le client) : le nom
+  en noir, plus gros, de bout en bout** (« mets south garden encore plus
+  gros et en noir, faut qu'il remplisse de bout en bout »). Ce point
+  remplace le blanc et la taille unique du point suivant : le nom a sa
+  propre taille, celle où il va d'une marge à l'autre (10,07 % de la
+  largeur pour South Garden, contre 9,3 % avant), et il est en noir comme
+  le reste. Le texte dessous garde une seule taille, à 85 % de celle du
+  nom au plus, pour que le nom se voie plus gros (8,5 % pour South
+  Garden) ; pour que la photo ne perde rien à cause du nom, il peut
+  descendre jusqu'à 6 %. Un
+  nom trop long pour une ligne à 7 % passe sur deux lignes (trois au
+  plus), la plus large de bout en bout ; un nom court est écrit très
+  grand (30 % de la largeur au plus). La largeur de chaque lettre
+  d'Archivo a été remesurée pour ça : la somme tombe juste au millième.
+  Le bord de la photo coupe toujours le haut du nom au quart des
+  capitales ; sur une photo sombre, ce quart, noir, s'y fond.
 - **Le flyer : le nom en blanc, de toute la largeur, coupé en haut par le
-  bord de la photo, et tout le texte plus grand** (« il faut que tu fasses
+  bord de la photo, et tout le texte plus grand** (remplacé le même jour
+  par le point précédent) (« il faut que tu fasses
   les caractères plus grands : SOUTH GARDEN doit prendre toute la
   largeur : la première ligne en blanc mord toujours dans l'image du haut
   (entièrement ou à moitié : à voir ce qui graphiquement est plus agréable
@@ -155,7 +172,8 @@ Cette section remplace ce qui la contredit plus bas.
   rien »). Le titre reste pour les lecteurs d'écran.
 - **Accueil : un carré rouge YouTube** dans la colonne de gauche
   (`--rouge-youtube`, #ff0000, texte blanc en grand), qui mène à la chaîne
-  @radiominimum (`js/config.js`, `CHAINE_YOUTUBE`).
+  @radiominimum (`js/config.js`, `CHAINE_YOUTUBE`) ; le 14.12.2026, le
+  client : « radio minimum n'existe pas » : c'est @MinimumNeuch.
 - **Accueil : une case Budgette dans chaque mur**, pour la location de la
   salle (« pour la promo des locations tu peux faire une case Budgette à
   gauche et à droite ça nous aidera »). Le haut de l'annonce du client
