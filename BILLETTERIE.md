@@ -89,7 +89,15 @@ fermée qu'une salle vendue deux fois.
   15 CHF) et la séance d'essai Nicole Nicole du 15.12.2026
   (`seance-essai-2026-12-15-nicole-nicole`). Caisse ouverte, on aurait pu
   payer un billet pour un événement qui n'existe pas. Elles restent en
-  brouillon dans le Studio : « Publier » les remet. South Garden est sans
+  brouillon dans le Studio : « Publier » les remet. La séance d'essai a
+  pourtant été republiée le même jour (14 h 45), avec une commande d'essai
+  jamais payée (2 billets, 32 CHF, « en attente » ; SumUp : PENDING, sans
+  transaction). Le 14.12.2026, le client ne pouvait pas la supprimer dans
+  le planning (« La suppression a échoué ») : la commande la référençait.
+  Sa référence est devenue faible (`_weak`, la commande garde titre, date
+  et heure) et la séance est supprimée pour de bon. Une séance qui a des
+  commandes ne se supprime pas depuis le planning tant qu'elles la
+  référencent. South Garden est sans
   tarif : entrée libre, rien à vendre. Le live « DJ Exemple 3 » (24.12.2026,
   rien à vendre) est encore publié, avec son image d'exemple.
 - L'argent des ventes : SumUp le verse tout seul sur le compte bancaire

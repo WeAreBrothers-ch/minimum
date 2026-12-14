@@ -220,7 +220,8 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    y est `"ouverte"` (demande d'Eliott), avec son `config.php` posé dans
    `/sites/` sur le serveur (13.12.2026, vérifié). Reste un vrai achat
    remboursé pour essayer SumUp de bout en bout. Soirées d'exemple
-   et séance d'essai dépubliées le 13.12.2026. Reste aussi l'e-mail de
+   et séance d'essai dépubliées le 13.12.2026 (la séance d'essai, republiée
+   ce jour-là, est supprimée le 14.12.2026). Reste aussi l'e-mail de
    confirmation. Tout est listé dans `BILLETTERIE.md`.
 4. Chaîne YouTube de la radio : @MinimumNeuch, `CHAINE_YOUTUBE` dans
    `config.js` (donnée par le client le 14.12.2026 : « radio minimum
