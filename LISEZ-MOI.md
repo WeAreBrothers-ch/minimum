@@ -115,15 +115,15 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   est toujours en 2:3, de la taille des affiches de film (le client,
   13.12.2026 au soir), la bande complétant la forme ; une photo en hauteur
   rapetisse un peu, calée en haut à gauche (`js/flyer-forme.js`). Les flyers sont vert acide, tous (une seule couleur pour
-  l'instant). Tout en capitales. Le nom va de bout en bout (trop long, il
-  passe sur deux lignes) ; le reste est à une seule taille, à 85 % du
-  nom au plus, tant que la photo n'y perd rien (« il faut que tu
-  fasses les caractères plus grands », 14.12.2026). `js/flyer-forme.js`
-  calcule ces tailles (avec la largeur exacte de chaque lettre
-  d'Archivo) et la largeur de la photo ; `js/flyer.js` les écrit sur le
-  flyer en attributs, un chiffre chacun (`data-nom-u`, `data-nom-d`,
-  `data-nom-c`, `data-taille-u`, `data-taille-d`, `data-photo-d`,
-  `data-photo-u`), que `css/flyer.css` applique.
+  l'instant). Tout en capitales, tout à la même taille, les lignes
+  collées les unes aux autres (le client, 14.12.2026 au soir) : celle
+  où le nom va de bout en bout (trop long, il passe sur deux lignes),
+  tant que la photo n'y perd rien. `js/flyer-forme.js` calcule cette
+  taille (avec la largeur exacte de chaque lettre d'Archivo) et la
+  largeur de la photo ; `js/flyer.js` les écrit sur le flyer en
+  attributs, un chiffre chacun (`data-taille-u`, `data-taille-d`,
+  `data-taille-c`, `data-photo-d`, `data-photo-u`), que `css/flyer.css`
+  applique.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors

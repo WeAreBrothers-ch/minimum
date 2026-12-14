@@ -86,6 +86,19 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
 
+- **Le flyer, le soir : le texte collé, tout à la même taille** (« merci
+  de coller le texte (pas d'espace entre @minimum et vendredi) et tous
+  les caractères de la même taille merci », sur une photo du flyer de
+  South Garden). Ce point remplace les 85 % et les 6 % du point suivant :
+  tout le texte, le nom compris, a une seule taille, celle où le nom va
+  de bout en bout (10,07 % de la largeur pour South Garden : la bande
+  tient sous la photo, qui reste entière). Plus d'écart entre le haut et
+  le bas de la bande : les lignes se suivent, le vert qui reste est en
+  bas. Si la photo devait y perdre de la place (une photo en hauteur,
+  beaucoup de lignes), tout le texte rapetisse ensemble, jusqu'à 7 % au
+  plus bas, et le nom ne va plus tout à fait de bout en bout. Le
+  client a aussi demandé quelle est la police : c'est Archivo, en graisse
+  900 (une linéale libre, pas de l'Helvetica).
 - **Le flyer, en fin de matinée (Eliott, en relayant le client) : le nom
   en noir, plus gros, de bout en bout** (« mets south garden encore plus
   gros et en noir, faut qu'il remplisse de bout en bout »). Ce point

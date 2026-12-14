@@ -11,8 +11,10 @@
      gros et en noir, faut qu’il remplisse de bout en bout ») : le bord de
      la photo coupe le haut de ses lettres, comme le titre du Temps que le
      client a donné en modèle (Eliott : « le titre des flyers doit couper
-     l’image comme sur cet exemple, pas directement sur l’image »). Puis
-     qui et d’où, « @MINIMUM » en haut ; le jour, les heures et le prix en
+     l’image comme sur cet exemple, pas directement sur l’image »). Puis,
+     collés dessous, qui et d’où, « @MINIMUM », le jour, les heures et le
+     prix (le client, 14.12.2026 : « merci de coller le texte (pas
+     d’espace entre @minimum et vendredi) ») : le vert qui reste est en
      bas.
      Le flyer est en 2:3 comme une affiche de cinéma, toujours (le client,
      13.12.2026 : « que les flyers aient la même taille que les images de
@@ -24,10 +26,12 @@
      une couleur pour les flyers »).
    - Tout le texte en capitales (le client, 12.12.2026 : « il faut que les
      caractères soient tous de la même taille sur les flyers et tous en
-     majuscules »). Le nom, de bout en bout, est plus grand que le reste,
-     qui est à une seule taille, à 85 % du nom au plus (14.12.2026 ;
-     flyer-forme.js). Un nom trop long passe sur deux
-     lignes, la plus large de bout en bout.
+     majuscules », redit le 14.12.2026 : « et tous les caractères de la
+     même taille merci »). Cette taille est celle où le nom va de bout en
+     bout, tant que la photo n’y perd pas de place (flyer-forme.js). Un nom
+     trop long passe sur deux lignes, la plus large de bout en bout. Du
+     matin au soir du 14.12.2026, le nom était plus grand que le reste
+     (85 % du nom au plus), avec un écart entre le haut et le bas.
 
      SOUTH GARDEN                de bout en bout, coupé par la photo : le nom (ou l’accroche)
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où
@@ -122,21 +126,17 @@ function lignesDu(contenu) {
 }
 
 /**
- * Les attributs qui disent à css/flyer.css la taille du nom (en pour cent
- * de la largeur du flyer, au centième : 10,07 → « 10 », « 0 » et « 7 »),
- * celle du texte dessous (au dixième : 9,8 → « 9 » et « 8 ») et la part
- * de la largeur que garde la photo (en pour cent, quand elle a
- * rapetissé). Des attributs et non un style : la politique de sécurité du
- * site (.htaccess) refuse les attributs style.
- * @param {{ tailleNom: number, taille: number, largeur: number }} forme
+ * Les attributs qui disent à css/flyer.css la taille du texte (en pour
+ * cent de la largeur du flyer, au centième : 10,07 → « 10 », « 0 » et
+ * « 7 ») et la part de la largeur que garde la photo (en pour cent, quand
+ * elle a rapetissé). Des attributs et non un style : la politique de
+ * sécurité du site (.htaccess) refuse les attributs style.
+ * @param {{ taille: number, largeur: number }} forme
  * @returns {string}
  */
 function mesuresHTML(forme) {
-  const centiemes = Math.round(forme.tailleNom * 100);
-  const dixiemes = Math.round(forme.taille * 10);
-  let attributs =
-    ` data-nom-u="${Math.floor(centiemes / 100)}" data-nom-d="${Math.floor(centiemes / 10) % 10}" data-nom-c="${centiemes % 10}"` +
-    ` data-taille-u="${Math.floor(dixiemes / 10)}" data-taille-d="${dixiemes % 10}"`;
+  const centiemes = Math.round(forme.taille * 100);
+  let attributs = ` data-taille-u="${Math.floor(centiemes / 100)}" data-taille-d="${Math.floor(centiemes / 10) % 10}" data-taille-c="${centiemes % 10}"`;
   if (forme.largeur < 1) {
     const pourCent = Math.max(20, Math.floor(forme.largeur * 100));
     attributs += ` data-photo-d="${Math.floor(pourCent / 10)}" data-photo-u="${pourCent % 10}"`;
@@ -161,11 +161,10 @@ function composer(contenu, racine, reglages) {
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
-  /* Sur la bande, le nom, qui et où en haut, le jour, les heures et le
-     prix en bas. */
+  /* Sur la bande, le nom, puis, collés dessous, qui et où, le jour, les
+     heures et le prix. */
   const nom = forme.lignesDuNom.map((ligne) => `<span>${echapper(ligne)}</span>`).join("");
-  const dessus = `<span class="flyer__nom">${nom}</span>` + bloc(haut);
-  const texte = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__groupe">${dessus}</span><span class="flyer__groupe">${bloc(quand)}</span></span>`;
+  const texte = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__nom">${nom}</span>${bloc([...haut, ...quand])}</span>`;
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${forme.format}"${mesuresHTML(forme)}` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
@@ -258,11 +257,11 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
 }
 
 /**
- * La forme d’un flyer : 2:3, les lignes du nom et sa taille, la taille du
- * texte dessous (en pour cent de sa largeur), et la part de la largeur que
- * garde sa photo (1 : toute ; moins : elle a rapetissé pour laisser sa
- * place au texte).
- * @typedef {{ format: FormatCase, lignesDuNom: string[], tailleNom: number, taille: number, largeur: number }} Forme
+ * La forme d’un flyer : 2:3, les lignes du nom, la taille de tout le texte
+ * (en pour cent de sa largeur), et la part de la largeur que garde sa
+ * photo (1 : toute ; moins : elle a rapetissé pour laisser sa place au
+ * texte).
+ * @typedef {{ format: FormatCase, lignesDuNom: string[], taille: number, largeur: number }} Forme
  */
 
 /**

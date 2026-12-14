@@ -32,7 +32,7 @@ export const soiree = defineType({
       type: "string",
       group: "soiree",
       placeholder: "#southgardenlovesyou",
-      description: "Écrite sur le flyer à la place du nom, de bout en bout, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et le texte dessous avec elle).",
+      description: "Écrite sur le flyer à la place du nom, de bout en bout, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et tout le texte avec elle : il est à la même taille).",
       validation: (rule) => rule.max(40).warning("Très long : tout le texte du flyer rapetisse pour que ce mot tienne dans la largeur."),
     }),
     defineField({
@@ -52,7 +52,7 @@ export const soiree = defineType({
       type: "imageMinimum",
       group: "soiree",
       description:
-        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul, sans cadre (rien à choisir). La photo n'est jamais rognée : elle est en haut, entière ; dessous, une bande de couleur avec tout le texte : en noir, le nom en premier, de bout en bout, le haut de ses lettres coupé par le bord de la photo, puis le reste, plus petit. Le flyer est toujours en 2:3, de la taille des affiches de film, la bande complétant la forme (une photo en hauteur rapetisse un peu pour laisser sa place au texte). Tout en capitales ; un nom court est écrit très grand, un nom trop long passe sur deux lignes. Les flyers sont vert acide. Le flyer écrit le nom (ou l'accroche), qui et d'où, « @Minimum », le jour, les heures et le prix. Sans affiche, le flyer n'a que le texte.",
+        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul, sans cadre (rien à choisir). La photo n'est jamais rognée : elle est en haut, entière ; dessous, une bande de couleur avec tout le texte : en noir, le nom en premier, de bout en bout, le haut de ses lettres coupé par le bord de la photo, puis le reste, collé dessous, à la même taille. Le flyer est toujours en 2:3, de la taille des affiches de film, la bande complétant la forme (une photo en hauteur rapetisse un peu pour laisser sa place au texte). Tout en capitales ; un nom trop long passe sur deux lignes. Une photo en hauteur ou beaucoup de lignes font tout le texte plus petit. Les flyers sont vert acide. Le flyer écrit le nom (ou l'accroche), qui et d'où, « @Minimum », le jour, les heures et le prix. Sans affiche, le flyer n'a que le texte.",
     }),
     defineField({
       name: "date",

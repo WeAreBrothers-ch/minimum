@@ -9,7 +9,8 @@
      voir d'un coup d'œil ce que fait la machine : la photo jamais rognée,
      la bande de couleur qui complète le format (revu avec le client le
      13.12.2026), le nom en noir, de bout en bout, coupé en haut par le
-     bord de la photo (14.12.2026).
+     bord de la photo, et tout le texte collé, à la même taille
+     (14.12.2026).
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
      navigateur) et le texte ; le flyer se fait à chaque frappe.
    - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
@@ -149,13 +150,13 @@ function pageHTML(racine) {
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
     `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Dessous, une bande de couleur ` +
-    `avec tout le texte, en noir : le nom, de bout en bout, puis qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas. ` +
+    `avec tout le texte, en noir : le nom, de bout en bout, puis, collés dessous, qui et d’où, «\u00a0@Minimum\u00a0», le jour, les heures et le prix. ` +
     `<strong>Le bord de la photo coupe le haut du nom</strong>, comme un titre du Temps : la photo et la bande font un tout.</p>` +
     `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
     `Une photo en hauteur rapetisse un peu pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
-    `<p>Tout est en capitales. Le nom va de bout en bout : plus il est court, plus il est grand. ` +
-    `Trop long pour une ligne, il passe sur deux. Le reste, à une seule taille, un peu plus petit que le nom, ` +
-    `grandit tant que la photo n’y perd pas de place.</p>` +
+    `<p>Tout est en capitales, <strong>à la même taille</strong> : celle où le nom va de bout en bout. ` +
+    `Trop long pour une ligne, le nom passe sur deux. Si la photo devait y perdre de la place (une photo en hauteur, beaucoup de lignes), ` +
+    `tout le texte rapetisse ensemble.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +

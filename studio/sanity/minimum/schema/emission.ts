@@ -15,7 +15,8 @@ const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|
    bande de couleur dessous avec le texte ; toujours en 2:3, comme les
    affiches des films ; vert acide ; tout le texte à la même taille. Le
    14.12.2026 : le nom de bout en bout, en noir, coupé en haut par la
-   photo, et le texte plus grand. Les
+   photo, et le texte plus grand ; le soir, tout le texte collé, à la
+   taille du nom. Les
    lignes du flyer
    (accroche, qui et d'où, formule, prix) suivent le texte du client pour
    South Garden, le 04.12.2026 :
@@ -47,7 +48,7 @@ export const emission = defineType({
       title: "Accroche (facultatif)",
       type: "string",
       placeholder: "#southgardenlovesyou",
-      description: "Écrite sur le flyer à la place du nom, de bout en bout, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et le texte dessous avec elle).",
+      description: "Écrite sur le flyer à la place du nom, de bout en bout, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et tout le texte avec elle : il est à la même taille).",
       validation: (rule) => rule.max(40).warning("Très long : tout le texte du flyer rapetisse pour que ce mot tienne dans la largeur."),
     }),
     defineField({
@@ -65,7 +66,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre (rien à choisir). La photo n'est jamais rognée : elle est en haut, entière ; dessous, une bande de couleur avec tout le texte : en noir, le nom en premier, de bout en bout, le haut de ses lettres coupé par le bord de la photo, puis le reste, plus petit. Le flyer est toujours en 2:3, de la taille des affiches de film, la bande complétant la forme (une photo en hauteur rapetisse un peu pour laisser sa place au texte). Tout en capitales ; un nom court est écrit très grand, un nom trop long passe sur deux lignes. Les flyers sont vert acide. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul, sans cadre (rien à choisir). La photo n'est jamais rognée : elle est en haut, entière ; dessous, une bande de couleur avec tout le texte : en noir, le nom en premier, de bout en bout, le haut de ses lettres coupé par le bord de la photo, puis le reste, collé dessous, à la même taille. Le flyer est toujours en 2:3, de la taille des affiches de film, la bande complétant la forme (une photo en hauteur rapetisse un peu pour laisser sa place au texte). Tout en capitales ; un nom trop long passe sur deux lignes. Une photo en hauteur ou beaucoup de lignes font tout le texte plus petit. Les flyers sont vert acide. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage. Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",
