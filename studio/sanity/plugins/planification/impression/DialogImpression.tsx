@@ -16,7 +16,7 @@ import {chargerNewsletter} from '../newsletter/donnees'
 import type {DonneesNewsletter} from '../newsletter/types'
 import {API_VERSION} from '../types'
 import {formatPeriodeSemaine} from '../utils/dates'
-import {construireFeuille, tientSurUnePage} from './feuille'
+import {construireFeuille, laFeuilleTient} from './feuille'
 
 interface Props {
   /** Le mercredi qui ouvre la semaine à imprimer. */
@@ -60,7 +60,7 @@ export function DialogImpression({debutSemaine, onFermer}: Props): React.JSX.Ele
   }, [client, debutSemaine])
 
   const feuille = useMemo(() => (donnees ? construireFeuille(donnees, adresseDuLogo()) : ''), [donnees])
-  const tientSurUneFeuille = donnees ? tientSurUnePage(donnees.programme, donnees.lundiEtMardi) : true
+  const tientSurUneFeuille = donnees ? laFeuilleTient(donnees) : true
 
   const imprimer = useCallback(() => {
     const fenetre = cadre.current?.contentWindow

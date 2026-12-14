@@ -9,6 +9,7 @@
  * taille, mais tout en grisé : ils précèdent la semaine annoncée.
  */
 import {formatJourLong} from '../utils/dates'
+import {joursDuProgramme, type FermetureNewsletter} from './fermetures'
 import type {SeanceProgramme} from './types'
 import {BLANC, BLEU, ENCRE, GRIS_CLAIR, JAUNE, ROUGE, TAILLE, capitales, cellule, echapper, lienDuFilm} from './html'
 import {salleDuProgramme} from '../../../salles'
@@ -29,17 +30,6 @@ const COULEURS_DES_JOURS: Couleur[] = [
    d'un coup d'œil (demande du cinéma, 29 septembre 2026). La colonne est
    assez large pour « HALL-BAR », le nom de salle le plus long. */
 const LARGEUR_SALLE = 104
-
-/** Les séances regroupées par date, sans rebattre l'ordre du programme. */
-function parJour(programme: SeanceProgramme[]): Map<string, SeanceProgramme[]> {
-  const jours = new Map<string, SeanceProgramme[]>()
-  for (const seance of programme) {
-    const jour = jours.get(seance.date)
-    if (jour) jour.push(seance)
-    else jours.set(seance.date, [seance])
-  }
-  return jours
-}
 
 /** Le lundi et le mardi de l'envoi : une barre grise, et des séances en gris. */
 const GRISE: Couleur = {fond: GRIS_CLAIR, encre: BLANC}
@@ -90,13 +80,31 @@ function ligneDeSeance(seance: SeanceProgramme, encre: string): string {
   )
 }
 
-/** Les lignes du tableau du programme ; en grisé pour le lundi et le mardi de l'envoi. */
-export function lignesDuProgramme(programme: SeanceProgramme[], grise = false): string {
-  return [...parJour(programme)]
-    .map(([date, seances], rang) => {
+/** Un jour fermé : une seule ligne, « FERMÉ POUR TRAVAUX », sur toute la largeur. */
+function ligneDeFermeture(libelle: string, encre: string): string {
+  return `<tr>${cellule(
+    echapper(capitales(libelle)),
+    `color:${encre};padding:10px 12px;font-size:${TAILLE.texte};line-height:1.3;font-weight:bold;text-transform:uppercase;`,
+    'colspan="3" valign="middle"',
+  )}</tr>`
+}
+
+/** Les lignes du tableau du programme ; en grisé pour le lundi et le mardi de
+    l'envoi. Un jour fermé prend sa barre comme les autres, et sa ligne. */
+export function lignesDuProgramme(
+  programme: SeanceProgramme[],
+  grise = false,
+  fermetures: readonly FermetureNewsletter[] = [],
+): string {
+  return joursDuProgramme(programme, fermetures)
+    .map(({date, fermeture, seances}, rang) => {
       const couleur = grise ? GRISE : COULEURS_DES_JOURS[rang % COULEURS_DES_JOURS.length]
       const encre = grise ? GRIS_CLAIR : ENCRE
-      return barreDuJour(date, couleur) + seances.map((seance) => ligneDeSeance(seance, encre)).join('')
+      return (
+        barreDuJour(date, couleur) +
+        (fermeture ? ligneDeFermeture(fermeture, encre) : '') +
+        seances.map((seance) => ligneDeSeance(seance, encre)).join('')
+      )
     })
     .join('')
 }

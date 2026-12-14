@@ -17,24 +17,20 @@
  * semaine chargée se resserre, une semaine calme respire, et la page ne
  * déborde jamais. C'est vérifié par verifications/impression.mjs.
  *
+ * Les jours fermés (« Fermé pour travaux », « Vacances ») prennent leur
+ * barre comme les autres, et une seule ligne : « FERMÉ POUR TRAVAUX »
+ * (le client, 14.12.2026 ; voir newsletter/fermetures.ts).
+ *
  * Ce fichier ne fait que du texte : aucune dépendance au Studio, pour
  * pouvoir le vérifier hors du navigateur.
  */
+import {fermeturesEntre, joursDuProgramme, type FermetureNewsletter} from '../newsletter/fermetures'
 import {echapper} from '../newsletter/html'
 import type {SeanceProgramme} from '../newsletter/types'
 import {formatJourLong, formatJourLongAvecAnnee, numeroDeSemaine} from '../utils/dates'
 import {mesuresDeLaFeuille} from './mesures'
 import {stylesDeLaFeuille} from './styles'
 import {salleDuProgramme} from '../../../salles'
-
-/** Les séances regroupées par jour, dans l'ordre du programme. */
-function parJour(programme: readonly SeanceProgramme[]): Map<string, SeanceProgramme[]> {
-  const jours = new Map<string, SeanceProgramme[]>()
-  for (const seance of programme) {
-    jours.set(seance.date, [...(jours.get(seance.date) ?? []), seance])
-  }
-  return jours
-}
 
 /** « Programme du mercredi 30 septembre au mardi 6 octobre 2026 (40) » */
 export function titreDeLaFeuille(debutSemaine: string, finSemaine: string): string {
@@ -106,12 +102,26 @@ function ligneDeSeance(seance: SeanceProgramme, taille: number): string {
   )
 }
 
-function lignesDuTableau(programme: readonly SeanceProgramme[], taille: number): string {
-  if (programme.length === 0) {
+/** Un jour fermé : une ligne, sur toute la largeur, en gras. */
+function ligneDeFermeture(libelle: string): string {
+  return `<tr class="seance ferme"><td colspan="3">${echapper(libelle)}</td></tr>`
+}
+
+function lignesDuTableau(
+  programme: readonly SeanceProgramme[],
+  taille: number,
+  fermetures: readonly FermetureNewsletter[] = [],
+): string {
+  if (programme.length === 0 && fermetures.length === 0) {
     return `<tr class="seance"><td colspan="3" class="vide">Aucune séance cette semaine.</td></tr>`
   }
-  return [...parJour(programme)]
-    .map(([date, seances]) => ligneDuJour(date) + seances.map((seance) => ligneDeSeance(seance, taille)).join(''))
+  return joursDuProgramme(programme, fermetures)
+    .map(
+      ({date, fermeture, seances}) =>
+        ligneDuJour(date) +
+        (fermeture ? ligneDeFermeture(fermeture) : '') +
+        seances.map((seance) => ligneDeSeance(seance, taille)).join(''),
+    )
     .join('')
 }
 
@@ -123,20 +133,47 @@ export interface DonneesFeuille {
   programme: readonly SeanceProgramme[]
   /** Le lundi et le mardi qui précèdent la semaine, imprimés en grisé au-dessus d'elle. */
   lundiEtMardi: readonly SeanceProgramme[]
+  /** Les jours fermés, du lundi de l'envoi au mardi qui clôt la semaine. */
+  fermetures?: readonly FermetureNewsletter[]
 }
 
-/** Le nombre de lignes d'un tableau : une par jour, puis une à trois par séance selon sa longueur. */
-function nombreDeLignes(programme: readonly SeanceProgramme[], taille: number): number {
+/** Le nombre de lignes d'un tableau : une par jour, une par fermeture, puis
+    une à trois par séance selon sa longueur. */
+function nombreDeLignes(
+  programme: readonly SeanceProgramme[],
+  taille: number,
+  fermetures: readonly FermetureNewsletter[] = [],
+): number {
   const deSeances = programme.reduce((total, seance) => total + lignesDeLaSeance(seance, taille), 0)
-  return deSeances + parJour(programme).size
+  return deSeances + joursDuProgramme(programme, fermetures).length + fermetures.length
 }
 
 /** Le bandeau de la semaine : une ligne comme les autres, de la même hauteur. */
 const LIGNE_DU_BANDEAU = 1
 
 /** Les lignes de la semaine : une semaine vide en garde une, qui le dit. */
-function lignesDeLaSemaine(programme: readonly SeanceProgramme[], taille: number): number {
-  return Math.max(nombreDeLignes(programme, taille), 1)
+function lignesDeLaSemaine(
+  programme: readonly SeanceProgramme[],
+  taille: number,
+  fermetures: readonly FermetureNewsletter[] = [],
+): number {
+  return Math.max(nombreDeLignes(programme, taille, fermetures), 1)
+}
+
+/** Les fermetures de la feuille, partagées entre le lundi-mardi en grisé et la semaine. */
+interface FermeturesDeLaFeuille {
+  avant: readonly FermetureNewsletter[]
+  semaine: readonly FermetureNewsletter[]
+}
+
+const SANS_FERMETURE: FermeturesDeLaFeuille = {avant: [], semaine: []}
+
+function fermeturesDeLaFeuille(donnees: DonneesFeuille): FermeturesDeLaFeuille {
+  const fermetures = donnees.fermetures ?? []
+  return {
+    avant: fermetures.filter((fermeture) => fermeture.date < donnees.debutSemaine),
+    semaine: fermeturesEntre(fermetures, donnees.debutSemaine, donnees.finSemaine),
+  }
 }
 
 /**
@@ -151,10 +188,13 @@ function lignesDeLaSemaine(programme: readonly SeanceProgramme[], taille: number
 function tailleDeCalcul(
   programme: readonly SeanceProgramme[],
   lundiEtMardi: readonly SeanceProgramme[],
+  fermetures: FermeturesDeLaFeuille = SANS_FERMETURE,
 ): number {
   const tailleObtenue = (taille: number): number =>
     mesuresDeLaFeuille(
-      LIGNE_DU_BANDEAU + lignesDeLaSemaine(programme, taille) + nombreDeLignes(lundiEtMardi, taille),
+      LIGNE_DU_BANDEAU +
+        lignesDeLaSemaine(programme, taille, fermetures.semaine) +
+        nombreDeLignes(lundiEtMardi, taille, fermetures.avant),
     ).tailleTexte
   let sure = TAILLE_MAX_DU_TEXTE
   let basse = TAILLE_MIN_DU_TEXTE
@@ -172,13 +212,21 @@ function tailleDeCalcul(
  * illisible : la feuille le coupe, et le Studio prévient plutôt que
  * d'imprimer une page tronquée sans le dire.
  */
+/** La feuille tient-elle sur une page, fermetures comprises ? Pour le Studio. */
+export function laFeuilleTient(donnees: DonneesFeuille): boolean {
+  return tientSurUnePage(donnees.programme, donnees.lundiEtMardi ?? [], fermeturesDeLaFeuille(donnees))
+}
+
 export function tientSurUnePage(
   programme: readonly SeanceProgramme[],
   lundiEtMardi: readonly SeanceProgramme[] = [],
+  fermetures: FermeturesDeLaFeuille = SANS_FERMETURE,
 ): boolean {
-  const taille = tailleDeCalcul(programme, lundiEtMardi)
+  const taille = tailleDeCalcul(programme, lundiEtMardi, fermetures)
   const mesures = mesuresDeLaFeuille(
-    LIGNE_DU_BANDEAU + lignesDeLaSemaine(programme, taille) + nombreDeLignes(lundiEtMardi, taille),
+    LIGNE_DU_BANDEAU +
+      lignesDeLaSemaine(programme, taille, fermetures.semaine) +
+      nombreDeLignes(lundiEtMardi, taille, fermetures.avant),
   )
   return mesures.hauteurTotale <= mesures.place
 }
@@ -209,9 +257,10 @@ function part(hauteur: number, lignes: number, total: number): number {
  */
 export function construireFeuille(donnees: DonneesFeuille, logo: string): string {
   const lundiEtMardi = donnees.lundiEtMardi ?? []
-  const taille = tailleDeCalcul(donnees.programme, lundiEtMardi)
-  const lignesGrisees = nombreDeLignes(lundiEtMardi, taille)
-  const lignesSemaine = lignesDeLaSemaine(donnees.programme, taille)
+  const fermetures = fermeturesDeLaFeuille(donnees)
+  const taille = tailleDeCalcul(donnees.programme, lundiEtMardi, fermetures)
+  const lignesGrisees = nombreDeLignes(lundiEtMardi, taille, fermetures.avant)
+  const lignesSemaine = lignesDeLaSemaine(donnees.programme, taille, fermetures.semaine)
   const total = lignesGrisees + LIGNE_DU_BANDEAU + lignesSemaine
   /* Toutes les lignes se partagent la page : celles du lundi et du mardi
      comptent comme les autres, le bandeau de la semaine aussi, et chacun
@@ -224,10 +273,10 @@ export function construireFeuille(donnees: DonneesFeuille, logo: string): string
     `<div class="feuille">` +
     `<img class="logo" src="${echapper(logo)}" alt="INIMUM">` +
     (lignesGrisees
-      ? tableau(lignesDuTableau(lundiEtMardi, taille), part(mesures.hauteurTableau, lignesGrisees, total), 'grise')
+      ? tableau(lignesDuTableau(lundiEtMardi, taille, fermetures.avant), part(mesures.hauteurTableau, lignesGrisees, total), 'grise')
       : '') +
     `<div class="titre-semaine">${echapper(titre)}</div>` +
-    tableau(lignesDuTableau(donnees.programme, taille), part(mesures.hauteurTableau, lignesSemaine, total)) +
+    tableau(lignesDuTableau(donnees.programme, taille, fermetures.semaine), part(mesures.hauteurTableau, lignesSemaine, total)) +
     `</div></body></html>`
   )
 }

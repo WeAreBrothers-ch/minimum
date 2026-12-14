@@ -108,6 +108,8 @@ export function stylesDeLaFeuille(mesures: MesuresFeuille): string {
     td.titre { text-transform: uppercase; }
     td.salle { text-align: right; text-transform: uppercase; }
     td.vide { text-align: center; }
+    /* Un jour fermé : « FERMÉ POUR TRAVAUX », en gras (le client, 14.12.2026). */
+    tr.ferme td { font-weight: bold; text-transform: uppercase; }
     @media print {
       body { background: ${BLANC}; }
       .feuille { margin: 0; box-shadow: none; }

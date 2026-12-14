@@ -5,10 +5,12 @@
 
    Une case sans film se pose comme une séance — un jour, une
    heure, une salle — mais ce n'est PAS une séance : elle a son
-   propre type de fiche (« sansFilm »). La billetterie, la
-   newsletter, la feuille imprimée et les pages des films ne la
-   voient donc jamais. Seuls la grille et l'agenda du site
-   l'affichent.
+   propre type de fiche (« sansFilm »). La billetterie et les
+   pages des films ne la voient donc jamais. La grille et l'agenda
+   du site l'affichent ; la newsletter et la feuille imprimée
+   annoncent les jours fermés, s'ils sont cochés « L'annoncer »
+   (le client, 14.12.2026 ; voir plugins/planification/newsletter/
+   fermetures.ts).
 
    Trois genres :
      - « Projection privée » tient sa salle, à son heure, comme

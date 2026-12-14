@@ -33,11 +33,12 @@
  * avec la piqûre de rappel, dans cadre.ts. Ce fichier ne fait que les poser
  * dans l'ordre.
  */
-import {formatJourLong, formatJourLongAvecAnnee, numeroDeSemaine} from '../utils/dates'
+import {ajouterJours, formatJourLong, formatJourLongAvecAnnee, numeroDeSemaine} from '../utils/dates'
 import {appelAuSite, bandeBleue, entete, envelopper, pied} from './cadre'
 import {blocFilm, type ProjetSanity} from './film'
 import {bandeau, cellule, tableau} from './html'
 import {blocPratique} from './pratique'
+import {fermeturesEntre} from './fermetures'
 import {lignesDuProgramme} from './programme'
 import {rubriqueRendezVous} from './rendez-vous'
 import {jourDeLEnvoi} from './seances'
@@ -79,17 +80,23 @@ export function construireNewsletter(donnees: DonneesNewsletter, options: Option
   const filmsDeLaSemaine = films(donnees.filmsDeLaSemaine, true)
   const filmsProchainement = films(donnees.filmsAVenir, false)
 
+  /* Les jours fermés, du lundi de l'envoi au mardi suivant : le lundi et
+     le mardi en grisé, les autres dans la semaine (voir fermetures.ts). */
+  const envoi = jourDeLEnvoi(donnees.debutSemaine)
+  const fermesAvant = fermeturesEntre(donnees.fermetures, envoi, ajouterJours(donnees.debutSemaine, -1))
+  const fermesDeLaSemaine = fermeturesEntre(donnees.fermetures, donnees.debutSemaine, donnees.finSemaine)
+
   const corps =
     entete() +
     /* Le lundi et le mardi de l'envoi, en grisé, au-dessus de la case bleue :
        ils ne font pas partie de la semaine qu'elle annonce, mais l'abonné qui
        lit le message ce lundi-là peut encore y aller. */
-    (donnees.lundiEtMardi.length
-      ? `<tr>${cellule(tableau(lignesDuProgramme(donnees.lundiEtMardi, true)), 'padding:0;')}</tr>`
+    (donnees.lundiEtMardi.length || fermesAvant.length
+      ? `<tr>${cellule(tableau(lignesDuProgramme(donnees.lundiEtMardi, true, fermesAvant)), 'padding:0;')}</tr>`
       : '') +
     bandeDeLaSemaine(donnees) +
     /* Pas de titre au-dessus du programme : la case bleue vient de le dire. */
-    `<tr>${cellule(tableau(lignesDuProgramme(donnees.programme)), 'padding:0;')}</tr>` +
+    `<tr>${cellule(tableau(lignesDuProgramme(donnees.programme, false, fermesDeLaSemaine)), 'padding:0;')}</tr>` +
     appelAuSite() +
     (filmsDeLaSemaine ? bandeau('Les films de la semaine') + filmsDeLaSemaine : '') +
     /* Le rappel des événements qui reviennent (match d'impro, ciné-club…),

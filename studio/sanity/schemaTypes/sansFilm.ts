@@ -58,6 +58,15 @@ export const sansFilm = defineType({
       initialValue: SALLES[0],
       validation: (Rule) => Rule.required(),
     }),
+    defineField({
+      name: "annoncer",
+      title: "L'annoncer dans la newsletter et sur le programme à imprimer",
+      type: "boolean",
+      initialValue: true,
+      description:
+        "Cochée, le jour s'y écrit « Fermé pour travaux » (ou « Vacances »), à sa place dans le programme, comme un jour de séances. Décochée, seuls la grille et l'agenda du site le disent.",
+      hidden: ({ document }) => !(typeof document?.libelle === "string" && prendToutLeJour(document.libelle)),
+    }),
   ],
   orderings: [
     {

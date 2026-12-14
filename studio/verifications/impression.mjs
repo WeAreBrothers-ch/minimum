@@ -109,8 +109,9 @@ verifier('Le logo est en tête', /<img class="logo" src="https:\/\/studio\.exemp
 verifier('Le format de page est A4', html.includes('size: A4 portrait'))
 verifier('Les salles sont en majuscules', /td\.salle \{[^}]*text-transform: uppercase;/.test(html))
 verifier(
-  'Sont en gras : la semaine, les jours et la mention des séances spéciales',
-  (html.match(/font-weight: bold/g) ?? []).length === 3 &&
+  'Sont en gras : la semaine, les jours, la mention des séances spéciales et les jours fermés',
+  (html.match(/font-weight: bold/g) ?? []).length === 4 &&
+    /tr\.ferme td \{[^}]*font-weight: bold;/.test(html) &&
     /\.mention \{[^}]*font-weight: bold;/.test(html) &&
     /\.titre-semaine \{[^}]*font-weight: bold;/.test(html) &&
     /tr\.jour td \{[^}]*font-weight: bold;/.test(html),
@@ -282,6 +283,76 @@ verifier(
   verifier(
     "Sans séance le lundi ni le mardi, rien ne s'ajoute au-dessus du bandeau",
     !sans.includes('class="grise"') && sans.split('<div class="titre-semaine">')[0].indexOf('<table') === -1,
+  )
+}
+
+/* ---- Les jours fermés, demandés le 14 décembre 2026 ---- */
+/* « Faudrait juste rajouter la fonction qui rajoute que c'est fermé lundi
+   mardi mercredi jeudi pour travaux dans le programme à imprimer : que ça
+   s'affiche sur la newsletter aussi. » */
+{
+  const {fermeturesAnnoncees, joursDuProgramme} = await chargerModule(
+    '../sanity/plugins/planification/newsletter/fermetures.ts',
+  )
+  const {lignesDuProgramme} = await chargerModule('../sanity/plugins/planification/newsletter/programme.ts')
+  const cases = [
+    {_id: 'a', date: '2026-09-28', libelle: 'Fermé pour travaux', annoncer: true},
+    {_id: 'b', date: '2026-09-29', libelle: 'Fermé pour travaux', annoncer: true},
+    {_id: 'c', date: '2026-09-30', libelle: 'Fermé pour travaux', annoncer: true},
+    {_id: 'c2', date: '2026-09-30', libelle: 'Fermé pour travaux', annoncer: true},
+    {_id: 'd', date: '2026-10-01', libelle: 'Fermé pour travaux', annoncer: true},
+    {_id: 'drafts.d', date: '2026-10-01', libelle: 'Fermé pour travaux', annoncer: true},
+    {_id: 'e', date: '2026-10-02', libelle: 'Projection privée', annoncer: true},
+    {_id: 'f', date: '2026-10-03', libelle: 'Vacances', annoncer: false},
+    {_id: 'g', date: '2026-10-04', libelle: 'Vacances', annoncer: true},
+    {_id: 'drafts.g', date: '2026-10-04', libelle: 'Vacances', annoncer: false},
+  ]
+  const fermetures = fermeturesAnnoncees(cases)
+  verifier(
+    "Les jours fermés s'annoncent une fois par jour ; ni les projections privées, ni les cases décochées",
+    JSON.stringify(fermetures.map((f) => f.date)) === JSON.stringify(['2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01']),
+    JSON.stringify(fermetures),
+  )
+  const programme = semaine(4).filter((s) => s.date >= '2026-10-02')
+  const jours = joursDuProgramme(programme, fermetures.filter((f) => f.date >= DEBUT))
+  verifier(
+    'Les jours fermés prennent leur place dans le programme, dans l’ordre',
+    jours.map((j) => j.date).join() === JOURS.join() && jours[0].fermeture === 'Fermé pour travaux' && jours[0].seances.length === 0,
+    jours.map((j) => j.date).join(),
+  )
+  const lundiEtMardi = []
+  const feuille = construireFeuille(
+    {debutSemaine: DEBUT, finSemaine: FIN, programme, lundiEtMardi, fermetures},
+    'logo.png',
+  )
+  const [avant, apres] = feuille.split('<div class="titre-semaine">')
+  verifier(
+    'La feuille écrit « Fermé pour travaux » le lundi et le mardi, en grisé',
+    avant.includes('class="grise"') && (avant.match(/class="seance ferme"/g) ?? []).length === 2,
+  )
+  verifier(
+    'La feuille écrit « Fermé pour travaux » le mercredi et le jeudi de la semaine',
+    (apres.match(/<tr class="seance ferme"><td colspan="3">Fermé pour travaux<\/td><\/tr>/g) ?? []).length === 2 &&
+      !apres.includes('Aucune séance'),
+  )
+  const seulementFerme = construireFeuille(
+    {debutSemaine: DEBUT, finSemaine: FIN, programme: [], lundiEtMardi: [], fermetures},
+    'logo.png',
+  )
+  verifier(
+    'Une semaine fermée ne dit pas « Aucune séance »',
+    !seulementFerme.includes('Aucune séance') && seulementFerme.includes('Fermé pour travaux'),
+  )
+  const ligne = lignesDuProgramme(programme, false, fermetures.filter((f) => f.date >= DEBUT))
+  verifier(
+    'La newsletter écrit « FERMÉ POUR TRAVAUX » sous la barre du mercredi et du jeudi',
+    (ligne.match(/FERMÉ POUR TRAVAUX/g) ?? []).length === 2 &&
+      ligne.indexOf('MERCREDI 30 SEPTEMBRE') < ligne.indexOf('FERMÉ POUR TRAVAUX') &&
+      ligne.indexOf('FERMÉ POUR TRAVAUX') < ligne.indexOf('JEUDI 1'),
+  )
+  verifier(
+    'Sans fermeture, la newsletter ne change pas',
+    lignesDuProgramme(programme) === lignesDuProgramme(programme, false, []) && !lignesDuProgramme(programme).includes('FERMÉ'),
   )
 }
 

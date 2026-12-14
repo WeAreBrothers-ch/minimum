@@ -101,6 +101,13 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   des genres qui ferment la journée (`LIBELLES_FERMETURE`,
   `js/programme-sanity.js`) ; `verifications/cases-sans-film.mjs` vérifie
   qu'elle s'accorde avec `sanity/casesSansFilm.ts`.
+  La newsletter et le programme à imprimer l'annoncent aussi : le jour
+  prend sa barre et une ligne « FERMÉ POUR TRAVAUX » (en grisé le lundi et
+  le mardi de l'envoi). La fiche de la case a une coche « L'annoncer dans
+  la newsletter et sur le programme à imprimer », cochée d'office ; une
+  case sans la coche compte comme cochée
+  (`plugins/planification/newsletter/fermetures.ts`, vérifié par
+  `verifications/impression.mjs`).
 - **Tarifs** : une liste (Ordinaire, AVS, Réduit) au lieu de plein tarif et
   tarif réduit, et deux nombres (places de la salle, jauge du club). Ce sont
   les champs que lit la caisse du site (`api/_evenement.php`). La fiche des

@@ -5,6 +5,7 @@
  * Les deux envois s'en servent — la newsletter du lundi (donnees.ts) et la
  * piqûre de rappel du milieu de semaine (piqure/candidats.ts).
  */
+import type {FermetureNewsletter} from './fermetures'
 import type {EvenementNewsletter} from './rendez-vous'
 
 /** Une séance, telle que la newsletter en a besoin. */
@@ -93,5 +94,9 @@ export interface DonneesNewsletter {
   /** Les événements annoncés : ceux qui ont lieu dans la semaine, et ceux
       cochés « Le rappeler dans chaque newsletter » (voir evenements.ts). */
   rendezVous?: EvenementNewsletter[]
+  /** Les jours où le cinéma est fermé (« Fermé pour travaux », « Vacances »),
+      du lundi de l'envoi au mardi qui clôt la semaine : chacun prend sa
+      barre et sa ligne dans le programme (voir fermetures.ts). */
+  fermetures?: FermetureNewsletter[]
   reglages: ReglagesNewsletter
 }

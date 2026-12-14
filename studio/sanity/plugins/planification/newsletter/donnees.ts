@@ -15,6 +15,7 @@ import type {SanityClient} from 'sanity'
 import {ordonnerSeances} from '../../../salles'
 import {ajouterJours, debutDeSemaine, finDeSemaine} from '../utils/dates'
 import {JOURS_D_AVANCE_DU_RAPPEL, REQUETE_EVENEMENTS, avecLesSoirees, evenementsAnnonces, uneVersionParEvenement} from './evenements'
+import {REQUETE_FERMETURES, fermeturesAnnoncees, type CaseSansFilmLue} from './fermetures'
 import {CHAMPS_FILM, REQUETE_REGLAGES, filmsLus, reglagesDuCinema, type ReglagesLus} from './lecture'
 import {particulariteDeLaSeance, texteParticularite} from './particularite'
 import type {EvenementNewsletter} from './rendez-vous'
@@ -84,14 +85,16 @@ export async function chargerNewsletter(
   const reponse = await client.fetch<{
     films: FilmNewsletter[] | null
     evenements: EvenementNewsletter[] | null
+    fermetures: CaseSansFilmLue[] | null
     reglages: ReglagesLus | null
   }>(
     `{
       "films": *[_type == "film" && status != "passe"]{${CHAMPS_FILM}},
       "evenements": ${REQUETE_EVENEMENTS},
+      "fermetures": ${REQUETE_FERMETURES},
       "reglages": ${REQUETE_REGLAGES}
     }`,
-    {fenetreDebut, fenetreFin, envoi: jourDeLEnvoi(debut), horizon: ajouterJours(fin, JOURS_D_AVANCE_DU_RAPPEL)},
+    {fenetreDebut, fenetreFin, fin, envoi: jourDeLEnvoi(debut), horizon: ajouterJours(fin, JOURS_D_AVANCE_DU_RAPPEL)},
   )
 
   const films = filmsLus(reponse.films)
@@ -144,6 +147,7 @@ export async function chargerNewsletter(
     filmsDeLaSemaine,
     filmsAVenir,
     rendezVous: evenementsAnnonces(evenements, envoi, fin),
+    fermetures: fermeturesAnnoncees(reponse.fermetures ?? []),
     reglages: reglagesDuCinema(reponse.reglages),
   }
 }
