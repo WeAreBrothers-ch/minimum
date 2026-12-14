@@ -10,7 +10,10 @@
    FB, insta, youtube ») : leur nom n’est plus lu qu’aux lecteurs d’écran.
    Et la case Budgette, pour la location de la salle (le client,
    13.12.2026 : « pour la promo des locations tu peux faire une case
-   Budgette à gauche et à droite ça nous aidera »).
+   Budgette à gauche et à droite ça nous aidera »). Et l’affiche de Noël
+   pour les étudiant·e·s, dans le mur Cinéma (le client, 14.12.2026 : « tu
+   peux choisir la couleur de ce flyer de Noël ou mettre les trois comme tu
+   veux dans une case sur le site » ; Eliott : « choisis-en un seul »).
    carte.js les dessine, accueil.js les place dans le mur. */
 
 import { RESEAUX } from "./config.js";
@@ -81,6 +84,54 @@ export function carteLocation() {
     etat: "",
     format: "bande",
   };
+}
+
+/** Les images de l’affiche de Noël : la jaune, des trois couleurs que le
+    client a envoyées (jaune, rose, vert), la seule qui ne soit pas déjà
+    celle d’autre chose sur l’accueil (le rose est celui de la Musique, le
+    vert celui des flyers du club). Le blanc autour est rogné, puis
+    complété également jusqu’au 2:3 d’une affiche de film. */
+const NOEL = "assets/img/promo/noel-etudiants";
+
+/**
+ * L’affiche de Noël : « C’est Noël tous les jours au cinéma Minimum
+ * Neuchâtel : à tous·tes les étudiant·e·s 10.– la place sur présentation
+ * de leur carte » (le client, 14.12.2026). En 2:3, comme une affiche de
+ * film, dans le mur Cinéma ; elle mène à la page Cinéma.
+ * @returns {Carte}
+ */
+export function carteNoel() {
+  return {
+    genre: "promo",
+    id: "promo-noel",
+    titre: "C’est Noël tous les jours",
+    lien: "cinema/",
+    image: {
+      url: `${NOEL}-720.webp`,
+      alt: "C’est Noël tous les jours au cinéma Minimum Neuchâtel : à tous·tes les étudiant·e·s, 10 francs la place sur présentation de leur carte",
+    },
+    ligne: "",
+    etat: "",
+    format: "23",
+  };
+}
+
+/**
+ * L’affiche de Noël dans le mur : l’image, en lien.
+ * @param {Carte} carte
+ * @param {string} lien
+ * @param {string} cache    Attributs en plus (copie cachée).
+ * @param {string} racine
+ * @returns {string}
+ */
+export function promoHTML(carte, lien, cache, racine) {
+  const alt = carte.image?.alt ?? carte.titre;
+  return (
+    `<a class="carte carte--promo" href="${echapper(lien)}" data-format="${carte.format}"${cache}>` +
+    `<img class="carte__image" src="${racine}${NOEL}-720.webp" ` +
+    `srcset="${racine}${NOEL}-360.webp 360w, ${racine}${NOEL}-720.webp 720w" ` +
+    `sizes="(min-width: 56rem) 25vw, 50vw" width="720" height="1080" alt="${echapper(alt)}" decoding="async"></a>`
+  );
 }
 
 /**

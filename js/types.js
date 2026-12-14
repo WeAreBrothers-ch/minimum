@@ -151,7 +151,7 @@
  * Une case du mur d’accueil : une affiche, un flyer, une rubrique du site,
  * un réseau ou la case Budgette (la location de la salle).
  * @typedef {Object} Carte
- * @property {"film" | "soiree" | "emission" | "rubrique" | "reseau" | "location"} genre
+ * @property {"film" | "soiree" | "emission" | "rubrique" | "reseau" | "location" | "promo"} genre
  * @property {string} id
  * @property {string} titre
  * @property {string} lien        Adresse relative à la racine du site (ou complète, pour un réseau).

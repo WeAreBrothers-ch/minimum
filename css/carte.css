@@ -163,16 +163,24 @@
   background: var(--blanc);
 }
 
+/* L'affiche de Noël (14.12.2026) : en 2:3, comme une affiche de film. */
+.carte--promo {
+  aspect-ratio: 2 / 3;
+  background: var(--blanc);
+}
+
 .carte--rubrique:focus-visible,
 .reseau:focus-visible,
-.carte--location:focus-visible {
+.carte--location:focus-visible,
+.carte--promo:focus-visible {
   outline-color: var(--noir);
   box-shadow: inset 0 0 0 calc(var(--trait) * 4) var(--blanc);
 }
 
 .carte--rubrique:active,
 a.reseau:active,
-.carte--location:active {
+.carte--location:active,
+.carte--promo:active {
   scale: 0.98;
   transition: scale var(--duree-pression) var(--ease-out);
 }

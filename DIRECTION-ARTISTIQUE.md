@@ -99,6 +99,12 @@ du 13.12.2026.
   texte encore un poil plus petit » : 83 % (8,36 % de la largeur pour
   South Garden). Remplace la morsure d'un quart du
   point suivant.
+- **Accueil : l'affiche de Noël** (« tu peux choisir la couleur de ce
+  flyer de Noël ou mettre les trois comme tu veux dans une case sur le
+  site » ; Eliott : « choisis-en un seul »). La jaune : le rose est déjà
+  celui de la Musique, le vert celui des flyers du club ; le jaune ne
+  dit rien d'autre sur l'accueil. En 2:3, comme une affiche de film, la
+  première du mur Cinéma ; elle mène à la page Cinéma.
 - **Accueil : Budgette en bande** (« Budgette va falloir l'ajuster à
   l'image, c'est moche comme ça » ; « plus petit avec juste le Budgette,
   sans l'espace blanc » : « oui ») : voir plus bas.

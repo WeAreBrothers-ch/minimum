@@ -1,7 +1,7 @@
 // @ts-check
 /* Minimum : l’accueil, deux murs (Musique et Cinéma) dont chaque colonne défile seule. */
 
-import { carteLocation, cartesReseaux } from "./carte-boutons.js";
+import { carteLocation, carteNoel, cartesReseaux } from "./carte-boutons.js";
 import { cartesCinema, cartesMusique } from "./carte.js";
 import { PROPORTIONS } from "./flyer-forme.js";
 import { FLYER_DE_L_ACCUEIL } from "./config.js";
@@ -310,7 +310,9 @@ export function initAccueil() {
    * La case Budgette, la location de la salle, dans les deux murs (le
    * client, 13.12.2026 : « une case Budgette à gauche et à droite ») :
    * sur ordinateur, dans la deuxième et la quatrième colonne, qui avaient
-   * le moins de carrés.
+   * le moins de carrés. L’affiche de Noël pour les étudiant·e·s (le
+   * client, 14.12.2026) : la première affiche du mur Cinéma, juste sous
+   * l’onglet Cinéma (sur téléphone, sous le premier onglet de la colonne).
    * @param {Carte[]} musique
    * @param {Carte[]} cinema
    * @param {ReturnType<typeof cartesReseaux>} reseaux
@@ -329,6 +331,7 @@ export function initAccueil() {
     const flyers = flyersDeLAccueil(musique);
     const c = melanger(cinema);
     const budgette = carteLocation();
+    const noel = carteNoel();
     /** @type {Colonne[]} */
     let liste;
     if (ordinateur) {
@@ -339,7 +342,7 @@ export function initAccueil() {
         /* Pas de Facebook ici (Eliott, 13.12.2026) : la colonne voisine,
            la première du mur Cinéma, a déjà le sien. */
         entrecouper([o.musique, o.infos, budgette], flyers, 3),
-        poserEntreAffiches([o.cinema, ...c], reseaux.facebook),
+        poserEntreAffiches([o.cinema, noel, ...c], reseaux.facebook, 2),
         poserEntreAffiches([o.infos, ...decaler(c)], budgette),
       ];
       liste = cases.map((cartes, i) => ({
@@ -351,7 +354,8 @@ export function initAccueil() {
       const hauteur = (carte) => (carte ? PROPORTIONS[carte.format] : 0);
       /* Entre les deux onglets : un flyer dans le mur Musique, une ou
          deux affiches dans le mur Cinéma. */
-      const tirage = tirerTelephone(ecran, [[hauteur(flyers[0])], [hauteur(c[0]), hauteur(c[1])]]);
+      const affiches = [noel, ...c];
+      const tirage = tirerTelephone(ecran, [[hauteur(flyers[0])], [hauteur(affiches[0]), hauteur(affiches[1])]]);
       const { haut: hautGauche = 0, inverse: inverseGauche = false } = tirage[0] ?? {};
       const [a, b] = inverseGauche ? [o.musique, o.agenda] : [o.agenda, o.musique];
       const gauche = entrecouper([a, b, o.cinema, o.infos, reseaux.instagram, budgette, reseaux.youtube, reseaux.facebook], flyers);
@@ -360,7 +364,7 @@ export function initAccueil() {
       /* Facebook après le second onglet, entre deux affiches : la tête de
          la colonne reste celle que le tirage a placée dans l’écran. */
       const droite = poserEntreAffiches(
-        poserEntreAffiches(deuxOnglets(premier, second, c, n), reseaux.facebook, n + 3),
+        poserEntreAffiches(deuxOnglets(premier, second, affiches, n), reseaux.facebook, n + 3),
         budgette,
         n + 3
       );

@@ -156,6 +156,12 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   `carteLocation` dans `js/carte-boutons.js`, l'image dans
   `assets/img/location/budgette-bande-*.webp` (360 et 720 px, le logo du
   client en bande, sans blanc autour : format `bande` du mur, 14.12.2026).
+  L'affiche de Noël pour les étudiant·e·s (10.– la place, le client,
+  14.12.2026), la jaune des trois couleurs envoyées : première affiche du
+  mur Cinéma, sous l'onglet Cinéma, elle mène à la page Cinéma
+  (`carteNoel` dans `js/carte-boutons.js`, l'image dans
+  `assets/img/promo/noel-etudiants-*.webp`, 360 et 720 px, en 2:3). Pour
+  la retirer après les fêtes : enlever `noel` dans `js/accueil.js`.
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.

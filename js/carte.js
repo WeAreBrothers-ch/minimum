@@ -18,7 +18,7 @@
 
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
-import { locationHTML, reseauHTML, rubriqueHTML } from "./carte-boutons.js";
+import { locationHTML, promoHTML, reseauHTML, rubriqueHTML } from "./carte-boutons.js";
 import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "./flyer.js";
 import { sourcesImage } from "./images.js";
 
@@ -149,6 +149,7 @@ export function carteHTML(carte, racine, accessible, prioritaire) {
   if (carte.genre === "rubrique") return rubriqueHTML(carte, lien, cache);
   if (carte.genre === "reseau") return reseauHTML(carte, lien, cache);
   if (carte.genre === "location") return locationHTML(carte, lien, cache, racine);
+  if (carte.genre === "promo") return promoHTML(carte, lien, cache, racine);
   const reglages = { lien, attributs: cache, prioritaire };
   if (carte.live) return flyerHTML(carte.live, racine, reglages);
   if (carte.soiree) return flyerSoireeHTML(carte.soiree, racine, reglages);
