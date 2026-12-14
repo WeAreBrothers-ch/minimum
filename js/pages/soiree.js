@@ -55,13 +55,18 @@ const PLAN = GOOGLE_MAPS.lien;
  * DÉCEMBRE et rajouter une 3e ligne avec ENTRÉE LIBRE (c’est une
  * information importante pour tous nos amis crevards) »). Le prix, c’est
  * la case « Entrée » de la fiche dans Sanity ; vide, la ligne saute.
+ * Toute la case ramène à la page Musique (Eliott, 14.12.2026 : « et ça,
+ * ça doit faire retourner à la page musique ») : un lien qui la couvre
+ * entière, posé par-dessus, sans changer la mise en page du titre.
  * @param {Soiree} soiree
  * @returns {string}
  */
 function teteHTML(soiree) {
   const entree = soiree.entree ? `<p class="soiree__jour">${echapper(soiree.entree)}</p>` : "";
+  const racine = document.body.dataset.racine ?? "../";
   return (
     `<header class="detail__tete">` +
+    `<a class="soiree__retour" href="${echapper(racine)}musique/"><span class="visuellement-cache">Retour à la page Musique</span></a>` +
     `<h1 class="page__titre"><span class="masque"><span>${echapper(soiree.titre)}</span></span></h1>` +
     `<div class="soiree__lignes"><p class="soiree__jour">${echapper(jourLongMajuscule(soiree.date))}</p>${entree}</div></header>`
   );

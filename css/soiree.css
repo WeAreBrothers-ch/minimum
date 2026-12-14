@@ -51,12 +51,35 @@
 /* Le jour et l'entrée serrés sous le nom (le client, 14.12.2026 :
    « réduire l'espace entre SOUTH GARDEN et VENDREDI 18 DÉCEMBRE »). */
 .detail.detail--soiree > .detail__tete {
+  position: relative;
   justify-content: space-between;
   gap: var(--espace-2);
   padding-block: var(--espace-4) var(--espace-3);
   color: var(--texte-musique);
   background: var(--pastille-musique);
   container-type: inline-size;
+}
+
+/* Toute la case du titre ramène à la page Musique (Eliott, 14.12.2026),
+   comme la case du titre de chaque page ramène à l'accueil (acces.css) :
+   le lien la couvre entière ; au survol, la case s'inverse, le noir en
+   fond, le texte en rose. */
+.soiree__retour {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .detail.detail--soiree > .detail__tete:has(> .soiree__retour:hover) {
+    color: var(--pastille-musique);
+    background: var(--texte-musique);
+  }
+}
+
+.soiree__retour:focus-visible {
+  outline: var(--trait) solid var(--noir);
+  outline-offset: calc(var(--trait) * -3);
 }
 
 .detail--soiree .page__titre {
