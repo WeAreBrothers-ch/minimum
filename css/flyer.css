@@ -9,20 +9,25 @@
    puis le 14.12.2026 (« il faut que tu fasses les caractères plus grands :
    SOUTH GARDEN doit prendre toute la largeur : la première ligne en blanc
    mord toujours dans l'image du haut » ; « l'idée est d'éviter ce grand
-   espace vert entre l'écriture du haut et celle du bas »).
+   espace vert entre l'écriture du haut et celle du bas » ; avec, en
+   modèle, un titre du Temps, que le bord de la photo coupe en haut :
+   Eliott, « le titre des flyers doit couper l'image comme sur cet
+   exemple, pas directement sur l'image »).
 
    - La photo, entière, à sa forme, en haut, de toute la largeur ; jamais
      rognée. Trop haute pour laisser sa place au texte (une photo en
      hauteur), elle rapetisse et reste calée en haut à gauche : la couleur
      l'entoure à droite et dessous.
-   - Le nom, en blanc, posé entièrement sur le bas de la photo, de toute
-     sa largeur : c'est lui qui mord sur l'image. À moitié sur la photo,
-     le bas de ses lettres blanches se perdrait dans le vert acide.
-   - Dessous, la bande de couleur, avec le reste du texte en noir : qui et
-     où en haut, le jour, les heures et le prix en bas. Elle prend toute
+   - Dessous, la bande de couleur, avec tout le texte : le nom en premier,
+     en blanc, de toute la largeur ; puis en noir qui et où en haut, le
+     jour, les heures et le prix en bas. Elle prend toute
      la place que la photo laisse : le flyer garde sa forme, 2:3 comme une
      affiche de film, de la taille des affiches du mur (le client,
      13.12.2026).
+   - La morsure : la bande remonte sur la photo, et le bord de la photo
+     coupe le haut des lettres du nom, au quart de leur hauteur, comme le
+     titre du Temps. La bande elle-même est transparente : seul le texte
+     passe sur la photo.
    - Sans image, la bande fait tout le flyer, en 2:3, le nom en noir en
      haut.
    - Une seule couleur en grand aplat, le vert acide (le rose fluo en
@@ -34,8 +39,9 @@
    colonne du mur et sur la page Musique. js/flyer-forme.js calcule la
    taille du texte et la part de la largeur que garde la photo ; js/flyer.js
    les écrit en attributs (data-taille-*, data-photo-*), un chiffre chacun.
-   Les autres mesures (--air, l'interligne, l'écart) sont aussi dans
-   flyer-forme.js : elles doivent rester les mêmes. Au survol, rien. */
+   Les autres mesures (--air, l'interligne, l'écart, la morsure) sont
+   aussi dans flyer-forme.js : elles doivent rester les mêmes. Au survol,
+   rien. */
 
 .flyer {
   position: relative;
@@ -57,6 +63,9 @@
   /* La part de la largeur que garde la photo, en pour cent (toute, sans
      les attributs). */
   --part-photo: calc((var(--photo-d, 10) * 10 + var(--photo-u, 0)) * 1%);
+  /* De combien la bande remonte sur la photo : la marge, et le haut de la
+     première ligne jusqu'au quart des capitales (0,34 de la taille). */
+  --morsure: calc(var(--air) + var(--taille-texte) * 0.34);
 }
 
 /* Les chiffres, un par attribut. Des attributs et non un style : la
@@ -98,7 +107,7 @@
 [data-photo-u="8"] { --photo-u: 8; }
 [data-photo-u="9"] { --photo-u: 9; }
 
-/* ---------- La photo, et le nom sur son bas ---------- */
+/* ---------- La photo ---------- */
 /* À sa largeur (toute, ou moins si elle a dû rapetisser), à sa hauteur ;
    jamais rognée (contain), calée en haut à gauche. Si la bande demande un
    peu plus que prévu, la photo rapetisse encore, sans que le texte soit
@@ -126,20 +135,11 @@
   filter: grayscale(1) contrast(1.1);
 }
 
-/* Le nom, en blanc, posé sur le bas de la photo, à la marge des bords :
-   le pied des lettres à une demi-marge du vert. */
-.flyer__nom--photo {
-  position: absolute;
-  right: var(--air);
-  bottom: calc(var(--air) * 0.5 - var(--taille-texte) * 0.17);
-  left: var(--air);
-  color: var(--blanc);
-}
-
 /* ---------- La bande ---------- */
-/* Toute la place que la photo laisse, jamais moins que son texte. Qui et
-   où en haut, le jour, les heures et le prix en bas ; sans photo, le nom
-   au-dessus, en noir. */
+/* Toute la place que la photo laisse, jamais moins que son texte. Elle
+   remonte sur la photo (--morsure) et passe devant ; sans fond, seul son
+   texte mord sur l'image. Le nom, qui et où en haut, le jour, les heures
+   et le prix en bas. Sans photo, elle fait tout le flyer. */
 .flyer__bande {
   position: relative;
   z-index: 1;
@@ -148,7 +148,12 @@
   flex-direction: column;
   justify-content: space-between;
   gap: calc(var(--taille-texte) * 0.6);
+  margin-top: calc(var(--morsure) * -1);
   padding: var(--air);
+}
+
+.flyer--sans-image .flyer__bande {
+  margin-top: 0;
 }
 
 .flyer__groupe {
@@ -158,8 +163,11 @@
 
 /* ---------- Le texte ---------- */
 /* Le nom, à la taille du reste, jamais plus grand ni plus petit (le
-   client, 12.12.2026). Un mot n'est jamais coupé. */
+   client, 12.12.2026). Un mot n'est jamais coupé. En blanc quand il y a
+   une photo (le client, 14.12.2026 : « la première ligne en blanc ») ;
+   sans photo, en noir. */
 .flyer__nom {
+  color: var(--blanc);
   font-size: var(--taille-texte);
   font-weight: var(--graisse-nom);
   line-height: 1.05;
@@ -186,6 +194,10 @@
 
 .flyer__lignes > span {
   max-width: 100%;
+}
+
+.flyer--sans-image .flyer__nom {
+  color: var(--noir);
 }
 
 /* Au clavier : un trait noir au bord, un blanc juste dedans. L'un se voit

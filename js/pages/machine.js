@@ -8,8 +8,8 @@
      une en 4:3 et une en largeur, pour
      voir d'un coup d'œil ce que fait la machine : la photo jamais rognée,
      la bande de couleur qui complète le format (revu avec le client le
-     13.12.2026), le nom en blanc sur le bas de la photo, de toute sa
-     largeur (14.12.2026).
+     13.12.2026), le nom en blanc, de toute la largeur, coupé en haut par
+     le bord de la photo (14.12.2026).
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
      navigateur) et le texte ; le flyer se fait à chaque frappe.
    - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
@@ -63,8 +63,8 @@ const PHOTOS = Object.freeze([
  */
 function miseEnPage(forme) {
   if (forme.largeur >= 0.99)
-    return "un flyer en 2:3, comme une affiche de film : la photo entière en haut, le nom en blanc sur son bas ; dessous, la bande de couleur complète le format, avec le reste du texte.";
-  return "un flyer en 2:3, comme une affiche de film : la photo, entière, rapetisse un peu pour laisser sa place au texte ; le nom en blanc sur son bas, de sa largeur ; la couleur l’entoure à droite et dessous.";
+    return "un flyer en 2:3, comme une affiche de film : la photo entière en haut ; dessous, la bande de couleur complète le format, avec tout le texte ; le bord de la photo coupe le haut du nom, en blanc.";
+  return "un flyer en 2:3, comme une affiche de film : la photo, entière, rapetisse un peu pour laisser sa place au texte ; la couleur l’entoure à droite et dessous, et le bord de la photo coupe le haut du nom, en blanc.";
 }
 
 /**
@@ -148,13 +148,13 @@ function pageHTML(racine) {
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Le nom est écrit ` +
-    `<strong>en blanc sur le bas de la photo</strong>, de toute sa largeur : la photo et la bande font un tout. Dessous, une bande de couleur ` +
-    `avec le reste du texte : qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas.</p>` +
+    `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Dessous, une bande de couleur ` +
+    `avec tout le texte : le nom, en blanc, de toute la largeur, puis qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas. ` +
+    `<strong>Le bord de la photo coupe le haut du nom</strong>, comme un titre du Temps : la photo et la bande font un tout.</p>` +
     `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
     `Une photo en hauteur rapetisse un peu pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
-    `<p>Tout le texte est à la même taille, en capitales : la plus grande où le nom tient sur une ligne. ` +
-    `Un nom court fait un grand texte ; un nom très long le fait rapetisser en entier.</p>` +
+    `<p>Tout le texte est à la même taille, en capitales : il grandit jusqu’à ce que le nom prenne toute la largeur, ` +
+    `tant que la photo n’y perd pas de place. Un nom très long fait rapetisser tout le texte.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
@@ -169,7 +169,7 @@ function pageHTML(racine) {
     `<p>Une fiche « Live de la radio » (menu Musique), case par case :</p>` +
     `<dl class="machine__cases">` +
     [
-      ["Nom de l’artiste", "écrit en blanc sur la photo, de toute sa largeur, si l’accroche est vide."],
+      ["Nom de l’artiste", "écrit en blanc, de toute la largeur, coupé en haut par la photo, si l’accroche est vide."],
       ["Accroche", "écrite à la place du nom : « #southgardenlovesyou ». Plus longue, tout le texte est plus petit."],
       ["Qui, d’où", "une ligne par case, sous le nom : « DJ collective », « Neuchâtel ». « @Minimum » s’ajoute tout seul."],
       ["Photo du flyer", "sa forme décide de celle du flyer, comme plus haut."],

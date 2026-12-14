@@ -106,16 +106,17 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Revue
   avec le client le 13.12.2026 (« il ne faut pas croper les photos ») :
-  la photo entière, jamais rognée, en haut ; le nom en blanc, posé sur le
-  bas de la photo, de toute sa largeur (le client, 14.12.2026 : « SOUTH
-  GARDEN doit prendre toute la largeur ») ; dessous, la bande de couleur
-  avec le reste du texte en noir. Le flyer
+  la photo entière, jamais rognée, en haut ; dessous, la bande de couleur
+  avec tout le texte : le nom en blanc, de toute la largeur (le client,
+  14.12.2026 : « SOUTH GARDEN doit prendre toute la largeur »), coupé en
+  haut par le bord de la photo comme un titre du Temps, puis le reste en
+  noir. Le flyer
   est toujours en 2:3, de la taille des affiches de film (le client,
   13.12.2026 au soir), la bande complétant la forme ; une photo en hauteur
   rapetisse un peu, calée en haut à gauche (`js/flyer-forme.js`). Les flyers sont vert acide, tous (une seule couleur pour
-  l'instant). Tout le texte à une seule taille, en capitales : la plus
-  grande où le nom tient sur une ligne (« il faut que tu fasses les
-  caractères plus grands », 14.12.2026). `js/flyer-forme.js` calcule cette
+  l'instant). Tout le texte à une seule taille, en capitales : au plus
+  celle où le nom tient sur une ligne, tant que la photo n'y perd rien
+  (« il faut que tu fasses les caractères plus grands », 14.12.2026). `js/flyer-forme.js` calcule cette
   taille et la largeur de la photo ; `js/flyer.js` les écrit sur le flyer
   en attributs, un chiffre chacun (`data-taille-u`, `data-taille-d`,
   `data-photo-d`, `data-photo-u`), que `css/flyer.css` applique.

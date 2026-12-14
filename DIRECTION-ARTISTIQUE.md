@@ -86,20 +86,27 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
 
-- **Le flyer : le nom en blanc, posé sur le bas de la photo, de toute sa
-  largeur, et tout le texte plus grand** (« il faut que tu fasses les
-  caractères plus grands : SOUTH GARDEN doit prendre toute la largeur : la
-  première ligne en blanc mord toujours dans l'image du haut (entièrement
-  ou à moitié : à voir ce qui graphiquement est plus agréable à l'œil) » ;
-  « l'idée est d'éviter ce grand espace vert entre l'écriture du haut et
-  celle du bas »). Le nom est **entièrement sur la photo**, le pied des
-  lettres à une demi-marge du vert : à moitié, le bas des lettres blanches
-  se perdrait dans le vert acide. Le reste du texte reste en noir sur la
-  bande. Tout le texte garde **une seule taille**, la plus grande où le nom
-  tient sur une ligne (9,7 % de la largeur pour South Garden, au lieu de
-  7 %) ; un nom trop long passe à la ligne. La bande se remplit : plus de
-  grand vide entre « @MINIMUM » et le jour. `js/flyer-forme.js` calcule la
-  taille et la largeur de la photo, `css/flyer.css` les applique.
+- **Le flyer : le nom en blanc, de toute la largeur, coupé en haut par le
+  bord de la photo, et tout le texte plus grand** (« il faut que tu fasses
+  les caractères plus grands : SOUTH GARDEN doit prendre toute la
+  largeur : la première ligne en blanc mord toujours dans l'image du haut
+  (entièrement ou à moitié : à voir ce qui graphiquement est plus agréable
+  à l'œil) » ; « l'idée est d'éviter ce grand espace vert entre
+  l'écriture du haut et celle du bas »). Le modèle est un titre du Temps
+  envoyé par le client : le bord de la photo coupe le haut de la première
+  ligne, le titre est sur la bande (Eliott : « le titre des flyers doit
+  couper l'image comme sur cet exemple, pas directement sur l'image »).
+  Le bord passe au quart du haut des capitales du nom. Le matin, quelques
+  heures, le nom était entièrement sur la photo : refusé. Le reste du
+  texte reste en noir. **Le blanc sur le vert acide contraste peu**
+  (1,5:1) : il se lit parce que le nom est très grand et très gras.
+  Tout le texte garde **une seule taille** : au plus celle où le nom tient
+  sur une ligne, tant que la photo n'y perd rien par rapport au texte à
+  7 % (9,3 % de la largeur pour South Garden avec « Entrée libre », 9,9 %
+  sans) ; un nom trop long passe à la ligne. Le texte grandit dans le vert
+  qui restait vide : plus de grand vide entre « @MINIMUM » et le jour.
+  `js/flyer-forme.js` calcule la taille et la largeur de la photo,
+  `css/flyer.css` les applique.
 - **La fiche d'une soirée : le jour serré sous le nom, et une troisième
   ligne, le prix d'entrée** (« réduire l'espace entre SOUTH GARDEN et
   VENDREDI 18 DÉCEMBRE et rajouter une 3e ligne avec ENTRÉE LIBRE (c'est

@@ -23,10 +23,11 @@
 
    La machine fait donc, pour toutes les photos :
      la photo entière, à sa forme, en haut, jamais rognée ;
-     le nom en blanc, posé entièrement sur le bas de la photo, de toute
-     sa largeur (à moitié sur la photo, le bas des lettres blanches se
-     perdrait dans le vert acide) ;
-     dessous, la bande de couleur, avec le reste du texte en noir ;
+     dessous, la bande de couleur, avec tout le texte ; le nom en premier,
+     en blanc, de toute la largeur : le bord de la photo coupe le haut de
+     ses lettres, comme le titre du Temps que le client a donné en modèle
+     (Eliott, 14.12.2026 : « le titre des flyers doit couper l’image comme
+     sur cet exemple, pas directement sur l’image ») ; le reste en noir ;
      tout le texte à une seule taille, la plus grande où le nom tient sur
      une ligne (un nom trop long passe à la ligne) : la bande se remplit,
      sans grand vide entre le haut et le bas ;
@@ -34,13 +35,13 @@
      les affiches des films à côté de lui : la bande complète le format.
      Une photo trop haute pour laisser sa place au texte (une photo en
      hauteur) rapetisse, sans être rognée : elle reste calée en haut à
-     gauche, la bande l’entoure à droite et dessous ; le nom prend alors
-     la largeur de la photo.
+     gauche, la bande l’entoure à droite et dessous.
    Sans photo, la bande fait tout le flyer, le nom en noir en haut.
 
-   Du 13 au 14.12.2026, tout le texte était dans la bande, en noir, à 7 %
-   de la largeur au plus ; sa première ligne était à cheval sur le bas de
-   la photo.
+   Du 13 au 14.12.2026, tout le texte était en noir, à 7 % de la largeur au
+   plus ; sa première ligne était à cheval sur le bas de la photo, à
+   mi-hauteur. Le matin du 14.12.2026, quelques heures, le nom était en
+   blanc entièrement sur la photo.
 
    Du 09 au 13.12.2026, une photo bien plus large que haute faisait un
    flyer carré (le client, 09.12.2026 : « si l’image est en paysage, […]
@@ -83,6 +84,11 @@ const TAILLE_MIN = 4;
 const INTERLIGNE = 1.05;
 /** L’écart le plus petit entre le haut et le bas de la bande, en tailles de texte (gap). */
 const ECART = 0.6;
+/** Où le bord de la photo coupe la première ligne, depuis le haut de la
+    ligne, en tailles de texte (--morsure) : au quart du haut des
+    capitales (elles vont de 0,16 à 0,86 dans une ligne de 1,05, mesuré le
+    14.12.2026), comme le titre du Temps que le client a donné en modèle. */
+const MORSURE = 0.34;
 /** Une espace, en cadratins. */
 const ESPACE = 0.25;
 /** Ce qu’on laisse en plus au bout d’une ligne qui doit tenir, en
@@ -90,9 +96,6 @@ const ESPACE = 0.25;
     nouveau le 14.12.2026 : « SOUTH GARDEN » fait 9,09 cadratins, la table
     en compte 9,12). */
 const JEU = 0.1;
-/** De combien le texte peut rapetisser pour que la photo garde toute la
-    largeur du flyer (un dixième). */
-const PERTE_MAX = 0.1;
 /** La hauteur du flyer, en largeurs (2:3). */
 const HAUTEUR = 100 * PROPORTIONS["23"];
 
@@ -175,15 +178,16 @@ function lignesRepliees(ligne, taille, largeur) {
 }
 
 /**
- * La hauteur de la bande sous la photo (son texte et ses marges), en pour
- * cent de la largeur du flyer. La bande a toute la largeur du flyer.
- * @param {string[]} lignes  Les lignes de la bande.
+ * La place que la bande demande sous la photo (texte et marges, moins ce
+ * qui mord sur la photo), en pour cent de la largeur du flyer. La bande a
+ * toute la largeur du flyer.
+ * @param {string[]} lignes  Toutes les lignes du flyer, du nom au prix.
  * @param {number} taille
  * @returns {number}
  */
-function hauteurDeLaBande(lignes, taille) {
+function placeDeLaBande(lignes, taille) {
   const nombre = lignes.reduce((somme, l) => somme + lignesRepliees(l, taille, 100 - 2 * AIR), 0);
-  return 2 * AIR + nombre * INTERLIGNE * taille + ECART * taille;
+  return 2 * AIR + nombre * INTERLIGNE * taille + ECART * taille - (AIR + MORSURE * taille);
 }
 
 /**
@@ -207,53 +211,38 @@ function auDixieme(n) {
 /**
  * Ce que la machine fait d’un flyer :
  * - sa forme : toujours 2:3, comme une affiche de film ;
- * - la taille de tout son texte, en pour cent de sa largeur (taille) : la
- *   plus grande où le nom, sur une ligne, prend toute la largeur de la
- *   photo (le client, 14.12.2026 : « SOUTH GARDEN doit prendre toute la
- *   largeur »), et où chaque mot de la bande tient dans la largeur ; un nom
- *   trop long pour une ligne passe à la ligne (nomSurUneLigne : false) ;
+ * - la taille de tout son texte, en pour cent de sa largeur (taille) : au
+ *   plus celle où le nom, sur une ligne, prend toute la largeur (le
+ *   client, 14.12.2026 : « SOUTH GARDEN doit prendre toute la largeur »),
+ *   et où chaque mot tient dans la largeur, tant que la photo n’y perd
+ *   rien (voir plus bas) ; un nom trop long pour une ligne passe à la
+ *   ligne (nomSurUneLigne : false), à 7 % au plus ;
  * - la part de la largeur que garde la photo (largeur ; 1 : toute ; moins :
  *   elle a rapetissé pour laisser sa place à la bande).
  * @param {Image | null} image
- * @param {string} nom             Écrit en blanc sur le bas de la photo.
- * @param {string[]} lignesBande   Les autres lignes, en noir sur la bande.
+ * @param {string} nom             La première ligne, à cheval sur le bas de la photo.
+ * @param {string[]} lignesBande   Les autres lignes, dessous.
  * @returns {{ format: FormatCase, taille: number, largeur: number, nomSurUneLigne: boolean }}
  */
 export function ceQueFaitLaMachine(image, nom, lignesBande) {
   const place = 100 - 2 * AIR;
-  const auPlus = Math.min(TAILLE_MAX, place / (plusLongMot(lignesBande) + JEU));
-  const nomEnLigne = largeurDeLaLigne(nom) + JEU;
-  const nomMot = plusLongMot([nom]) + JEU;
-
-  /* Sans photo : le nom en haut de la bande, en noir, sur toute la largeur. */
-  if (!image) {
-    const uneLigne = place / nomEnLigne >= TAILLE_UNE_LIGNE;
-    const taille = Math.max(TAILLE_MIN, auDixieme(Math.min(auPlus, place / (uneLigne ? nomEnLigne : nomMot))));
-    return { format: "23", taille, largeur: 1, nomSurUneLigne: uneLigne };
-  }
+  const toutes = [nom, ...lignesBande];
+  const auPlus = Math.min(TAILLE_MAX, place / (plusLongMot(toutes) + JEU));
+  const enLigne = place / (largeurDeLaLigne(nom) + JEU);
+  const nomSurUneLigne = enLigne >= TAILLE_UNE_LIGNE;
+  let taille = Math.max(TAILLE_MIN, auDixieme(Math.min(auPlus, nomSurUneLigne ? enLigne : TAILLE_UNE_LIGNE)));
+  if (!image) return { format: "23", taille, largeur: 1, nomSurUneLigne };
 
   const photo = rapportDe(image) * 100;
   /** La part de la largeur que garde la photo, avec ce texte. */
-  const partDeLaPhoto = (/** @type {number} */ taille) => Math.min(1, (HAUTEUR - hauteurDeLaBande(lignesBande, taille)) / photo);
-  /** Le nom tient-il sur la photo, à cette taille ? */
-  const tient = (/** @type {number} */ taille, /** @type {number} */ largeurDuNom) =>
-    largeurDuNom * taille <= partDeLaPhoto(taille) * 100 - 2 * AIR;
-  /** La plus grande taille, au dixième, où le nom tient. */
-  const plusGrande = (/** @type {number} */ largeurDuNom) => {
-    for (let t = auDixieme(auPlus); t >= TAILLE_MIN; t = auDixieme(t - 0.1)) {
-      if (tient(t, largeurDuNom)) return t;
-    }
-    return TAILLE_MIN;
-  };
-
-  const enLigne = plusGrande(nomEnLigne);
-  const nomSurUneLigne = enLigne >= TAILLE_UNE_LIGNE;
-  let taille = nomSurUneLigne ? enLigne : Math.min(auDixieme(Math.min(auPlus, TAILLE_UNE_LIGNE)), plusGrande(nomMot));
-  /* Une photo qui ne perdrait qu’un peu de sa largeur la garde toute : le
-     texte rapetisse d’autant (au plus d’un dixième), plutôt que de laisser
-     un filet vert à droite de la photo (South Garden, 14.12.2026). */
-  for (let t = taille; partDeLaPhoto(taille) < 1 && t >= taille * (1 - PERTE_MAX); t = auDixieme(t - 0.1)) {
-    if (partDeLaPhoto(t) >= 1) taille = t;
-  }
+  const partDeLaPhoto = (/** @type {number} */ t) => Math.min(1, (HAUTEUR - placeDeLaBande(toutes, t)) / photo);
+  /* Le texte ne grandit que dans le vert qui resterait vide : la photo
+     garde au moins la place qu’elle avait avec le texte à 7 % (le flyer du
+     13.12.2026). Une photo en 4:3 ou plus large garde toute la largeur ;
+     sans ça, avec quelques lignes de plus (« DJ collective »,
+     « Neuchâtel »), elle fondait à la moitié de la largeur. */
+  const plancher = Math.min(taille, TAILLE_UNE_LIGNE);
+  const cible = partDeLaPhoto(plancher) - 1e-9;
+  while (taille > plancher && partDeLaPhoto(taille) < cible) taille = auDixieme(taille - 0.1);
   return { format: "23", taille, largeur: Math.max(0.2, partDeLaPhoto(taille)), nomSurUneLigne };
 }

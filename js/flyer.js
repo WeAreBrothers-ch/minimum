@@ -4,12 +4,15 @@
    13 et 14.12.2026). Le site compose le flyer tout seul.
 
    - La photo, entière, à sa forme, en haut : jamais rognée (le client,
-     13.12.2026 : « il ne faut pas croper les photos »). Le nom est écrit
-     en blanc sur le bas de la photo, de toute sa largeur (le client,
-     14.12.2026 : « SOUTH GARDEN doit prendre toute la largeur : la
-     première ligne en blanc mord toujours dans l’image du haut »).
-     Dessous, la bande de couleur, avec le reste du texte en noir : qui et
-     d’où, « @MINIMUM » en haut ; le jour, les heures et le prix en bas.
+     13.12.2026 : « il ne faut pas croper les photos »). Dessous, la bande
+     de couleur, avec tout le texte. En premier le nom, en blanc, de toute
+     la largeur (le client, 14.12.2026 : « SOUTH GARDEN doit prendre toute
+     la largeur : la première ligne en blanc mord toujours dans l’image du
+     haut ») : le bord de la photo coupe le haut de ses lettres, comme le
+     titre du Temps que le client a donné en modèle (Eliott : « le titre
+     des flyers doit couper l’image comme sur cet exemple, pas directement
+     sur l’image »). Puis, en noir, qui et d’où, « @MINIMUM » en haut ; le
+     jour, les heures et le prix en bas.
      Le flyer est en 2:3 comme une affiche de cinéma, toujours (le client,
      13.12.2026 : « que les flyers aient la même taille que les images de
      cinéma ») : la bande complète le format. Sans photo, la bande fait
@@ -24,7 +27,7 @@
      nom tient sur une ligne (14.12.2026 : « il faut que tu fasses les
      caractères plus grands » ; flyer-forme.js).
 
-     SOUTH GARDEN                en blanc sur la photo : le nom (ou l’accroche)
+     SOUTH GARDEN                en blanc, coupé par la photo : le nom (ou l’accroche)
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où
      @MINIMUM                    où
      VENDREDI                    quand, et quoi
@@ -83,27 +86,14 @@ function bloc(lignes) {
 }
 
 /**
- * Le nom du flyer : une ligne si possible, la taille de tout le texte en
- * dépend (flyer-forme.js).
- * @param {string} nom
- * @param {string} [classe]
- * @returns {string}
- */
-function nomHTML(nom, classe = "") {
-  return `<span class="flyer__nom${classe}" aria-hidden="true"><span>${echapper(nom)}</span></span>`;
-}
-
-/**
- * La photo du flyer, entière, et le nom en blanc sur son bas. Ses mesures
- * (width, height) donnent sa forme avant qu’elle n’arrive : la mise en
- * page ne saute pas.
+ * La photo du flyer, entière. Ses mesures (width, height) donnent sa forme
+ * avant qu’elle n’arrive : la mise en page ne saute pas.
  * @param {Image} photo
- * @param {string} nom
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
  * @returns {string}
  */
-function photoHTML(photo, nom, racine, reglages) {
+function photoHTML(photo, racine, reglages) {
   const { src, srcset, sizes } = sourcesImage(photo, racine, [320, 480, 720, 1080], reglages.tailles ?? "(min-width: 56rem) 25vw, 50vw");
   const variantes = srcset ? ` srcset="${echapper(srcset)}" sizes="${echapper(sizes)}"` : "";
   return (
@@ -111,7 +101,6 @@ function photoHTML(photo, nom, racine, reglages) {
     `<img class="flyer__image" src="${echapper(src)}"${variantes} width="${photo.largeur ?? 480}" height="${photo.hauteur ?? 720}"` +
     ` alt="" decoding="async"` +
     `${reglages.prioritaire ? ' fetchpriority="high"' : ""}>` +
-    nomHTML(nom, " flyer__nom--photo") +
     `</span>`
   );
 }
@@ -150,9 +139,9 @@ function mesuresHTML(forme) {
 }
 
 /**
- * Un flyer, en lien : la photo entière en haut, le nom en blanc sur son
- * bas, la bande de couleur dessous avec le reste du texte ; en 2:3, comme
- * une affiche de film (flyer-forme.js).
+ * Un flyer, en lien : la photo entière en haut, la bande de couleur
+ * dessous avec tout le texte, le nom en premier, en blanc, coupé par le
+ * bord de la photo ; en 2:3, comme une affiche de film (flyer-forme.js).
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -165,14 +154,14 @@ function composer(contenu, racine, reglages) {
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
-  /* Sur la bande, qui et où en haut (et le nom, sans photo), le jour, les
-     heures et le prix en bas. */
-  const dessus = (image ? "" : nomHTML(contenu.nom)) + bloc(haut);
+  /* Sur la bande, le nom, qui et où en haut, le jour, les heures et le
+     prix en bas. */
+  const dessus = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc(haut);
   const texte = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__groupe">${dessus}</span><span class="flyer__groupe">${bloc(quand)}</span></span>`;
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${forme.format}"${mesuresHTML(forme)}` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
-    (image ? photoHTML(image, contenu.nom, racine, reglages) : "") +
+    (image ? photoHTML(image, racine, reglages) : "") +
     texte +
     `</a>`
   );
