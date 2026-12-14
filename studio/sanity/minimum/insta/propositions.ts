@@ -198,13 +198,13 @@ function heuresDe(heure: unknown, fin: unknown): string | null {
   return jusqua ? `${heureFlyer(debut)}–${heureFlyer(jusqua)}` : heureFlyer(debut);
 }
 
-/** Le jour et la date d'un flyer, sur deux lignes comme sur le site (js/flyer-heures.js) :
-    « vendredi », « 18 décembre 2026 ». Rien sans date. */
+/** Le jour et la date d'un flyer, sur trois lignes comme sur le site (js/flyer-heures.js) :
+    « vendredi 18 », « décembre », « 2026 » (le client, 14.12.2026). Rien sans date. */
 function jourEtDate(date: unknown): string[] {
   const jour = jourEnLettres(date);
   if (!jour || typeof date !== "string") return [];
-  const [nom = "", ...reste] = jour.split(" ");
-  return [nom, `${reste.join(" ")} ${date.slice(0, 4)}`];
+  const [nom = "", numero = "", ...mois] = jour.split(" ");
+  return [`${nom} ${numero}`, mois.join(" "), date.slice(0, 4)];
 }
 
 function etatSoiree(soiree: SoireeLue): Visuel["etiquette"] {

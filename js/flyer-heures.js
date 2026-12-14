@@ -1,6 +1,6 @@
 // @ts-check
 /* Minimum : le jour et les heures, tels que les écrit un flyer
-   (« VENDREDI 18 DÉCEMBRE 2026 », « 18H00–21H00 »), et tels que les lit un
+   (« VENDREDI 18 », « DÉCEMBRE », « 2026 », « 18H00–21H00 »), et tels que les lit un
    lecteur d’écran (« 18 h – 21 h »). */
 
 import { jourLong } from "./format.js";
@@ -15,14 +15,16 @@ export function dateLongueFlyer(iso) {
 }
 
 /**
- * Le jour et la date, sur deux lignes du flyer : « vendredi », « 18 décembre
- * 2026 ». En grands caractères, la date entière ne tient pas sur une ligne.
+ * Le jour et la date, sur trois lignes du flyer : « vendredi 18 »,
+ * « décembre », « 2026 » (le client, 14.12.2026 : « mets le 18 après
+ * vendredi et le décembre à la ligne, et 2026 à la ligne »). Avant :
+ * « vendredi », « 18 décembre 2026 ».
  * @param {string} iso
- * @returns {[string, string]}
+ * @returns {[string, string, string]}
  */
 export function jourEtDateFlyer(iso) {
-  const [jour = "", ...date] = dateLongueFlyer(iso).split(" ");
-  return [jour, date.join(" ")];
+  const [jour = "", numero = "", mois = "", annee = ""] = dateLongueFlyer(iso).split(" ");
+  return [`${jour} ${numero}`, mois, annee];
 }
 
 /**

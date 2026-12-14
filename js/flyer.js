@@ -36,8 +36,9 @@
      SOUTH GARDEN                de bout en bout, coupé par la photo : le nom (ou l’accroche)
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où
      @MINIMUM                    où
-     VENDREDI                    quand, et quoi
-     18 DÉCEMBRE 2026
+     VENDREDI 18                 quand (le client, 14.12.2026 : « mets le 18
+     DÉCEMBRE                    après vendredi et le décembre à la ligne, et
+     2026                        2026 à la ligne »), et quoi
      SET+STREAM / 18H00–21H00
      ENTRÉE LIBRE                le prix
 
