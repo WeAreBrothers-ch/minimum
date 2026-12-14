@@ -90,14 +90,20 @@
   /* Code couleur (demande du client, 26.11.2026) : une couleur par rubrique,
      la même partout (accueil, titres de page, agenda, pied de page).
      Rouge le cinéma (le rouge feu RAL 3000 de la salle, gardé), rose la
-     musique (soirées du club et lives de la radio), jaune l'agenda, grenat
+     musique (soirées du club et lives de la radio), blanc cassé l'agenda
+     (jaune jusqu'au 14.12.2026), grenat
      les infos. Le texte posé dessus est blanc sur le rouge et le grenat,
-     noir sur le rose et le jaune : 7:1 au moins partout (paires.txt).
+     noir sur le rose et le blanc cassé : 7:1 au moins partout (paires.txt).
      Le vert reste celui de l'argent, l'orange celui d'un problème. */
   --rouge: #a72920;
   --rose: #f48fbf;
   --jaune: #f6d82b;
   --grenat: #6b1222;
+  /* Le blanc cassé de l'agenda (le client, 14.12.2026 : « le carré jaune
+     (agenda) tu peux le mettre en blanc cassé : RAL 9010 : je pense que ça
+     sera plus beau ») : RAL 9010, blanc pur. Avant, l'agenda était jaune
+     (--jaune). Texte noir dessus : 17:1. */
+  --blanc-casse: #f1ece1;
   /* Le vert de l'argent (19.11.2026) : plus soutenu que l'ancien vert pâle,
      pour ressortir à côté des rouges ; texte noir, contraste de 7:1. Au
      survol, un cran plus foncé (5:1). */
@@ -135,7 +141,7 @@
   --texte-musique: var(--noir);
   --pastille-radio: var(--rose);
   --texte-radio: var(--noir);
-  --pastille-agenda: var(--jaune);
+  --pastille-agenda: var(--blanc-casse);
   --texte-agenda: var(--noir);
   --pastille-infos: var(--grenat);
   --texte-infos: var(--blanc);

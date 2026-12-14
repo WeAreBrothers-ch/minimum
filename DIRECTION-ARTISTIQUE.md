@@ -86,6 +86,11 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
 
+- **L'agenda en blanc cassé** (« le carré jaune (agenda) tu peux le
+  mettre en blanc cassé : RAL 9010 : je pense que ça sera plus beau ») :
+  `--pastille-agenda` passe du jaune au RAL 9010 (#f1ece1), partout où
+  l'agenda a sa couleur (carré de l'accueil, bandeau de la page, jour
+  d'aujourd'hui).
 - **Le flyer, le soir : le texte collé, tout à la même taille** (« merci
   de coller le texte (pas d'espace entre @minimum et vendredi) et tous
   les caractères de la même taille merci », sur une photo du flyer de
@@ -412,7 +417,7 @@ l'accueil, case du titre de chaque page, agenda, pied de page.
 |---|---|---|
 | Rouge (`--rouge`, #a72920, le rouge feu RAL 3000 de la salle) | Cinéma | blanc, 7:1 |
 | Rose (`--rose`, #f48fbf) | Musique (l'ancienne « Nuit » : les soirées du club) et Radio, qui en fait partie | noir, 9,5:1 |
-| Jaune (`--jaune`, #f6d82b) | Agenda | noir, 14,8:1 |
+| Blanc cassé RAL 9010 (`--blanc-casse`, #f1ece1) | Agenda (jaune `--jaune` #f6d82b jusqu'au 14.12.2026) | noir, 17:1 |
 | Grenat (`--grenat`, #6b1222) | Infos (et la case MERCI) | blanc, 12:1 |
 | Vert (#3cab64) | L'argent, inchangé | noir, 7,2:1 |
 | Orange | Un problème, inchangé | noir |
