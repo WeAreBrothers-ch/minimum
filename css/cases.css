@@ -515,20 +515,21 @@ main [data-remplir]:empty {
   text-decoration: none;
 }
 
-/* La signature, un lien vers le site de WeAreBrothers. Le pavé du survol
-   déborde un peu de chaque côté : le texte ne bouge pas. */
+/* La signature, un lien vers le site de WeAreBrothers. Toute la bande
+   est le lien, pas seulement le nom (Eliott, 14.12.2026 : « que tout soit
+   cliquable, pas juste le nom ») : au survol, toute la bande s'inverse. */
 .pied__signature {
   order: 2;
-  padding: var(--espace-2) var(--marge) calc(var(--espace-2) + env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 0;
   font-size: 0.75rem;
 }
 
 .pied__signature a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: 1.5rem;
-  margin-inline: calc(var(--espace-1) * -1);
-  padding-inline: var(--espace-1);
+  padding: var(--espace-2) var(--marge) calc(var(--espace-2) + env(safe-area-inset-bottom));
 }
 
 /* Ni soulignement ni flèche (demande du client, 09.12.2026) : au survol,
