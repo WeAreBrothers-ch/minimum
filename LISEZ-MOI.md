@@ -129,8 +129,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - Le flyer en JPEG, pour les réseaux (le client, 14.12.2026) :
   `js/flyer-jpeg.js` pose le flyer hors de l'écran à 540 px, relève où la
   page a mis la photo et chaque lettre, et redessine tout sur une toile de
-  1080 × 1620. Le bouton est sur la fiche d'une soirée (le bouton seul,
-  sans le flyer en petit : Eliott, 14.12.2026), sous l'essai de la machine à flyers et
+  1080 × 1620. Le bouton est sur la fiche d'une soirée (toute une case,
+  sans le flyer en petit : Eliott et le client, 14.12.2026), sous l'essai de la machine à flyers et
   dans l'onglet « Flyer » du Studio. Sur téléphone, il ouvre le partage
   (Instagram, WhatsApp, enregistrer l'image) ; ailleurs, il télécharge
   `nom-minimum.jpg`. La photo est relue depuis la CDN de Sanity, qui
@@ -154,8 +154,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   La case Budgette (la location de la salle, le client, 13.12.2026), dans
   les deux murs, mène à « Location de la salle » sur la page Infos :
   `carteLocation` dans `js/carte-boutons.js`, l'image dans
-  `assets/img/location/` (360 et 720 px, le haut de l'annonce du client
-  complété en blanc jusqu'au carré).
+  `assets/img/location/budgette-bande-*.webp` (360 et 720 px, le logo du
+  client en bande, sans blanc autour : format `bande` du mur, 14.12.2026).
 - Design : celui de Zinéma, déguisé (tableau de cases, `css/cases.css`,
   `css/acces.css`) ; voir `DIRECTION-ARTISTIQUE.md`.
 - Toutes les valeurs de style sont dans `css/jetons.css`.
@@ -171,7 +171,7 @@ site lit le programme publié dans le projet Sanity de Minimum
 | Séances | la Planification (`screening`) : film, jour, heure ; « Complet » et « Annulée » |
 | Films | ceux d'une séance de la Planification, et ceux cochés « Prochainement » ; affiche, photos, presse, invité·e |
 | Tarifs du cinéma | Réglages, `tarifsCinema` |
-| Soirées | `soiree` : ouverture, fin, line-up (fiches d'artiste), tarifs, affiche, texte du flyer, état de la vente |
+| Soirées | `soiree` : ouverture, fin, line-up (fiches d'artiste, dont l'Instagram et « Où l'écouter » : la case Réseaux sociaux de la fiche), tarifs, affiche, texte du flyer, état de la vente |
 | Jours de fermeture | `sansFilm` « Vacances » ou « Fermé pour travaux » posé dans la Planification : l'agenda écrit « Cinéma fermé » ce jour-là, sans heure ni lien |
 | Lives | `emission` : heure, durée (la fin du flyer), vidéo, visuel, texte du flyer ; « En direct » pendant sa durée |
 

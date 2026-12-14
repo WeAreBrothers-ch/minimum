@@ -10,7 +10,15 @@
    soirées » en haut (la case Musique du pied de page y mène), plus
    d’intitulé « Adresse » (« on voit que c’est une adresse »), et pas de
    line-up quand il ne fait que répéter le nom de la soirée (South Garden
-   à 18 h, qui ouvre à 18 h). */
+   à 18 h, qui ouvre à 18 h).
+
+   Le 14.12.2026 (le client) : une case Réseaux sociaux, comme les liens
+   d’un film (« j'ai rajouté à la main l'insta du collectif de djays mais
+   il est pas actif ») : les comptes des artistes du line-up, une case
+   chacun ; et une adresse écrite dans le texte devient un lien. La case
+   du flyer en JPEG est le bouton tout entier (« le bouton Télécharger le
+   flyer en jpeg est top mais il faut que tu actives toute la case :
+   c'est plus beau que ces stickers »). */
 
 import { caisseHTML } from "../billetterie/panneau-html.js";
 import { monterPanneau } from "../billetterie/panneau.js";
@@ -22,6 +30,7 @@ import { flyerSoireeHTML } from "../flyer.js";
 import { boutonFlyerHTML, brancherFlyerJpeg } from "../flyer-jpeg.js";
 import { GOOGLE_MAPS } from "../config.js";
 import { caseBilletsHTML } from "./detail-cases.js";
+import { liensHTML } from "./film-commun.js";
 
 /** @typedef {import("../types.js").Soiree} Soiree */
 /** @typedef {import("../billetterie/panneau-html.js").OptionsPanneau} OptionsPanneau */
@@ -121,6 +130,39 @@ function lineUpHTML(soiree) {
 }
 
 /**
+ * Le texte de la soirée ; une adresse web écrite dedans devient un lien,
+ * qui s’ouvre à côté (la radio continue sur Minimum).
+ * @param {string} texte
+ * @returns {string}
+ */
+function texteAvecLiens(texte) {
+  return texte
+    .split(/(https?:\/\/[^\s<>"]+)/)
+    .map((morceau, i) => {
+      if (i % 2 === 0) return echapper(morceau);
+      /* La ponctuation qui suit une adresse n’en fait pas partie. */
+      const [, adresse = morceau, reste = ""] = /^(.*?)([.,;:!?)]*)$/.exec(morceau) ?? [];
+      return (
+        `<a class="soiree__lien" href="${echapper(adresse)}" target="_blank" rel="noopener">${echapper(adresse)}` +
+        `<span class="visuellement-cache"> (nouvel onglet)</span></a>${echapper(reste)}`
+      );
+    })
+    .join("");
+}
+
+/**
+ * La case Réseaux sociaux : les comptes du line-up, une case chacun, comme
+ * les liens d’un film (le client, 14.12.2026).
+ * @param {Soiree} soiree
+ * @returns {string}
+ */
+function reseauxHTML(soiree) {
+  const liens = soiree.reseaux ?? [];
+  if (liens.length === 0) return "";
+  return `<h2 class="soiree__titre-suite">Réseaux sociaux</h2>${liensHTML(liens)}`;
+}
+
+/**
  * Le bouton qui donne le flyer de la soirée en JPEG pour les réseaux (le
  * client, 14.12.2026 : « il faut que les visiteurs du site puissent le
  * copier facilement sous forme de Jpeg pour alimenter leurs réseaux (idem
@@ -142,7 +184,9 @@ function flyerDeLaSoireeHTML() {
  * @returns {string}
  */
 function ficheHTML(soiree, options) {
-  const suite = `${soiree.description ? `<p class="soiree__texte">${echapper(soiree.description)}</p>` : ""}${lineUpHTML(soiree)}${flyerDeLaSoireeHTML()}`;
+  const suite =
+    (soiree.description ? `<p class="soiree__texte">${texteAvecLiens(soiree.description)}</p>` : "") +
+    `${lineUpHTML(soiree)}${reseauxHTML(soiree)}${flyerDeLaSoireeHTML()}`;
   const { affiche } = soiree;
   /* Sans dimensions connues, on la range comme une affiche, en hauteur. */
   const enLargeur = (affiche?.largeur ?? 0) > 0 && (affiche?.largeur ?? 0) >= (affiche?.hauteur ?? Infinity);

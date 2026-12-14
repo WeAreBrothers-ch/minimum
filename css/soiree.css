@@ -176,6 +176,8 @@
   max-width: calc(var(--mesure) + var(--marge-case) * 2);
   padding: var(--espace-4) var(--marge-case);
   font-weight: var(--graisse-moyenne);
+  /* Les retours à la ligne écrits dans le Studio restent (14.12.2026). */
+  white-space: pre-line;
 }
 
 .soiree__titre-suite {
@@ -234,17 +236,40 @@
   letter-spacing: var(--interlettre-capitales);
 }
 
-/* ---------- Le bouton du flyer en JPEG, pour les réseaux ----------
+/* ---------- Le texte : une adresse écrite dedans est un lien ---------- */
+.soiree__lien {
+  overflow-wrap: anywhere;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.soiree__lien:focus-visible {
+  outline: var(--trait) solid var(--encre);
+  outline-offset: 2px;
+}
+
+/* ---------- Réseaux sociaux : une case par compte (14.12.2026) ----------
+   Les cases de liens d'un film (.lien-sortie, detail.css) : sous le
+   titre, la première ne redouble pas son trait. */
+.soiree__titre-suite + .detail__liens li:first-child {
+  border-top: 0;
+}
+
+.soiree__passages + .soiree__titre-suite {
+  border-top: var(--trait) solid var(--encre);
+}
+
+/* ---------- Le flyer en JPEG, pour les réseaux ----------
    (le client, 14.12.2026 : « il faut que les visiteurs du site puissent le
    copier facilement sous forme de Jpeg pour alimenter leurs réseaux »).
-   En bas de la case, sous le texte et le line-up. */
+   En bas de la case, sous le texte, le line-up et les réseaux. Toute la
+   case est le bouton (le client, le même jour : « il faut que tu actives
+   toute la case : c'est plus beau que ces stickers ») : au survol, elle se
+   remplit du rose de la musique ; avant, une pastille rose dans la case. */
 .soiree__flyer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--espace-3);
   margin-top: auto;
-  padding: var(--espace-3) var(--marge-case);
 }
 
 .soiree__flyer:not(:first-child) {
@@ -252,33 +277,42 @@
 }
 
 .soiree__flyer-bouton {
-  padding: var(--espace-2) var(--espace-3);
+  flex: 1;
+  min-height: 3.5rem;
+  padding: var(--espace-3) var(--marge-case);
   font: inherit;
   font-weight: var(--graisse-nom);
   line-height: 1.1;
   text-align: left;
   text-transform: uppercase;
   letter-spacing: var(--interlettre-capitales);
-  color: var(--texte-musique);
-  background: var(--pastille-musique);
+  color: var(--encre);
+  background: transparent;
   border: 0;
   cursor: pointer;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 
 .soiree__flyer-bouton:disabled {
-  opacity: 0.5;
+  color: var(--gris-filtre);
   cursor: progress;
 }
 
 .soiree__flyer-bouton:focus-visible {
-  outline: var(--trait) solid var(--encre);
-  outline-offset: var(--trait);
+  outline: none;
+  color: var(--texte-musique);
+  background: var(--pastille-musique);
+}
+
+.soiree__flyer-bouton:not(:disabled):active {
+  color: var(--texte-musique);
+  background: var(--pastille-musique);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .soiree__flyer-bouton:not(:disabled):hover {
-    color: var(--noir);
-    background: var(--blanc);
+    color: var(--texte-musique);
+    background: var(--pastille-musique);
   }
 
   .soiree__lieu:hover {

@@ -85,6 +85,7 @@
  * @property {string | null} age
  * @property {Tarif[]} tarifs
  * @property {Image | null} affiche
+ * @property {Lien[]} [reseaux]      Les comptes du line-up (Instagram, où l’écouter), pour la case Réseaux sociaux.
  * @property {string} [accroche]     Ce que le flyer écrit en grand, si ce n’est pas le nom (« #southgardenlovesyou »).
  * @property {string[]} [presentation]  Les lignes sous le nom (« DJ collective », « Neuchâtel »).
  * @property {string} [entree]       Le prix, s’il est dit : « Entrée libre ».
@@ -130,10 +131,10 @@
 
 /**
  * La place d’une case dans une colonne du mur : un carré (un onglet,
- * Instagram, Facebook, le flyer d’une photo carrée ou en largeur) ou 2:3
- * (une affiche, le flyer d’une photo en hauteur). colonne.js en tire
- * des hauteurs en pixels entiers.
- * @typedef {"carre" | "23"} FormatCase
+ * Instagram, Facebook), 2:3 (une affiche, un flyer) ou une bande en
+ * largeur (la case Budgette, son logo sans blanc autour, 14.12.2026).
+ * colonne.js en tire des hauteurs en pixels entiers.
+ * @typedef {"carre" | "23" | "bande"} FormatCase
  */
 
 /**

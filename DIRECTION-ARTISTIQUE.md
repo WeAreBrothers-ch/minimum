@@ -86,6 +86,31 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
 
+- **Le texte du flyer collé au bord de la photo, un peu plus petit**
+  (midi : « j'aimerais faire encore un essai avec le flyer avec le haut
+  du texte collé à la limite de l'image comme l'exemple du Temps et les
+  caractères un peu plus petits que ça respire mieux : au final avec un
+  pied de page un peu plus grand »). Le haut des capitales du nom touche
+  le bas de la photo sans mordre dessus (`--morsure`, 0,16 de la taille
+  au lieu de 0,34) ; tout le texte fait 90 % de la taille où le nom irait
+  de bout en bout (`RESPIRATION`, `js/flyer-forme.js`) : 9,06 % de la
+  largeur pour South Garden au lieu de 10,07 %, et le vert du bas passe
+  d'environ 4 % à 10 % de la largeur. Remplace la morsure d'un quart du
+  point suivant.
+- **Accueil : Budgette en bande** (« Budgette va falloir l'ajuster à
+  l'image, c'est moche comme ça » ; « plus petit avec juste le Budgette,
+  sans l'espace blanc » : « oui ») : voir plus bas.
+- **Fiche d'une soirée : Réseaux sociaux** (« j'ai rajouté à la main
+  l'insta du collectif de djays mais il est pas actif. Comme pour les
+  films il nous faudrait une case Réseaux sociaux dans la page de tous les
+  événements ») : sous le line-up, une case par compte des artistes du
+  line-up (l'Instagram de la fiche d'artiste, puis « Où l'écouter »),
+  comme les liens d'un film ; une adresse écrite dans le texte devient un
+  lien, et les retours à la ligne du texte restent.
+- **Le flyer en JPEG : toute la case** (« le bouton Télécharger le flyer
+  en jpeg est top mais il faut que tu actives toute la case : c'est plus
+  beau que ces stickers ») : plus de pastille rose ; la case entière est
+  le bouton, et se remplit de rose au survol.
 - **Le flyer reste en noir, la date sur trois lignes** (« tout en noir
   marche mieux : mets le 18 après vendredi et le décembre à la ligne, et
   2026 à la ligne », après deux essais : le haut des lettres coupé par la
@@ -96,8 +121,8 @@ du 13.12.2026.
 - **Le flyer en JPEG** (« quand le flyer sera fini il faut que les
   visiteurs du site puissent le copier facilement sous forme de Jpeg pour
   alimenter leurs réseaux (idem pour nous) : c'est à ça que sert la
-  machine à flyers ») : sur la fiche de chaque soirée, un bouton rose
-  seul (sans le flyer en petit, Eliott : « fais juste un bouton ») « Télécharger le flyer (JPEG) », « Partager le
+  machine à flyers ») : sur la fiche de chaque soirée, une case-bouton
+  seule (rose jusqu'à midi, puis toute la case : voir plus haut) (sans le flyer en petit, Eliott : « fais juste un bouton ») « Télécharger le flyer (JPEG) », « Partager le
   flyer » sur téléphone ; le même bouton, vert, sous l'essai de la
   machine à flyers et dans l'onglet « Flyer » du Studio. 1080 × 1620 px,
   le flyer du site à l'identique.
@@ -223,8 +248,12 @@ Cette section remplace ce qui la contredit plus bas.
   gauche et à droite ça nous aidera »). Le haut de l'annonce du client
   (le nom en bleu, la bande orange, « Rent your own Private Cinema »),
   complété en blanc en bas jusqu'au carré (« garder juste le haut et
-  compléter en blanc en bas jusqu'à ce que tu obtiennes un carré »). Un
-  carré comme les rubriques ; sur ordinateur, dans la deuxième et la
+  compléter en blanc en bas jusqu'à ce que tu obtiennes un carré »). Le
+  14.12.2026, le client : « Budgette va falloir l'ajuster à l'image, c'est
+  moche comme ça » ; Eliott : « plus petit avec juste le Budgette, sans
+  l'espace blanc » : « oui ». La case est maintenant une bande, le logo
+  avec une marge égale tout autour (format `bande`, 0,55 de la largeur).
+  Sur ordinateur, dans la deuxième et la
   quatrième colonne, jamais collé à un autre carré dans le mur Cinéma.
   Elle mène à « Location de la salle », sur la page Infos.
 - **La machine à flyers ne rogne plus jamais une photo** (« la photo de

@@ -27,10 +27,12 @@
      la place que la photo laisse : le flyer garde sa forme, 2:3 comme une
      affiche de film, de la taille des affiches du mur (le client,
      13.12.2026).
-   - La morsure : la bande remonte sur la photo, et le bord de la photo
-     coupe le haut des lettres du nom, au quart de leur hauteur, comme le
-     titre du Temps. La bande elle-même est transparente : seul le texte
-     passe sur la photo.
+   - La morsure : la bande remonte sur la photo juste assez pour que le
+     haut des capitales du nom touche le bord de la photo, sans mordre
+     dessus, comme le titre du Temps (le client, 14.12.2026 : « le haut du
+     texte collé à la limite de l'image »). La bande elle-même est
+     transparente. Le texte fait 90 % de la taille où le nom irait de bout
+     en bout, « que ça respire mieux » ; le vert du bas grandit d'autant.
    - Sans image, la bande fait tout le flyer, en 2:3, le nom en haut.
    - Une seule couleur en grand aplat, le vert acide (le rose fluo en
      alternance, essayé le 13.12.2026, est retiré le soir même). Tout en
@@ -69,9 +71,10 @@
   /* La part de la largeur que garde la photo, en pour cent (toute, sans
      les attributs). */
   --part-photo: calc((var(--photo-d, 10) * 10 + var(--photo-u, 0)) * 1%);
-  /* De combien la bande remonte sur la photo : la marge, et le haut du nom
-     jusqu'au quart des capitales (0,34 de sa taille). */
-  --morsure: calc(var(--air) + var(--taille-texte) * 0.34);
+  /* De combien la bande remonte sur la photo : la marge, et le haut de la
+     ligne jusqu'au haut des capitales (0,16 de sa taille) : elles touchent
+     le bord de la photo. Avant le 14.12.2026 à midi, 0,34 : il les coupait. */
+  --morsure: calc(var(--air) + var(--taille-texte) * 0.16);
 }
 
 /* Les chiffres, un par attribut. Des attributs et non un style : la

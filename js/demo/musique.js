@@ -86,6 +86,7 @@ const SOUTH_GARDEN = {
   entree: "Entrée libre",
   description: "Vernissage du Minimum Club, avec le collectif de DJ neuchâtelois South Garden aux platines. Entrée libre.",
   lineUp: [{ debut: "18:00", nom: "South Garden", precision: "DJ set" }],
+  reseaux: [{ genre: "Instagram", source: "@southgardenlovesyou", url: "https://www.instagram.com/southgardenlovesyou/" }],
   age: null,
   tarifs: [],
   affiche: {

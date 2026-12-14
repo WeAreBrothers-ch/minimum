@@ -79,3 +79,8 @@
 .moitie__colonne [data-format="carre"] {
   height: var(--hauteur-carre, auto);
 }
+
+/* La case Budgette : son logo en bande (14.12.2026). */
+.moitie__colonne [data-format="bande"] {
+  height: var(--hauteur-bande, auto);
+}

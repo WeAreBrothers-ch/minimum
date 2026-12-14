@@ -70,7 +70,7 @@ const REQUETE = `{
   "tarifsCinema": *[_id == "reglagesMinimum"][0].tarifsCinema[]{cle, libelle, detail, prix},
   "soirees": *[_type == "soiree" && defined(date) && defined(ouverture) && date >= $depuis]{
     "id": _id, "titre": title, date, ouverture, fin, description, age, status, accroche, presentation, entree,
-    "lineUp": lineUp[]{debut, precision, "nom": artiste->nom},
+    "lineUp": lineUp[]{debut, precision, "nom": artiste->nom, "instagram": artiste->instagram, "liens": artiste->liens[]{label, url}},
     "tarifs": tarifs[]{cle, libelle, detail, prix},
     ${image("affiche", "affiche", '"Affiche de la soirée " + ^.title')}
   },
@@ -241,6 +241,7 @@ function lireSoiree(ligne) {
     const debut = lireHeure(p.debut);
     if (nom && debut) lineUp.push({ debut, nom, precision: lireTexte(p.precision) ?? "" });
   }
+  const reseaux = reseauxDuLineUp(lignes(ligne.lineUp));
   return {
     id,
     titre,
@@ -249,6 +250,7 @@ function lireSoiree(ligne) {
     fin: lireHeure(ligne.fin),
     description: lireTexte(ligne.description),
     lineUp,
+    ...(reseaux.length > 0 ? { reseaux } : {}),
     age: lireTexte(ligne.age),
     tarifs: lireTarifs(ligne.tarifs),
     affiche: lireImage(ligne.affiche),
@@ -309,6 +311,38 @@ function lireEmission(ligne, maintenant) {
     ...texteDuFlyer(ligne),
     ...(formule ? { formule } : {}),
   };
+}
+
+/** Un compte Instagram tel que le Studio l’écrit (« @nom.du.compte »). */
+const COMPTE_INSTAGRAM = /^@?([A-Za-z0-9._]{1,30})$/;
+
+/**
+ * Les comptes des artistes du line-up, pour la case Réseaux sociaux de la
+ * soirée (le client, 14.12.2026 : « j'ai rajouté à la main l'insta du
+ * collectif de djays mais il est pas actif. Comme pour les films il nous
+ * faudrait une case Réseaux sociaux dans la page de tous les
+ * événements ») : l’Instagram de la fiche d’artiste, puis « Où
+ * l’écouter ». Un même lien n’est donné qu’une fois.
+ * @param {Record<string, unknown>[]} passages
+ * @returns {import("./types.js").Lien[]}
+ */
+function reseauxDuLineUp(passages) {
+  /** @type {import("./types.js").Lien[]} */
+  const liens = [];
+  const deja = new Set();
+  /** @param {string} genre @param {string} source @param {string | null} url */
+  const ajouter = (genre, source, url) => {
+    if (!url || deja.has(url)) return;
+    deja.add(url);
+    liens.push({ genre, source, url });
+  };
+  for (const p of passages) {
+    const nom = lireTexte(p.nom) ?? "";
+    const compte = COMPTE_INSTAGRAM.exec(lireTexte(p.instagram) ?? "")?.[1];
+    if (compte) ajouter("Instagram", `@${compte}`, `https://www.instagram.com/${compte}/`);
+    for (const l of lignes(p.liens)) ajouter(lireTexte(l.label) ?? "Écouter", nom, lireAdresseWeb(l.url));
+  }
+  return liens;
 }
 
 /**

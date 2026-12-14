@@ -63,9 +63,10 @@ export function cartesReseaux() {
 
 /**
  * La case Budgette : la location de la salle. Le haut de l’annonce du
- * client (le nom, la bande orange, « Rent your own Private Cinema »),
- * complété en blanc en bas jusqu’au carré (« garder juste le haut et
- * compléter en blanc en bas jusqu’à ce que tu obtiennes un carré »).
+ * client (le nom, la bande orange, « Rent your own Private Cinema »), en
+ * bande, juste le logo et une marge égale tout autour (le client,
+ * 14.12.2026 : « va falloir l’ajuster à l’image, c’est moche comme ça » ;
+ * avant, elle était complétée en blanc jusqu’au carré).
  * Elle mène à « Location de la salle », sur la page Infos.
  * @returns {Carte}
  */
@@ -75,15 +76,15 @@ export function carteLocation() {
     id: "location-budgette",
     titre: "Budgette",
     lien: "infos/#b-location",
-    image: { url: "assets/img/location/budgette-720.webp", alt: "Budgette, Rent your own Private Cinema : louer la salle du Minimum" },
+    image: { url: "assets/img/location/budgette-bande-720.webp", alt: "Budgette, Rent your own Private Cinema : louer la salle du Minimum" },
     ligne: "",
     etat: "",
-    format: "carre",
+    format: "bande",
   };
 }
 
 /**
- * La case Budgette dans le mur : l’annonce, carrée, en lien.
+ * La case Budgette dans le mur : le logo, en bande, en lien.
  * @param {Carte} carte
  * @param {string} lien
  * @param {string} cache    Attributs en plus (copie cachée).
@@ -94,9 +95,9 @@ export function locationHTML(carte, lien, cache, racine) {
   const alt = carte.image?.alt ?? carte.titre;
   return (
     `<a class="carte carte--location" href="${echapper(lien)}" data-format="${carte.format}"${cache}>` +
-    `<img class="carte__image" src="${racine}assets/img/location/budgette-720.webp" ` +
-    `srcset="${racine}assets/img/location/budgette-360.webp 360w, ${racine}assets/img/location/budgette-720.webp 720w" ` +
-    `sizes="(min-width: 56rem) 25vw, 50vw" width="720" height="720" alt="${echapper(alt)}" decoding="async"></a>`
+    `<img class="carte__image" src="${racine}assets/img/location/budgette-bande-720.webp" ` +
+    `srcset="${racine}assets/img/location/budgette-bande-360.webp 360w, ${racine}assets/img/location/budgette-bande-720.webp 720w" ` +
+    `sizes="(min-width: 56rem) 25vw, 50vw" width="720" height="396" alt="${echapper(alt)}" decoding="async"></a>`
   );
 }
 

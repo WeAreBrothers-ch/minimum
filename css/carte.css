@@ -156,10 +156,10 @@
 
 /* Au clavier, un contour noir et un blanc dedans : l'un se voit sur les
    couleurs claires, l'autre sur les foncées. */
-/* La case Budgette (la location de la salle, 13.12.2026) : l'annonce du
-   client, carrée, sur le blanc qui la complète en bas. */
+/* La case Budgette (la location de la salle, 13.12.2026) : le logo du
+   client en bande, sans le blanc qui le complétait en carré (14.12.2026). */
 .carte--location {
-  aspect-ratio: 1;
+  aspect-ratio: 720 / 396;
   background: var(--blanc);
 }
 

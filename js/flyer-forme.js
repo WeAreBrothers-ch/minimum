@@ -11,6 +11,16 @@
    - « c’est important que le texte morde un peu sur l’image […] pour que
      ça soit un tout : pas juste deux bandes » (comme les titres du Temps).
 
+   Le 14.12.2026 à midi, le client : « j'aimerais faire encore un essai
+   avec le flyer avec le haut du texte collé à la limite de l'image comme
+   l'exemple du Temps et les caractères un peu plus petits que ça respire
+   mieux : au final avec un pied de page un peu plus grand ». Le haut des
+   capitales touche donc le bas de la photo, sans mordre dessus, et le
+   texte fait 90 % de la taille où le nom irait de bout en bout : le vert
+   qui reste, en bas, grandit d'autant. Avant (le 14.12.2026, quelques
+   heures), le bord de la photo coupait le quart du haut des capitales,
+   et le nom allait de bout en bout.
+
    Le soir du 13.12.2026, le client veut « que les flyers aient la même
    taille que les images de cinéma » : plus de flyer carré, tous en 2:3.
 
@@ -24,9 +34,10 @@
    La machine fait donc, pour toutes les photos :
      la photo entière, à sa forme, en haut, jamais rognée ;
      dessous, la bande de couleur, avec tout le texte ; le nom en premier,
-     en noir comme le reste, de bout en bout : le bord de la photo coupe
-     le haut de ses lettres, comme le titre du Temps que le client a donné
-     en modèle (Eliott, 14.12.2026 : « le titre des flyers doit couper
+     en noir comme le reste, presque de bout en bout (90 %) : le haut de
+     ses capitales touche le bord de la photo, comme le titre du Temps que
+     le client a donné en modèle (avant midi le 14.12.2026, le bord coupait
+     le haut des lettres ; Eliott, 14.12.2026 : « le titre des flyers doit couper
      l’image comme sur cet exemple, pas directement sur l’image », puis
      « mets south garden encore plus gros et en noir, faut qu’il
      remplisse de bout en bout ») ; le reste collé dessous, à la même
@@ -73,9 +84,12 @@
 /** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
     c’est un onglet ou un réseau, un carré uni de sa couleur (le client,
     12.12.2026 : « entrecoupé de carrés unis »), toute la largeur de la
-    colonne comme les autres cases ; 2:3, une affiche de film, ou un flyer.
+    colonne comme les autres cases ; 2:3, une affiche de film, ou un flyer ;
+    la bande, le logo Budgette tel quel, sans le blanc qui le complétait
+    en carré (le client, 14.12.2026 : « Budgette, va falloir l’ajuster à
+    l’image »).
     @type {Readonly<Record<FormatCase, number>>} */
-export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5 });
+export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, bande: 0.55 });
 
 /* Les mesures du texte, en pour cent de la largeur du flyer (cqi dans
    css/flyer.css) ; elles doivent rester les mêmes des deux côtés. */
@@ -93,11 +107,16 @@ const LIGNES_DU_NOM = 3;
 const TAILLE_MIN = 4;
 /** L’interligne (line-height du texte). */
 const INTERLIGNE = 1.05;
-/** Où le bord de la photo coupe la première ligne, depuis le haut de la
-    ligne, en tailles du texte (--morsure) : au quart du haut des capitales
-    (elles vont de 0,16 à 0,86 dans une ligne de 1,05, mesuré le
-    14.12.2026), comme le titre du Temps que le client a donné en modèle. */
-const MORSURE = 0.34;
+/** Où passe le bord de la photo dans la première ligne, depuis le haut de
+    la ligne, en tailles du texte (--morsure) : au haut des capitales (elles
+    vont de 0,16 à 0,86 dans une ligne de 1,05, mesuré le 14.12.2026), qui
+    touchent ainsi la photo sans mordre dessus (le client, 14.12.2026 :
+    « le haut du texte collé à la limite de l'image comme l'exemple du
+    Temps ») ; avant, 0,34 : le bord coupait le quart du haut des lettres. */
+const MORSURE = 0.16;
+/** La part de la taille « de bout en bout » que prend le texte : un peu
+    plus petit, « que ça respire mieux » (le client, 14.12.2026). */
+const RESPIRATION = 0.9;
 /** Une espace, en cadratins (mesurée le 14.12.2026). */
 const ESPACE = 0.2;
 /** Ce qu’on laisse en plus au bout d’une ligne qui doit tenir, en
@@ -305,8 +324,8 @@ function auCentieme(n) {
  * - les lignes du nom (lignesDuNom) : une s’il tient de bout en bout à 7 %
  *   au moins, sinon deux ou trois (voir leNom) ;
  * - la taille de tout le texte, le nom compris (taille, en pour cent de la
- *   largeur) : celle où le nom va de bout en bout, chaque mot tenant dans
- *   la largeur, tant que la photo n’y perd rien (voir plus bas) ;
+ *   largeur) : 90 % de celle où le nom va de bout en bout, chaque mot
+ *   tenant dans la largeur, tant que la photo n’y perd rien (voir plus bas) ;
  * - la part de la largeur que garde la photo (largeur ; 1 : toute ; moins :
  *   elle a rapetissé pour laisser sa place à la bande).
  * @param {Image | null} image
@@ -318,7 +337,10 @@ export function ceQueFaitLaMachine(image, nom, lignesBande) {
   const place = 100 - 2 * AIR;
   const { lignes: lignesDuNom, taille: deBoutEnBout } = leNom(nom);
   const n = lignesDuNom.length;
-  let taille = Math.max(TAILLE_MIN, auCentieme(Math.min(deBoutEnBout, place / (plusLongMot(lignesBande) + JEU))));
+  let taille = Math.max(
+    TAILLE_MIN,
+    auCentieme(Math.min(deBoutEnBout * RESPIRATION, place / (plusLongMot(lignesBande) + JEU)))
+  );
   const forme = (/** @type {number} */ largeur) => ({ format: /** @type {FormatCase} */ ("23"), lignesDuNom, taille, largeur });
   if (!image) {
     /* Sans photo, le texte remplit le flyer ; il ne doit pas en sortir. */

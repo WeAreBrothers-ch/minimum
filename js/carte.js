@@ -10,8 +10,8 @@
      de Minimum, YouTube à la chaîne @MinimumNeuch (le client, 13.12.2026 :
      « un carré rouge youtube à gauche qui pointe sur la chaîne youtube du
      minimum directement »).
-   - Budgette : la location de la salle, l’annonce du client en carré
-     blanc (carte-boutons.js, 13.12.2026).
+   - Budgette : la location de la salle, le logo du client en bande,
+     sans blanc autour (carte-boutons.js, 13 puis 14.12.2026).
 
    Chaque case dit sa forme (data-format) : la colonne du mur lui donne une
    hauteur entière en pixels (colonne.js). */
