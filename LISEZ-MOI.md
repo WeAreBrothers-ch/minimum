@@ -129,8 +129,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - Le flyer en JPEG, pour les réseaux (le client, 14.12.2026) :
   `js/flyer-jpeg.js` pose le flyer hors de l'écran à 540 px, relève où la
   page a mis la photo et chaque lettre, et redessine tout sur une toile de
-  1080 × 1620. Le bouton est sur la fiche d'une soirée (avec le flyer en
-  petit, qui fait la même chose), sous l'essai de la machine à flyers et
+  1080 × 1620. Le bouton est sur la fiche d'une soirée (le bouton seul,
+  sans le flyer en petit : Eliott, 14.12.2026), sous l'essai de la machine à flyers et
   dans l'onglet « Flyer » du Studio. Sur téléphone, il ouvre le partage
   (Instagram, WhatsApp, enregistrer l'image) ; ailleurs, il télécharge
   `nom-minimum.jpg`. La photo est relue depuis la CDN de Sanity, qui

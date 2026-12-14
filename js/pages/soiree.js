@@ -121,21 +121,15 @@ function lineUpHTML(soiree) {
 }
 
 /**
- * Le flyer de la soirée, en petit, et le bouton qui le donne en JPEG pour
- * les réseaux (le client, 14.12.2026 : « il faut que les visiteurs du site
- * puissent le copier facilement sous forme de Jpeg pour alimenter leurs
- * réseaux (idem pour nous) »). Le flyer lui-même fait la même chose que le
- * bouton.
- * @param {Soiree} soiree
- * @param {string} racine
+ * Le bouton qui donne le flyer de la soirée en JPEG pour les réseaux (le
+ * client, 14.12.2026 : « il faut que les visiteurs du site puissent le
+ * copier facilement sous forme de Jpeg pour alimenter leurs réseaux (idem
+ * pour nous) »). Le bouton seul, sans le flyer en petit (Eliott, le même
+ * jour : « fais juste un bouton, mets pas le flyer »).
  * @returns {string}
  */
-function flyerDeLaSoireeHTML(soiree, racine) {
-  const flyer = flyerSoireeHTML(soiree, racine, { lien: "#flyer", tailles: "14rem", attributs: " data-flyer-jpeg-aussi" });
-  return (
-    `<div class="soiree__flyer" id="flyer"><div class="soiree__flyer-modele">${flyer}</div>` +
-    `${boutonFlyerHTML("soiree__flyer-bouton")}</div>`
-  );
+function flyerDeLaSoireeHTML() {
+  return `<div class="soiree__flyer" id="flyer">${boutonFlyerHTML("soiree__flyer-bouton")}</div>`;
 }
 
 /**
@@ -148,8 +142,7 @@ function flyerDeLaSoireeHTML(soiree, racine) {
  * @returns {string}
  */
 function ficheHTML(soiree, options) {
-  const racine = document.body.dataset.racine ?? "../";
-  const suite = `${soiree.description ? `<p class="soiree__texte">${echapper(soiree.description)}</p>` : ""}${lineUpHTML(soiree)}${flyerDeLaSoireeHTML(soiree, racine)}`;
+  const suite = `${soiree.description ? `<p class="soiree__texte">${echapper(soiree.description)}</p>` : ""}${lineUpHTML(soiree)}${flyerDeLaSoireeHTML()}`;
   const { affiche } = soiree;
   /* Sans dimensions connues, on la range comme une affiche, en hauteur. */
   const enLargeur = (affiche?.largeur ?? 0) > 0 && (affiche?.largeur ?? 0) >= (affiche?.hauteur ?? Infinity);

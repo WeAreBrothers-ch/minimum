@@ -196,8 +196,7 @@ function telecharger(fichier) {
 }
 
 /**
- * Fait le JPEG du flyer et branche les boutons de la zone (et les éléments
- * marqués data-flyer-jpeg-aussi, comme l’aperçu du flyer) : partager ou
+ * Fait le JPEG du flyer et branche les boutons de la zone : partager ou
  * télécharger. Sans JPEG possible, les boutons s’en vont.
  * @param {ParentNode} zone
  * @param {string} html     Le flyer (js/flyer.js).
@@ -210,7 +209,7 @@ export function brancherFlyerJpeg(zone, html, titre, signal) {
   /* L’image (et sa photo en 1080 px) ne se fait que quand le bouton
      approche de l’écran : pas de téléchargement pour qui ne descend pas. */
   const faire = () => {
-    if (!signal.aborted) preparer(boutons, zone, html, titre, signal);
+    if (!signal.aborted) preparer(boutons, html, titre, signal);
   };
   if (!("IntersectionObserver" in window)) return faire();
   const guet = new IntersectionObserver(
@@ -227,12 +226,11 @@ export function brancherFlyerJpeg(zone, html, titre, signal) {
 
 /**
  * @param {Element[]} boutons
- * @param {ParentNode} zone
  * @param {string} html
  * @param {string} titre
  * @param {AbortSignal} signal
  */
-function preparer(boutons, zone, html, titre, signal) {
+function preparer(boutons, html, titre, signal) {
   flyerEnJpeg(html)
     .then((blob) => {
       if (signal.aborted) return;
@@ -252,7 +250,6 @@ function preparer(boutons, zone, html, titre, signal) {
         }
         bouton.addEventListener("click", agir, { signal });
       }
-      for (const aussi of zone.querySelectorAll("[data-flyer-jpeg-aussi]")) aussi.addEventListener("click", agir, { signal });
     })
     .catch((/** @type {unknown} */ erreur) => {
       console.warn("Flyer en JPEG :", erreur);

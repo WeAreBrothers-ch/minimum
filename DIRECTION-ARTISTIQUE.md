@@ -96,8 +96,8 @@ du 13.12.2026.
 - **Le flyer en JPEG** (« quand le flyer sera fini il faut que les
   visiteurs du site puissent le copier facilement sous forme de Jpeg pour
   alimenter leurs réseaux (idem pour nous) : c'est à ça que sert la
-  machine à flyers ») : sur la fiche de chaque soirée, le flyer en petit
-  et un bouton rose « Télécharger le flyer (JPEG) », « Partager le
+  machine à flyers ») : sur la fiche de chaque soirée, un bouton rose
+  seul (sans le flyer en petit, Eliott : « fais juste un bouton ») « Télécharger le flyer (JPEG) », « Partager le
   flyer » sur téléphone ; le même bouton, vert, sous l'essai de la
   machine à flyers et dans l'onglet « Flyer » du Studio. 1080 × 1620 px,
   le flyer du site à l'identique.
