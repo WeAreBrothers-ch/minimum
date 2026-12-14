@@ -48,9 +48,11 @@
 }
 
 /* ---------- Le titre : un flyer typographique, tout rose ---------- */
+/* Le jour et l'entrée serrés sous le nom (le client, 14.12.2026 :
+   « réduire l'espace entre SOUTH GARDEN et VENDREDI 18 DÉCEMBRE »). */
 .detail.detail--soiree > .detail__tete {
   justify-content: space-between;
-  gap: var(--espace-4);
+  gap: var(--espace-2);
   padding-block: var(--espace-4) var(--espace-3);
   color: var(--texte-musique);
   background: var(--pastille-musique);
@@ -63,6 +65,11 @@
      long que la case n'est jamais coupé : le titre rétrécit (soiree.js). */
   font-size: clamp(2.75rem, 16cqi, 9rem);
   line-height: 0.9;
+}
+
+.soiree__lignes {
+  display: flex;
+  flex-direction: column;
 }
 
 .soiree__jour {

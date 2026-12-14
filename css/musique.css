@@ -3,9 +3,9 @@
    musique : tout le programme au même format d'affiche, puis les lives à
    revoir, une ligne chacun ; le lecteur ne s'ouvre en haut que pour un
    live à revoir. Le direct n'y est pas dit (revu le 10.12.2026). Les
-   flyers sont sans cadre (11.12.2026) : la photo entière en haut, la bande
-   de couleur dessous avec tout le texte, qui mord sur la photo ; en 2:3,
-   vert acide (13.12.2026, flyer.css). */
+   flyers sont sans cadre (11.12.2026) : la photo entière en haut, le nom
+   en blanc sur son bas (14.12.2026), la bande de couleur dessous avec le
+   reste du texte ; en 2:3, vert acide (13.12.2026, flyer.css). */
 
 /* ---------- Le lecteur : un live à revoir ---------- */
 .live {

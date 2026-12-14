@@ -14,16 +14,33 @@
    Le soir du 13.12.2026, le client veut « que les flyers aient la même
    taille que les images de cinéma » : plus de flyer carré, tous en 2:3.
 
+   Revu le 14.12.2026 (le client, sur le flyer de South Garden : « il faut
+   que tu fasses les caractères plus grands : SOUTH GARDEN doit prendre
+   toute la largeur : la première ligne en blanc mord toujours dans
+   l’image du haut (entièrement ou à moitié : à voir ce qui graphiquement
+   est plus agréable à l’œil) » ; « l’idée est d’éviter ce grand espace
+   vert entre l’écriture du haut et celle du bas »).
+
    La machine fait donc, pour toutes les photos :
      la photo entière, à sa forme, en haut, jamais rognée ;
-     dessous, la bande de couleur, avec tout le texte ; sa première ligne
-     est à cheval sur le bas de la photo (la morsure) ;
+     le nom en blanc, posé entièrement sur le bas de la photo, de toute
+     sa largeur (à moitié sur la photo, le bas des lettres blanches se
+     perdrait dans le vert acide) ;
+     dessous, la bande de couleur, avec le reste du texte en noir ;
+     tout le texte à une seule taille, la plus grande où le nom tient sur
+     une ligne (un nom trop long passe à la ligne) : la bande se remplit,
+     sans grand vide entre le haut et le bas ;
      le flyer est toujours en 2:3, la forme d’une affiche de film, comme
      les affiches des films à côté de lui : la bande complète le format.
      Une photo trop haute pour laisser sa place au texte (une photo en
      hauteur) rapetisse, sans être rognée : elle reste calée en haut à
-     gauche, la bande l’entoure à droite et dessous.
-   Sans photo, la bande fait tout le flyer.
+     gauche, la bande l’entoure à droite et dessous ; le nom prend alors
+     la largeur de la photo.
+   Sans photo, la bande fait tout le flyer, le nom en noir en haut.
+
+   Du 13 au 14.12.2026, tout le texte était dans la bande, en noir, à 7 %
+   de la largeur au plus ; sa première ligne était à cheval sur le bas de
+   la photo.
 
    Du 09 au 13.12.2026, une photo bien plus large que haute faisait un
    flyer carré (le client, 09.12.2026 : « si l’image est en paysage, […]
@@ -35,13 +52,11 @@
    d’une photo carrée ou en 4:3 : la photo de South Garden en perdait le
    bas (« on dirait qu’ils présentent des cartons à chaussures »).
 
-   Ici, on prévoit la hauteur du texte pour savoir si la photo doit
-   rapetisser (la page de la machine le dit en clair). css/flyer.css fait
-   la mise en page avec les mêmes mesures ; si la prévision se trompe un
-   peu, c’est la photo qui rapetisse, jamais le texte qui est coupé. Tout le texte du flyer est à une seule taille (le
-   client, 12.12.2026), sans couper un mot : on mesure le plus long mot de
-   tout le texte (taillePourLeNom) ; data-em le dit à css/flyer.css, qui en
-   tire la taille. */
+   Ici, on calcule la taille du texte et la part de la largeur que garde la
+   photo ; js/flyer.js les écrit sur le flyer (data-taille-*, data-photo-*)
+   et css/flyer.css fait la mise en page avec les mêmes mesures. Si la
+   prévision se trompe un peu, c’est la photo qui rapetisse, jamais le
+   texte qui est coupé. */
 
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
@@ -57,16 +72,29 @@ export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5 });
    css/flyer.css) ; elles doivent rester les mêmes des deux côtés. */
 /** La marge autour du texte (--air). */
 const AIR = 4;
-/** La taille du texte, au plus (7cqi). */
-const TAILLE_MAX = 7;
+/** La taille du texte, au plus. */
+const TAILLE_MAX = 11;
+/** En dessous de cette taille, le nom ne tient plus sur une ligne : il
+    passe à la ligne, à la taille de son plus long mot. */
+const TAILLE_UNE_LIGNE = 7;
+/** Au moins (0,5625 rem dans css/flyer.css, sur une colonne de 9 rem). */
+const TAILLE_MIN = 4;
 /** L’interligne (line-height du texte). */
 const INTERLIGNE = 1.05;
 /** L’écart le plus petit entre le haut et le bas de la bande, en tailles de texte (gap). */
 const ECART = 0.6;
-/** De combien le haut du texte monte sur la photo, en tailles de texte, en plus de la marge (--morsure). */
-const MORSURE = 0.5;
 /** Une espace, en cadratins. */
 const ESPACE = 0.25;
+/** Ce qu’on laisse en plus au bout d’une ligne qui doit tenir, en
+    cadratins : la table ci-dessous est juste à 1 % près (mesurée de
+    nouveau le 14.12.2026 : « SOUTH GARDEN » fait 9,09 cadratins, la table
+    en compte 9,12). */
+const JEU = 0.1;
+/** De combien le texte peut rapetisser pour que la photo garde toute la
+    largeur du flyer (un dixième). */
+const PERTE_MAX = 0.1;
+/** La hauteur du flyer, en largeurs (2:3). */
+const HAUTEUR = 100 * PROPORTIONS["23"];
 
 /* La chasse des capitales d’Archivo (graisse 900, interlettrage compris),
    en cadratins, mesurée dans le navigateur le 04.12.2026. Une lettre
@@ -95,41 +123,48 @@ function largeurDuMot(mot) {
 }
 
 /**
- * La largeur du plus long mot du texte, en cadratins entiers (arrondie
- * au-dessus) : tout le texte prend la plus grande taille où ce mot tient
- * dans la largeur (css/flyer.css, data-em). Un attribut et non un style :
- * la politique de sécurité du site (.htaccess) refuse les attributs style.
- * @param {string} texte
- * @returns {number}
+ * Les mots d’une ligne.
+ * @param {string} ligne
+ * @returns {string[]}
  */
-export function taillePourLeNom(texte) {
-  return Math.ceil(Math.max(...texte.split(/\s+/).map(largeurDuMot), 1));
+function motsDe(ligne) {
+  return ligne.split(/\s+/).filter(Boolean);
 }
 
 /**
- * La taille du texte, en pour cent de la largeur du flyer, pour un data-em :
- * celle de css/flyer.css (--taille-texte).
- * @param {number} em
+ * La largeur d’une ligne entière, sur une seule ligne, en cadratins.
+ * @param {string} ligne
  * @returns {number}
  */
-function tailleDuTexte(em) {
-  return Math.min(TAILLE_MAX, (100 - 2 * AIR) / (em + 0.25));
+function largeurDeLaLigne(ligne) {
+  const mots = motsDe(ligne);
+  return mots.reduce((somme, mot) => somme + largeurDuMot(mot), 0) + ESPACE * Math.max(0, mots.length - 1);
+}
+
+/**
+ * La largeur du plus long mot de ces lignes, en cadratins.
+ * @param {string[]} lignes
+ * @returns {number}
+ */
+function plusLongMot(lignes) {
+  return Math.max(1, ...lignes.flatMap(motsDe).map(largeurDuMot));
 }
 
 /**
  * Combien de lignes fait une ligne du flyer à cette taille, une fois
- * repliée dans la largeur (un mot n’est jamais coupé).
+ * repliée dans cette largeur (un mot n’est jamais coupé).
  * @param {string} ligne
- * @param {number} taille
+ * @param {number} taille   En pour cent de la largeur du flyer.
+ * @param {number} largeur  La place, en pour cent de la largeur du flyer.
  * @returns {number}
  */
-function lignesRepliees(ligne, taille) {
-  const largeur = (100 - 2 * AIR) / taille;
+function lignesRepliees(ligne, taille, largeur) {
+  const place = largeur / taille;
   let nombre = 1;
   let courante = 0;
-  for (const mot of ligne.split(/\s+/).filter(Boolean)) {
+  for (const mot of motsDe(ligne)) {
     const l = largeurDuMot(mot);
-    if (courante > 0 && courante + ESPACE + l > largeur) {
+    if (courante > 0 && courante + ESPACE + l > place) {
       nombre += 1;
       courante = l;
     } else {
@@ -140,17 +175,15 @@ function lignesRepliees(ligne, taille) {
 }
 
 /**
- * La place que la bande demande sous la photo (texte et marges, moins ce
- * qui mord sur la photo), en pour cent de la largeur du flyer.
- * @param {string[]} lignes  Toutes les lignes du flyer, du nom au prix.
- * @param {number} em        Le data-em du flyer.
+ * La hauteur de la bande sous la photo (son texte et ses marges), en pour
+ * cent de la largeur du flyer. La bande a toute la largeur du flyer.
+ * @param {string[]} lignes  Les lignes de la bande.
+ * @param {number} taille
  * @returns {number}
  */
-function placeDeLaBande(lignes, em) {
-  const taille = tailleDuTexte(em);
-  const nombre = lignes.reduce((somme, l) => somme + lignesRepliees(l, taille), 0);
-  const texte = 2 * AIR + nombre * INTERLIGNE * taille + ECART * taille;
-  return texte - (AIR + MORSURE * taille);
+function hauteurDeLaBande(lignes, taille) {
+  const nombre = lignes.reduce((somme, l) => somme + lignesRepliees(l, taille, 100 - 2 * AIR), 0);
+  return 2 * AIR + nombre * INTERLIGNE * taille + ECART * taille;
 }
 
 /**
@@ -163,18 +196,64 @@ function rapportDe(image) {
 }
 
 /**
- * Ce que la machine fait d’un flyer : sa forme (toujours 2:3, comme une
- * affiche de film), la taille de son texte (data-em), et la part de la
- * largeur que garde la photo (1 : toute la largeur ; moins : elle a
- * rapetissé pour laisser sa place au texte).
- * @param {Image | null} image
- * @param {string[]} lignes  Toutes les lignes du flyer, du nom au prix.
- * @returns {{ format: FormatCase, em: number, largeur: number }}
+ * Arrondi au dixième, vers le bas.
+ * @param {number} n
+ * @returns {number}
  */
-export function ceQueFaitLaMachine(image, lignes) {
-  const em = taillePourLeNom(lignes.join(" "));
-  if (!image) return { format: "23", em, largeur: 1 };
+function auDixieme(n) {
+  return Math.floor(n * 10 + 1e-9) / 10;
+}
+
+/**
+ * Ce que la machine fait d’un flyer :
+ * - sa forme : toujours 2:3, comme une affiche de film ;
+ * - la taille de tout son texte, en pour cent de sa largeur (taille) : la
+ *   plus grande où le nom, sur une ligne, prend toute la largeur de la
+ *   photo (le client, 14.12.2026 : « SOUTH GARDEN doit prendre toute la
+ *   largeur »), et où chaque mot de la bande tient dans la largeur ; un nom
+ *   trop long pour une ligne passe à la ligne (nomSurUneLigne : false) ;
+ * - la part de la largeur que garde la photo (largeur ; 1 : toute ; moins :
+ *   elle a rapetissé pour laisser sa place à la bande).
+ * @param {Image | null} image
+ * @param {string} nom             Écrit en blanc sur le bas de la photo.
+ * @param {string[]} lignesBande   Les autres lignes, en noir sur la bande.
+ * @returns {{ format: FormatCase, taille: number, largeur: number, nomSurUneLigne: boolean }}
+ */
+export function ceQueFaitLaMachine(image, nom, lignesBande) {
+  const place = 100 - 2 * AIR;
+  const auPlus = Math.min(TAILLE_MAX, place / (plusLongMot(lignesBande) + JEU));
+  const nomEnLigne = largeurDeLaLigne(nom) + JEU;
+  const nomMot = plusLongMot([nom]) + JEU;
+
+  /* Sans photo : le nom en haut de la bande, en noir, sur toute la largeur. */
+  if (!image) {
+    const uneLigne = place / nomEnLigne >= TAILLE_UNE_LIGNE;
+    const taille = Math.max(TAILLE_MIN, auDixieme(Math.min(auPlus, place / (uneLigne ? nomEnLigne : nomMot))));
+    return { format: "23", taille, largeur: 1, nomSurUneLigne: uneLigne };
+  }
+
   const photo = rapportDe(image) * 100;
-  const hauteurPossible = 100 * PROPORTIONS["23"] - placeDeLaBande(lignes, em);
-  return { format: "23", em, largeur: Math.min(1, hauteurPossible / photo) };
+  /** La part de la largeur que garde la photo, avec ce texte. */
+  const partDeLaPhoto = (/** @type {number} */ taille) => Math.min(1, (HAUTEUR - hauteurDeLaBande(lignesBande, taille)) / photo);
+  /** Le nom tient-il sur la photo, à cette taille ? */
+  const tient = (/** @type {number} */ taille, /** @type {number} */ largeurDuNom) =>
+    largeurDuNom * taille <= partDeLaPhoto(taille) * 100 - 2 * AIR;
+  /** La plus grande taille, au dixième, où le nom tient. */
+  const plusGrande = (/** @type {number} */ largeurDuNom) => {
+    for (let t = auDixieme(auPlus); t >= TAILLE_MIN; t = auDixieme(t - 0.1)) {
+      if (tient(t, largeurDuNom)) return t;
+    }
+    return TAILLE_MIN;
+  };
+
+  const enLigne = plusGrande(nomEnLigne);
+  const nomSurUneLigne = enLigne >= TAILLE_UNE_LIGNE;
+  let taille = nomSurUneLigne ? enLigne : Math.min(auDixieme(Math.min(auPlus, TAILLE_UNE_LIGNE)), plusGrande(nomMot));
+  /* Une photo qui ne perdrait qu’un peu de sa largeur la garde toute : le
+     texte rapetisse d’autant (au plus d’un dixième), plutôt que de laisser
+     un filet vert à droite de la photo (South Garden, 14.12.2026). */
+  for (let t = taille; partDeLaPhoto(taille) < 1 && t >= taille * (1 - PERTE_MAX); t = auDixieme(t - 0.1)) {
+    if (partDeLaPhoto(t) >= 1) taille = t;
+  }
+  return { format: "23", taille, largeur: Math.max(0.2, partDeLaPhoto(taille)), nomSurUneLigne };
 }

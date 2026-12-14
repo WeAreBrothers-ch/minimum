@@ -52,7 +52,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   TypeScript (`// @ts-check` et annotations JSDoc, `tsconfig.json` en mode strict).
 - `js/main.js` lance la page affichée. `js/navigation.js` change de page sans
   recharger. Pas de barre de menu : on circule par les rectangles de l'accueil,
-  le petit « Minimum » en haut des pages et les quatre rubriques du pied de
+  la case du titre en haut des pages (toute la case ramène à l'accueil,
+  le client, 14.12.2026) et les quatre rubriques du pied de
   page (`css/acces.css`). Le pied de page n'a plus que ces quatre cases et
   « Site par WeAreBrothers » (le client, 13.12.2026 : « toutes les autres
   infos sont des doublons »).
@@ -105,13 +106,19 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Revue
   avec le client le 13.12.2026 (« il ne faut pas croper les photos ») :
-  la photo entière, jamais rognée, en haut ; dessous, la bande de couleur
-  avec tout le texte en noir, dont la première ligne mord sur le bas de la
-  photo (« pour que ça soit un tout : pas juste deux bandes »). Le flyer
+  la photo entière, jamais rognée, en haut ; le nom en blanc, posé sur le
+  bas de la photo, de toute sa largeur (le client, 14.12.2026 : « SOUTH
+  GARDEN doit prendre toute la largeur ») ; dessous, la bande de couleur
+  avec le reste du texte en noir. Le flyer
   est toujours en 2:3, de la taille des affiches de film (le client,
   13.12.2026 au soir), la bande complétant la forme ; une photo en hauteur
   rapetisse un peu, calée en haut à gauche (`js/flyer-forme.js`). Les flyers sont vert acide, tous (une seule couleur pour
-  l'instant). Tout le texte à une seule taille, en capitales.
+  l'instant). Tout le texte à une seule taille, en capitales : la plus
+  grande où le nom tient sur une ligne (« il faut que tu fasses les
+  caractères plus grands », 14.12.2026). `js/flyer-forme.js` calcule cette
+  taille et la largeur de la photo ; `js/flyer.js` les écrit sur le flyer
+  en attributs, un chiffre chacun (`data-taille-u`, `data-taille-d`,
+  `data-photo-d`, `data-photo-u`), que `css/flyer.css` applique.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
@@ -122,8 +129,9 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   c'est l'onglet « Flyer » d'une fiche dans le Studio.
 - Boutons de l'accueil : les quatre rubriques, Instagram (« cineminimum »)
   et Facebook (« Cinéma Minimum Neuchâtel », facebook.com/cineminimum.ch),
-  en bandes basses noir et blanc, leur nom écrit dessus (Eliott,
-  11.12.2026). Instagram et Facebook sont de simples liens (`RESEAUX` dans `js/config.js`, et dans
+  en carrés de couleur, sans rien d'écrit dessus (le client, 14.12.2026 :
+  « j'aimerais que les gens découvrent par eux-mêmes la fonction cachée de
+  ces carrés » ; leur nom n'est lu qu'aux lecteurs d'écran). Instagram et Facebook sont de simples liens (`RESEAUX` dans `js/config.js`, et dans
   Sanity : Réglages, « Réseaux sociaux » et « Compte Instagram »). Un carré
   rouge YouTube, dans la colonne de gauche, mène à la chaîne @radiominimum
   (le client, 13.12.2026 ; `CHAINE_YOUTUBE` dans `js/config.js`).
@@ -165,10 +173,12 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
   compte (voir `studio/LISEZ-MOI.md`) ; l'outil Sanity de la session de
   Claude refuse le champ « Salle ».
 - **South Garden** (vernissage du club, 18.12.2026, 18 h – 21 h) : la soirée
-  `soiree-2026-12-18-south-garden`, avec la photo du collectif. Le texte du
-  flyer (Accroche « #southgardenlovesyou », Qui d'où « DJ collective » et
-  « Neuchâtel », Prix « Entrée libre ») est encore vide dans Sanity : il se
-  tape dans le Studio, l'outil de la session de Claude refuse ces champs.
+  `soiree-2026-12-18-south-garden`, avec la photo du collectif. Son Prix
+  « Entrée libre » (la 3e ligne du titre de la fiche et la dernière du
+  flyer, le client, 14.12.2026) est encore vide dans Sanity : il se tape
+  dans le Studio, l'outil de la session de Claude refuse ce champ. Pas
+  d'Accroche : elle remplacerait SOUTH GARDEN, que le client veut sur
+  toute la largeur du flyer (14.12.2026).
 - **Un exemple par forme de photo** : la « Soirée club » du 19.12.2026
   (photo en hauteur), le live « DJ Exemple 3 » du 24.12.2026 (en largeur)
   et la « Soirée club » du 26.12.2026 (carrée), avec les 3 artistes « DJ
@@ -178,6 +188,9 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
   puis réduits le soir à un de chaque forme (Eliott : « t'en as inventé
   trop, fais juste un de chaque type, mêle-les dans la hero »). Ils
   tournent avec South Garden entre les carrés de couleur de l'accueil.
+  Les soirées d'exemple sont dépubliées le 13.12.2026, le live « DJ
+  Exemple 3 » le 14.12.2026 (le client : « virer le flyer exemple, on doit
+  communiquer aujourd'hui ») : ils restent en brouillon dans Sanity.
   Leurs images viennent du Bureau d'Eliott, pas de Minimum (droits
   d'auteur) : **à supprimer ou remplacer avant la mise en ligne**.
 
@@ -217,11 +230,11 @@ Ce que Sanity contient au 12.12.2026, et donc ce que le site montre :
    machine à flyers par forme de photo, posts Instagram à aplat vert. Et
    le 13.12.2026 (demandé par Eliott) : photo carrée ou en largeur, flyer
    carré.
-   À taper sur la soirée South Garden : Accroche
-   « #southgardenlovesyou », Qui d'où « DJ collective » et « Neuchâtel »,
-   Prix « Entrée libre ». L'outil d'édition de Sanity utilisé ici lit encore
-   l'ancienne copie du schéma et refuse ces champs : ils se tapent dans le
-   Studio.
+   À taper sur la soirée South Garden : Prix « Entrée libre » (sans
+   Accroche, voir plus haut). L'outil d'édition de Sanity utilisé ici lit
+   encore l'ancienne copie du schéma et refuse ces champs : ils se tapent
+   dans le Studio. Les aides du Studio sur le flyer (le nom en blanc sur la
+   photo, 14.12.2026) sont à jour dans `studio/`, pas encore en ligne.
 6. Les vraies affiches des soirées : plus tard, quand le client les aura.
 7. Paiement par carte : compte SumUp et clé faits (12.12.2026) ; reste
    l'hébergement, à faire par Eliott (voir `BILLETTERIE.md`).

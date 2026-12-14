@@ -7,8 +7,9 @@
    - Quatre photos : le même texte sur une photo en hauteur, une carrée,
      une en 4:3 et une en largeur, pour
      voir d'un coup d'œil ce que fait la machine : la photo jamais rognée,
-     la bande de couleur qui complète le format, le texte qui mord sur la
-     photo (revu avec le client le 13.12.2026).
+     la bande de couleur qui complète le format (revu avec le client le
+     13.12.2026), le nom en blanc sur le bas de la photo, de toute sa
+     largeur (14.12.2026).
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
      navigateur) et le texte ; le flyer se fait à chaque frappe.
    - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
@@ -30,10 +31,11 @@ import { zoneAremplir } from "./commun.js";
 /** @typedef {import("../flyer.js").Forme} Forme */
 
 /** Le texte des exemples : celui que le client a donné pour South Garden, sans « Set+stream » :
-    ils jouent sur place, sans stream (Eliott, 10.12.2026). */
+    ils jouent sur place, sans stream (Eliott, 10.12.2026). Sans l’accroche
+    « #southgardenlovesyou » depuis le 14.12.2026 : comme sur le vrai
+    flyer, c’est le nom qui prend toute la largeur. */
 const EXEMPLE = Object.freeze({
   titre: "South Garden",
-  accroche: "#southgardenlovesyou",
   presentation: ["DJ collective", "Neuchâtel"],
   date: "2026-12-18",
   heure: "18:00",
@@ -61,8 +63,8 @@ const PHOTOS = Object.freeze([
  */
 function miseEnPage(forme) {
   if (forme.largeur >= 0.99)
-    return "un flyer en 2:3, comme une affiche de film : la photo entière en haut ; dessous, la bande de couleur complète le format, avec tout le texte, qui mord sur le bas de la photo.";
-  return "un flyer en 2:3, comme une affiche de film : la photo, entière, rapetisse un peu pour laisser sa place au texte ; la couleur l’entoure à droite et dessous, et le texte mord sur le bas de la photo.";
+    return "un flyer en 2:3, comme une affiche de film : la photo entière en haut, le nom en blanc sur son bas ; dessous, la bande de couleur complète le format, avec le reste du texte.";
+  return "un flyer en 2:3, comme une affiche de film : la photo, entière, rapetisse un peu pour laisser sa place au texte ; le nom en blanc sur son bas, de sa largeur ; la couleur l’entoure à droite et dessous.";
 }
 
 /**
@@ -146,12 +148,13 @@ function pageHTML(racine) {
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Dessous, une bande de couleur ` +
-    `avec tout le texte : le nom, qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas. ` +
-    `Sa première ligne <strong>mord sur le bas de la photo</strong> : la photo et la bande font un tout.</p>` +
+    `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Le nom est écrit ` +
+    `<strong>en blanc sur le bas de la photo</strong>, de toute sa largeur : la photo et la bande font un tout. Dessous, une bande de couleur ` +
+    `avec le reste du texte : qui et d’où, «\u00a0@Minimum\u00a0» en haut, le jour, les heures et le prix en bas.</p>` +
     `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
     `Une photo en hauteur rapetisse un peu pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
-    `<p>Tout le texte est à la même taille, en capitales, en noir, sur le vert acide.</p>` +
+    `<p>Tout le texte est à la même taille, en capitales : la plus grande où le nom tient sur une ligne. ` +
+    `Un nom court fait un grand texte ; un nom très long le fait rapetisser en entier.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
@@ -166,8 +169,8 @@ function pageHTML(racine) {
     `<p>Une fiche « Live de la radio » (menu Musique), case par case :</p>` +
     `<dl class="machine__cases">` +
     [
-      ["Nom de l’artiste", "écrit en tête du flyer, si l’accroche est vide."],
-      ["Accroche", "écrite en tête, à la place du nom : « #southgardenlovesyou »."],
+      ["Nom de l’artiste", "écrit en blanc sur la photo, de toute sa largeur, si l’accroche est vide."],
+      ["Accroche", "écrite à la place du nom : « #southgardenlovesyou ». Plus longue, tout le texte est plus petit."],
       ["Qui, d’où", "une ligne par case, sous le nom : « DJ collective », « Neuchâtel ». « @Minimum » s’ajoute tout seul."],
       ["Photo du flyer", "sa forme décide de celle du flyer, comme plus haut."],
       ["Garder les couleurs", "sinon un portrait passe en noir et blanc."],
@@ -201,7 +204,7 @@ function formulaireHTML() {
     `<label class="machine__champ"><span>Photo (elle reste sur cet ordinateur)</span>` +
     `<input name="photo" type="file" accept="image/*"></label>` +
     champ("titre", "Nom de l’artiste", EXEMPLE.titre) +
-    champ("accroche", "Accroche", EXEMPLE.accroche) +
+    champ("accroche", "Accroche", "") +
     `<label class="machine__champ"><span>Qui, d’où (une ligne chacun)</span>` +
     `<textarea name="presentation" rows="2">${echapper(EXEMPLE.presentation.join("\n"))}</textarea></label>` +
     `<div class="machine__ligne">` +
@@ -374,6 +377,10 @@ function apercuHTML(p, racine) {
   if (!texte("accroche"))
     pourquoi.push(
       `En tête, ${soiree ? "le nom de la soirée" : "le nom de l’artiste"}. Pour écrire autre chose (par exemple « #southgardenlovesyou »), remplissez « Accroche ».`
+    );
+  if (!forme.nomSurUneLigne)
+    pourquoi.push(
+      `${texte("accroche") ? "L’accroche" : "Le nom"} ne tient pas sur une ligne : tout le texte rapetisse. Plus court, il serait écrit plus grand, sur toute la largeur.`
     );
   if (lignes.length === 0)
     pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");

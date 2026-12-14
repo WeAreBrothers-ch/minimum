@@ -50,8 +50,8 @@ main [data-remplir]:empty {
   font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
 }
 
-/* La case du titre : le petit MINIMUM qui ramène à l'accueil, puis le nom
-   de la rubrique, en énorme, seul (le client, 13.12.2026 : « en haut
+/* La case du titre : le nom de la rubrique, en énorme, seul (le client,
+   13.12.2026 : « en haut
    uniquement Cinéma en énorme », de même pour Agenda, Musique et Infos ;
    les lignes de présentation sont retirées). Tous les titres à la même
    taille, celle où « MUSIQUE », le plus long (5,43 cadratins), remplit la

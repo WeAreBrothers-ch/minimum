@@ -39,15 +39,20 @@ const PLAN = GOOGLE_MAPS.lien;
 
 /**
  * La case du titre, sur le rose de la musique : le nom en très grand, et
- * le jour dessous, comme un flyer typographique (js/flyer.js).
+ * dessous, serrés contre lui, le jour puis le prix d’entrée (le client,
+ * 14.12.2026 : « réduire l’espace entre SOUTH GARDEN et VENDREDI 18
+ * DÉCEMBRE et rajouter une 3e ligne avec ENTRÉE LIBRE (c’est une
+ * information importante pour tous nos amis crevards) »). Le prix, c’est
+ * la case « Entrée » de la fiche dans Sanity ; vide, la ligne saute.
  * @param {Soiree} soiree
  * @returns {string}
  */
 function teteHTML(soiree) {
+  const entree = soiree.entree ? `<p class="soiree__jour">${echapper(soiree.entree)}</p>` : "";
   return (
     `<header class="detail__tete">` +
     `<h1 class="page__titre"><span class="masque"><span>${echapper(soiree.titre)}</span></span></h1>` +
-    `<p class="soiree__jour">${echapper(jourLongMajuscule(soiree.date))}</p></header>`
+    `<div class="soiree__lignes"><p class="soiree__jour">${echapper(jourLongMajuscule(soiree.date))}</p>${entree}</div></header>`
   );
 }
 
@@ -129,7 +134,8 @@ function ficheHTML(soiree, options) {
   const enLargeur = (affiche?.largeur ?? 0) > 0 && (affiche?.largeur ?? 0) >= (affiche?.hauteur ?? Infinity);
   return (
     `<article class="detail detail--soiree${enLargeur ? " detail--paysage" : ""}">` +
-    `${teteHTML(soiree)}${caseBilletsHTML(options, soiree.entree ?? "Pas de vente en ligne")}` +
+    /* L’entrée est dans le titre : la case Billets ne la répète pas. */
+    `${teteHTML(soiree)}${caseBilletsHTML(options, "Pas de vente en ligne")}` +
     `<div class="detail__affiche">${afficheHTML(affiche, soiree.titre, { detail: true, tailles: "(min-width: 56rem) 50vw, 100vw" })}</div>` +
     reperesHTML(soiree) +
     (suite ? `<section class="soiree__suite">${suite}</section>` : "") +

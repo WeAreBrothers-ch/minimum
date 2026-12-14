@@ -1,10 +1,13 @@
 // @ts-check
 /* Minimum : les boutons du mur de l’accueil, les quatre rubriques et les
    trois réseaux (Instagram, Facebook, YouTube). Des carrés unis, chacun de
-   sa couleur, leur nom écrit dessus (le client, 12.12.2026 : « des carrés
-   unis : jaune, rose, rouge et grenat, bleu pour FB et orange/violet pour
-   Insta » ; le 13.12.2026 : « un carré rouge youtube à gauche qui pointe
-   sur la chaîne youtube du minimum directement » ; css/carte.css).
+   sa couleur (le client, 12.12.2026 : « des carrés unis : jaune, rose,
+   rouge et grenat, bleu pour FB et orange/violet pour Insta » ; le
+   13.12.2026 : « un carré rouge youtube à gauche qui pointe sur la chaîne
+   youtube du minimum directement » ; css/carte.css). Sans rien d’écrit
+   dessus depuis le 14.12.2026 (le client : « j’aimerais que les gens
+   découvrent par eux-mêmes la fonction cachée de ces carrés, idem pour
+   FB, insta, youtube ») : leur nom n’est plus lu qu’aux lecteurs d’écran.
    Et la case Budgette, pour la location de la salle (le client,
    13.12.2026 : « pour la promo des locations tu peux faire une case
    Budgette à gauche et à droite ça nous aidera »).
@@ -98,20 +101,21 @@ export function locationHTML(carte, lien, cache, racine) {
 }
 
 /**
- * Le nom écrit sur un bouton du mur (Eliott, 11.12.2026 : « écris le nom
- * du bouton »), et ce qu’en entendent en plus les lecteurs d’écran.
+ * Le nom d’un bouton du mur, pour les lecteurs d’écran seulement : le
+ * carré n’a rien d’écrit dessus (le client, 14.12.2026). Du 11 au
+ * 14.12.2026, le nom était écrit en haut du carré (Eliott, 11.12.2026 :
+ * « écris le nom du bouton »).
  * @param {string} nom
  * @param {string} [precision]
  * @returns {string}
  */
 function nomDuBouton(nom, precision) {
-  const lu = precision ? `<span class="visuellement-cache"> ${echapper(precision)}</span>` : "";
-  return `<span class="carte__nom">${echapper(nom)}</span>${lu}`;
+  return `<span class="visuellement-cache">${echapper(nom)}${precision ? ` ${echapper(precision)}` : ""}</span>`;
 }
 
 /**
- * Une rubrique dans le mur : un bouton, un carré uni de sa couleur, son
- * nom dessus, pas de flèche.
+ * Une rubrique dans le mur : un bouton, un carré uni de sa couleur, rien
+ * d’écrit dessus, pas de flèche.
  * @param {Carte} carte
  * @param {string} lien
  * @param {string} cache     Attributs en plus (copie cachée).

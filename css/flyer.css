@@ -5,30 +5,37 @@
    faire en sorte que le flyer soit complété par la bande de couleur pour
    obtenir le même format qu'en affiche de cinéma » ; « c'est important que
    le texte morde un peu sur l'image : vu la physionomie du site tout en
-   lignes et en cases : pour que ça soit un tout : pas juste deux bandes »).
+   lignes et en cases : pour que ça soit un tout : pas juste deux bandes »),
+   puis le 14.12.2026 (« il faut que tu fasses les caractères plus grands :
+   SOUTH GARDEN doit prendre toute la largeur : la première ligne en blanc
+   mord toujours dans l'image du haut » ; « l'idée est d'éviter ce grand
+   espace vert entre l'écriture du haut et celle du bas »).
 
    - La photo, entière, à sa forme, en haut, de toute la largeur ; jamais
      rognée. Trop haute pour laisser sa place au texte (une photo en
      hauteur), elle rapetisse et reste calée en haut à gauche : la couleur
      l'entoure à droite et dessous.
-   - Dessous, la bande de couleur, avec tout le texte en noir : le nom en
-     haut, le jour, les heures et le prix en bas. Elle prend toute la place
-     que la photo laisse : le flyer garde sa forme, 2:3 comme une affiche
-     de film, de la taille des affiches du mur (le client, 13.12.2026).
-   - La morsure : le texte remonte sur le bas de la photo, sa première
-     ligne à cheval sur la photo et la couleur, comme les titres du Temps
-     (le modèle du client). La bande elle-même est transparente : seul le
-     texte passe sur la photo.
-   - Sans image, la bande fait tout le flyer, en 2:3.
+   - Le nom, en blanc, posé entièrement sur le bas de la photo, de toute
+     sa largeur : c'est lui qui mord sur l'image. À moitié sur la photo,
+     le bas de ses lettres blanches se perdrait dans le vert acide.
+   - Dessous, la bande de couleur, avec le reste du texte en noir : qui et
+     où en haut, le jour, les heures et le prix en bas. Elle prend toute
+     la place que la photo laisse : le flyer garde sa forme, 2:3 comme une
+     affiche de film, de la taille des affiches du mur (le client,
+     13.12.2026).
+   - Sans image, la bande fait tout le flyer, en 2:3, le nom en noir en
+     haut.
    - Une seule couleur en grand aplat, le vert acide (le rose fluo en
      alternance, essayé le 13.12.2026, est retiré le soir même). Tout le
-     texte à une seule taille, en capitales (le client, 12.12.2026).
+     texte à une seule taille, en capitales (le client, 12.12.2026), la
+     plus grande où le nom tient sur une ligne.
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
-   colonne du mur et sur la page Musique. Les mesures (--air, la taille du
-   texte, l'interligne, l'écart, la morsure) sont aussi dans
-   js/flyer-forme.js, qui prévoit la forme : elles doivent rester les
-   mêmes. Au survol, rien. */
+   colonne du mur et sur la page Musique. js/flyer-forme.js calcule la
+   taille du texte et la part de la largeur que garde la photo ; js/flyer.js
+   les écrit en attributs (data-taille-*, data-photo-*), un chiffre chacun.
+   Les autres mesures (--air, l'interligne, l'écart) sont aussi dans
+   flyer-forme.js : elles doivent rester les mêmes. Au survol, rien. */
 
 .flyer {
   position: relative;
@@ -42,25 +49,66 @@
   background: var(--fond-flyer);
   container-type: inline-size;
   --fond-flyer: var(--vert-flyer);
-  /* Une seule taille pour tout le texte du flyer, grande (7 % de sa
-     largeur), sauf si son plus long mot ne tiendrait pas : alors tout le
-     texte rapetisse ensemble (data-em, la largeur de ce mot en cadratins,
-     calculée par js/flyer-forme.js). */
   --air: 4cqi;
-  --taille-texte: max(0.5625rem, min(7cqi, calc((100cqi - 2 * var(--air)) / (var(--nom-em, 7) + 0.25))));
-  /* De combien la bande remonte sur la photo : la marge, et la moitié
-     d'une ligne. */
-  --morsure: calc(var(--air) + var(--taille-texte) * 0.5);
+  /* La taille de tout le texte : le chiffre des unités et celui des
+     dixièmes, en pour cent de la largeur du flyer (js/flyer-forme.js) ;
+     7 % sans eux. */
+  --taille-texte: max(0.5625rem, calc((var(--taille-u, 7) + var(--taille-d, 0) / 10) * 1cqi));
+  /* La part de la largeur que garde la photo, en pour cent (toute, sans
+     les attributs). */
+  --part-photo: calc((var(--photo-d, 10) * 10 + var(--photo-u, 0)) * 1%);
 }
 
-/* ---------- La photo ---------- */
-/* De toute la largeur, à sa hauteur ; elle ne rapetisse que si la bande
-   manque de place, sans jamais être rognée (contain), calée en haut à
-   gauche. */
+/* Les chiffres, un par attribut. Des attributs et non un style : la
+   politique de sécurité du site (.htaccess) refuse les attributs style. */
+[data-taille-u="4"] { --taille-u: 4; }
+[data-taille-u="5"] { --taille-u: 5; }
+[data-taille-u="6"] { --taille-u: 6; }
+[data-taille-u="7"] { --taille-u: 7; }
+[data-taille-u="8"] { --taille-u: 8; }
+[data-taille-u="9"] { --taille-u: 9; }
+[data-taille-u="10"] { --taille-u: 10; }
+[data-taille-u="11"] { --taille-u: 11; }
+[data-taille-d="0"] { --taille-d: 0; }
+[data-taille-d="1"] { --taille-d: 1; }
+[data-taille-d="2"] { --taille-d: 2; }
+[data-taille-d="3"] { --taille-d: 3; }
+[data-taille-d="4"] { --taille-d: 4; }
+[data-taille-d="5"] { --taille-d: 5; }
+[data-taille-d="6"] { --taille-d: 6; }
+[data-taille-d="7"] { --taille-d: 7; }
+[data-taille-d="8"] { --taille-d: 8; }
+[data-taille-d="9"] { --taille-d: 9; }
+[data-photo-d="2"] { --photo-d: 2; }
+[data-photo-d="3"] { --photo-d: 3; }
+[data-photo-d="4"] { --photo-d: 4; }
+[data-photo-d="5"] { --photo-d: 5; }
+[data-photo-d="6"] { --photo-d: 6; }
+[data-photo-d="7"] { --photo-d: 7; }
+[data-photo-d="8"] { --photo-d: 8; }
+[data-photo-d="9"] { --photo-d: 9; }
+[data-photo-u="0"] { --photo-u: 0; }
+[data-photo-u="1"] { --photo-u: 1; }
+[data-photo-u="2"] { --photo-u: 2; }
+[data-photo-u="3"] { --photo-u: 3; }
+[data-photo-u="4"] { --photo-u: 4; }
+[data-photo-u="5"] { --photo-u: 5; }
+[data-photo-u="6"] { --photo-u: 6; }
+[data-photo-u="7"] { --photo-u: 7; }
+[data-photo-u="8"] { --photo-u: 8; }
+[data-photo-u="9"] { --photo-u: 9; }
+
+/* ---------- La photo, et le nom sur son bas ---------- */
+/* À sa largeur (toute, ou moins si elle a dû rapetisser), à sa hauteur ;
+   jamais rognée (contain), calée en haut à gauche. Si la bande demande un
+   peu plus que prévu, la photo rapetisse encore, sans que le texte soit
+   coupé. */
 .flyer__photo {
+  position: relative;
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
+  width: var(--part-photo);
   min-height: 0;
 }
 
@@ -78,11 +126,20 @@
   filter: grayscale(1) contrast(1.1);
 }
 
+/* Le nom, en blanc, posé sur le bas de la photo, à la marge des bords :
+   le pied des lettres à une demi-marge du vert. */
+.flyer__nom--photo {
+  position: absolute;
+  right: var(--air);
+  bottom: calc(var(--air) * 0.5 - var(--taille-texte) * 0.17);
+  left: var(--air);
+  color: var(--blanc);
+}
+
 /* ---------- La bande ---------- */
-/* Toute la place que la photo laisse, jamais moins que son texte. Elle
-   remonte sur la photo (--morsure) et passe devant ; sans fond, seul son
-   texte mord sur l'image. Le nom en haut, le jour, les heures et le prix en
-   bas. Sans photo, elle fait tout le flyer. */
+/* Toute la place que la photo laisse, jamais moins que son texte. Qui et
+   où en haut, le jour, les heures et le prix en bas ; sans photo, le nom
+   au-dessus, en noir. */
 .flyer__bande {
   position: relative;
   z-index: 1;
@@ -91,12 +148,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: calc(var(--taille-texte) * 0.6);
-  margin-top: calc(var(--morsure) * -1);
   padding: var(--air);
-}
-
-.flyer--sans-image .flyer__bande {
-  margin-top: 0;
 }
 
 .flyer__groupe {
@@ -116,29 +168,9 @@
   overflow-wrap: break-word;
 }
 
-/* La largeur du plus long mot du flyer, en cadratins (js/flyer-forme.js). Un attribut et non un style : la politique de
-   sécurité du site (.htaccess) refuse les attributs style. */
-[data-em="8"] { --nom-em: 8; }
-[data-em="9"] { --nom-em: 9; }
-[data-em="10"] { --nom-em: 10; }
-[data-em="11"] { --nom-em: 11; }
-[data-em="12"] { --nom-em: 12; }
-[data-em="13"] { --nom-em: 13; }
-[data-em="14"] { --nom-em: 14; }
-[data-em="15"] { --nom-em: 15; }
-[data-em="16"] { --nom-em: 16; }
-[data-em="17"] { --nom-em: 17; }
-[data-em="18"] { --nom-em: 18; }
-[data-em="19"] { --nom-em: 19; }
-[data-em="20"] { --nom-em: 20; }
-[data-em="21"] { --nom-em: 21; }
-[data-em="22"] { --nom-em: 22; }
-[data-em="23"] { --nom-em: 23; }
-[data-em="24"] { --nom-em: 24; }
-
 /* Les lignes sous le nom : qui et où, quand et quoi, le prix. À la même
-   taille, le jour et la date sur deux lignes (flyer-heures.js) :
-   « 30 SEPTEMBRE 2026 » tient sur une ligne. */
+   taille, le jour et la date sur deux lignes (flyer-heures.js) ; une ligne
+   trop longue passe à la ligne entre deux mots. */
 .flyer__lignes {
   display: flex;
   flex-direction: column;

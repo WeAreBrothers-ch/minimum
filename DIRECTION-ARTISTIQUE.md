@@ -82,6 +82,47 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
+### Retours du client du 14.12.2026 (Laurent, par message)
+Cette section remplace ce qui la contredit plus bas, y compris les retours
+du 13.12.2026.
+
+- **Le flyer : le nom en blanc, posé sur le bas de la photo, de toute sa
+  largeur, et tout le texte plus grand** (« il faut que tu fasses les
+  caractères plus grands : SOUTH GARDEN doit prendre toute la largeur : la
+  première ligne en blanc mord toujours dans l'image du haut (entièrement
+  ou à moitié : à voir ce qui graphiquement est plus agréable à l'œil) » ;
+  « l'idée est d'éviter ce grand espace vert entre l'écriture du haut et
+  celle du bas »). Le nom est **entièrement sur la photo**, le pied des
+  lettres à une demi-marge du vert : à moitié, le bas des lettres blanches
+  se perdrait dans le vert acide. Le reste du texte reste en noir sur la
+  bande. Tout le texte garde **une seule taille**, la plus grande où le nom
+  tient sur une ligne (9,7 % de la largeur pour South Garden, au lieu de
+  7 %) ; un nom trop long passe à la ligne. La bande se remplit : plus de
+  grand vide entre « @MINIMUM » et le jour. `js/flyer-forme.js` calcule la
+  taille et la largeur de la photo, `css/flyer.css` les applique.
+- **La fiche d'une soirée : le jour serré sous le nom, et une troisième
+  ligne, le prix d'entrée** (« réduire l'espace entre SOUTH GARDEN et
+  VENDREDI 18 DÉCEMBRE et rajouter une 3e ligne avec ENTRÉE LIBRE (c'est
+  une information importante pour tous nos amis crevards) »). Le prix,
+  c'est la case « Entrée » de la soirée dans Sanity ; la case Billets ne le
+  répète pas (« Pas de vente en ligne »).
+- **Plus de petit MINIMUM en haut des pages : toute la case du titre
+  ramène à l'accueil** (« j'aimerais que toute la barre soit le bouton
+  retour en arrière : pas ce bouton croupion MINIMUM en haut à gauche »).
+  Au survol, la case s'inverse. Eliott avait d'abord gardé le MINIMUM (« ce
+  n'est pas fait pour indiquer où se trouve l'utilisateur, mais pour lui
+  permettre de naviguer plus facilement ») ; le client a répondu par cette
+  demande.
+- **Rien d'écrit sur les carrés de l'accueil** : ni AGENDA, MUSIQUE,
+  CINÉMA, INFOS, ni Facebook, Instagram, YouTube (« j'aimerais que les gens
+  découvrent par eux-mêmes la fonction cachée de ces carrés, idem pour FB,
+  insta, youtube (surtout depuis que tu as repris le dégradé
+  caractéristique de insta : c'est évident maintenant) »). Leur nom n'est
+  plus lu qu'aux lecteurs d'écran.
+- **Le flyer d'exemple est retiré** (« virer le flyer exemple, on doit
+  communiquer aujourd'hui ») : le live « DJ Exemple 3 » du 24.12.2026 est
+  dépublié dans Sanity (il reste en brouillon).
+
 ### Retours du client du 13.12.2026 (Laurent, par message)
 Cette section remplace ce qui la contredit plus bas.
 

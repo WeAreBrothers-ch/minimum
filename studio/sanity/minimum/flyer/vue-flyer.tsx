@@ -50,9 +50,9 @@ export const VueFlyer: UserViewComponent = ({ document, schemaType }) => {
                 ? "Son affiche, son nom, le jour et les heures : le site compose le flyer tout seul."
                 : "Une photo et le texte : le site compose le flyer tout seul."}{" "}
               Sans cadre, toujours en 2:3, de la taille des affiches de film. En haut, la photo,
-              entière, jamais rognée ; dessous, une bande vert acide avec tout le texte en noir, qui
-              complète le format et mord sur le bas de la photo. Tout le texte à la même taille, en
-              capitales.
+              entière, jamais rognée, le nom en blanc sur son bas, de toute sa largeur ; dessous, une
+              bande vert acide avec le reste du texte en noir, qui complète le format. Tout le texte à
+              la même taille, en capitales : la plus grande où le nom tient sur une ligne.
             </Text>
             <Text size={1} muted>
               Il se refait pendant qu'on écrit, avant même de publier.

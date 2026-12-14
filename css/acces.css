@@ -2,44 +2,41 @@
    client, 26.11.2026). Trois choses seulement :
    - sur l'accueil, une case de la couleur de chaque rubrique, dans le
      défilement des murs (carte.css) ;
-   - en haut de chaque page, le nom MINIMUM, qui ramène à l'accueil, dans la
-     case du titre, elle-même de la couleur de la rubrique (gardé le
-     13.12.2026, Eliott : le client « a jamais dit qu'il le voulait plus » ;
-     la page Infos n'a que son titre, à sa demande) ;
+   - en haut de chaque page, la case du titre, de la couleur de la
+     rubrique : toute la case ramène à l'accueil (le client, 14.12.2026 :
+     « j'aimerais que toute la barre soit le bouton retour en arrière : pas
+     ce bouton croupion MINIMUM en haut à gauche ») ;
    - en bas, dans le pied de page, une rangée de cases vers les rubriques,
      en noir et blanc, la page où l'on est en blanc.
    Couleurs : jetons.css (rouge le cinéma, rose la musique et la radio, jaune
    l'agenda, grenat les infos). */
 
 /* ---------- La case du titre, sur chaque page ---------- */
-/* Le nom MINIMUM en haut de la case : le chemin du retour à l'accueil.
-   Ni flèche ni soulignement (demande du client, 09.12.2026) : au survol,
-   le mot s'inverse, la couleur de la rubrique sur un pavé de la couleur
-   du texte. Le pavé déborde un peu à gauche : le mot ne bouge pas. */
-.page__accueil {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--cible);
-  margin-bottom: var(--espace-3);
-  margin-inline-start: calc(var(--espace-1) * -1);
-  padding-inline: var(--espace-1);
-  font-size: var(--taille-texte);
-  font-weight: var(--graisse-nom);
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  text-decoration: none;
-  color: inherit;
+/* Toute la case est le chemin du retour à l'accueil : un lien sans texte
+   (son nom, « Retour à l'accueil », est pour les lecteurs d'écran) tendu
+   par-dessus. Le petit MINIMUM qui le faisait jusqu'au 14.12.2026 est
+   retiré. Au survol, la case s'inverse : la couleur du texte en fond, le
+   titre de la couleur de la rubrique. */
+.page__tete:has(> .page__retour) {
+  position: relative;
+}
+
+.page__retour {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .page__tete[class*="page__tete--"] .page__accueil:hover {
+  .page__tete[class*="page__tete--"]:has(> .page__retour:hover) {
     color: var(--tete-fond);
     background: var(--tete-texte);
   }
 }
 
-.page--cases .page__tete:has(.page__accueil) {
-  padding-top: var(--espace-1);
+.page__retour:focus-visible {
+  outline: var(--trait) solid currentColor;
+  outline-offset: calc(var(--trait) * -3);
 }
 
 /* La case du titre prend la couleur de sa rubrique, comme son rectangle
@@ -54,10 +51,6 @@
 .page__tete--radio { --tete-fond: var(--pastille-radio); --tete-texte: var(--texte-radio); }
 .page__tete--agenda { --tete-fond: var(--pastille-agenda); --tete-texte: var(--texte-agenda); }
 .page__tete--infos { --tete-fond: var(--pastille-infos); --tete-texte: var(--texte-infos); }
-
-.page__tete[class*="page__tete--"] .page__accueil:focus-visible {
-  outline-color: var(--tete-texte);
-}
 
 /* ---------- Le pied de page : une case par rubrique ---------- */
 /* Sur le noir du pied, chaque rubrique est une case au trait blanc, son nom

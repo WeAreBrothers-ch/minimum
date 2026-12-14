@@ -1,26 +1,30 @@
 // @ts-check
 /* Minimum : la machine à flyers (croquis du client, 26.11.2026 ; texte
-   revu le 04.12.2026 avec celui de South Garden ; mise en page revue le
-   13.12.2026). Le site compose le flyer tout seul.
+   revu le 04.12.2026 avec celui de South Garden ; mise en page revue les
+   13 et 14.12.2026). Le site compose le flyer tout seul.
 
    - La photo, entière, à sa forme, en haut : jamais rognée (le client,
-     13.12.2026 : « il ne faut pas croper les photos »). Dessous, la bande
-     de couleur, avec tout le texte en noir : le nom en haut, le jour, les
-     heures et le prix en bas. La première ligne mord sur le bas de la
-     photo (« c’est important que le texte morde un peu sur l’image […]
-     pour que ça soit un tout : pas juste deux bandes », cf. les titres du
-     Temps). Le flyer est en 2:3 comme une affiche de cinéma, toujours
-     (le client, 13.12.2026 : « que les flyers aient la même taille que
-     les images de cinéma ») : la bande complète le format. Sans photo, la bande fait tout le flyer.
+     13.12.2026 : « il ne faut pas croper les photos »). Le nom est écrit
+     en blanc sur le bas de la photo, de toute sa largeur (le client,
+     14.12.2026 : « SOUTH GARDEN doit prendre toute la largeur : la
+     première ligne en blanc mord toujours dans l’image du haut »).
+     Dessous, la bande de couleur, avec le reste du texte en noir : qui et
+     d’où, « @MINIMUM » en haut ; le jour, les heures et le prix en bas.
+     Le flyer est en 2:3 comme une affiche de cinéma, toujours (le client,
+     13.12.2026 : « que les flyers aient la même taille que les images de
+     cinéma ») : la bande complète le format. Sans photo, la bande fait
+     tout le flyer, le nom en noir en haut.
    - Une seule couleur, le vert acide (le client, 13.12.2026 : « un vert
      plus acide, moins garden center »). Le rose fluo en alternance, ajouté
      le même jour, est retiré le soir même (Eliott : « pour l’instant laisse
      une couleur pour les flyers »).
    - Tout le texte est à la même taille, en capitales (le client,
      12.12.2026 : « il faut que les caractères soient tous de la même
-     taille sur les flyers et tous en majuscules »).
+     taille sur les flyers et tous en majuscules ») : la plus grande où le
+     nom tient sur une ligne (14.12.2026 : « il faut que tu fasses les
+     caractères plus grands » ; flyer-forme.js).
 
-     #SOUTHGARDENLOVESYOU        le nom (ou l’accroche)
+     SOUTH GARDEN                en blanc sur la photo : le nom (ou l’accroche)
      DJ COLLECTIVE / NEUCHÂTEL   qui c’est, d’où
      @MINIMUM                    où
      VENDREDI                    quand, et quoi
@@ -79,14 +83,27 @@ function bloc(lignes) {
 }
 
 /**
- * La photo du flyer, entière. Ses mesures (width, height) donnent sa forme
- * avant qu’elle n’arrive : la mise en page ne saute pas.
+ * Le nom du flyer : une ligne si possible, la taille de tout le texte en
+ * dépend (flyer-forme.js).
+ * @param {string} nom
+ * @param {string} [classe]
+ * @returns {string}
+ */
+function nomHTML(nom, classe = "") {
+  return `<span class="flyer__nom${classe}" aria-hidden="true"><span>${echapper(nom)}</span></span>`;
+}
+
+/**
+ * La photo du flyer, entière, et le nom en blanc sur son bas. Ses mesures
+ * (width, height) donnent sa forme avant qu’elle n’arrive : la mise en
+ * page ne saute pas.
  * @param {Image} photo
+ * @param {string} nom
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
  * @returns {string}
  */
-function photoHTML(photo, racine, reglages) {
+function photoHTML(photo, nom, racine, reglages) {
   const { src, srcset, sizes } = sourcesImage(photo, racine, [320, 480, 720, 1080], reglages.tailles ?? "(min-width: 56rem) 25vw, 50vw");
   const variantes = srcset ? ` srcset="${echapper(srcset)}" sizes="${echapper(sizes)}"` : "";
   return (
@@ -94,27 +111,48 @@ function photoHTML(photo, racine, reglages) {
     `<img class="flyer__image" src="${echapper(src)}"${variantes} width="${photo.largeur ?? 480}" height="${photo.hauteur ?? 720}"` +
     ` alt="" decoding="async"` +
     `${reglages.prioritaire ? ' fetchpriority="high"' : ""}>` +
+    nomHTML(nom, " flyer__nom--photo") +
     `</span>`
   );
 }
 
 /**
- * Toutes les lignes du flyer, dans l’ordre : le nom, qui et d’où,
- * « @Minimum », le jour et la date, la formule, les heures, le prix.
+ * Les lignes du flyer, dans l’ordre : le nom ; puis, sur la bande, qui et
+ * d’où, « @Minimum » (haut), le jour et la date, la formule, les heures,
+ * le prix (quand).
  * @param {Contenu} contenu
- * @returns {{ haut: Array<string | null>, quand: Array<string | null>, toutes: string[] }}
+ * @returns {{ haut: Array<string | null>, quand: Array<string | null>, bande: string[] }}
  */
 function lignesDu(contenu) {
   const haut = [...contenu.presentation, LIEU];
-  const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin)];
-  const toutes = [contenu.nom, ...haut, ...quand, contenu.entree].filter((l) => l !== null && l !== "").map(String);
-  return { haut, quand, toutes };
+  const quand = [...jourEtDateFlyer(contenu.date), contenu.formule, heuresFlyer(contenu.heure, contenu.fin), contenu.entree];
+  const bande = [...haut, ...quand].filter((l) => l !== null && l !== "").map(String);
+  return { haut, quand, bande };
 }
 
 /**
- * Un flyer, en lien : la photo entière en haut, la bande de couleur dessous
- * avec tout le texte, sa première ligne à cheval sur le bas de la photo ;
- * en 2:3, comme une affiche de film (flyer-forme.js).
+ * Les attributs qui disent à css/flyer.css la taille du texte (en pour
+ * cent de la largeur du flyer, un chiffre par attribut : 9,8 → « 9 » et
+ * « 8 ») et la part de la largeur que garde la photo (en pour cent, quand
+ * elle a rapetissé). Des attributs et non un style : la politique de
+ * sécurité du site (.htaccess) refuse les attributs style.
+ * @param {{ taille: number, largeur: number }} forme
+ * @returns {string}
+ */
+function mesuresHTML(forme) {
+  const dixiemes = Math.round(forme.taille * 10);
+  let attributs = ` data-taille-u="${Math.floor(dixiemes / 10)}" data-taille-d="${dixiemes % 10}"`;
+  if (forme.largeur < 1) {
+    const pourCent = Math.max(20, Math.floor(forme.largeur * 100));
+    attributs += ` data-photo-d="${Math.floor(pourCent / 10)}" data-photo-u="${pourCent % 10}"`;
+  }
+  return attributs;
+}
+
+/**
+ * Un flyer, en lien : la photo entière en haut, le nom en blanc sur son
+ * bas, la bande de couleur dessous avec le reste du texte ; en 2:3, comme
+ * une affiche de film (flyer-forme.js).
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -122,25 +160,20 @@ function lignesDu(contenu) {
  */
 function composer(contenu, racine, reglages) {
   const { image } = contenu;
-  const { haut, quand, toutes } = lignesDu(contenu);
-  const { format, em } = ceQueFaitLaMachine(image, toutes);
+  const { haut, quand, bande } = lignesDu(contenu);
+  const forme = ceQueFaitLaMachine(image, contenu.nom, bande);
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
-  const nom = `<span class="flyer__nom"><span>${echapper(contenu.nom)}</span></span>` + bloc(haut);
-  const infos = bloc(quand) + bloc([contenu.entree]);
-  /* Sur la bande, le nom en haut, le jour, les heures et le prix en bas. */
-  const bande = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__groupe">${nom}</span><span class="flyer__groupe">${infos}</span></span>`;
-  /* Une seule taille pour tout le texte du flyer (le client, 12.12.2026 :
-     « il faut que les caractères soient tous de la même taille sur les
-     flyers et tous en majuscules ») : celle où le plus long mot, du nom
-     comme des autres lignes, tient dans la largeur (flyer-forme.js). */
+  /* Sur la bande, qui et où en haut (et le nom, sans photo), le jour, les
+     heures et le prix en bas. */
+  const dessus = (image ? "" : nomHTML(contenu.nom)) + bloc(haut);
+  const texte = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__groupe">${dessus}</span><span class="flyer__groupe">${bloc(quand)}</span></span>`;
   return (
-    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${format}"` +
-    ` data-em="${em}"` +
+    `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${forme.format}"${mesuresHTML(forme)}` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
-    (image ? photoHTML(image, racine, reglages) : "") +
-    bande +
+    (image ? photoHTML(image, contenu.nom, racine, reglages) : "") +
+    texte +
     `</a>`
   );
 }
@@ -228,10 +261,10 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
 }
 
 /**
- * La forme d’un flyer : 2:3, et la part de la largeur que garde
- * sa photo (1 : toute ; moins : elle a rapetissé pour laisser sa place au
- * texte).
- * @typedef {{ format: FormatCase, largeur: number }} Forme
+ * La forme d’un flyer : 2:3, la taille de son texte (en pour cent de sa
+ * largeur), et la part de la largeur que garde sa photo (1 : toute ;
+ * moins : elle a rapetissé pour laisser sa place au texte).
+ * @typedef {{ format: FormatCase, taille: number, largeur: number, nomSurUneLigne: boolean }} Forme
  */
 
 /**
@@ -239,7 +272,7 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
  * @returns {Forme}
  */
 function formeDu(contenu) {
-  return ceQueFaitLaMachine(contenu.image, lignesDu(contenu).toutes);
+  return ceQueFaitLaMachine(contenu.image, contenu.nom, lignesDu(contenu).bande);
 }
 
 /**
