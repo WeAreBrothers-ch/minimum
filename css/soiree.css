@@ -292,9 +292,14 @@
   min-height: 3.5rem;
   padding: var(--espace-3) var(--marge-case);
   font: inherit;
+  /* En grand (Eliott, 14.12.2026 : « écris en bcp plus gros du coup ») :
+     sur une ligne sur ordinateur, à côté de la photo, pour que la case ne
+     dépasse pas la photo ; sur deux sur téléphone. */
+  font-size: clamp(1.5rem, 4.6cqi, 3.25rem);
   font-weight: var(--graisse-nom);
-  line-height: 1.1;
+  line-height: 0.95;
   text-align: left;
+  overflow-wrap: break-word;
   text-transform: uppercase;
   letter-spacing: var(--interlettre-capitales);
   color: var(--encre);
