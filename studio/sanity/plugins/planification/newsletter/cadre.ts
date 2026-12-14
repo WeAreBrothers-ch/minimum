@@ -18,27 +18,47 @@ import type {ReglagesNewsletter} from './types'
  * (22 septembre 2026) : l'ancienne version blanche sur l'encre ne passait
  * ni à l'écran ni à l'impression, où le fond noir sortait en gris.
  */
-/* Le logo de Minimum (le grand M au-dessus de INIMUM), déposé une fois dans
-   le projet Sanity de Minimum : une adresse fixe, que toute messagerie peut
-   aller chercher, et qui ne dépend pas de la mise en ligne du site. */
-const LOGO = 'https://cdn.sanity.io/images/hvxsup1j/production/f29a69ac0bb5d4f9787ecdab2154b2e386f70eb0-604x745.png?w=360'
+/* Les trois logos de Minimum (le grand M au-dessus de INIMUM), côte à côte :
+   noir, vert et rouge (« Portugal »), négatif (le client, 14.12.2026 :
+   « 3 logos alignés au lieu de un seul centré : noir/portugal/négatif »).
+   Tirés des fichiers du client, mêmes dimensions (834 × 1028), et déposés
+   une fois dans le projet Sanity de Minimum : une adresse fixe, que toute
+   messagerie peut aller chercher, et qui ne dépend pas de la mise en ligne
+   du site. Les originaux sont dans assets/img/logos/. Avant, un seul logo
+   noir, au centre (f29a69ac…-604x745). Si la messagerie bloque les images,
+   « MINIMUM » s'écrit une fois, à la place du premier. */
+const CDN = 'https://cdn.sanity.io/images/hvxsup1j/production/'
+const LOGOS = [
+  {src: `${CDN}4bad69c33973b903baaf8699245d6fedc6fa9f74-834x1028.png?w=300`, alt: 'MINIMUM'},
+  {src: `${CDN}a21427b05c40fa8ca77538190f745beba64aca7a-834x1028.png?w=300`, alt: ''},
+  {src: `${CDN}5b0d20d7b73687c9a97a3c35a6a18ce456c4292b-834x1028.png?w=300`, alt: ''},
+]
 const MARGE_LOGO = 16
-/* Le logo de Minimum est en hauteur : sur toute la largeur du message, il
-   prendrait l'écran entier. Il garde une largeur de logo, au centre. */
+/* Chaque logo est en hauteur : il garde une largeur de logo, 150 px au
+   plus ; sur un téléphone, les trois rapetissent ensemble, toujours sur une
+   ligne. */
 const LARGEUR_LOGO = 150
+/** L'écart entre deux logos. */
+const ECART_LOGOS = 12
 
 /**
- * L'en-tête : le logo seul, sur toute la largeur du message, en noir sur
- * blanc. Si la messagerie bloque les images, le texte de remplacement
- * s'écrit à sa place, en noir.
+ * L'en-tête : les trois logos alignés, au centre, sur fond blanc. Chacun
+ * mène au site.
  */
 export function entete(): string {
-  return `<tr>${cellule(
-    `<a href="${SITE}" style="display:block;color:${ENCRE};text-decoration:none;">` +
-      `<img src="${LOGO}" width="${LARGEUR_LOGO}" alt="MINIMUM" style="display:block;width:100%;` +
+  const logos = LOGOS.map(
+    (logo) =>
+      `<td width="33%" align="center" valign="top" style="padding:0 ${ECART_LOGOS / 2}px;">` +
+      `<a href="${SITE}" style="display:block;color:${ENCRE};text-decoration:none;">` +
+      `<img src="${logo.src}" width="${LARGEUR_LOGO}" alt="${logo.alt}" style="display:block;width:100%;` +
       `max-width:${LARGEUR_LOGO}px;height:auto;border:0;margin:0 auto;color:${ENCRE};font-family:${POLICE};` +
-      `font-size:${TAILLE.titre};font-weight:bold;text-align:center;"></a>`,
-    `background-color:${BLANC};padding:${MARGE_LOGO + 8}px ${MARGE_LOGO}px;text-align:center;`,
+      `font-size:${TAILLE.titre};font-weight:bold;text-align:center;"></a></td>`,
+  ).join('')
+  return `<tr>${cellule(
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" ` +
+      `style="width:100%;max-width:${LOGOS.length * (LARGEUR_LOGO + ECART_LOGOS)}px;margin:0 auto;` +
+      `border-collapse:collapse;"><tr>${logos}</tr></table>`,
+    `background-color:${BLANC};padding:${MARGE_LOGO + 8}px ${MARGE_LOGO - ECART_LOGOS / 2}px;text-align:center;`,
     'align="center"',
   )}</tr>`
 }

@@ -146,6 +146,17 @@ du 13.12.2026.
 - **Le flyer d'exemple est retiré** (« virer le flyer exemple, on doit
   communiquer aujourd'hui ») : le live « DJ Exemple 3 » du 24.12.2026 est
   dépublié dans Sanity (il reste en brouillon).
+- **La chaîne YouTube, c'est @MinimumNeuch** (« radio minimum n'existe
+  pas ») : le carré rouge et la page Musique y mènent.
+- **Newsletter : trois logos alignés au lieu d'un seul au centre** (« noir /
+  portugal / négatif »), tirés des fichiers du client : le M / INIMUM noir
+  sur blanc, le même en vert (#00984B) à gauche et rouge (#D71A21) à droite,
+  et le négatif, blanc sur noir, avec le fin cadre noir de son fichier (sans
+  lui, sur le fond blanc du message, le M blanc disparaissait).
+- **Programme à imprimer : « INIMUM » seul en bandeau** (« comme s'il
+  manquait une lettre : ça sera plus joli que de le dilater ») : le logo
+  entier, en hauteur, était étiré dans la case d'un logo en largeur. Le
+  mot, tiré du logo noir, garde ses proportions sur toute la largeur.
 
 ### Retours du client du 13.12.2026 (Laurent, par message)
 Cette section remplace ce qui la contredit plus bas.

@@ -11,7 +11,7 @@ import {Box, Button, Card, Dialog, Flex, Spinner, Stack, Text, useToast} from '@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useClient} from 'sanity'
 
-import logoMinimum from '../../../minimum/minimum-logo.png'
+import logoMinimum from '../../../minimum/inimum.png'
 import {chargerNewsletter} from '../newsletter/donnees'
 import type {DonneesNewsletter} from '../newsletter/types'
 import {API_VERSION} from '../types'

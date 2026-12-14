@@ -1,8 +1,8 @@
 /**
  * La feuille A4 du programme de la semaine, prête à imprimer.
  *
- * C'est la feuille que le cinéma affiche et pose sur le comptoir : le logo
- * en haut, la semaine dans un bandeau noir, puis chaque jour et ses séances
+ * C'est la feuille que le cinéma affiche et pose sur le comptoir : « INIMUM »
+ * en bandeau en haut (14.12.2026), la semaine dans un bandeau noir, puis chaque jour et ses séances
  * — l'heure, le titre, la salle. Elle reprend la mise en page de celle qu'il
  * imprimait déjà, tout en capitales : les titres en gras, les séances en
  * maigre (demande du cinéma, 29 septembre 2026).
@@ -222,7 +222,7 @@ export function construireFeuille(donnees: DonneesFeuille, logo: string): string
     `<!doctype html><html lang="fr"><head><meta charset="utf-8">` +
     `<title>${echapper(titre)}</title><style>${stylesDeLaFeuille(mesures)}</style></head><body>` +
     `<div class="feuille">` +
-    `<img class="logo" src="${echapper(logo)}" alt="MINIMUM">` +
+    `<img class="logo" src="${echapper(logo)}" alt="INIMUM">` +
     (lignesGrisees
       ? tableau(lignesDuTableau(lundiEtMardi, taille), part(mesures.hauteurTableau, lignesGrisees, total), 'grise')
       : '') +

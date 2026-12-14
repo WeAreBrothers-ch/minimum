@@ -29,7 +29,7 @@
  * border-collapse. La contrainte de l'e-mail et la DA tombent juste.
  *
  * Les blocs vivent chacun dans leur fichier : programme.ts, film.ts,
- * pratique.ts ; le logo, la case bleue, l'appel au site et le pied, communs
+ * pratique.ts ; les logos, la case bleue, l'appel au site et le pied, communs
  * avec la piqûre de rappel, dans cadre.ts. Ce fichier ne fait que les poser
  * dans l'ordre.
  */

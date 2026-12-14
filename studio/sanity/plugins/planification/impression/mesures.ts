@@ -9,11 +9,15 @@
 /* ---- La page ---- */
 export const HAUTEUR_A4 = 297
 export const MARGE = 12
-/* Le logo occupe toute la largeur de la feuille, comme dans la newsletter
-   (demande du cinéma, 29 septembre 2026). Sa hauteur suit ses proportions :
-   762 × 164 pixels. */
+/* En tête, « INIMUM » seul, en bandeau sur toute la largeur de la feuille
+   (le client, 14.12.2026 : « merci de mettre juste INIMUM en bandeau comme
+   s'il manquait une lettre : ça sera plus joli que de le dilater ») : le mot
+   du logo de Minimum, sans le grand M (minimum/inimum.png, tiré du logo noir
+   du client, 2502 × 489 pixels). Avant, le logo entier, en hauteur, était
+   étiré dans la case d'un logo de 762 × 164 pixels. Sa hauteur suit ses
+   proportions : il n'est jamais déformé. */
 const LARGEUR_UTILE = 210 - 2 * MARGE
-const PROPORTION_LOGO = 164 / 762
+const PROPORTION_LOGO = 489 / 2502
 export const HAUTEUR_LOGO = Math.floor(LARGEUR_UTILE * PROPORTION_LOGO * 10) / 10
 export const ESPACE_SOUS_LOGO = 6
 /** Le trait qui sépare les lignes : il prend sa part de la hauteur. */

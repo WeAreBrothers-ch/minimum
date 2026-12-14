@@ -101,8 +101,13 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   tarifs, son pied. Une seule salle : le programme n'écrit plus « SALLE » au
   bout de chaque ligne, seulement « CLUB » quand c'en est une. Elles ne
   parlent que du cinéma et des événements, comme à Zinéma : les soirées et les
-  lives n'y sont pas.
-- **Imprimer le programme** : le logo de Minimum.
+  lives n'y sont pas. En tête, trois logos alignés : noir, vert et rouge,
+  négatif (le client, 14.12.2026 ; `newsletter/cadre.ts`, images sur le CDN
+  de Sanity, originaux dans `assets/img/logos/` du site).
+- **Imprimer le programme** : « INIMUM » seul, en bandeau sur toute la
+  largeur, sans le grand M (le client, 14.12.2026 : « comme s'il manquait
+  une lettre : ça sera plus joli que de le dilater ») ;
+  `minimum/inimum.png`, jamais déformé.
 
 **Retiré**
 
