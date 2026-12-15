@@ -115,6 +115,15 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   programme à imprimer » sur la fiche, cochée d'office ; une soirée sans la
   coche compte comme cochée ; une soirée annulée n'y entre pas
   (`plugins/planification/newsletter/soirees.ts`).
+- **Les projections privées dans la newsletter, sur le programme à
+  imprimer et sur l'agenda du site** (15.12.2026). Une case « Projection
+  privée » prend sa ligne dans le programme de son jour, à son heure :
+  « PROJECTION PRIVÉE », sans lien, la salle (« CLUB » si c'est le Club).
+  Même coche « L'annoncer… » que les fermetures, cochée d'office, et
+  désormais visible pour la projection privée aussi
+  (`plugins/planification/newsletter/privees.ts`, vérifié par
+  `verifications/impression.mjs`). L'agenda du site l'écrit à son heure,
+  en gris, sans lien (`js/pages/agenda.js`).
 - **Tarifs** : une liste (Ordinaire, AVS, Réduit) au lieu de plein tarif et
   tarif réduit, et deux nombres (places de la salle, jauge du club). Ce sont
   les champs que lit la caisse du site (`api/_evenement.php`). La fiche des

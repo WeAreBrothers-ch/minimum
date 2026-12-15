@@ -4,7 +4,8 @@
    Une seule requête pour tout le site : les séances de la Planification,
    les films qu’elles projettent et ceux que Minimum annonce
    (« Prochainement »), les tarifs du cinéma, les soirées du club, les
-   lives de la radio et les jours où le cinéma est fermé. Seul le contenu publié est lu, jamais un brouillon.
+   lives de la radio, les jours où le cinéma est fermé et les projections
+   privées. Seul le contenu publié est lu, jamais un brouillon.
 
    Les identifiants sont ceux de Sanity : c’est par eux que la caisse
    (api/creer-paiement.php) retrouve la séance ou la soirée vendue. Une
@@ -23,6 +24,7 @@ import { lireFiche, lireImage, lireTexte, lireAdresseWeb, requeteSanity } from "
 /** @typedef {import("./types.js").Passage} Passage */
 /** @typedef {import("./types.js").Emission} Emission */
 /** @typedef {import("./types.js").Fermeture} Fermeture */
+/** @typedef {import("./types.js").ProjectionPrivee} ProjectionPrivee */
 
 /** Les cases sans film qui ferment toute la journée, posées dans la grille
     de la Planification (« Pas de film »). La même liste que dans le Studio
@@ -75,6 +77,7 @@ const REQUETE = `{
     ${image("affiche", "affiche", '"Affiche de la soirée " + ^.title')}
   },
   "fermetures": *[_type == "sansFilm" && libelle in $fermetures && defined(date) && date >= $depuis]{date, libelle},
+  "privees": *[_type == "sansFilm" && !(libelle in $fermetures) && defined(libelle) && defined(date) && date >= $depuis]{date, libelle, "heure": time, "salle": room},
   "emissions": *[_type == "emission" && defined(date) && defined(heure) && (date >= $depuis || defined(video))]{
     "id": _id, "titre": title, date, heure, duree, video, couleur, accroche, presentation, formule, entree,
     ${image("visuel", "visuel", '"Portrait de " + ^.title')}
@@ -363,6 +366,26 @@ function lireFermetures(valeur) {
 }
 
 /**
+ * Les projections privées, dans l’ordre : elles tiennent leur salle à leur
+ * heure, comme un film (le client, 15.12.2026 : « il faut encore que cette
+ * info apparaisse dans l’agenda général »). Sans heure, une case est
+ * laissée de côté.
+ * @param {unknown} valeur
+ * @returns {ProjectionPrivee[]}
+ */
+function lirePrivees(valeur) {
+  /** @type {ProjectionPrivee[]} */
+  const privees = [];
+  for (const ligne of lignes(valeur)) {
+    const date = lireDateIso(ligne.date);
+    const heure = lireHeure(ligne.heure);
+    const libelle = lireTexte(ligne.libelle);
+    if (date && heure && libelle) privees.push({ date, heure, libelle, salle: lireTexte(ligne.salle) ?? "Salle" });
+  }
+  return privees.sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
+}
+
+/**
  * Le programme du lieu, tel qu’il est publié dans Sanity.
  * @param {Date} [maintenant]
  * @returns {Promise<Programme>}
@@ -391,6 +414,7 @@ export async function programmeDeSanity(maintenant = new Date()) {
       .map((l) => lireEmission(l, maintenant))
       .filter((e) => e !== null),
     fermetures: lireFermetures(r.fermetures),
+    privees: lirePrivees(r.privees),
     aujourdhui,
   };
 }

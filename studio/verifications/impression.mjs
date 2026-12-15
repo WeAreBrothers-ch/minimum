@@ -394,6 +394,49 @@ verifier(
   verifier('La feuille écrit la soirée et le Club', feuille.includes('South Garden, ') && feuille.includes('>Club<'))
 }
 
+/* ---- Les projections privées, demandées le 15 décembre 2026 ---- */
+{
+  const {projectionsPriveesAnnoncees} = await chargerModule('../sanity/plugins/planification/newsletter/privees.ts')
+  const {fermeturesAnnoncees} = await chargerModule('../sanity/plugins/planification/newsletter/fermetures.ts')
+  const {avecLeClub} = await chargerModule('../sanity/plugins/planification/newsletter/soirees.ts')
+  const {lignesDuProgramme} = await chargerModule('../sanity/plugins/planification/newsletter/programme.ts')
+  const cases = [
+    {_id: 'pp', date: '2026-10-04', libelle: 'Projection privée', heure: '17:00', salle: 'Salle', annoncer: true},
+    {_id: 'drafts.pp', date: '2026-10-04', libelle: 'Projection privée', heure: '18:00', salle: 'Salle', annoncer: true},
+    {_id: 'non', date: '2026-10-03', libelle: 'Projection privée', heure: '17:00', salle: 'Salle', annoncer: false},
+    {_id: 'club', date: '2026-10-05', libelle: 'Projection privée', heure: '20:00', salle: 'Club', annoncer: true},
+    {_id: 'travaux', date: '2026-10-01', libelle: 'Fermé pour travaux', heure: '19:00', salle: 'Salle', annoncer: true},
+  ]
+  const privees = projectionsPriveesAnnoncees(cases)
+  verifier(
+    "Les projections privées cochées s'annoncent, dans leur version brouillon ; ni les décochées, ni les fermetures",
+    privees.map((p) => `${p.date} ${p.heure} ${p.salle}`).join() === '2026-10-04 18:00 Salle,2026-10-05 20:00 Club' &&
+      privees.every((p) => p.titre === 'Projection privée' && p.lien === null && p.filmId === null),
+    JSON.stringify(privees),
+  )
+  verifier(
+    "Une projection privée ne ferme pas la journée",
+    fermeturesAnnoncees(cases).map((f) => f.date).join() === '2026-10-01',
+  )
+  const programme = avecLeClub(semaine(2), privees, DEBUT, FIN)
+  const dimanche = programme.filter((s) => s.date === '2026-10-04')
+  verifier(
+    'La projection privée prend sa ligne dans son jour, à son heure',
+    dimanche.map((s) => s.heure).join() === '17:00,17:00,18:00' && dimanche.at(-1).titre === 'Projection privée',
+    dimanche.map((s) => `${s.heure} ${s.titre}`).join(' | '),
+  )
+  const ligne = lignesDuProgramme(programme)
+  verifier(
+    'La newsletter écrit « PROJECTION PRIVÉE », sans lien',
+    ligne.includes('>PROJECTION PRIVÉE<') && !/<a [^>]*>PROJECTION PRIVÉE/.test(ligne),
+  )
+  const feuille = construireFeuille({debutSemaine: DEBUT, finSemaine: FIN, programme, lundiEtMardi: []}, 'logo.png')
+  verifier(
+    'La feuille écrit la projection privée à son heure',
+    /<td class="heure">18:00<\/td><td class="titre">Projection privée<\/td>/.test(feuille),
+  )
+}
+
 console.log(
   `\n${reussites} vérification${reussites > 1 ? 's' : ''} passée${reussites > 1 ? 's' : ''}` +
     (echecs ? `, ${echecs} en échec.\n` : '.\n'),

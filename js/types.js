@@ -118,6 +118,7 @@
  * @property {Soiree[]} soirees
  * @property {Emission[]} emissions
  * @property {Fermeture[]} fermetures  Les jours où le cinéma est fermé.
+ * @property {ProjectionPrivee[]} privees  Les projections privées : la salle est prise.
  * @property {string} aujourdhui   La date de référence (AAAA-MM-JJ).
  */
 
@@ -127,6 +128,17 @@
  * @typedef {Object} Fermeture
  * @property {string} date      AAAA-MM-JJ.
  * @property {string} libelle   « Fermé pour travaux », « Vacances ».
+ */
+
+/**
+ * Une projection privée : une case « Projection privée » posée dans la
+ * grille de la Planification. Elle tient sa salle, à son heure, comme un
+ * film, mais rien ne s’y voit ni ne s’y achète (le client, 15.12.2026).
+ * @typedef {Object} ProjectionPrivee
+ * @property {string} date      AAAA-MM-JJ.
+ * @property {string} heure     HH:MM.
+ * @property {string} libelle   « Projection privée ».
+ * @property {string} salle     « Salle » ou « Club ».
  */
 
 /**

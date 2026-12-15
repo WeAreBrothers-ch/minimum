@@ -35,6 +35,7 @@ function programmeDeDemonstration() {
     soirees: SOIREES_DEMO,
     emissions: EMISSIONS_DEMO,
     fermetures: [],
+    privees: [],
     aujourdhui: JOUR_DE_DEMONSTRATION,
   };
 }

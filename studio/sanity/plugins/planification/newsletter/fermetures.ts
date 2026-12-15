@@ -29,14 +29,20 @@ export interface CaseSansFilmLue {
   _id: string
   date: string | null
   libelle: string | null
+  /** L'heure et la salle : seule une projection privée s'en sert (privees.ts). */
+  heure?: string | null
+  salle?: string | null
   annoncer: boolean
 }
 
-/** Les cases sans film du lundi de l'envoi au mardi qui clôt la semaine. Attend $envoi et $fin. */
+/** Les cases sans film du lundi de l'envoi au mardi qui clôt la semaine :
+    les fermetures, et les projections privées (privees.ts). Attend $envoi et $fin. */
 export const REQUETE_FERMETURES = `*[_type == "sansFilm" && date >= $envoi && date <= $fin]{
     _id,
     date,
     libelle,
+    "heure": time,
+    "salle": room,
     "annoncer": annoncer != false
   }`
 

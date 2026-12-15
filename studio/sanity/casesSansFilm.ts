@@ -8,9 +8,10 @@
    propre type de fiche (« sansFilm »). La billetterie et les
    pages des films ne la voient donc jamais. La grille et l'agenda
    du site l'affichent ; la newsletter et la feuille imprimée
-   annoncent les jours fermés, s'ils sont cochés « L'annoncer »
+   l'annoncent si elle est cochée « L'annoncer » : les jours fermés
    (le client, 14.12.2026 ; voir plugins/planification/newsletter/
-   fermetures.ts).
+   fermetures.ts) et les projections privées (le client, 15.12.2026 ;
+   voir newsletter/privees.ts).
 
    Trois genres :
      - « Projection privée » tient sa salle, à son heure, comme

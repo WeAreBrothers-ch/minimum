@@ -8,7 +8,9 @@ import { listeDesSalles, SALLES } from "../salles";
    Une case sans film : « Projection privée », « Vacances » ou
    « Fermé pour travaux »,
    posée dans la grille de la Planification à la place d'un film.
-   Elle s'affiche sur l'agenda du site, et rien ne s'y vend.
+   Elle s'affiche sur l'agenda du site, et, cochée « L'annoncer »,
+   dans la newsletter et sur le programme à imprimer ; rien ne s'y
+   vend.
 
    On la crée d'un clic depuis la grille (case vide → « Pas de
    film »), on la retire par son menu ⋮. Cette fiche ne sert qu'à
@@ -64,8 +66,7 @@ export const sansFilm = defineType({
       type: "boolean",
       initialValue: true,
       description:
-        "Cochée, le jour s'y écrit « Fermé pour travaux » (ou « Vacances »), à sa place dans le programme, comme un jour de séances. Décochée, seuls la grille et l'agenda du site le disent.",
-      hidden: ({ document }) => !(typeof document?.libelle === "string" && prendToutLeJour(document.libelle)),
+        "Cochée, le jour s'y écrit « Fermé pour travaux » (ou « Vacances »), à sa place dans le programme, comme un jour de séances ; une « Projection privée » y prend sa ligne, à son heure, dans sa salle. Décochée, seuls la grille et l'agenda du site le disent.",
     }),
   ],
   orderings: [

@@ -17,6 +17,7 @@ import {ajouterJours, debutDeSemaine, finDeSemaine} from '../utils/dates'
 import {JOURS_D_AVANCE_DU_RAPPEL, REQUETE_EVENEMENTS, avecLesSoirees, evenementsAnnonces, uneVersionParEvenement} from './evenements'
 import {REQUETE_SOIREES, avecLeClub, soireesAnnoncees, type SoireeLue} from './soirees'
 import {REQUETE_FERMETURES, fermeturesAnnoncees, type CaseSansFilmLue} from './fermetures'
+import {projectionsPriveesAnnoncees} from './privees'
 import {CHAMPS_FILM, REQUETE_REGLAGES, filmsLus, reglagesDuCinema, type ReglagesLus} from './lecture'
 import {particulariteDeLaSeance, texteParticularite} from './particularite'
 import type {EvenementNewsletter} from './rendez-vous'
@@ -106,8 +107,12 @@ export async function chargerNewsletter(
      jour, entre les séances (demande du cinéma, 4 novembre 2026). */
   const evenements = uneVersionParEvenement(reponse.evenements ?? [])
   /* Les soirées du club aussi, si elles sont cochées « L'annoncer »
-     (14.12.2026, voir soirees.ts). */
-  const club = soireesAnnoncees(reponse.soirees ?? [])
+     (14.12.2026, voir soirees.ts), et les projections privées, à leur heure,
+     dans leur salle (15.12.2026, voir privees.ts). */
+  const club = [
+    ...soireesAnnoncees(reponse.soirees ?? []),
+    ...projectionsPriveesAnnoncees(reponse.fermetures ?? []),
+  ]
   const programme = avecLeClub(avecLesSoirees(programmeEntre(films, debut, fin), evenements, debut, fin), club, debut, fin)
 
   /* La newsletter part le lundi, mais la semaine qu'elle annonce n'ouvre que

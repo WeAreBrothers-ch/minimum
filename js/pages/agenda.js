@@ -18,7 +18,10 @@
    la musique). Un jour où le cinéma est fermé (vacances, travaux, posés
    dans la Planification) s’annonce dans la journée, avec le cinéma :
    « Cinéma fermé — Fermé pour travaux », sans heure ni lien (le client,
-   14.12.2026 : « le cinéma est fermé pour travaux : comment l’annoncer ? »). */
+   14.12.2026 : « le cinéma est fermé pour travaux : comment l’annoncer ? »).
+   Une projection privée a sa ligne, à son heure, avec le cinéma, sans lien
+   (le client, 15.12.2026 : « il faut encore que cette info apparaisse dans
+   l’agenda général »). */
 
 import { chargerProgramme, filmParId } from "../donnees.js";
 import { decalerDate, echapper, heureCourte, jourCourt, jourLongMajuscule, lireDate } from "../format.js";
@@ -36,7 +39,7 @@ import { lienFilm } from "./film-commun.js";
  * @property {string} heure
  * @property {string} titre
  * @property {string} sous     Une ligne de plus : réalisation, horaires, live.
- * @property {string} lien     Vide pour un jour de fermeture : la ligne ne mène nulle part.
+ * @property {string} lien     Vide pour un jour de fermeture ou une projection privée : la ligne ne mène nulle part.
  * @property {Monde} monde
  */
 
@@ -112,6 +115,12 @@ function rendezVous(programme) {
   for (const f of programme.fermetures) {
     liste.push({ date: f.date, heure: "", titre: "Cinéma fermé", sous: f.libelle, lien: "", monde: "cinema" });
   }
+  /* Une projection privée : la salle est prise, rien à voir ni à acheter.
+     Le Club se nomme ; la salle de cinéma va de soi. */
+  for (const p of programme.privees) {
+    const sous = p.salle === "Club" ? "Club" : "";
+    liste.push({ date: p.date, heure: p.heure, titre: p.libelle, sous, lien: "", monde: "cinema" });
+  }
   return liste
     .filter((r) => r.date >= programme.aujourdhui)
     .sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
@@ -124,7 +133,8 @@ function rendezVous(programme) {
  * @returns {string}
  */
 function ligneHTML(r, racine) {
-  /* Un jour de fermeture n’est pas un lien : une ligne simple, sans heure. */
+  /* Un jour de fermeture ou une projection privée n’est pas un lien : une
+     ligne simple (sans heure pour un jour fermé). */
   const ouverture = r.lien
     ? `<a class="rdv rdv--${r.monde}" href="${echapper(racine + r.lien)}">`
     : `<div class="rdv rdv--${r.monde} rdv--ferme">`;
