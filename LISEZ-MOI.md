@@ -120,17 +120,14 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   chaque ligne sur sa bande de vert (`flyer--dessus`, `js/flyer-forme.js`),
   comme le client l'avait écrit (« si l'image est en portrait : on écrit
   dessus ») ; jamais de grande bande verte sous elle (Eliott, 15.12.2026).
-  Sous une photo carrée ou en largeur, le texte garde sa taille, comme
-  sur les autres flyers : s'il ne tient pas dans la bande, la photo perd
-  un peu de hauteur, surtout en bas, un quart au plus (`flyer--recadre` ;
-  le client, 15.12.2026, sur la photo carrée de Borat : « faudrait qu'il
-  ait le même layout que l'autre ») ; au-delà, le texte rapetisse. Les flyers sont vert acide, tous (une seule couleur pour
+  Sous une photo carrée ou en largeur, le texte rapetisse autant qu'il
+  faut pour tenir dans la bande. Les flyers sont vert acide, tous (une seule couleur pour
   l'instant). Tout en capitales, tout à la même taille, les lignes
   collées les unes aux autres (le client, 14.12.2026 au soir) : celle
-  où le nom va de bout en bout, à 83 % (si le texte y faisait moins de
-  7 % de la largeur, le nom passe sur deux lignes). `js/flyer-forme.js` calcule cette
+  où le nom va de bout en bout (trop long, il passe sur deux lignes),
+  tant que la photo n'y perd rien. `js/flyer-forme.js` calcule cette
   taille (avec la largeur exacte de chaque lettre d'Archivo) et la
-  hauteur de la photo quand elle est recadrée ; `js/flyer.js` les écrit sur le flyer en
+  largeur de la photo ; `js/flyer.js` les écrit sur le flyer en
   attributs, un chiffre chacun (`data-taille-u`, `data-taille-d`,
   `data-taille-c`, `data-photo-d`, `data-photo-u`), que `css/flyer.css`
   applique.

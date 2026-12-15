@@ -58,9 +58,7 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   entrée, et la formule d'un live), et le site fait le flyer tout seul.
   Aujourd'hui (15.12.2026) : toujours en 2:3, la photo de toute la
-  largeur ; carrée ou en largeur, le texte sur la bande verte dessous (la
-  photo perd un peu de son bas s'il y a beaucoup de lignes, pour que le
-  texte garde sa taille) ; en
+  largeur ; carrée ou en largeur, le texte sur la bande verte dessous ; en
   hauteur, la photo remplit le flyer (un peu recadrée si elle n'est pas en
   2:3) et le texte s'écrit dessus, en bas, chaque ligne sur sa bande de
   vert (voir LISEZ-MOI.md à la racine). Avant :

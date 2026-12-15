@@ -128,19 +128,15 @@ export async function flyerEnJpeg(html) {
       const x = Math.round((caseP.left - cadre.left) * k);
       const y = Math.round((caseP.top - cadre.top) * k);
       let l, h;
-      const recadree = flyer.classList.contains("flyer--recadre");
-      if (recadree || flyer.classList.contains("flyer--dessus")) {
+      if (flyer.classList.contains("flyer--dessus")) {
         /* Une photo en hauteur remplit le flyer (cover), recadrée au centre
-           sur les côtés, en haut pour une story ; une photo recadrée en
-           hauteur perd surtout son bas (object-position : center 20 %), le
-           haut, souvent une tête, à peine. */
+           sur les côtés, en haut pour une story. */
         const echelle = Math.max(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
         const sl = caseP.width / echelle;
         const sh = caseP.height / echelle;
         l = Math.round(caseP.width * k);
         h = Math.round(caseP.height * k);
-        const sy = recadree ? (image.naturalHeight - sh) * 0.2 : 0;
-        ctx.drawImage(image, (image.naturalWidth - sl) / 2, sy, sl, sh, x, y, l, h);
+        ctx.drawImage(image, (image.naturalWidth - sl) / 2, 0, sl, sh, x, y, l, h);
       } else {
         const echelle = Math.min(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
         l = Math.round(image.naturalWidth * echelle * k);

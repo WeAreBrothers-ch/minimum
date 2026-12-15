@@ -82,24 +82,6 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
-### Retours du client du 15.12.2026 (Laurent, par message, et Eliott)
-Cette section remplace ce qui la contredit plus bas.
-
-- **Le flyer d'une photo carrée : le même que celui de South Garden**
-  (sur le flyer de « BORAT LIVE SURPRISE EVENT », une photo carrée où
-  le texte avait rapetissé : « faudrait qu'il ait le même layout que
-  l'autre »). Sous une photo carrée ou en largeur, le texte garde sa
-  taille (83 % de celle où le nom va de bout en bout) : s'il ne tient
-  pas dans la bande, la photo garde toute sa largeur et perd un peu de
-  hauteur, juste assez, un quart au plus, surtout en bas (le haut,
-  souvent une tête, perd un cinquième de ce qui part) ; au-delà
-  seulement, le texte rapetisse (`flyer--recadre`, `RECADRAGE_MAX`,
-  `js/flyer-forme.js`). Et un nom qui, sur une ligne, ferait le texte
-  plus petit que 7 % passe sur deux lignes (« BORAT LIVE / SURPRISE » :
-  8,6 % au lieu de 5,9 %). Avant, le nom ne passait sur deux lignes
-  que s'il faisait moins de 7 % de bout en bout, avant d'en prendre
-  83 %.
-
 ### Retours du client du 14.12.2026 (Laurent, par message)
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
