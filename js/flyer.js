@@ -140,14 +140,20 @@ function lignesDu(contenu) {
 /**
  * Les attributs qui disent à css/flyer.css la taille du texte (en pour
  * cent de la largeur du flyer, au centième : 10,07 → « 10 », « 0 » et
- * « 7 »). Des attributs et non un style : la politique de sécurité du site
- * (.htaccess) refuse les attributs style.
- * @param {{ taille: number }} forme
+ * « 7 ») et, quand elle est recadrée, la hauteur de la photo (en pour cent
+ * de la largeur : 82 → « 8 » et « 2 »). Des attributs et non un style : la
+ * politique de sécurité du site (.htaccess) refuse les attributs style.
+ * @param {{ taille: number, hauteurPhoto: number | null }} forme
  * @returns {string}
  */
 function mesuresHTML(forme) {
   const centiemes = Math.round(forme.taille * 100);
-  return ` data-taille-u="${Math.floor(centiemes / 100)}" data-taille-d="${Math.floor(centiemes / 10) % 10}" data-taille-c="${centiemes % 10}"`;
+  let attributs = ` data-taille-u="${Math.floor(centiemes / 100)}" data-taille-d="${Math.floor(centiemes / 10) % 10}" data-taille-c="${centiemes % 10}"`;
+  if (forme.hauteurPhoto !== null) {
+    const h = Math.max(10, Math.min(149, Math.round(forme.hauteurPhoto)));
+    attributs += ` data-photo-d="${Math.floor(h / 10)}" data-photo-u="${h % 10}"`;
+  }
+  return attributs;
 }
 
 /**
@@ -169,6 +175,7 @@ function composer(contenu, racine, reglages) {
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   if (image && forme.dessus) classes.push("flyer--dessus");
+  if (image && forme.hauteurPhoto !== null) classes.push("flyer--recadre");
   /* Sur la bande, le nom, puis, collés dessous, qui et où, le jour, les
      heures et le prix. */
   const nom = forme.lignesDuNom.map(ligneHTML).join("");
@@ -269,7 +276,7 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
  * (en pour cent de sa largeur), et la part de la largeur que garde sa
  * photo (1 : toute ; moins : elle a rapetissé pour laisser sa place au
  * texte).
- * @typedef {{ format: FormatCase, lignesDuNom: string[], taille: number, dessus: boolean }} Forme
+ * @typedef {{ format: FormatCase, lignesDuNom: string[], taille: number, dessus: boolean, hauteurPhoto: number | null }} Forme
  */
 
 /**

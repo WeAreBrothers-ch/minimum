@@ -128,10 +128,35 @@
 [data-taille-c="7"] { --taille-c: 7; }
 [data-taille-c="8"] { --taille-c: 8; }
 [data-taille-c="9"] { --taille-c: 9; }
+[data-photo-d="1"] { --photo-d: 1; }
+[data-photo-d="2"] { --photo-d: 2; }
+[data-photo-d="3"] { --photo-d: 3; }
+[data-photo-d="4"] { --photo-d: 4; }
+[data-photo-d="5"] { --photo-d: 5; }
+[data-photo-d="6"] { --photo-d: 6; }
+[data-photo-d="7"] { --photo-d: 7; }
+[data-photo-d="8"] { --photo-d: 8; }
+[data-photo-d="9"] { --photo-d: 9; }
+[data-photo-d="10"] { --photo-d: 10; }
+[data-photo-d="11"] { --photo-d: 11; }
+[data-photo-d="12"] { --photo-d: 12; }
+[data-photo-d="13"] { --photo-d: 13; }
+[data-photo-d="14"] { --photo-d: 14; }
+[data-photo-u="0"] { --photo-u: 0; }
+[data-photo-u="1"] { --photo-u: 1; }
+[data-photo-u="2"] { --photo-u: 2; }
+[data-photo-u="3"] { --photo-u: 3; }
+[data-photo-u="4"] { --photo-u: 4; }
+[data-photo-u="5"] { --photo-u: 5; }
+[data-photo-u="6"] { --photo-u: 6; }
+[data-photo-u="7"] { --photo-u: 7; }
+[data-photo-u="8"] { --photo-u: 8; }
+[data-photo-u="9"] { --photo-u: 9; }
 
 /* ---------- La photo ---------- */
-/* De toute la largeur, à sa hauteur ; jamais rognée (contain), calée en
-   haut à gauche. Si la bande demande un peu plus que prévu, la photo
+/* De toute la largeur, à sa hauteur (contain), calée en haut à gauche ;
+   recadrée en hauteur si le texte ne tient pas dessous (flyer--recadre,
+   plus bas). Si la bande demande un peu plus que prévu, la photo
    rapetisse, sans que le texte soit coupé. */
 .flyer__photo {
   position: relative;
@@ -185,6 +210,25 @@
 
 .flyer--sans-image .flyer__bande {
   margin-top: 0;
+}
+
+/* ---------- Recadrée ---------- */
+/* Une photo carrée ou en largeur sous laquelle le texte ne tient pas à sa
+   taille : elle garde toute la largeur et perd un peu de hauteur, d'un
+   quart au plus (flyer-forme.js), surtout par le bas (le haut, souvent
+   une tête, à peine : un cinquième de ce qu'elle perd), pour que le texte
+   ait la même taille que sur les autres flyers (le client, 15.12.2026 :
+   « faudrait qu'il ait le même layout que l'autre »). Sa hauteur, en pour
+   cent de la largeur : data-photo-d (dizaines) et data-photo-u (unités). */
+.flyer--recadre .flyer__photo {
+  overflow: hidden;
+}
+
+.flyer--recadre .flyer__image {
+  flex: 0 1 auto;
+  height: calc((var(--photo-d, 10) * 10 + var(--photo-u, 0)) * 1cqi);
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 /* ---------- Écrit sur la photo ---------- */

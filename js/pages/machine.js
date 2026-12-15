@@ -65,6 +65,8 @@ const PHOTOS = Object.freeze([
  * @returns {string}
  */
 function miseEnPage(forme) {
+  if (forme.hauteurPhoto !== null)
+    return "un flyer en 2:3, comme une affiche de film : la photo de toute la largeur, en haut, un peu recadrée en hauteur pour que le texte garde sa taille dessous ; la bande de couleur complète le format, avec tout le texte, le haut du nom collé au bord de la photo.";
   if (!forme.dessus)
     return "un flyer en 2:3, comme une affiche de film : la photo de toute la largeur, en haut ; dessous, la bande de couleur complète le format, avec tout le texte, le haut du nom collé au bord de la photo.";
   return "un flyer en 2:3, comme une affiche de film : la photo, en hauteur, remplit tout le flyer (un peu recadrée si elle n’est pas en 2:3), et le texte s’écrit dessus, en bas, chaque ligne sur sa bande de couleur.";
@@ -158,7 +160,7 @@ function pageHTML(racine) {
     `Une photo en hauteur <strong>remplit tout le flyer</strong> (un peu recadrée si elle n’est pas en 2:3) et le texte <strong>s’écrit dessus</strong>, en bas, ` +
     `chaque ligne sur sa bande de couleur.</p>` +
     `<p>Tout est en capitales, <strong>à la même taille</strong> : celle où le nom va de bout en bout. ` +
-    `Trop long pour une ligne, le nom passe sur deux. Pour tenir sous la photo, tout le texte rapetisse ensemble, un peu.</p>` +
+    `Long, le nom passe sur deux lignes, pour que le texte reste grand. S’il ne tient pas sous une photo carrée ou en largeur, la photo perd un peu de son bas (un quart au plus) : le texte garde sa taille.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
