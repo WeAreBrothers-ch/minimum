@@ -113,9 +113,12 @@ export function initCinema() {
 
       const dessiner = () => {
         const liste = films[active];
+        /* La rubrique choisie d’abord : sur ordinateur, sa barre rouge couvre
+           tous ses films ; l’autre attend au bout de la rangée. */
+        const enTete = [...presentes].sort((a, b) => Number(b.id === active) - Number(a.id === active));
         zone.innerHTML =
           `<div class="cinema"><div class="filtres filtres--${presentes.length}" role="group" aria-label="Films">` +
-          presentes
+          enTete
             .map(
               (r) =>
                 `<button type="button" class="filtre filtre--cinema" data-rubrique="${r.id}" aria-pressed="${r.id === active}">` +
