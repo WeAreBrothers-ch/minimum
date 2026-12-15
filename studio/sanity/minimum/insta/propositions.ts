@@ -6,6 +6,7 @@ import { aujourdhui, jourEnLettres } from "../dates";
 import { heureFlyer } from "./rendu";
 import type { ImageVisuel, Visuel } from "./rendu";
 import { fondDuFlyer } from "../flyer/couleurs";
+import { recadrageDe } from "../flyer/adresse";
 
 export interface Proposition {
   cle: string;
@@ -25,6 +26,11 @@ interface ImageLue {
   fy?: number | null;
   /** Largeur du fichier d'origine, en pixels. */
   largeur?: number | null;
+  /** Hauteur du fichier d'origine, en pixels. */
+  hauteur?: number | null;
+  /** Le recadrage et le point d'intérêt choisis dans Sanity (le crayon de l'image). */
+  crop?: Record<string, unknown> | null;
+  hotspot?: Record<string, unknown> | null;
 }
 
 /** Un post fait 1080 px de large : en dessous de cette largeur, l'image s'étire et devient floue. */
@@ -148,12 +154,20 @@ const texte = (valeur: unknown): string | null => (typeof valeur === "string" &&
 function image(lue: ImageLue | null | undefined, cadrage: ImageVisuel["cadrage"], noirEtBlanc = false): ImageVisuel | null {
   const url = texte(lue?.url);
   if (!url) return null;
+  /* Le recadrage et le point d'intérêt, en pixels de l'image d'origine, lus comme le site (flyer/adresse.ts). */
+  const largeur = lue?.largeur;
+  const hauteur = lue?.hauteur;
+  const mesuree = typeof largeur === "number" && largeur > 0 && typeof hauteur === "number" && hauteur > 0;
+  const { cadre, point } = mesuree ? recadrageDe(lue, largeur, hauteur) : { cadre: null, point: null };
   return {
     url,
     cadrage,
     noirEtBlanc,
     ...(typeof lue?.fx === "number" ? { fx: lue.fx } : {}),
     ...(typeof lue?.fy === "number" ? { fy: lue.fy } : {}),
+    ...(mesuree ? { largeur } : {}),
+    ...(cadre ? { cadre } : {}),
+    ...(point ? { point } : {}),
   };
 }
 
@@ -213,11 +227,14 @@ function jourEtDate(date: unknown): string[] {
   const jour = jourEnLettres(date);
   if (!jour || typeof date !== "string") return [];
   const [nom = "", numero = "", ...mois] = jour.split(" ");
-  return [`${nom} ${numero}`, mois.join(" "), date.slice(0, 4)];
+  /* « jeudi 1er », comme sur le site (js/format.js, jourLong). */
+  return [`${nom} ${numero === "1" ? "1er" : numero}`, mois.join(" "), date.slice(0, 4)];
 }
 
+/** L'état d'une soirée, écrit en grand sur le bas de la photo du flyer ; « Annulé » comme le client l'a
+    écrit (15.12.2026) et comme sur le site (js/flyer.js). */
 function etatSoiree(soiree: SoireeLue): Visuel["etiquette"] {
-  if (soiree.status === "annule") return { texte: "Annulée", teinte: "probleme" };
+  if (soiree.status === "annule") return { texte: "Annulé", teinte: "probleme" };
   if (soiree.status === "complet") return { texte: "Complet", teinte: "probleme" };
   return null;
 }
@@ -252,8 +269,9 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
       fichier: fichier(soiree.date, titre),
       conseils,
       visuel: {
-        /* Le flyer de la soirée, comme sur le site (js/flyer.js) : sur l'aplat (vert, ou la couleur choisie) l'accroche ou le nom, qui
-           et d'où, « @Minimum » ; sur l'affiche, en couleur, le jour, les heures, le prix. Sans étiquette. */
+        /* Le flyer de la soirée, comme sur le site (js/flyer.js) : l'affiche en haut, en couleur ; sur la bande (vert, ou la
+           couleur choisie), l'accroche ou le nom, qui et d'où, « @Minimum », le jour, les heures, le prix. Annulée ou
+           complète : l'état en grand sur le bas de l'affiche. */
         gabarit: "flyer",
         fond: fondDuFlyer(soiree.couleurDuFlyer, soiree._id),
         etiquette: etatSoiree(soiree),
@@ -298,8 +316,8 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
       fichier: fichier(soiree.date, nom),
       conseils: manque,
       visuel: {
-        /* Le flyer d'un passage : le nom de l'artiste, la soirée (ou d'où il vient), « @Minimum » ; sur la
-           photo, le jour, le type de passage (« DJ set ») et l'heure, comme la formule d'un live. */
+        /* Le flyer d'un passage : sa photo ; sur la bande, le nom de l'artiste, la soirée (ou d'où il vient),
+           « @Minimum », le jour, le type de passage (« DJ set ») et l'heure, comme la formule d'un live. */
         gabarit: "flyer",
         fond: fondDuFlyer(soiree.couleurDuFlyer, soiree._id),
         etiquette: etatSoiree(soiree),
@@ -448,8 +466,8 @@ export function heureDeFin(heure: unknown, duree: unknown): string | null {
   return `${String(Math.floor(fin / 60)).padStart(2, "0")}:${String(fin % 60).padStart(2, "0")}`;
 }
 
-/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : sur l'aplat (vert, ou la couleur choisie) le nom ou l'accroche, qui
-    et d'où, « @Minimum » ; sur l'image, le jour, la formule et les heures, le prix. Tout à une seule taille. */
+/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : le portrait en haut ; sur la bande (vert, ou la couleur
+    choisie), le nom ou l'accroche, qui et d'où, « @Minimum », le jour, la formule et les heures, le prix. Tout à une seule taille. */
 export function propositionsEmission(live: EmissionLue, reglages: Reglages): Proposition[] {
   const artiste = live.artiste ?? {};
   const titre = texte(live.title) ?? texte(artiste.nom) ?? "Live";
@@ -464,7 +482,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
   /* Comme sur le site : un portrait en noir et blanc ; une image de l'artiste (« couleur ») garde ses couleurs. */
   const visuel = live.visuel?.url ? image(live.visuel, "couvrir", !live.couleur) : portrait(artiste.photo);
   const conseils: string[] = [];
-  if (!visuel) conseils.push("Sans portrait, le flyer n'est que l'aplat de couleur et le texte : ajoutez le portrait de l'artiste.");
+  if (!visuel) conseils.push("Sans portrait, le flyer n'est que la bande de couleur et le texte : ajoutez le portrait de l'artiste.");
   if (!jour) conseils.push("Le live n'a pas encore de date.");
   conseils.push(...conseilNettete(live.visuel ?? artiste.photo, "Le portrait"));
   if (passe && !aRevoir) conseils.push("Ce live est passé et n'a pas d'adresse YouTube : le post l'annonce encore comme à venir.");

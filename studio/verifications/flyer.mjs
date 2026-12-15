@@ -24,6 +24,8 @@ async function chargerModule(chemin) {
     platform: 'node',
     write: false,
     logLevel: 'silent',
+    /* Le post Instagram charge la police du site (insta/rendu.ts). */
+    loader: {'.woff2': 'dataurl'},
   })
   const code = compile.outputFiles[0].text
   return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
@@ -177,12 +179,37 @@ const recadree = new URL(
 )
 verifier('l’onglet donne le recadrage et le point', [recadree.searchParams.get('cadre'), recadree.searchParams.get('point')], ['0,0,447,386', '89,134'])
 
+/* ---- Une soirée annulée : « ANNULÉ » sur la photo (le client, 15.12.2026) ---- */
+const annulee = new URL(adresseDuFlyer('soiree', {_id: 'b', title: 'Borat', status: 'annule', date: '2027-04-01'}))
+verifier('l’onglet dit qu’une soirée est annulée', annulee.searchParams.get('etat'), 'annule')
+verifier('une soirée complète : rien', new URL(adresseDuFlyer('soiree', {title: 'B', status: 'complet'})).searchParams.has('etat'), false)
+verifier('un live n’a pas d’état', new URL(adresseDuFlyer('emission', {title: 'L', status: 'annule'})).searchParams.has('etat'), false)
+const flyerSite = await chargerModule('../../js/flyer.js')
+const soireeAnnulee = {id: 'b', titre: 'Borat', date: '2027-04-01', heure: '22:00', fin: '02:00', description: null, lineUp: [], age: null, tarifs: [], affiche: {url: 'https://cdn.sanity.io/images/hvxsup1j/production/abc-447x447.jpg', alt: '', largeur: 447, hauteur: 447}, etat: 'annule'}
+const htmlAnnule = flyerSite.flyerSoireeHTML(soireeAnnulee, '../', {lien: '#'})
+verifier('le flyer du site écrit « Annulé » dans la photo', /<span class="flyer__photo">.*<span class="flyer__annule" aria-hidden="true">Annulé<\/span><\/span>/.test(htmlAnnule), true)
+verifier('… et le dit aux lecteurs d’écran', htmlAnnule.includes('aria-label="Annulé : Borat'), true)
+verifier('une soirée ouverte : pas de « Annulé »', flyerSite.flyerSoireeHTML({...soireeAnnulee, etat: undefined}, '../', {lien: '#'}).includes('flyer__annule'), false)
+verifier('sans photo : « Annulé » en haut de la bande', flyerSite.flyerSoireeHTML({...soireeAnnulee, affiche: null}, '../', {lien: '#'}).includes('<span class="flyer__bande" aria-hidden="true"><span class="flyer__annule"'), true)
+
+/* ---- Le post Instagram : le flyer, avec le recadrage, l'état et le jour comme sur le site ---- */
+const insta = await chargerModule('../sanity/minimum/insta/propositions.ts')
+const [postBorat] = insta.propositionsSoiree(
+  {_id: 'b', title: 'Borat', date: '2027-04-01', ouverture: '22:00', fin: '02:00', status: 'annule', entree: 'Entrée libre',
+    affiche: {url: 'https://cdn.sanity.io/images/x.jpg', largeur: 447, hauteur: 447, crop: borat.crop, hotspot: borat.hotspot}},
+  {},
+)
+verifier('le post d’une soirée annulée écrit « Annulé »', postBorat.visuel.etiquette?.texte, 'Annulé')
+verifier('le post garde le recadrage de Sanity', [postBorat.visuel.image?.cadre, postBorat.visuel.image?.point ?? null, postBorat.visuel.image?.largeur], [[0, 0, 447, 386], null, 447])
+verifier('le post écrit « jeudi 1er », comme le site', postBorat.visuel.blocs?.quand.slice(0, 3), ['jeudi 1er', 'avril', '2027'])
+verifier('sans mesures, pas de recadrage', insta.propositionsSoiree({title: 'S', affiche: {url: 'https://cdn.sanity.io/images/y.jpg', crop: borat.crop}}, {})[0].visuel.image?.cadre, undefined)
+
 /* ---- Une fiche toute neuve : une adresse quand même ---- */
 verifier('une fiche vide', new URL(adresseDuFlyer('emission', undefined)).searchParams.get('titre'), '')
 
 /* ---- La page du site lit chacun des réglages de l'onglet ---- */
 const page = readFileSync(new URL('../../js/pages/machine.js', import.meta.url), 'utf8')
-const reglages = new Set([...live.searchParams.keys(), ...soiree.searchParams.keys(), ...recadree.searchParams.keys()])
+const reglages = new Set([...live.searchParams.keys(), ...soiree.searchParams.keys(), ...recadree.searchParams.keys(), ...annulee.searchParams.keys()])
 for (const nom of reglages) {
   const lu = page.includes(`"${nom}"`)
   verifier(`la page du site lit « ${nom} »`, lu, true)

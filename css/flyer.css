@@ -191,6 +191,41 @@
   filter: grayscale(1) contrast(1.1);
 }
 
+/* ---------- Une soirée annulée ---------- */
+/* « ANNULÉ » en blanc, de bout en bout, sur le bas de la photo, collé
+   au-dessus du nom (le client, 15.12.2026 : « mets juste ANNULE en grand et
+   en blanc sur le bas de l'image collé au dessus du texte BORAT LIVE
+   SURPRISE : que ça prenne vraiment toute la largeur du flyer »).
+   L'encre du mot fait 4,714 cadratins d'Archivo noir, interlettrage compris
+   (mesuré le 15.12.2026) : à 21,2 % de la largeur, elle va de 0 à 99,9 %.
+   Le A garde un centième de cadratin de blanc à gauche : le mot recule
+   d'autant. Avec un interligne de 0,67, le bas de la ligne est la ligne de
+   base : elle est au-dessus du bord de la photo de l'écart entre deux
+   lignes du texte (1,05 − 0,69 de sa taille), comme si le mot était une
+   ligne de plus, au-dessus du nom. */
+.flyer__annule {
+  position: absolute;
+  bottom: calc(var(--taille-texte) * 0.36);
+  left: -0.01em;
+  font-size: 21.2cqi;
+  font-weight: var(--graisse-nom);
+  line-height: 0.67;
+  letter-spacing: var(--interlettre-capitales);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--blanc);
+}
+
+/* Sans photo : en haut de la bande, en noir, au-dessus du nom, au même
+   écart (l'accent du É monte à 0,89 cadratin, 0,22 au-dessus de la ligne ;
+   le haut des capitales du nom est à 0,16 de sa taille dans sa ligne). */
+.flyer__bande > .flyer__annule {
+  position: static;
+  display: block;
+  margin: 0.22em 0 calc(var(--taille-texte) * 0.2) -0.01em;
+  color: var(--noir);
+}
+
 /* ---------- La bande ---------- */
 /* Toute la place que la photo laisse, jamais moins que son texte. Elle
    remonte sur la photo (--morsure) et passe devant ; sans fond, seul son

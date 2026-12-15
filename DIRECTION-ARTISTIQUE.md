@@ -121,7 +121,30 @@ de l'après-midi.
   `--jaune-flyer`, texte noir à 17,7:1), rose, orange ou bleu fluo. Une
   fiche d'avant, sans choix, reste vert acide : South Garden garde son
   vert ; Borat est rose (le choix du client dans le Studio, après l'orange
-  demandé l'après-midi).
+  demandé l'après-midi), puis orange (Eliott, le soir même).
+- **« ANNULÉ » sur le flyer d'une soirée annulée** (« mets juste ANNULE en
+  grand et en blanc sur le bas de l'image collé au dessus du texte BORAT
+  LIVE SURPRISE : que ça prenne vraiment toute la largeur du flyer »).
+  Quand « État de la vente » est « Annulée », le flyer garde tout et
+  ajoute « ANNULÉ » (le mot du client) en blanc, Archivo noir, de bout en
+  bout : 21,2 % de la largeur, l'encre de 0 à 99,9 %. Sa ligne de base est
+  au-dessus du bord de la photo de l'écart entre deux lignes du texte : le
+  mot se lit comme une ligne de plus, au-dessus du nom (`.flyer__annule`,
+  `css/flyer.css`). Sans photo, en noir, en haut. Le flyer reste sur le site
+  jusqu'au jour de la soirée (le client demandait si l'annulation le
+  faisait disparaître : non, pour que ceux qui l'ont vu sachent ; pour le
+  retirer tout de suite, dépublier la soirée).
+- **Le post Instagram est le flyer** (Eliott : « Mets la version insta
+  comme le flyers », sur l'ancien visuel, l'aplat en haut et le texte sur
+  la photo, que le client trouvait « bizarre »). Les trois formats du
+  Studio (post 4:5, story 9:16, carré) reprennent la mise en page du
+  flyer : la photo en haut, recadrée d'après Sanity, la bande dessous,
+  le texte à la taille qu'il a sur le flyer du site, le pied. Le post,
+  moins haut que le flyer, prend sur la photo ; elle garde au moins 40 %
+  de la hauteur, sinon le texte rapetisse (le carré). La story donne plus
+  de photo et un pied assez haut pour l'interface d'Instagram. L'état
+  (« ANNULÉ », « COMPLET », « À REVOIR ») s'y écrit comme « ANNULÉ » sur le
+  site (`studio/sanity/minimum/insta/rendu.ts`).
 
 ### Retours du client du 15.12.2026 (Laurent, par message, relayé par Eliott)
 Cette section remplace ce qui la contredit plus bas. Le soir même, la mise

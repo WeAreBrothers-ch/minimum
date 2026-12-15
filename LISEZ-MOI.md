@@ -143,7 +143,11 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   `js/flyer-couleurs.js`, la même dans `studio/sanity/minimum/flyer/couleurs.ts`).
   Ou au choix : vert acide, jaune fluo (« qu'on aie toute la gamme des
   stabiloboss », 15.12.2026), rose, orange ou bleu fluo. Une fiche
-  d'avant, sans choix, reste vert acide (South Garden). Les classes
+  d'avant, sans choix, reste vert acide (South Garden). Une soirée
+  annulée (« État de la vente ») garde son flyer, avec « ANNULÉ » en blanc,
+  de bout en bout, sur le bas de la photo, collé au-dessus du nom (le
+  client, 15.12.2026 : `.flyer__annule`, `css/flyer.css`) ; il reste sur
+  le site jusqu'au jour de la soirée. Les classes
   `flyer--jaune`, `flyer--rose`,
   `flyer--orange`, `flyer--bleu`. Tout en capitales, tout à la même taille, les lignes
   collées les unes aux autres (le client, 14.12.2026 au soir) : celle

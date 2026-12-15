@@ -118,13 +118,15 @@ function facultatif(texte) {
  * Le texte facultatif du flyer d’une soirée : l’accroche, le prix et la
  * couleur.
  * @param {(nom: string) => string} texte
- * @returns {Pick<Soiree, "accroche" | "entree" | "couleurDuFlyer">}
+ * @returns {Pick<Soiree, "accroche" | "entree" | "couleurDuFlyer" | "etat">}
  */
 function texteDeSoiree(texte) {
-  /** @type {Pick<Soiree, "accroche" | "entree" | "couleurDuFlyer">} */
+  /** @type {Pick<Soiree, "accroche" | "entree" | "couleurDuFlyer" | "etat">} */
   const lignes = {};
   if (texte("accroche")) lignes.accroche = texte("accroche");
   if (texte("entree")) lignes.entree = texte("entree");
+  /* Annulée dans Sanity (« État de la vente ») : « ANNULÉ » sur la photo. */
+  if (texte("etat") === "annule") lignes.etat = "annule";
   const fond = lireChoixDeCouleur(texte("fond"));
   if (fond) lignes.couleurDuFlyer = fond;
   return lignes;
@@ -442,6 +444,8 @@ function apercuHTML(p, racine) {
   if (lignes.length === 0)
     pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");
   if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
+  if (soiree && texte("etat") === "annule")
+    pourquoi.push("« ANNULÉ » sur la photo : la soirée est annulée (« État de la vente »). Le flyer reste sur le site jusqu’au jour de la soirée.");
   if (manque.length) pourquoi.push(`Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.`);
 
   return (

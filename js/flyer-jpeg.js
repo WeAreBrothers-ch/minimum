@@ -137,7 +137,8 @@ export async function flyerEnJpeg(html) {
       if (flyer.classList.contains("flyer--noir-et-blanc") && l > 0 && h > 0) enNoirEtBlanc(ctx, x, y, l, h);
     }
 
-    const lignes = [...flyer.querySelectorAll(".flyer__nom > span, .flyer__lignes > span")];
+    /* « ANNULÉ » (une soirée annulée) avec le reste : posé après la photo, il passe dessus. */
+    const lignes = [...flyer.querySelectorAll(".flyer__annule, .flyer__nom > span, .flyer__lignes > span")];
 
     /* Le texte, lettre par lettre, là où la page l’a posé. */
     const range = document.createRange();

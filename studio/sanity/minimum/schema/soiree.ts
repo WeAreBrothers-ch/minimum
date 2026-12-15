@@ -131,7 +131,8 @@ export const soiree = defineType({
       group: "soiree",
       options: { list: ETATS_VENTE, layout: "radio" },
       initialValue: "disponible",
-      description: "« Complet » et « Annulée » s'affichent sur le site et ferment la vente en ligne.",
+      description:
+        "« Complet » et « Annulée » s'affichent sur le site et ferment la vente en ligne. Annulée : le flyer reste sur le site jusqu'au jour de la soirée, avec « ANNULÉ » en grand sur la photo ; pour le retirer tout de suite, dépubliez la soirée (menu « … » en bas).",
       validation: (rule) => rule.required(),
     }),
     defineField({

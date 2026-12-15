@@ -52,7 +52,14 @@
      ENTRÉE LIBRE                le prix
 
    Ni « LIVE YOUTUBE » ni « EN DIRECT » (10.12.2026). Un portrait passe en
-   noir et blanc ; l’affiche d’une soirée garde ses couleurs. */
+   noir et blanc ; l’affiche d’une soirée garde ses couleurs.
+
+   Une soirée annulée (« État de la vente » dans Sanity) garde son flyer,
+   avec « ANNULÉ » en blanc, de bout en bout, sur le bas de la photo, collé
+   au-dessus du nom (le client, 15.12.2026 : « mets juste ANNULE en grand
+   et en blanc sur le bas de l'image collé au dessus du texte BORAT LIVE
+   SURPRISE : que ça prenne vraiment toute la largeur du flyer »). Sans
+   photo, en noir, en haut. */
 
 import { echapper } from "./format.js";
 import { couleurDuFlyer } from "./flyer-couleurs.js";
@@ -68,6 +75,10 @@ import { sourcesImage } from "./images.js";
 
 /** Où tout se passe : la ligne « @MINIMUM » de chaque flyer. */
 const LIEU = "@Minimum";
+
+/** Ce qu’on écrit sur le flyer d’une soirée annulée, comme le client l’a
+    écrit (15.12.2026). */
+export const ANNULE = "Annulé";
 
 /**
  * @typedef {Object} ReglagesFlyer
@@ -90,6 +101,7 @@ const LIEU = "@Minimum";
  * @property {string} heure          HH:MM
  * @property {string | null} fin     HH:MM
  * @property {string | null} entree
+ * @property {boolean} annule        La soirée est annulée : « ANNULÉ » sur la photo.
  * @property {string} description    Pour les lecteurs d’écran.
  */
 
@@ -124,9 +136,10 @@ function ligneHTML(ligne) {
  * @param {Image} photo
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
+ * @param {boolean} annule   « ANNULÉ » sur le bas de la photo.
  * @returns {string}
  */
-function photoHTML(photo, racine, reglages) {
+function photoHTML(photo, racine, reglages, annule) {
   const cadre = cadreDeLaPhoto(photo);
   const recadree = cadre ? { ...photo, cadre, largeur: cadre.largeur, hauteur: cadre.hauteur } : photo;
   const { src, srcset, sizes } = sourcesImage(recadree, racine, [320, 480, 720, 1080], reglages.tailles ?? "(min-width: 56rem) 25vw, 50vw");
@@ -136,8 +149,18 @@ function photoHTML(photo, racine, reglages) {
     `<img class="flyer__image" src="${echapper(src)}"${variantes} width="${recadree.largeur ?? 480}" height="${recadree.hauteur ?? 360}"` +
     ` alt="" decoding="async"` +
     `${reglages.prioritaire ? ' fetchpriority="high"' : ""}>` +
+    (annule ? annuleHTML() : "") +
     `</span>`
   );
+}
+
+/**
+ * « ANNULÉ », de bout en bout (css/flyer.css, .flyer__annule) : sur le bas
+ * de la photo, en blanc ; sans photo, en haut de la bande, en noir.
+ * @returns {string}
+ */
+function annuleHTML() {
+  return `<span class="flyer__annule" aria-hidden="true">${echapper(ANNULE)}</span>`;
 }
 
 /**
@@ -185,14 +208,16 @@ function composer(contenu, racine, reglages) {
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   if (contenu.fond !== "vert") classes.push(`flyer--${contenu.fond}`);
+  if (contenu.annule) classes.push("flyer--annule");
   /* Sur la bande, le nom, puis, collés dessous, qui et où, le jour, les
      heures et le prix. */
   const nom = forme.lignesDuNom.map(ligneHTML).join("");
-  const texte = `<span class="flyer__bande" aria-hidden="true"><span class="flyer__nom">${nom}</span>${bloc([...haut, ...quand])}</span>`;
+  const enTete = contenu.annule && !image ? annuleHTML() : "";
+  const texte = `<span class="flyer__bande" aria-hidden="true">${enTete}<span class="flyer__nom">${nom}</span>${bloc([...haut, ...quand])}</span>`;
   return (
     `<a class="${classes.join(" ")}" href="${echapper(reglages.lien)}" data-format="${forme.format}"${mesuresHTML(forme)}` +
     ` aria-label="${echapper(contenu.description)}"${reglages.attributs ?? ""}>` +
-    (image ? photoHTML(image, racine, reglages) : "") +
+    (image ? photoHTML(image, racine, reglages, contenu.annule) : "") +
     texte +
     `</a>`
   );
@@ -228,6 +253,7 @@ function contenuLive(live) {
     heure: live.heure,
     fin,
     entree,
+    annule: false,
     description,
   };
 }
@@ -242,7 +268,14 @@ function contenuLive(live) {
 function contenuSoiree(soiree) {
   const presentation = soiree.presentation ?? [];
   const entree = soiree.entree ?? null;
-  const description = [soiree.titre, ...presentation, dateLongueFlyer(soiree.date), heuresLues(soiree.heure, soiree.fin), entree]
+  const annule = soiree.etat === "annule";
+  const description = [
+    annule ? `${ANNULE} : ${soiree.titre}` : soiree.titre,
+    ...presentation,
+    dateLongueFlyer(soiree.date),
+    heuresLues(soiree.heure, soiree.fin),
+    entree,
+  ]
     .filter(Boolean)
     .join(", ");
   return {
@@ -256,6 +289,7 @@ function contenuSoiree(soiree) {
     heure: soiree.heure,
     fin: soiree.fin,
     entree,
+    annule,
     description,
   };
 }

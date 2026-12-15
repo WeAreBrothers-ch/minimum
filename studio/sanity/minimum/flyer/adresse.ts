@@ -121,6 +121,8 @@ export function adresseDuFlyer(type: string, fiche: Fiche | null | undefined): s
   if (type === "soiree") {
     p.set("heure", texte(f.ouverture));
     p.set("fin", texte(f.fin));
+    /* Annulée : le flyer écrit « ANNULÉ » sur la photo (le client, 15.12.2026). */
+    if (f.status === "annule") p.set("etat", "annule");
   } else {
     p.set("heure", texte(f.heure));
     p.set("fin", heureDeFin(f.heure, f.duree) ?? "");

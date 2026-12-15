@@ -85,7 +85,9 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   09.12.2026 est retiré depuis le 11.12.2026). Le Studio en ligne a été
   redéployé le 15.12.2026 dans l'après-midi (demandé par Eliott) ; « Au
   hasard », le jaune, les aides et le recadrage dans l'onglet « Flyer »
-  du soir attendent le redéploiement suivant. Les champs l'expliquent
+  sont en ligne depuis le redéploiement de 17 h 15 UTC le même jour ;
+  le visuel Instagram en flyer, « ANNULÉ » dans l'onglet « Flyer » et
+  l'aide d'« État de la vente » attendent le suivant. Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a
@@ -94,11 +96,15 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   (10.12.2026). Le Studio ne le redessine pas : il passe la fiche, dans
   l'adresse, à la page « La machine à flyers » du site (`machine/`), qui le
   compose avec le code du site (`minimum/flyer/adresse.ts`, vérifié par
-  `npm test`). Le visuel Instagram (`insta/rendu.ts`), quelle que soit la
-  photo, sans le cadre : en haut l'aplat vert, juste haut comme son texte,
-  puis la photo (le flyer du site d'avant le 12.12.2026 au soir, quand
-  l'aplat était en haut) ; tout le texte à une seule taille, en capitales, et plus
-  d'étiquette « Live YouTube » ; le post d'une soirée prend son
+  `npm test`). Le visuel Instagram (`insta/rendu.ts`) est le flyer du site,
+  à la forme du post (Eliott, 15.12.2026 au soir : « Mets la version insta
+  comme le flyers ») : la photo en haut, recadrée d'après Sanity, la bande
+  dessous avec le texte à la taille du flyer, le pied ; le post prend sur
+  la photo (40 % de la hauteur au moins, sinon le texte rapetisse), la
+  story en donne plus. L'état (« ANNULÉ », « COMPLET », « À REVOIR ») en
+  blanc, de bout en bout, sur le bas de la photo, comme « ANNULÉ » sur le
+  site. Du 10 au 15.12.2026 : l'aplat de couleur en haut, juste haut comme
+  son texte, puis la photo, le texte continuant dessus. Le post d'une soirée prend son
   accroche, ses lignes et son prix comme le site (10.12.2026).
 
 **Adapté**

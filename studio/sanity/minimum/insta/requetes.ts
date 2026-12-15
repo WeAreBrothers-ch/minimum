@@ -13,7 +13,9 @@ import {
   propositionsSoiree,
 } from "./propositions";
 
-const IMAGE = '{"url": asset->url, "fx": hotspot.x, "fy": hotspot.y, "largeur": asset->metadata.dimensions.width}';
+/* Le recadrage et le point d'intérêt (le crayon de l'image) : le flyer en garde ce qu'ils disent, comme le site. */
+const IMAGE =
+  '{"url": asset->url, "fx": hotspot.x, "fy": hotspot.y, crop, hotspot, "largeur": asset->metadata.dimensions.width, "hauteur": asset->metadata.dimensions.height}';
 const ARTISTE = `{nom, role, instagram, bio, origine, styles, "photo": photo${IMAGE}}`;
 const SOIREE = `{_id, title, accroche, presentation, entree, couleurDuFlyer, date, ouverture, fin, age, genreMusical, description, status, "affiche": affiche${IMAGE},
   "lineUp": lineUp[]{debut, precision, "artiste": artiste->${ARTISTE}}, "tarifs": tarifs[]{libelle, prix}}`;
