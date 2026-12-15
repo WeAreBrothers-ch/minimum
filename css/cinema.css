@@ -159,17 +159,16 @@
 }
 
 /* Les filtres : deux cases collées, jointes au trait comme tout le
-   tableau, la choisie en rouge et toujours la première (le client,
-   13.12.2026 : « je préfère des cases collées pas en forme de cartouches :
-   plus géo comme sur le site de Zinéma »). Téléphone : deux moitiés, chacune
-   de la largeur d'une colonne de films. Ordinateur : la choisie est une barre
-   rouge au-dessus de tous ses films, quel qu'en soit le nombre ; l'autre, une
-   case de la largeur des filtres de l'Agenda, au bout de la rangée (le
-   client, 15.12.2026, après un troisième film annoncé : « la barre
-   PROCHAINEMENT n'a pas suivi »). */
+   tableau, la choisie en rouge (le client, 13.12.2026 : « je préfère des
+   cases collées pas en forme de cartouches : plus géo comme sur le site de
+   Zinéma »). Partout deux moitiés, toujours dans le même ordre, sur toute la
+   largeur : sur ordinateur, chacune couvre deux colonnes de films (Eliott,
+   15.12.2026 : « fais juste moitié moitié », après « la barre PROCHAINEMENT
+   n'a pas suivi » du client ; la barre rouge de la choisie et une case de
+   13 rem au bout « donnaient des trucs chelou »). */
 @media (min-width: 56rem) {
   .cinema .filtres {
-    grid-template-columns: minmax(0, 1fr) 13rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cinema .filtres--1 {

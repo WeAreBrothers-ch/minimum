@@ -145,16 +145,23 @@ de l'après-midi.
   de photo et un pied assez haut pour l'interface d'Instagram. L'état
   (« ANNULÉ », « COMPLET », « À REVOIR ») s'y écrit comme « ANNULÉ » sur le
   site (`studio/sanity/minimum/insta/rendu.ts`).
-- **Sur Cinéma, la barre de la rubrique couvre tous ses films** (après
+- **Sur Cinéma, « À l'affiche | Prochainement » en deux moitiés** (après
   l'import d'un troisième film annoncé : « la barre PROCHAINEMENT n'a pas
   suivi »). Chaque case faisait une colonne de films, et une case blanche
   fermait la rangée : le troisième film n'avait plus de barre au-dessus.
-  Sur ordinateur, la rubrique choisie est maintenant toujours la première,
-  une barre rouge sur toute la largeur moins 13 rem ; l'autre, une case
-  blanche de 13 rem (la largeur des filtres de l'Agenda) au bout de la
-  rangée. Un clic au même endroit fait passer d'une rubrique à l'autre. Sur
-  téléphone, toujours deux moitiés, la choisie à gauche
-  (`css/cinema.css`, `js/pages/cinema.js`).
+  Un essai d'une heure (la choisie en barre rouge sur presque toute la
+  largeur, l'autre en petite case au bout) « donnait des trucs chelou » :
+  Eliott, « fais juste moitié moitié ». Sur ordinateur comme sur téléphone,
+  deux moitiés dans le même ordre, sur toute la largeur ; sur ordinateur,
+  chacune couvre deux colonnes de films (`css/cinema.css`).
+- **« COMPLET » sur le flyer d'une soirée complète** (« si j'annonce que la
+  soirée Borat est complète j'ai l'impression que ça ne change rien sur le
+  site ») : comme « ANNULÉ », en blanc, de bout en bout sur le bas de la
+  photo (18,25 % de la largeur, `.flyer__etat--complet`). La case Billets
+  de la fiche dit « Complet » ou « Annulée » au lieu de « Pas de vente en
+  ligne ».
+- **Infos : la case « IBAN »** (avant « IBAN, carte de membre », « tu peux
+  enlever Carte de membre après IBAN »).
 
 ### Retours du client du 15.12.2026 (Laurent, par message, relayé par Eliott)
 Cette section remplace ce qui la contredit plus bas. Le soir même, la mise
@@ -1050,17 +1057,15 @@ Une seule grille pour tout le site, pour que les traits verticaux tombent les
 uns sur les autres d'un bloc à l'autre :
 - **Téléphone et tablette** : la moitié. La case MINIMUM de la barre du haut
   fait la moitié de la largeur ; son trait tombe sur celui entre Nuit et Cinéma
-  (accueil), et l'affiche des films sur Cinéma fait la largeur d'un des
-  deux filtres.
+  (accueil), et l'affiche des films sur Cinéma fait la largeur du filtre
+  « À l'affiche ».
 - **Ordinateur** : les huitièmes et les quarts. Le nom et chaque rubrique
   prennent un huitième de la barre, la radio deux ; les colonnes du mur, de la
   fiche d'un film, des films de Cinéma (quatre par rangée) et du pied de page
   sont des quarts.
 - **Un filtre n'est pas une tête de colonne** : sur Cinéma, « À l'affiche |
-  Prochainement » est un interrupteur au-dessus des films. Sur ordinateur,
-  la rubrique choisie est une barre rouge sur toute la rangée, sauf la case
-  de l'autre, au bout (15.12.2026 : « la barre PROCHAINEMENT n'a pas
-  suivi »), pour que tous les films soient sous leur rubrique. Chaque
+  Prochainement » est un interrupteur au-dessus des films, en deux moitiés
+  sur toute la largeur (15.12.2026 : « fais juste moitié moitié »). Chaque
   film est une colonne : l'affiche, puis son texte dessous ; deux par rangée
   sur téléphone.
 - **Jamais de filet blanc** entre deux affiches du mur : les joints sont noirs

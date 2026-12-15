@@ -88,7 +88,7 @@ export const abonnements = defineType({
       title: "IBAN",
       type: "string",
       group: "paiement",
-      description: "La case « IBAN, carte de membre » de la page Infos. Ex. CH79 0900 0000 1725 7734 1. Vérifiez chiffre par chiffre.",
+      description: "La case « IBAN » de la page Infos. Ex. CH79 0900 0000 1725 7734 1. Vérifiez chiffre par chiffre.",
     }),
     defineField({
       name: "ccp",

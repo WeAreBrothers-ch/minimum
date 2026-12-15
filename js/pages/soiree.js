@@ -207,7 +207,7 @@ function ficheHTML(soiree, options) {
   return (
     `<article class="detail detail--soiree${enLargeur ? " detail--paysage" : ""}">` +
     /* L’entrée est dans le titre : la case Billets ne la répète pas. */
-    `${teteHTML(soiree)}${caseBilletsHTML(options, "Pas de vente en ligne")}` +
+    `${teteHTML(soiree)}${caseBilletsHTML(options, options.choix[0]?.indisponible ?? "Pas de vente en ligne")}` +
     `<div class="detail__affiche">${afficheHTML(affiche, soiree.titre, { detail: true, tailles: "(min-width: 56rem) 50vw, 100vw" })}</div>` +
     reperesHTML(soiree) +
     (suite ? `<section class="soiree__suite">${suite}</section>` : "") +
