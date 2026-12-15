@@ -132,7 +132,7 @@ export const soiree = defineType({
       options: { list: ETATS_VENTE, layout: "radio" },
       initialValue: "disponible",
       description:
-        "« Complet » et « Annulée » s'affichent sur le site (dans la case Billets de la fiche) et ferment la vente en ligne. Annulée : le flyer reste sur le site jusqu'au jour de la soirée, avec « ANNULÉ » en grand sur la photo ; pour le retirer tout de suite, dépubliez la soirée (menu « … » en bas).",
+        "« Complet » s'affiche dans la case Billets de la fiche et ferme la vente en ligne. « Annulée » retire la soirée du site (fiche, flyer, agenda) et de la newsletter.",
       validation: (rule) => rule.required(),
     }),
     defineField({

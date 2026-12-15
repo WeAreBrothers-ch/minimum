@@ -146,8 +146,10 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   d'avant, sans choix, reste vert acide (South Garden). Une soirée
   annulée (« État de la vente ») garde son flyer, avec « ANNULÉ » en blanc,
   de bout en bout, sur le bas de la photo, collé au-dessus du nom (le
-  client, 15.12.2026 : `.flyer__annule`, `css/flyer.css`) ; il reste sur
-  le site jusqu'au jour de la soirée. Les classes
+  client, 15.12.2026 : `.flyer__annule`, `css/flyer.css`) dans l'onglet
+  Flyer du Studio ; sur le site, une soirée annulée n'apparaît plus du
+  tout (Eliott, 15.12.2026 : « c'est mieux qu'elle disparaisse »,
+  `js/programme-sanity.js`). Les classes
   `flyer--jaune`, `flyer--rose`,
   `flyer--orange`, `flyer--bleu`. Tout en capitales, tout à la même taille, les lignes
   collées les unes aux autres (le client, 14.12.2026 au soir) : celle

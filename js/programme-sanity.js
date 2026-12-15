@@ -56,6 +56,8 @@ function image(cle, champ, altParDefaut) {
 /** L’identifiant d’un film sur le site : l’adresse choisie dans le Studio, sinon celui de Sanity. */
 const ID_FILM = "coalesce(slug.current, _id)";
 
+/* Une soirée annulée n’est pas lue : elle disparaît du site (Eliott,
+   15.12.2026 : « c’est mieux qu’elle disparaisse que ce soit noté annulé »). */
 const REQUETE = `{
   "seances": *[_type == "screening" && defined(film._ref) && defined(date) && defined(time) && date >= $depuis]{
     "id": _id, "filmId": coalesce(film->slug.current, film._ref), date, "heure": time, status
@@ -72,7 +74,7 @@ const REQUETE = `{
     "photos": stillImages[defined(asset)]{"url": asset->url, "alt": coalesce(alt, "Image du film " + ^.title), ${DIMENSIONS}}
   },
   "tarifsCinema": *[_id == "reglagesMinimum"][0].tarifsCinema[]{cle, libelle, detail, prix},
-  "soirees": *[_type == "soiree" && defined(date) && defined(ouverture) && date >= $depuis]{
+  "soirees": *[_type == "soiree" && defined(date) && defined(ouverture) && date >= $depuis && status != "annule"]{
     "id": _id, "titre": title, date, ouverture, fin, description, age, status, accroche, presentation, entree, couleurDuFlyer,
     "lineUp": lineUp[]{debut, precision, "nom": artiste->nom, "instagram": artiste->instagram, "liens": artiste->liens[]{label, url}},
     "tarifs": tarifs[]{cle, libelle, detail, prix},

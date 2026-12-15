@@ -133,7 +133,10 @@ de l'après-midi.
   `css/flyer.css`). Sans photo, en noir, en haut. Le flyer reste sur le site
   jusqu'au jour de la soirée (le client demandait si l'annulation le
   faisait disparaître : non, pour que ceux qui l'ont vu sachent ; pour le
-  retirer tout de suite, dépublier la soirée).
+  retirer tout de suite, dépublier la soirée). Revu le soir même (Eliott :
+  « je pense c'est mieux qu'elle disparaisse que ce soit noté annulé ») :
+  une soirée annulée n'est plus du tout sur le site ; « ANNULÉ » ne reste
+  que sur le flyer de l'onglet Flyer et le visuel Instagram.
 - **Le post Instagram est le flyer** (Eliott : « Mets la version insta
   comme le flyers », sur l'ancien visuel, l'aplat en haut et le texte sur
   la photo, que le client trouvait « bizarre »). Les trois formats du

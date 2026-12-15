@@ -445,7 +445,7 @@ function apercuHTML(p, racine) {
     pourquoi.push("Sous le nom, seulement « @Minimum » : « Qui, d’où » est vide (par exemple « DJ collective », « Neuchâtel »).");
   if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
   if (soiree && texte("etat") === "annule")
-    pourquoi.push("« ANNULÉ » sur la photo : la soirée est annulée (« État de la vente »). Le flyer reste sur le site jusqu’au jour de la soirée.");
+    pourquoi.push("« ANNULÉ » sur la photo : la soirée est annulée (« État de la vente »). Elle n’est plus sur le site : ce flyer ne sert qu’à l’annoncer ailleurs.");
   if (manque.length) pourquoi.push(`Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.`);
 
   return (
