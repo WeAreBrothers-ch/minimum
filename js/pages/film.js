@@ -2,19 +2,18 @@
 /* Minimum : la fiche d’un film. Tout ce qu’on sait du film, ses séances,
    et la caisse pour prendre un billet. Adresse : film/?id=…[&seance=…][#billets]
 
-   Une grille de cases jointes d’un trait, alignée sur celle du site.
+   Une grille de cases jointes d’un trait, alignée sur celle du site
+   (detail-grille.css). Toute la case du titre ramène à la page Cinéma.
    Téléphone :                      Ordinateur (quatre colonnes) :
-     ┌───────────────┐                ┌─────────────────────┬────────┐
-     │ Tous films    │                │ Tous les films       │BILLETS │
-     ├───────────────┤                ├─────────────────────┤ (vert) │
-     │ TITRE         │                │ TITRE                │        │
-     ├───────────────┤                ├──────┬──────────────┼────────┤
-     │ BILLETS (vert)│                │AFFICHE│ synopsis    │SÉANCES │
-     ├───────┬───────┤                ├──────┤ bande-annonce│        │
-     │AFFICHE│repères│                │repères│ liens       │        │
-     ├───────┴───────┤                └──────┴──────────────┴────────┘
-     │ SÉANCES       │
-     │ synopsis…     │
+     ┌───────────────┐                ┌──────────────────────────┬────────┐
+     │ TITRE         │                │ TITRE                     │BILLETS │
+     ├───────────────┤                │                           │ (vert) │
+     │ BILLETS (vert)│                ├───────┬───────┬───────────┴────────┤
+     ├───────┬───────┤                │AFFICHE│repères│ synopsis           │
+     │AFFICHE│repères│                │       │       │ bande-annonce      │
+     ├───────┴───────┤                ├───────┴───────┴────────────────────┤
+     │ SÉANCES       │                │ SÉANCES                            │
+     │ synopsis…     │                └────────────────────────────────────┘
      └───────────────┘
    Un clic sur Billets ou sur une séance ouvre la caisse (panneau.js). */
 
