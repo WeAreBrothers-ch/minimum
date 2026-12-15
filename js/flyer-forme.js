@@ -49,13 +49,15 @@
    La photo a toujours toute la largeur du flyer : jamais de bord de
    couleur à côté d’elle (Eliott, 15.12.2026, sur un flyer où une photo en
    2:3 avait rapetissé : « l’image ne doit pas avoir de bord chelou »).
-   Quand le texte ne tient pas dessous (une photo en hauteur, ou carrée
-   avec beaucoup de lignes), il s’écrit dessus, en bas du flyer, comme le
-   client l’avait écrit (« si l’image est en portrait : on écrit
-   dessus ») : chaque ligne sur sa bande de vert, que la photo se voie
-   autour et que le texte se lise sur n’importe quelle photo. Une photo
-   plus haute que le flyer (plus haute que 2:3) a le bas caché : c’est la
-   place du texte.
+   Une photo en hauteur remplit tout le flyer et le texte s’écrit dessus,
+   en bas, comme le client l’avait écrit (« si l’image est en portrait :
+   on écrit dessus ») : chaque ligne sur sa bande de vert, que la photo se
+   voie autour et que le texte se lise sur n’importe quelle photo. Pas en
+   2:3, elle est un peu recadrée : sur les côtés (3:4, 4:5), ou en bas
+   (une story en 9:16), sous le texte. Jamais une grande bande verte sous
+   une photo en hauteur (Eliott, 15.12.2026 : « les grosses bandes comme
+   ça jamais, on dirait un bug »). Une photo carrée ou en largeur garde la
+   bande dessous ; le texte y rapetisse autant qu’il faut.
    Sans photo, la bande fait tout le flyer, le nom en noir en haut.
 
    Du 13 au 14.12.2026, tout le texte était en noir, à 7 % de la largeur au
@@ -140,6 +142,10 @@ const HAUTEUR = 100 * PROPORTIONS["23"];
 /** Écrit sur la photo, le texte prend au plus la moitié du flyer : le haut
     de la photo reste entier. */
 const PART_DU_TEXTE_DESSUS = 0.5;
+/** Une photo au moins 1,2 fois plus haute que large est « en hauteur » :
+    elle remplit le flyer, le texte dessus (une 4:5 y perd 17 % de sa
+    largeur, une 5:6 20 %). Moins haute, elle garde la bande dessous. */
+const EN_HAUTEUR = 1.2;
 
 /* La chasse des capitales d’Archivo (graisse 900, interlettrage de 0,02
    compris), en cadratins, mesurée lettre par lettre dans le navigateur le
@@ -341,7 +347,8 @@ function auCentieme(n) {
  *   largeur) : 83 % de celle où le nom va de bout en bout, chaque mot
  *   tenant dans la largeur ;
  * - où va le texte (dessus) : sous la photo, sur la bande de couleur ; ou,
- *   s’il n’y tient pas, écrit sur la photo, en bas du flyer.
+ *   sur une photo en hauteur où il n’y tient pas, écrit sur la photo, en
+ *   bas, la photo remplissant tout le flyer.
  * La photo a toujours toute la largeur du flyer.
  * @param {Image | null} image
  * @param {string} nom             La première ligne, collée au bord de la photo.
@@ -371,17 +378,18 @@ export function ceQueFaitLaMachine(image, nom, lignesBande) {
   /* Le vert sous la photo, quand elle a toute la largeur. */
   const sousLaPhoto = HAUTEUR - rapportDe(image) * 100;
   const tient = (/** @type {number} */ t) => placeDeLaBande(n, lignesBande, t) <= sousLaPhoto + 1e-9;
-  /* Sous la photo : le texte rapetisse, jusqu’à 7 % au plus bas, pour y
-     tenir. Une photo en 4:3 ou plus large le garde à sa taille (South
-     Garden : 10 % de la largeur, le nom de bout en bout). */
-  const plancher = Math.min(taille, TAILLE_UNE_LIGNE);
+  /* Sous la photo : le texte rapetisse pour y tenir, jusqu’à 7 % au plus
+     bas sous une photo en hauteur, autant qu’il faut sous une photo carrée
+     ou en largeur. Une photo en 4:3 ou plus large le garde à sa taille
+     (South Garden : 10 % de la largeur, le nom de bout en bout). */
+  const plancher = rapportDe(image) < EN_HAUTEUR ? TAILLE_MIN : Math.min(taille, TAILLE_UNE_LIGNE);
   let dessous = taille;
   while (dessous > plancher && !tient(dessous)) dessous = Math.max(plancher, dixiemeEnDessous(dessous));
   if (tient(dessous)) return forme(dessous, false);
 
-  /* Il n’y tient pas : écrit sur la photo, en bas, à sa taille, sur la
-     moitié du flyer au plus. Si, à cette taille, il tient sous la photo
-     (beaucoup de lignes sous une photo en 4:3), il y va. */
+  /* Il n’y tient pas : la photo remplit le flyer et le texte s’écrit
+     dessus, en bas, à sa taille, sur la moitié du flyer au plus. Si, à
+     cette taille, il tient sous la photo, il y va. */
   while (taille > TAILLE_MIN && hauteurDuTexte(n, lignesBande, taille) > HAUTEUR * PART_DU_TEXTE_DESSUS)
     taille = dixiemeEnDessous(taille);
   return forme(taille, !tient(taille));

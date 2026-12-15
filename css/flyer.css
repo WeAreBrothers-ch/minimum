@@ -32,12 +32,12 @@
      texte collé à la limite de l'image »). La bande elle-même est
      transparente. Le texte fait 83 % de la taille où le nom irait de bout
      en bout, « que ça respire mieux » ; le vert du bas grandit d'autant.
-   - Quand le texte ne tient pas sous la photo (une photo en hauteur, ou
-     carrée avec beaucoup de lignes), il s'écrit dessus, en bas du flyer
-     (flyer--dessus), comme le client l'avait écrit (« si l'image est en
-     portrait : on écrit dessus ») : chaque ligne sur sa bande de vert,
-     collée au bord gauche et au bas du flyer. Une photo plus haute que le
-     flyer a le bas caché sous le texte.
+   - Une photo en hauteur remplit tout le flyer et le texte s'écrit dessus,
+     en bas (flyer--dessus), comme le client l'avait écrit (« si l'image
+     est en portrait : on écrit dessus ») : chaque ligne sur sa bande de
+     vert, collée au bord gauche et au bas du flyer. Pas en 2:3, elle est
+     un peu recadrée (les côtés ; le bas d'une story, sous le texte) :
+     jamais de grande bande verte sous elle (Eliott, 15.12.2026).
    - Sans image, la bande fait tout le flyer, en 2:3, le nom en haut.
    - Une seule couleur en grand aplat, le vert acide (le rose fluo en
      alternance, essayé le 13.12.2026, est retiré le soir même). Tout en
@@ -188,19 +188,21 @@
 }
 
 /* ---------- Écrit sur la photo ---------- */
-/* Le texte ne tient pas sous la photo : la photo garde toute la largeur
-   (plus haute que le flyer, elle a le bas caché sous le texte), et le
-   texte s'écrit dessus, en bas, chaque ligne sur sa bande de vert, collée
-   au bord gauche ; la dernière touche le bas du flyer. La photo se voit
-   autour, et le texte se lit sur n'importe quelle photo. */
+/* Une photo en hauteur : elle remplit tout le flyer (recadrée au centre
+   sur les côtés, en haut pour une story), et le texte s'écrit dessus, en
+   bas, chaque ligne sur sa bande de vert, collée au bord gauche ; la
+   dernière touche le bas du flyer. La photo se voit autour, et le texte
+   se lit sur n'importe quelle photo. */
 .flyer--dessus .flyer__photo {
   position: absolute;
-  inset: 0 0 auto;
+  inset: 0;
 }
 
 .flyer--dessus .flyer__image {
   flex: none;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .flyer--dessus .flyer__bande {

@@ -119,19 +119,30 @@ export async function flyerEnJpeg(html) {
     ctx.fillStyle = style.backgroundColor;
     ctx.fillRect(0, 0, toile.width, toile.height);
 
-    /* La photo : entière (contain), calée en haut à gauche de sa case ; plus
-       haute que le flyer, son bas sort de la toile, comme il est caché sur
-       le flyer. */
+    /* La photo : entière (contain), calée en haut à gauche de sa case ; ou,
+       en hauteur, remplissant le flyer. */
     const photo = flyer.querySelector(".flyer__image");
     if (photo instanceof HTMLImageElement) {
       const image = await chargerImage(laPlusGrandeSource(photo));
       const caseP = photo.getBoundingClientRect();
-      const echelle = Math.min(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
       const x = Math.round((caseP.left - cadre.left) * k);
       const y = Math.round((caseP.top - cadre.top) * k);
-      const l = Math.round(image.naturalWidth * echelle * k);
-      const h = Math.round(image.naturalHeight * echelle * k);
-      ctx.drawImage(image, x, y, l, h);
+      let l, h;
+      if (flyer.classList.contains("flyer--dessus")) {
+        /* Une photo en hauteur remplit le flyer (cover), recadrée au centre
+           sur les côtés, en haut pour une story. */
+        const echelle = Math.max(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
+        const sl = caseP.width / echelle;
+        const sh = caseP.height / echelle;
+        l = Math.round(caseP.width * k);
+        h = Math.round(caseP.height * k);
+        ctx.drawImage(image, (image.naturalWidth - sl) / 2, 0, sl, sh, x, y, l, h);
+      } else {
+        const echelle = Math.min(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
+        l = Math.round(image.naturalWidth * echelle * k);
+        h = Math.round(image.naturalHeight * echelle * k);
+        ctx.drawImage(image, x, y, l, h);
+      }
       if (flyer.classList.contains("flyer--noir-et-blanc") && l > 0 && h > 0) enNoirEtBlanc(ctx, x, y, l, h);
     }
 

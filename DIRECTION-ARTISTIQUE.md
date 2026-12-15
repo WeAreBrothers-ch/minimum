@@ -302,8 +302,10 @@ Cette section remplace ce qui la contredit plus bas.
     en hauteur rapetissait pour laisser sa place au texte, calée en haut à
     gauche, la couleur l'entourant à droite et dessous ; depuis (Eliott :
     « l'image ne doit pas avoir de bord chelou »), la photo a toujours
-    toute la largeur et le texte qui ne tient pas dessous s'écrit dessus,
-    en bas, chaque ligne sur sa bande de vert. L'après-midi, une photo bien
+    toute la largeur ; une photo en hauteur remplit le flyer (un peu
+    recadrée si elle n'est pas en 2:3) et le texte s'écrit dessus, en bas,
+    chaque ligne sur sa bande de vert (« les grosses bandes comme ça
+    jamais, on dirait un bug »). L'après-midi, une photo bien
     plus large que haute faisait encore un flyer **carré** (« c'est les
     photos que les djays nous envoient qui déterminent la forme du
     flyer ») : sur le mur et la page Musique, il était plus petit que les
