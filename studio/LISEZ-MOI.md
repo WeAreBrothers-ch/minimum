@@ -57,17 +57,24 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
   entrée, et la formule d'un live), et le site fait le flyer tout seul.
-  Aujourd'hui (15.12.2026) : toujours en 2:3, la photo de toute la
-  largeur ; carrée ou en largeur, le texte sur la bande verte dessous ; en
-  hauteur, la photo remplit le flyer jusqu'au pied (un peu recadrée si
-  elle n'est pas en 2:3) et le texte s'écrit dessus, en bas, chaque ligne
-  sur sa bande de vert ; le texte s'arrête toujours à la même hauteur,
-  au-dessus du même pied que sur le flyer de South Garden (voir
-  LISEZ-MOI.md à la racine). Le fond est vert acide, ou rose,
-  orange ou bleu fluo : la case « Couleur du flyer » (15.12.2026,
-  `minimum/flyer/couleurs.ts`, `champCouleurFlyer` dans
-  `minimum/schema/commun.ts`) ; l'onglet « Flyer » et le visuel Instagram
-  la reprennent. Avant :
+  Aujourd'hui (le soir du 15.12.2026, le client : « garder strictement le
+  layout du flyer de South Garden pour tous les flyers suivants ») :
+  toujours en 2:3, la photo de toute la largeur, recadrée en 4:3, le texte
+  sur la bande de couleur dessous, au-dessus du même pied que sur le flyer
+  de South Garden (voir LISEZ-MOI.md à la racine). Ce qu'on garde de la
+  photo se choisit avec le crayon sur l'image : « Recadrer » et le point
+  d'intérêt (le cercle) ; sans rien choisir, le site en garde le haut, au
+  milieu (`recadrageDe`, `minimum/flyer/adresse.ts`, la même règle que
+  `cadreDeLaPhoto` sur le site). La couleur : la case « Couleur du flyer »
+  (`minimum/flyer/couleurs.ts`, `champCouleurFlyer` dans
+  `minimum/schema/commun.ts`), « Au hasard » au départ d'une fiche
+  nouvelle (une des cinq couleurs, tirée d'après l'identifiant de la
+  fiche, toujours la même pour elle), ou vert acide, jaune fluo, rose,
+  orange ou bleu fluo ; sans choix (les fiches d'avant), vert acide.
+  L'onglet « Flyer » et le visuel Instagram
+  la reprennent. Du 13 au 15.12.2026, la photo restait entière et sa
+  forme décidait du flyer (en hauteur, le texte écrit dessus ; carrée ou
+  en largeur, sur la bande dessous). Avant :
   selon le format de la photo, lu tout seul : en hauteur, un flyer en 2:3,
   la forme d'une affiche de film, la photo le remplit et tout le texte
   s'écrit dessus, en bas ; carrée ou en largeur, un flyer carré, la photo
@@ -75,8 +82,10 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   qui complète le carré sous une photo en largeur et se pose sur le bas
   d'une photo carrée (13.12.2026, comme le client l'a écrit ; du 12 au
   13.12.2026, tous les flyers étaient en 2:3 ; le cadre dessiné du
-  09.12.2026 est retiré depuis le 11.12.2026). Le Studio en ligne a ces
-  aides depuis son redéploiement du 15.12.2026 (demandé par Eliott). Les champs l'expliquent
+  09.12.2026 est retiré depuis le 11.12.2026). Le Studio en ligne a été
+  redéployé le 15.12.2026 dans l'après-midi (demandé par Eliott) ; « Au
+  hasard », le jaune, les aides et le recadrage dans l'onglet « Flyer »
+  du soir attendent le redéploiement suivant. Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a

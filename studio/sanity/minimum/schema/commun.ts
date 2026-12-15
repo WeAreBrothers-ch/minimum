@@ -3,7 +3,7 @@
 import { defineField, type StringRule } from "sanity";
 
 import { MOTIF_HEURE } from "../dates";
-import { COULEURS_FLYER } from "../flyer/couleurs";
+import { AU_HASARD, COULEURS_FLYER } from "../flyer/couleurs";
 
 /** Une heure s'écrit « 20:30 », comme dans les séances. */
 export const heureValide = (rule: StringRule) =>
@@ -28,20 +28,23 @@ export const champAdresse = (source: string) =>
     options: { source, maxLength: 96 },
   });
 
-/** La couleur du flyer d'une soirée ou d'un live (le client, 15.12.2026 : « C'est bien les 4 couleurs »). */
+/** La couleur du flyer d'une soirée ou d'un live (le client, 15.12.2026 : « C'est bien les 4 couleurs », puis
+    « de manière aléatoire à chaque flyer » et « le jaune fluo à choix »). Au hasard pour une nouvelle fiche ; une
+    fiche d'avant, sans choix, reste vert acide. */
 export const champCouleurFlyer = (group?: string) =>
   defineField({
     name: "couleurDuFlyer",
     title: "Couleur du flyer",
     type: "string",
     ...(group ? { group } : {}),
-    initialValue: "vert",
+    initialValue: AU_HASARD,
     options: {
-      list: COULEURS_FLYER.map(({ title, value }) => ({ title, value })),
+      list: [{ title: "Au hasard", value: AU_HASARD }, ...COULEURS_FLYER.map(({ title, value }) => ({ title, value }))],
       layout: "radio",
       direction: "horizontal",
     },
-    description: "Le fond du flyer, sous la photo et derrière le texte. L'onglet « Flyer » le montre.",
+    description:
+      "Le fond du flyer, sous la photo et derrière le texte, toujours en noir. Au hasard (le choix de départ) : le site tire une des cinq couleurs, toujours la même pour cette fiche. Ou choisissez-la. Sans choix, le vert acide. L'onglet « Flyer » le montre.",
   });
 
 export const FIELDSET_ADRESSE = {

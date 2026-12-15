@@ -9,7 +9,7 @@
    exactement le flyer du site. */
 
 import { JEU, PROJET } from "../../projet";
-import { lireCouleurFlyer } from "./couleurs";
+import { lireChoixDeCouleur } from "./couleurs";
 
 /** Le site, là où il est en ce moment : l'aperçu sur GitHub Pages. */
 export const SITE = "https://wearebrothers-ch.github.io/minimum/";
@@ -38,6 +38,47 @@ export function imageDeSanity(image: unknown): { url: string; largeur: number; h
   };
 }
 
+/** Une part de l'image (de 0 à 1), ou 0. */
+function part(valeur: unknown): number {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur > 0 && valeur < 1 ? valeur : 0;
+}
+
+/**
+ * Le recadrage (crop) et le point d'intérêt (hotspot) de l'image, en
+ * pixels de l'image d'origine, comme le site les lit (js/sanity.js,
+ * lireImage) : pas de recadrage s'il ne coupe rien ; pas de point s'il est
+ * resté celui de départ, ou s'il couvre tout le recadrage (le Studio
+ * l'y ajuste quand on recadre sans le toucher).
+ */
+export function recadrageDe(
+  image: unknown,
+  largeur: number,
+  hauteur: number,
+): { cadre: [number, number, number, number] | null; point: [number, number] | null } {
+  const i = (image ?? {}) as { crop?: Record<string, unknown> | null; hotspot?: Record<string, unknown> | null };
+  let cadre: [number, number, number, number] | null = null;
+  const c = i.crop;
+  const [haut, bas, gauche, droite] = c ? [part(c.top), part(c.bottom), part(c.left), part(c.right)] : [0, 0, 0, 0];
+  if (haut + bas + gauche + droite > 0) {
+    const x = Math.round(gauche * largeur);
+    const y = Math.round(haut * hauteur);
+    const l = Math.min(largeur - x, Math.round(largeur * (1 - gauche - droite)));
+    const h = Math.min(hauteur - y, Math.round(hauteur * (1 - haut - bas)));
+    if (l > 0 && h > 0) cadre = [x, y, l, h];
+  }
+  let point: [number, number] | null = null;
+  const h = i.hotspot;
+  if (h && typeof h.x === "number" && typeof h.y === "number" && Number.isFinite(h.x) && Number.isFinite(h.y)) {
+    const l = typeof h.width === "number" ? h.width : 1;
+    const t = typeof h.height === "number" ? h.height : 1;
+    const marge = 0.02;
+    const couvreTout =
+      h.x - l / 2 <= gauche + marge && h.x + l / 2 >= 1 - droite - marge && h.y - t / 2 <= haut + marge && h.y + t / 2 >= 1 - bas - marge;
+    if (!couvreTout) point = [Math.round(Math.min(Math.max(h.x, 0), 1) * largeur), Math.round(Math.min(Math.max(h.y, 0), 1) * hauteur)];
+  }
+  return { cadre, point };
+}
+
 /** L'heure de fin d'un live : son début plus sa durée (« 18:00 » + 180 → « 21:00 »). */
 export function heureDeFin(heure: unknown, duree: unknown): string | null {
   if (typeof heure !== "string" || typeof duree !== "number" || duree <= 0) return null;
@@ -64,11 +105,18 @@ export function adresseDuFlyer(type: string, fiche: Fiche | null | undefined): s
   p.set("type", type === "soiree" ? "soiree" : "live");
   p.set("titre", texte(f.title));
   p.set("date", texte(f.date));
-  const image = imageDeSanity(type === "soiree" ? f.affiche : f.visuel);
+  const champImage = type === "soiree" ? f.affiche : f.visuel;
+  const image = imageDeSanity(champImage);
   if (image) {
     p.set("image", image.url);
     p.set("largeur", String(image.largeur));
     p.set("hauteur", String(image.hauteur));
+    /* Le recadrage et le point d'intérêt (le crayon de l'image) : le flyer
+       en garde ce qu'ils disent (le client, 15.12.2026 : « c'est important
+       que je puisse croper l'image manuellement »). */
+    const { cadre, point } = recadrageDe(champImage, image.largeur, image.hauteur);
+    if (cadre) p.set("cadre", cadre.join(","));
+    if (point) p.set("point", point.join(","));
   }
   if (type === "soiree") {
     p.set("heure", texte(f.ouverture));
@@ -82,9 +130,11 @@ export function adresseDuFlyer(type: string, fiche: Fiche | null | undefined): s
   const lignes = Array.isArray(f.presentation) ? f.presentation : [];
   for (const ligne of lignes) if (texte(ligne)) p.append("ligne", texte(ligne));
   p.set("entree", texte(f.entree));
-  /* La couleur du flyer : rien pour le vert acide, celle de départ. */
-  const fond = lireCouleurFlyer(f.couleurDuFlyer);
-  if (fond && fond !== "vert") p.set("fond", fond);
+  /* La couleur du flyer : rien sans choix (le vert acide) ; au hasard,
+     l'identifiant de la fiche, d'où le site tire la couleur. */
+  const fond = lireChoixDeCouleur(f.couleurDuFlyer);
+  if (fond) p.set("fond", fond);
+  if (fond === "hasard" && typeof f._id === "string") p.set("id", f._id.replace(/^drafts\./, "").replace(/^versions\.[^.]+\./, ""));
   if (type !== "soiree") {
     p.set("formule", texte(f.formule));
     if (f.couleur === true) p.set("couleur", "1");

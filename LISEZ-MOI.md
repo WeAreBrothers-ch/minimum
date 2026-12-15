@@ -105,43 +105,54 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
 - Machine à flyers : `js/flyer.js` compose le flyer d'un live (image, nom ou
   accroche, présentation, « @MINIMUM », jour, formule, heures, entrée) et
   celui d'une soirée, pour le mur de l'accueil et la page Musique. Revue
-  avec le client le 13.12.2026 (« il ne faut pas croper les photos ») :
-  la photo entière, jamais rognée, en haut ; dessous, la bande de couleur
+  avec le client du 13 au 15.12.2026 :
+  la photo en haut, la bande de couleur dessous
   avec tout le texte, en noir : le nom de bout en bout (le client,
   14.12.2026 : « SOUTH GARDEN doit prendre toute la largeur » ; Eliott :
   « encore plus gros et en noir, faut qu'il remplisse de bout en bout »),
   coupé en haut par le bord de la photo comme un titre du Temps, puis le
   reste. Le flyer
   est toujours en 2:3, de la taille des affiches de film (le client,
-  13.12.2026 au soir), la bande complétant la forme. La photo y a
-  toujours toute la largeur, sans bord de couleur à côté (Eliott,
-  15.12.2026) ; une photo en hauteur remplit le flyer jusqu'au pied (un
-  peu recadrée si elle n'est pas en 2:3) et le texte s'écrit dessus, en
-  bas, posé sur le pied, chaque ligne sur sa bande de vert (`flyer--dessus`,
-  `js/flyer-forme.js`),
-  comme le client l'avait écrit (« si l'image est en portrait : on écrit
-  dessus ») ; jamais de grande bande verte sous elle (Eliott, 15.12.2026).
-  Sous une photo carrée ou en largeur, le texte s'arrête toujours à la
-  même hauteur, au-dessus du même pied de vert que sur le flyer de South
-  Garden (`PIED`, `js/flyer-forme.js` ; le client, 15.12.2026 : « quelle
-  que soit l'image merci de faire en sorte que le pied de page soit
-  bloqué à 25mm ») : il rapetisse sous une photo carrée, grandit sous
-  une photo en largeur (le nom jusqu'à aller de bout en bout, au plus).
-  C'est la forme de la photo qui décide du flyer (le client, 15.12.2026 :
-  « j'aime l'idée que ça soit la taille de l'image qui détermine le
-  flyer »). Les flyers sont vert acide, ou,
-  au choix dans Sanity (« Couleur du flyer », sur une soirée et un live),
-  rose, orange ou bleu fluo (le client, 15.12.2026 : « C'est bien les 4
-  couleurs ») : `js/flyer-couleurs.js`, les classes `flyer--rose`,
+  13.12.2026 au soir). Depuis le soir du 15.12.2026, tous les flyers ont
+  la mise en page de celui de South Garden (le client, après trois essais
+  sur des photos de Borat : « je pense que le plus simple est de juste
+  garder strictement le layout du flyer de South Garden pour tous les
+  flyers suivants ») : la photo de toute la largeur, recadrée en 4:3
+  (`PHOTO`, `cadreDeLaPhoto` dans `js/flyer-forme.js`), d'après le
+  recadrage et le point d'intérêt choisis dans Sanity (le crayon sur
+  l'image ; le client : « c'est important que je puisse croper l'image
+  manuellement au cas où la machine à flyer sort automatiquement un truc
+  mal foutu »), sinon le haut de la photo, au milieu. Le site lit `crop` et
+  `hotspot` (`lireImage`, `js/sanity.js`) et demande à la CDN la partie
+  gardée (`rect=`). Plus de texte écrit sur la photo (« ça redonne des
+  stickers »), jamais de bord de couleur à côté d'elle (Eliott,
+  15.12.2026). Le texte s'arrête toujours à la même hauteur, au-dessus du
+  même pied de couleur que sur le flyer de South Garden (`PIED`,
+  `js/flyer-forme.js` ; le client, 15.12.2026 : « quelle que soit l'image
+  merci de faire en sorte que le pied de page soit bloqué à 25mm ») :
+  avec plus de lignes, il rapetisse ; avec moins, il grandit (le nom
+  jusqu'à aller de bout en bout, au plus). Du 13 au 15.12.2026, la photo
+  était entière (« il ne faut pas croper les photos ») et sa forme
+  décidait du flyer ; le 15.12.2026 l'après-midi, le texte s'écrivait sur
+  une photo en hauteur (`flyer--dessus`, retiré le soir même).
+  La couleur (« Couleur du flyer », sur une soirée et un live) : « Au
+  hasard », le choix de départ d'une fiche nouvelle (le client : « en
+  changeant juste de manière aléatoire à chaque flyer le bandeau de
+  couleur ») : le site tire une des cinq couleurs d'après l'identifiant de
+  la fiche, toujours la même pour elle (`couleurAuHasard`,
+  `js/flyer-couleurs.js`, la même dans `studio/sanity/minimum/flyer/couleurs.ts`).
+  Ou au choix : vert acide, jaune fluo (« qu'on aie toute la gamme des
+  stabiloboss », 15.12.2026), rose, orange ou bleu fluo. Une fiche
+  d'avant, sans choix, reste vert acide (South Garden). Les classes
+  `flyer--jaune`, `flyer--rose`,
   `flyer--orange`, `flyer--bleu`. Tout en capitales, tout à la même taille, les lignes
   collées les unes aux autres (le client, 14.12.2026 au soir) : celle
   où le nom va de bout en bout (trop long, il passe sur deux lignes),
-  tant que la photo n'y perd rien. `js/flyer-forme.js` calcule cette
-  taille (avec la largeur exacte de chaque lettre d'Archivo) et la
-  largeur de la photo ; `js/flyer.js` les écrit sur le flyer en
+  sans passer le pied. `js/flyer-forme.js` calcule cette
+  taille (avec la largeur exacte de chaque lettre d'Archivo) ;
+  `js/flyer.js` l'écrit sur le flyer en
   attributs, un chiffre chacun (`data-taille-u`, `data-taille-d`,
-  `data-taille-c`, `data-photo-d`, `data-photo-u`), que `css/flyer.css`
-  applique.
+  `data-taille-c`), que `css/flyer.css` applique.
   Les jours et les heures s'écrivent dans `js/flyer-heures.js`
   (`css/flyer.css`, demandes du client des 09, 10 et 11.12.2026).
 - Le flyer en JPEG, pour les réseaux (le client, 14.12.2026) :
@@ -157,7 +168,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   se laisse pas relire, le bouton disparaît de la fiche.
 - La page « La machine à flyers » (`machine/`, `js/pages/machine.js`, hors
   du menu, pas indexée) montre la machine : le même texte sur quatre photos
-  (en hauteur, carrée, en 4:3, en largeur), un essai avec une photo de son
+  (en hauteur, carrée, en 4:3, en largeur), chacune recadrée en 4:3 et
+  d'une couleur tirée au hasard, un essai avec une photo de son
   ordinateur (elle ne quitte pas le navigateur), et les cases de Sanity.
   Avec `?apercu` dans l'adresse, elle ne montre que le flyer qu'elle décrit :
   c'est l'onglet « Flyer » d'une fiche dans le Studio.

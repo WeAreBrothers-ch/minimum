@@ -73,8 +73,10 @@ export interface SoireeLue {
   presentation?: string[] | null;
   /** « Entrée libre ». */
   entree?: string | null;
-  /** Le fond du flyer : vert, rose, orange ou bleu (flyer/couleurs.ts). */
+  /** Le fond du flyer : une couleur, ou « hasard » (flyer/couleurs.ts). */
   couleurDuFlyer?: string | null;
+  /** L'identifiant de la fiche : la couleur « au hasard » en est tirée. */
+  _id?: string | null;
 }
 
 export interface FilmLu {
@@ -109,8 +111,10 @@ export interface EmissionLue {
   entree?: string | null;
   /** L'image garde ses couleurs (sinon : noir et blanc). */
   couleur?: boolean | null;
-  /** Le fond du flyer : vert, rose, orange ou bleu (flyer/couleurs.ts). */
+  /** Le fond du flyer : une couleur, ou « hasard » (flyer/couleurs.ts). */
   couleurDuFlyer?: string | null;
+  /** L'identifiant de la fiche : la couleur « au hasard » en est tirée. */
+  _id?: string | null;
   date?: string | null;
   heure?: string | null;
   duree?: number | null;
@@ -251,7 +255,7 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
         /* Le flyer de la soirée, comme sur le site (js/flyer.js) : sur l'aplat (vert, ou la couleur choisie) l'accroche ou le nom, qui
            et d'où, « @Minimum » ; sur l'affiche, en couleur, le jour, les heures, le prix. Sans étiquette. */
         gabarit: "flyer",
-        fond: fondDuFlyer(soiree.couleurDuFlyer),
+        fond: fondDuFlyer(soiree.couleurDuFlyer, soiree._id),
         etiquette: etatSoiree(soiree),
         image: affiche,
         titre: texte(soiree.accroche) ?? titre,
@@ -297,7 +301,7 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
         /* Le flyer d'un passage : le nom de l'artiste, la soirée (ou d'où il vient), « @Minimum » ; sur la
            photo, le jour, le type de passage (« DJ set ») et l'heure, comme la formule d'un live. */
         gabarit: "flyer",
-        fond: fondDuFlyer(soiree.couleurDuFlyer),
+        fond: fondDuFlyer(soiree.couleurDuFlyer, soiree._id),
         etiquette: etatSoiree(soiree),
         image: photo ?? affiche,
         titre: nom,
@@ -472,7 +476,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
       conseils,
       visuel: {
         gabarit: "flyer",
-        fond: fondDuFlyer(live.couleurDuFlyer),
+        fond: fondDuFlyer(live.couleurDuFlyer, live._id),
         /* Comme sur le site : pas d'étiquette « Live YouTube » ; seulement « À revoir » une fois le live passé. */
         etiquette: aRevoir ? { texte: "À revoir", teinte: "musique" } : null,
         image: visuel,

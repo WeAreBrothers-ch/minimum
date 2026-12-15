@@ -49,10 +49,13 @@ export const VueFlyer: UserViewComponent = ({ document, schemaType }) => {
               {soiree
                 ? "Son affiche, son nom, le jour et les heures : le site compose le flyer tout seul."
                 : "Une photo et le texte : le site compose le flyer tout seul."}{" "}
-              Sans cadre, toujours en 2:3, de la taille des affiches de film. En haut, la photo,
-              entière, jamais rognée ; dessous, une bande vert acide qui complète le format, avec tout
-              le texte, en noir : le nom presque de bout en bout, le haut des lettres collé au bord
-              de la photo, puis le reste, collé dessous. Tout en capitales, à la même taille.
+              Toujours la mise en page du flyer de South Garden : en 2:3, de la taille des affiches
+              de film ; en haut, la photo, de toute la largeur, recadrée en 4:3 ; dessous, la bande
+              de couleur, avec tout le texte, en noir : le nom presque de bout en bout, le haut des
+              lettres collé au bord de la photo, puis le reste, collé dessous, au-dessus du même pied.
+              Tout en capitales, à la même taille. Pour choisir ce qu'on garde de la photo : le
+              crayon sur l'image, « Recadrer » et le point d'intérêt (le cercle) ; sinon, le site en
+              garde le haut.
             </Text>
             <Text size={1} muted>
               Il se refait pendant qu'on écrit, avant même de publier.

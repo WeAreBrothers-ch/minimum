@@ -4,6 +4,7 @@
 import { SANITY } from "./config.js";
 
 /** @typedef {import("./types.js").Image} Image */
+/** @typedef {import("./types.js").Cadre} Cadre */
 
 const ADRESSE = `https://${SANITY.projet}.apicdn.sanity.io/v${SANITY.version}/data/query/${SANITY.jeu}`;
 
@@ -50,7 +51,7 @@ function estUneImage(valeur) {
 const DIMENSIONS = '"largeur": asset->metadata.dimensions.width, "hauteur": asset->metadata.dimensions.height';
 const REQUETE_FICHES =
   '*[_type == "film" && lower(title) in $titres]{"titre": lower(title), ' +
-  '"affiche": poster{"url": asset->url, "alt": coalesce(alt, "Affiche du film " + ^.title), ' + DIMENSIONS + "}, " +
+  '"affiche": poster{"url": asset->url, "alt": coalesce(alt, "Affiche du film " + ^.title), ' + DIMENSIONS + ", crop, hotspot}, " +
   '"titreOriginal": originalTitle, "presse": presseUrl, ' +
   '"photos": stillImages[defined(asset)]{"url": asset->url, "alt": coalesce(alt, "Image du film " + ^.title), ' + DIMENSIONS + "}}";
 
@@ -62,7 +63,81 @@ const REQUETE_FICHES =
 export function lireImage(valeur) {
   if (!estUneImage(valeur)) return null;
   const { url, alt, largeur, hauteur } = valeur;
-  return typeof largeur === "number" && typeof hauteur === "number" ? { url, alt, largeur, hauteur } : { url, alt };
+  if (typeof largeur !== "number" || typeof hauteur !== "number") return { url, alt };
+  const brute = /** @type {Record<string, unknown>} */ (valeur);
+  const parts = partsCoupees(brute.crop);
+  const cadre = lireRecadrage(parts, largeur, hauteur);
+  const point = lirePointDInteret(brute.hotspot, parts, largeur, hauteur);
+  return {
+    url,
+    alt,
+    largeur: cadre ? cadre.largeur : largeur,
+    hauteur: cadre ? cadre.hauteur : hauteur,
+    ...(cadre ? { cadre } : {}),
+    ...(point ? { point } : {}),
+  };
+}
+
+/**
+ * Une part de l’image (de 0 à 1), ou 0.
+ * @param {unknown} valeur
+ * @returns {number}
+ */
+function part(valeur) {
+  return typeof valeur === "number" && Number.isFinite(valeur) && valeur > 0 && valeur < 1 ? valeur : 0;
+}
+
+/**
+ * Ce que le recadrage choisi dans Sanity (« crop ») coupe en haut, en bas,
+ * à gauche et à droite, en parts de l’image.
+ * @param {unknown} crop
+ * @returns {[number, number, number, number]}
+ */
+function partsCoupees(crop) {
+  if (!crop || typeof crop !== "object") return [0, 0, 0, 0];
+  const c = /** @type {Record<string, unknown>} */ (crop);
+  return [part(c.top), part(c.bottom), part(c.left), part(c.right)];
+}
+
+/**
+ * Le recadrage choisi dans Sanity, en pixels ; null s’il ne coupe rien.
+ * Comme studio/sanity/minimum/flyer/adresse.ts, recadrageDe.
+ * @param {[number, number, number, number]} parts  En haut, en bas, à gauche, à droite.
+ * @param {number} largeur
+ * @param {number} hauteur
+ * @returns {Cadre | null}
+ */
+function lireRecadrage([haut, bas, gauche, droite], largeur, hauteur) {
+  if (haut + bas + gauche + droite === 0) return null;
+  const x = Math.round(gauche * largeur);
+  const y = Math.round(haut * hauteur);
+  const l = Math.min(largeur - x, Math.round(largeur * (1 - gauche - droite)));
+  const h = Math.min(hauteur - y, Math.round(hauteur * (1 - haut - bas)));
+  return l > 0 && h > 0 ? { x, y, largeur: l, hauteur: h } : null;
+}
+
+/**
+ * Le point d’intérêt choisi dans Sanity (« hotspot » : son centre, en parts
+ * de l’image), en pixels ; null s’il n’y en a pas, ou s’il couvre tout le
+ * recadrage (celui de départ, ou celui que le Studio y ajuste quand on
+ * recadre sans toucher au cercle). Comme recadrageDe dans le Studio.
+ * @param {unknown} hotspot
+ * @param {[number, number, number, number]} parts  Le recadrage : en haut, en bas, à gauche, à droite.
+ * @param {number} largeur
+ * @param {number} hauteur
+ * @returns {{ x: number, y: number } | null}
+ */
+function lirePointDInteret(hotspot, [haut, bas, gauche, droite], largeur, hauteur) {
+  if (!hotspot || typeof hotspot !== "object") return null;
+  const h = /** @type {Record<string, unknown>} */ (hotspot);
+  if (typeof h.x !== "number" || typeof h.y !== "number" || !Number.isFinite(h.x) || !Number.isFinite(h.y)) return null;
+  const l = typeof h.width === "number" ? h.width : 1;
+  const t = typeof h.height === "number" ? h.height : 1;
+  const marge = 0.02;
+  const couvreTout =
+    h.x - l / 2 <= gauche + marge && h.x + l / 2 >= 1 - droite - marge && h.y - t / 2 <= haut + marge && h.y + t / 2 >= 1 - bas - marge;
+  if (couvreTout) return null;
+  return { x: Math.round(Math.min(Math.max(h.x, 0), 1) * largeur), y: Math.round(Math.min(Math.max(h.y, 0), 1) * hauteur) };
 }
 
 /**
@@ -127,13 +202,16 @@ export async function fichesParTitre(titres) {
 }
 
 /**
- * Adresse d’une image Sanity à la largeur voulue.
+ * Adresse d’une image Sanity à la largeur voulue ; recadrée (rect) si un
+ * cadre est donné, en pixels de l’image d’origine.
  * @param {string} url
  * @param {number} largeur
+ * @param {Cadre} [cadre]
  * @returns {string}
  */
-export function imageALaLargeur(url, largeur) {
+export function imageALaLargeur(url, largeur, cadre) {
   const adresse = new URL(url);
+  if (cadre) adresse.searchParams.set("rect", `${cadre.x},${cadre.y},${cadre.largeur},${cadre.hauteur}`);
   adresse.searchParams.set("w", String(largeur));
   adresse.searchParams.set("auto", "format");
   adresse.searchParams.set("fit", "max");

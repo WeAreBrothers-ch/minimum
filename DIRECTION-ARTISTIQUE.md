@@ -82,8 +82,52 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
+### Retours du client du 15.12.2026 au soir (Laurent, par message, relayé par Eliott)
+Cette section remplace ce qui la contredit plus bas, y compris les retours
+de l'après-midi.
+
+- **Tous les flyers ont la mise en page de celui de South Garden.** Après
+  trois essais sur des photos de Borat (une carrée, deux en hauteur, le
+  texte écrit sur la photo : « ça redonne des stickers ») : « je pense que
+  le plus simple est de juste garder strictement le layout du flyer de
+  South Garden pour tous les flyers suivants : en changeant juste de
+  manière aléatoire à chaque flyer le bandeau de couleur (avec toujours le
+  texte en noir) ». Le flyer reste en 2:3 ; la photo, en haut, de toute
+  la largeur, est recadrée à la forme de celle de South Garden, 4:3
+  (`PHOTO`, `cadreDeLaPhoto`, `js/flyer-forme.js`) ; dessous, la bande de
+  couleur, le texte en noir, le pied de South Garden (`PIED`). Plus de
+  texte écrit sur la photo, plus de photo entière dont la forme décide du
+  flyer.
+- **Le recadrage se fait à la main dans Sanity** (« est-ce que la fonction
+  crop est activée dans mon sanity ? », « c'est important que je puisse
+  croper l'image manuellement au cas où la machine à flyer sort
+  automatiquement un truc mal foutu ») : le crayon sur l'image,
+  « Recadrer » et le point d'intérêt (le cercle). Le site lit les deux
+  (`lireImage`, `js/sanity.js`) : il part de la partie gardée et, pour en
+  faire du 4:3, coupe autour du point d'intérêt s'il y en a un, sinon il
+  garde le haut d'une photo plus haute (les têtes sont en haut) et le
+  milieu d'une photo plus large. L'onglet « Flyer » du Studio fait de même
+  (`recadrageDe`, `studio/sanity/minimum/flyer/adresse.ts`). Le flyer de
+  Borat (447 × 447, recadré par le client à 447 × 386) garde les 447 × 335
+  du haut ; « BORAT LIVE SURPRISE » va de bout en bout, à 7,15 % de la
+  largeur, et le pied y est un peu plus grand (le nom ne va pas plus loin).
+- **La couleur au hasard, et le jaune fluo** (« Merci de rajouter aussi le
+  jaune fluo à choix pour les flyers (qu'on aie toute la gamme des
+  stabiloboss) »). « Couleur du flyer » propose « Au hasard », le choix de
+  départ d'une fiche nouvelle : le site tire une des cinq couleurs d'après
+  l'identifiant de la fiche (`couleurAuHasard`, `js/flyer-couleurs.js`),
+  toujours la même pour ce flyer, sur le site, dans l'onglet « Flyer » et
+  sur le visuel Instagram. Ou au choix : vert acide, jaune fluo (#fff01f,
+  `--jaune-flyer`, texte noir à 17,7:1), rose, orange ou bleu fluo. Une
+  fiche d'avant, sans choix, reste vert acide : South Garden garde son
+  vert ; Borat est rose (le choix du client dans le Studio, après l'orange
+  demandé l'après-midi).
+
 ### Retours du client du 15.12.2026 (Laurent, par message, relayé par Eliott)
-Cette section remplace ce qui la contredit plus bas.
+Cette section remplace ce qui la contredit plus bas. Le soir même, la mise
+en page de South Garden pour tous les flyers, la photo recadrée en 4:3 et
+la couleur au hasard l'ont remplacée en partie (voir plus haut) : la photo
+n'est plus ni entière ni écrite dessus.
 
 - **Les flyers en quatre couleurs, au choix** (« il faudrait que je puisse
   choisir entre 3 ou 4 couleurs », « une palette de 3-4 couleurs fluo » ;

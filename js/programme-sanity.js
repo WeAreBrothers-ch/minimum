@@ -14,7 +14,7 @@
 
 import { decalerDate, isoLocal } from "./format.js";
 import { completerFilm } from "./catalogue.js";
-import { lireCouleurFlyer } from "./flyer-couleurs.js";
+import { lireChoixDeCouleur } from "./flyer-couleurs.js";
 import { lireFiche, lireImage, lireTexte, lireAdresseWeb, requeteSanity } from "./sanity.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
@@ -43,13 +43,14 @@ const DUREE_LIVE = 60;
 const DIMENSIONS = '"largeur": asset->metadata.dimensions.width, "hauteur": asset->metadata.dimensions.height';
 
 /**
- * Une image de la fiche : adresse, texte de remplacement, dimensions.
+ * Une image de la fiche : adresse, texte de remplacement, dimensions, et
+ * le recadrage et le point d’intérêt choisis dans Sanity (crop, hotspot).
  * @param {string} cle          Le nom que le site lui donne.
  * @param {string} champ        Le champ de Sanity.
  * @param {string} altParDefaut Expression GROQ, si la fiche n’a pas de texte.
  */
 function image(cle, champ, altParDefaut) {
-  return `"${cle}": select(defined(${champ}.asset) => ${champ}{"url": asset->url, "alt": coalesce(alt, ${altParDefaut}), ${DIMENSIONS}})`;
+  return `"${cle}": select(defined(${champ}.asset) => ${champ}{"url": asset->url, "alt": coalesce(alt, ${altParDefaut}), ${DIMENSIONS}, crop, hotspot})`;
 }
 
 /** L’identifiant d’un film sur le site : l’adresse choisie dans le Studio, sinon celui de Sanity. */
@@ -131,13 +132,13 @@ function lireTextes(valeur) {
  * Les champs facultatifs du flyer, seulement s’ils sont remplis : les
  * types les veulent absents, pas vides.
  * @param {Record<string, unknown>} ligne
- * @returns {{ accroche?: string, presentation?: string[], entree?: string, couleurDuFlyer?: import("./types.js").CouleurFlyer }}
+ * @returns {{ accroche?: string, presentation?: string[], entree?: string, couleurDuFlyer?: import("./types.js").ChoixCouleurFlyer }}
  */
 function texteDuFlyer(ligne) {
   const accroche = lireTexte(ligne.accroche);
   const presentation = lireTextes(ligne.presentation);
   const entree = lireTexte(ligne.entree);
-  const couleurDuFlyer = lireCouleurFlyer(ligne.couleurDuFlyer);
+  const couleurDuFlyer = lireChoixDeCouleur(ligne.couleurDuFlyer);
   return {
     ...(accroche ? { accroche } : {}),
     ...(presentation.length ? { presentation } : {}),

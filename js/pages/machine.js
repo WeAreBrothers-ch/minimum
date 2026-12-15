@@ -5,13 +5,13 @@
    telle quelle, rien n'est recopié.
 
    - Quatre photos : le même texte sur une photo en hauteur, une carrée,
-     une en 4:3 et une en largeur, pour
-     voir d'un coup d'œil ce que fait la machine : la photo de toute la
-     largeur, la bande de couleur qui complète le format (revu avec le
-     client le 13.12.2026), une photo en hauteur qui remplit
-     le flyer, le texte dessus (15.12.2026), le nom en noir, de bout en bout, coupé en haut par le
-     bord de la photo, et tout le texte collé, à la même taille
-     (14.12.2026).
+     une en 4:3 et une en largeur, pour voir d'un coup d'œil ce que fait
+     la machine : le flyer de South Garden pour toutes (le client,
+     15.12.2026 au soir : « garder strictement le layout du flyer de South
+     Garden pour tous les flyers suivants »), la photo recadrée en 4:3 de
+     toute la largeur, la bande de couleur dessous, le nom en noir, le haut
+     collé au bord de la photo, et tout le texte collé, à la même taille
+     (14.12.2026), au-dessus du même pied.
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
      navigateur) et le texte ; le flyer se fait à chaque frappe.
    - Dans Sanity : les cases d'une fiche « Live de la radio », et ce que
@@ -27,7 +27,7 @@ import { echapper } from "../format.js";
 import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "../flyer.js";
 import { zoneAremplir } from "./commun.js";
 import { boutonFlyerHTML, brancherSurDemande } from "../flyer-jpeg.js";
-import { COULEURS_FLYER, NOMS_DES_COULEURS, lireCouleurFlyer } from "../flyer-couleurs.js";
+import { AU_HASARD, COULEURS_FLYER, NOMS_DES_COULEURS, couleurDuFlyer, lireChoixDeCouleur } from "../flyer-couleurs.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
 /** @typedef {import("../types.js").Soiree} Soiree */
@@ -47,9 +47,8 @@ const EXEMPLE = Object.freeze({
   entree: "Entrée libre",
 });
 
-/** La photo du vernissage, en 4:3 : la machine la garde entière, en haut
-    d’un flyer en 2:3 (le client, 13.12.2026 : « il ne faut pas croper les
-    photos »). */
+/** La photo du vernissage, en 4:3 : la forme de la photo de tous les
+    flyers ; la machine la garde entière. */
 const PHOTO_SOUTH_GARDEN = Object.freeze({ url: "assets/img/musique/south-garden-collectif.jpg", alt: "", largeur: 1200, hauteur: 900 });
 
 /** Les quatre photos des exemples, une par forme. */
@@ -61,34 +60,39 @@ const PHOTOS = Object.freeze([
 ]);
 
 /**
- * Ce que la machine fait de cette photo, en clair.
- * @param {Forme} forme
+ * Ce que la machine fait de cette photo, en clair : elle la met en 4:3,
+ * comme celle de South Garden (js/flyer-forme.js, cadreDeLaPhoto).
+ * @param {Image} image
  * @returns {string}
  */
-function miseEnPage(forme) {
-  if (!forme.dessus)
-    return "un flyer en 2:3, comme une affiche de film : la photo de toute la largeur, en haut ; dessous, la bande de couleur complète le format, avec tout le texte, le haut du nom collé au bord de la photo.";
-  return "un flyer en 2:3, comme une affiche de film : la photo, en hauteur, remplit le flyer jusqu’au pied (un peu recadrée si elle n’est pas en 2:3), et le texte s’écrit dessus, en bas, chaque ligne sur sa bande de couleur, posé sur le pied.";
+function miseEnPage(image) {
+  const recadree = image.cadre ? "recadrée dans Sanity, puis " : "";
+  if (image.point) return `${recadree}mise en 4:3, autour du point d’intérêt choisi dans Sanity.`;
+  const rapport = image.largeur && image.hauteur ? image.hauteur / image.largeur : 0.75;
+  if (Math.abs(rapport - 0.75) < 0.01) return `${recadree}gardée entière, elle est déjà en 4:3.`;
+  if (rapport > 0.75) return `${recadree}mise en 4:3, on en garde le haut, de toute la largeur (le bas est coupé).`;
+  return `${recadree}mise en 4:3, on en garde le milieu, de toute la hauteur (les côtés sont coupés).`;
 }
 
 /**
  * Ce que la machine a fait de cette photo, en clair.
  * @param {Image | null} image
- * @param {Forme} forme
  * @returns {string}
  */
-function regleDe(image, forme) {
+function regleDe(image) {
   if (!image) return "Pas encore de photo : le flyer n’a que le texte, sur la couleur.";
-  return `Avec cette photo : ${miseEnPage(forme)}`;
+  return `La photo est ${miseEnPage(image)} Le flyer est toujours celui de South Garden : la photo en 4:3 en haut, le texte dessous, au-dessus du même pied.`;
 }
 
 /**
- * Le live des exemples, avec ce visuel.
+ * Le live des exemples, avec ce visuel, la couleur au hasard (tirée de
+ * l’identifiant).
  * @param {Image | null} visuel
+ * @param {string} [id]
  * @returns {Emission}
  */
-function live(visuel) {
-  return { id: "machine", enDirect: false, video: null, couleur: true, ...EXEMPLE, visuel };
+function live(visuel, id = "machine") {
+  return { id, enDirect: false, video: null, couleur: true, ...EXEMPLE, visuel, couleurDuFlyer: AU_HASARD };
 }
 
 /** @typedef {Pick<Emission, "accroche" | "formule" | "entree" | "fin" | "couleurDuFlyer">} Facultatif */
@@ -105,7 +109,7 @@ function facultatif(texte) {
   if (texte("formule")) lignes.formule = texte("formule");
   if (texte("entree")) lignes.entree = texte("entree");
   if (HEURE.test(texte("fin"))) lignes.fin = texte("fin");
-  const fond = lireCouleurFlyer(texte("fond"));
+  const fond = lireChoixDeCouleur(texte("fond"));
   if (fond) lignes.couleurDuFlyer = fond;
   return lignes;
 }
@@ -121,7 +125,7 @@ function texteDeSoiree(texte) {
   const lignes = {};
   if (texte("accroche")) lignes.accroche = texte("accroche");
   if (texte("entree")) lignes.entree = texte("entree");
-  const fond = lireCouleurFlyer(texte("fond"));
+  const fond = lireChoixDeCouleur(texte("fond"));
   if (fond) lignes.couleurDuFlyer = fond;
   return lignes;
 }
@@ -147,25 +151,25 @@ const HEURE = /^\d{2}:\d{2}$/;
  */
 function pageHTML(racine) {
   const formats = PHOTOS.map(
-    (p) =>
+    (p, rang) =>
       `<li class="machine__format"><figure>` +
-      flyerHTML(live(p.image), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 23vw, 90vw" }) +
-      `<figcaption><strong>${p.titre}</strong> : ${miseEnPage(formeDuFlyerLive(live(p.image)))}</figcaption></figure></li>`
+      flyerHTML(live(p.image, `machine-${rang + 1}`), racine, { lien: "#essayer", tailles: "(min-width: 56rem) 23vw, 90vw" }) +
+      `<figcaption><strong>${p.titre}</strong> : ${miseEnPage(p.image)}</figcaption></figure></li>`
   ).join("");
   return (
     `<h1 class="rubrique">La machine à flyers</h1>` +
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>La photo est en haut, <strong>de toute la largeur</strong>, à sa forme. Dessous, une bande de couleur ` +
+    `<p>Tous les flyers ont la mise en page de celui de South Garden. La photo est en haut, <strong>de toute la largeur, en 4:3</strong>, comme celle de South Garden. Dessous, une bande de couleur ` +
     `avec tout le texte, en noir : le nom, de bout en bout, puis, collés dessous, qui et d’où, «\u00a0@Minimum\u00a0», le jour, les heures et le prix. ` +
     `<strong>Le haut du nom touche le bord de la photo</strong>, comme un titre du Temps : la photo et la bande font un tout.</p>` +
-    `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
-    `Une photo en hauteur <strong>remplit le flyer</strong> jusqu’au pied (un peu recadrée si elle n’est pas en 2:3) et le texte <strong>s’écrit dessus</strong>, en bas, ` +
-    `chaque ligne sur sa bande de couleur.</p>` +
-    `<p>Le fond est <strong>vert acide</strong>, ou, au choix, <strong>rose, orange ou bleu fluo</strong>.</p>` +
+    `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. ` +
+    `Une photo d’une autre forme est <strong>recadrée</strong> : en hauteur ou carrée, on en garde le haut ; en largeur, le milieu. ` +
+    `Dans Sanity, le bouton de recadrage de l’image (le crayon) choisit ce qu’on en garde : le recadrage, et le point d’intérêt, autour duquel la machine centre la photo.</p>` +
+    `<p>Le fond est tiré <strong>au hasard</strong> parmi cinq couleurs fluo (vert acide, jaune, rose, orange, bleu), ou choisi. Le texte est toujours en noir.</p>` +
     `<p>Tout est en capitales, <strong>à la même taille</strong> : celle où le nom va de bout en bout. ` +
-    `Trop long pour une ligne, le nom passe sur deux. Le texte s’arrête toujours à la même hauteur, au-dessus du même pied que sur le flyer de South Garden : sous une photo carrée, il rapetisse ; sous une photo en largeur, il grandit, le nom jusqu’à aller de bout en bout ; sur une photo en hauteur, il se pose sur le pied.</p>` +
+    `Trop long pour une ligne, le nom passe sur deux. Le texte s’arrête toujours à la même hauteur, au-dessus du même pied que sur le flyer de South Garden : avec plus de lignes, il rapetisse ; avec moins, il grandit, le nom jusqu’à aller de bout en bout.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +
@@ -184,9 +188,9 @@ function pageHTML(racine) {
       ["Nom de l’artiste", "écrit de bout en bout, coupé en haut par la photo, si l’accroche est vide."],
       ["Accroche", "écrite à la place du nom : « #southgardenlovesyou ». Plus longue, elle est écrite plus petit."],
       ["Qui, d’où", "une ligne par case, sous le nom : « DJ collective », « Neuchâtel ». « @Minimum » s’ajoute tout seul."],
-      ["Photo du flyer", "sa forme décide de celle du flyer, comme plus haut."],
+      ["Photo du flyer", "mise en 4:3, comme plus haut ; le crayon de l’image, dans Sanity, choisit ce qu’on en garde."],
       ["Garder les couleurs", "sinon un portrait passe en noir et blanc."],
-      ["Couleur du flyer", "vert acide, rose, orange ou bleu fluo."],
+      ["Couleur du flyer", "au hasard (au départ), ou vert acide, jaune, rose, orange ou bleu fluo."],
       ["Jour, heure, durée", "« Vendredi 18 décembre 2026 », « 18H00–21H00 »."],
       ["Formule", "« Set+stream », sous le jour. Facultatif."],
       ["Prix", "« Entrée libre », ou le prix."],
@@ -229,9 +233,9 @@ function formulaireHTML() {
     champ("entree", "Prix", EXEMPLE.entree) +
     `<label class="machine__coche"><input name="couleur" type="checkbox" checked> <span>Garder les couleurs de la photo</span></label>` +
     `<fieldset class="machine__couleurs"><legend>Couleur du flyer</legend>` +
+    `<label class="machine__coche"><input name="fond" type="radio" value="${AU_HASARD}" checked> <span>Au hasard</span></label>` +
     COULEURS_FLYER.map(
-      (c, rang) =>
-        `<label class="machine__coche"><input name="fond" type="radio" value="${c}"${rang === 0 ? " checked" : ""}> <span>${NOMS_DES_COULEURS[c]}</span></label>`
+      (c) => `<label class="machine__coche"><input name="fond" type="radio" value="${c}"> <span>${NOMS_DES_COULEURS[c]}</span></label>`
     ).join("") +
     `</fieldset>` +
     `</form>`
@@ -253,6 +257,8 @@ function brancherEssai(zone, racine) {
   let visuel = PHOTO_SOUTH_GARDEN;
   /** L'adresse locale de la photo choisie, à rendre au navigateur. @type {string | null} */
   let locale = null;
+  /** « Au hasard » : une autre couleur à chaque visite de la page. */
+  const id = `essai-${Math.random().toString(36).slice(2)}`;
 
   const refaire = () => {
     const donnees = new FormData(formulaire);
@@ -261,7 +267,7 @@ function brancherEssai(zone, racine) {
     const heure = HEURE.test(texte("heure")) ? texte("heure") : "20:00";
     /** @type {Emission} */
     const essai = {
-      id: "essai",
+      id,
       enDirect: false,
       video: null,
       titre: texte("titre") || "Nom",
@@ -282,7 +288,7 @@ function brancherEssai(zone, racine) {
       img.setAttribute("src", locale);
     }
     sortie.replaceChildren(modele.content);
-    regle.textContent = regleDe(visuel, formeDuFlyerLive(essai));
+    regle.textContent = regleDe(visuel);
   };
 
   /** @param {Event} e */
@@ -347,8 +353,19 @@ function apercuHTML(p, racine) {
     image = { url, alt: "" };
     const largeur = Number(texte("largeur"));
     const hauteur = Number(texte("hauteur"));
-    if (largeur > 0 && hauteur > 0) Object.assign(image, { largeur, hauteur });
+    if (largeur > 0 && hauteur > 0) {
+      Object.assign(image, { largeur, hauteur });
+      /* Le recadrage et le point d’intérêt choisis dans Sanity, en pixels
+         de l’image d’origine (studio/sanity/minimum/flyer/adresse.ts). */
+      const [x = NaN, y = NaN, l = NaN, h = NaN] = texte("cadre").split(",").map(Number);
+      if ([x, y, l, h].every(Number.isFinite) && x >= 0 && y >= 0 && l > 0 && h > 0 && x + l <= largeur && y + h <= hauteur)
+        Object.assign(image, { cadre: { x, y, largeur: l, hauteur: h }, largeur: l, hauteur: h });
+      const [px = NaN, py = NaN] = texte("point").split(",").map(Number);
+      if (Number.isFinite(px) && Number.isFinite(py)) image.point = { x: px, y: py };
+    }
   }
+  /** L’identifiant de la fiche : la couleur « au hasard » en est tirée. */
+  const id = texte("id") || "apercu";
   const soiree = texte("type") === "soiree";
   /** Ce qui manque pour que le flyer soit vrai. */
   const manque = [];
@@ -360,10 +377,12 @@ function apercuHTML(p, racine) {
   let flyer = "";
   /** @type {Forme} */
   let forme;
+  /** @type {import("../types.js").ChoixCouleurFlyer | undefined} */
+  let choix;
   if (soiree) {
     /** @type {Soiree} */
     const fiche = {
-      id: "apercu",
+      id,
       titre: nom,
       date,
       heure,
@@ -378,10 +397,11 @@ function apercuHTML(p, racine) {
     };
     flyer = flyerSoireeHTML(fiche, racine, reglages);
     forme = formeDuFlyerSoiree(fiche);
+    choix = fiche.couleurDuFlyer;
   } else {
     /** @type {Emission} */
     const fiche = {
-      id: "apercu",
+      id,
       titre: nom,
       presentation: lignes,
       date,
@@ -394,17 +414,22 @@ function apercuHTML(p, racine) {
     };
     flyer = flyerHTML(fiche, racine, reglages);
     forme = formeDuFlyerLive(fiche);
+    choix = fiche.couleurDuFlyer;
   }
 
   /** Pourquoi le flyer a cette tête, case par case. @type {string[]} */
-  const pourquoi = [regleDe(image, forme)];
+  const pourquoi = [regleDe(image)];
+  if (image && !image.cadre && !image.point)
+    pourquoi.push("Pour choisir ce qu’on garde de la photo : dans Sanity, le crayon de l’image, puis le recadrage, ou le point d’intérêt (le cercle), autour duquel la photo est centrée.");
   if (!soiree && image && texte("couleur") !== "1")
     pourquoi.push("En noir et blanc : cochez « Garder les couleurs de l’image » pour la garder en couleur.");
-  const fond = lireCouleurFlyer(texte("fond"));
+  const couleur = NOMS_DES_COULEURS[couleurDuFlyer(choix, id)];
   pourquoi.push(
-    fond && fond !== "vert"
-      ? `${NOMS_DES_COULEURS[fond]} : la couleur choisie dans « Couleur du flyer ».`
-      : "Vert acide : dans « Couleur du flyer », vous pouvez aussi choisir le rose, l’orange ou le bleu fluo."
+    choix === AU_HASARD
+      ? `${couleur} : tiré au hasard (« Couleur du flyer »), toujours le même pour cette fiche. Vous pouvez aussi choisir la couleur.`
+      : choix
+        ? `${couleur} : la couleur choisie dans « Couleur du flyer ».`
+        : `${couleur} : aucune couleur n’est choisie dans « Couleur du flyer » (au hasard, ou vert acide, jaune, rose, orange ou bleu fluo).`
   );
   if (!texte("accroche"))
     pourquoi.push(

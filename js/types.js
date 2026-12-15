@@ -6,8 +6,15 @@
  * @typedef {Object} Image
  * @property {string} url    Adresse de l’image (Sanity, ou chemin du site), sans paramètres.
  * @property {string} alt    Description en une phrase.
- * @property {number} [largeur]  Dimensions réelles, pour réserver la place avant le chargement.
+ * @property {number} [largeur]  Dimensions réelles (celles du recadrage, s’il y en a un), pour réserver la place avant le chargement.
  * @property {number} [hauteur]
+ * @property {Cadre} [cadre]    Le recadrage choisi dans Sanity, en pixels de l’image d’origine.
+ * @property {{ x: number, y: number }} [point]  Le point d’intérêt choisi dans Sanity, en pixels de l’image d’origine.
+ */
+
+/**
+ * Un rectangle d’une image, en pixels de l’image d’origine.
+ * @typedef {{ x: number, y: number, largeur: number, hauteur: number }} Cadre
  */
 
 /**
@@ -89,7 +96,7 @@
  * @property {string} [accroche]     Ce que le flyer écrit en grand, si ce n’est pas le nom (« #southgardenlovesyou »).
  * @property {string[]} [presentation]  Les lignes sous le nom (« DJ collective », « Neuchâtel »).
  * @property {string} [entree]       Le prix, s’il est dit : « Entrée libre ».
- * @property {CouleurFlyer} [couleurDuFlyer]  Le fond du flyer ; absent : le vert acide.
+ * @property {ChoixCouleurFlyer} [couleurDuFlyer]  Le fond du flyer : une couleur, ou « hasard » ; absent : le vert acide.
  * @property {"complet" | "annule"} [etat]  Absent : la vente reste ouverte.
  */
 
@@ -109,13 +116,19 @@
  * @property {string} [formule]      Ce qu’on vient voir, si ce n’est pas un simple live YouTube (« Set+stream »).
  * @property {string} [fin]          HH:MM, la fin.
  * @property {string} [entree]       Le prix, s’il est dit : « Entrée libre ».
- * @property {CouleurFlyer} [couleurDuFlyer]  Le fond du flyer ; absent : le vert acide.
+ * @property {ChoixCouleurFlyer} [couleurDuFlyer]  Le fond du flyer : une couleur, ou « hasard » ; absent : le vert acide.
  */
 
 /**
- * La couleur d’un flyer, choisie dans Sanity (js/flyer-couleurs.js) : le
- * vert acide, ou un rose, un orange ou un bleu fluo.
- * @typedef {"vert" | "rose" | "orange" | "bleu"} CouleurFlyer
+ * La couleur d’un flyer (js/flyer-couleurs.js) : le vert acide, ou un
+ * jaune, un rose, un orange ou un bleu fluo.
+ * @typedef {"vert" | "jaune" | "rose" | "orange" | "bleu"} CouleurFlyer
+ */
+
+/**
+ * La couleur d’un flyer choisie dans Sanity : une couleur, ou « hasard »
+ * (tirée de l’identifiant de la fiche, toujours la même pour elle).
+ * @typedef {CouleurFlyer | "hasard"} ChoixCouleurFlyer
  */
 
 /**

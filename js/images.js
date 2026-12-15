@@ -48,9 +48,10 @@ export function sourcesImage(image, racine, largeurs, sizes) {
     };
   }
   const moyenne = largeurs[Math.floor(largeurs.length / 2)] ?? 480;
+  /* Le recadrage choisi dans Sanity, s’il y en a un (ou celui du flyer). */
   return {
-    src: imageALaLargeur(image.url, moyenne),
-    srcset: largeurs.map((l) => `${imageALaLargeur(image.url, l)} ${l}w`).join(", "),
+    src: imageALaLargeur(image.url, moyenne, image.cadre),
+    srcset: largeurs.map((l) => `${imageALaLargeur(image.url, l, image.cadre)} ${l}w`).join(", "),
     sizes,
   };
 }

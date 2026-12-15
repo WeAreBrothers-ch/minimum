@@ -31,8 +31,21 @@
    est plus agréable à l’œil) » ; « l’idée est d’éviter ce grand espace
    vert entre l’écriture du haut et celle du bas »).
 
-   La machine fait donc, pour toutes les photos :
-     la photo entière, à sa forme, en haut, jamais rognée ;
+   Le soir du 15.12.2026, après trois essais sur des photos de Borat (une
+   carrée, deux en hauteur, le texte écrit dessus : « ça redonne des
+   stickers »),
+   le client : « je pense que le plus simple est de juste garder
+   strictement le layout du flyer de South Garden pour tous les flyers
+   suivants : en changeant juste de manière aléatoire à chaque flyer le
+   bandeau de couleur (avec toujours le texte en noir) » ; et « c'est
+   important que je puisse croper l'image manuellement au cas où la
+   machine à flyer sort automatiquement un truc mal foutu ».
+
+   La machine fait donc, pour toutes les photos, le flyer de South Garden :
+     la photo en haut, de toute la largeur, recadrée à la forme de celle de
+     South Garden (4:3, PHOTO) : d'après le recadrage et le point
+     d'intérêt choisis dans Sanity (cadreDeLaPhoto), sinon en gardant le
+     haut, au milieu ;
      dessous, la bande de couleur, avec tout le texte ; le nom en premier,
      en noir comme le reste, presque de bout en bout (83 %) : le haut de
      ses capitales touche le bord de la photo, comme le titre du Temps que
@@ -46,25 +59,14 @@
      la même taille merci ») : le vert qui reste est en bas, le pied,
      toujours de la même hauteur, celle de South Garden (le client,
      15.12.2026 : « quelle que soit l’image merci de faire en sorte que le
-     pied de page soit bloqué à 25mm ») : le texte rapetisse sous une
-     photo carrée, grandit sous une photo en largeur ;
+     pied de page soit bloqué à 25mm ») : avec plus de lignes, le texte
+     rapetisse ; avec moins, il grandit, le nom jusqu’à aller de bout en
+     bout au plus ;
      le flyer est toujours en 2:3, la forme d’une affiche de film, comme
-     les affiches des films à côté de lui : la bande complète le format.
-   La photo a toujours toute la largeur du flyer : jamais de bord de
-   couleur à côté d’elle (Eliott, 15.12.2026, sur un flyer où une photo en
-   2:3 avait rapetissé : « l’image ne doit pas avoir de bord chelou »).
-   Une photo en hauteur remplit le flyer jusqu’au pied et le texte s’écrit
-   dessus, en bas, posé sur le pied, comme le client l’avait écrit (« si
-   l’image est en portrait : on écrit dessus ») : chaque ligne sur sa
-   bande de vert, que la photo se voie autour et que le texte se lise sur
-   n’importe quelle photo ; le pied, toujours le même, aligne le bas du
-   texte sur celui des autres flyers (le client, 15.12.2026 : « quelle que
-   soit l’image »). Pas en
-   2:3, elle est un peu recadrée : sur les côtés (3:4, 4:5), ou en bas
-   (une story en 9:16), sous le texte. Jamais une grande bande verte sous
-   une photo en hauteur (Eliott, 15.12.2026 : « les grosses bandes comme
-   ça jamais, on dirait un bug »). Une photo carrée ou en largeur garde la
-   bande dessous ; le texte y rapetisse autant qu’il faut.
+     les affiches des films à côté de lui.
+   Jamais de texte écrit sur la photo, jamais de bord de couleur à côté
+   d’elle (Eliott, 15.12.2026 : « l’image ne doit pas avoir de bord
+   chelou »).
    Sans photo, la bande fait tout le flyer, le nom en noir en haut.
 
    Du 13 au 14.12.2026, tout le texte était en noir, à 7 % de la largeur au
@@ -89,15 +91,21 @@
 
    Du 13 au 15.12.2026, une photo trop haute pour laisser sa place au texte
    rapetissait, calée en haut à gauche, la couleur l’entourant à droite et
-   dessous.
+   dessous. Le 15.12.2026, jusqu’au soir, la photo gardait sa forme (le
+   client, à midi : « j'aime l'idée que ça soit la taille de l'image qui
+   détermine le flyer ») : carrée ou en largeur, entière, le texte dessous,
+   plus petit sous une photo carrée ; en hauteur, elle remplissait le
+   flyer et le texte s’écrivait dessus, chaque ligne sur sa bande de
+   couleur (flyer--dessus).
 
-   Ici, on calcule les lignes du nom, la taille du texte et si le texte
-   tient sous la photo ou s’écrit dessus ; js/flyer.js les écrit sur le
-   flyer (data-taille-*, flyer--dessus) et css/flyer.css fait la mise en
-   page avec les mêmes mesures. Si la prévision se trompe un peu, c’est la
-   photo qui rapetisse, jamais le texte qui est coupé. */
+   Ici, on calcule le cadre de la photo, les lignes du nom et la taille du
+   texte ; js/flyer.js les écrit sur le flyer (l’adresse de la photo,
+   data-taille-*) et css/flyer.css fait la mise en page avec les mêmes
+   mesures. Si la prévision se trompe un peu, c’est la photo qui perd un
+   peu de hauteur, jamais le texte qui est coupé. */
 
 /** @typedef {import("./types.js").Image} Image */
+/** @typedef {import("./types.js").Cadre} Cadre */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
 
 /** La hauteur d’une case du mur, en largeurs, selon sa forme. Un carré,
@@ -148,19 +156,16 @@ const JEU = 0.05;
 const HAUTEUR = 100 * PROPORTIONS["23"];
 /** Le vert sous la dernière ligne du texte, en pour cent de la largeur :
     celui du flyer de South Garden (photo en 4:3, sept lignes), le dixième
-    du bas du flyer. Le même sous toutes les photos carrées ou en largeur
-    (le client, 15.12.2026 : « quelle que soit l'image merci de faire en
+    du bas du flyer. Le même sous tous les flyers (le client, 15.12.2026 : « quelle que soit l'image merci de faire en
     sorte que le pied de page soit bloqué à 25mm comme sur le flyer de
     South Garden (c'est plus beau) ») : le texte rapetisse, ou grandit,
     pour s’y arrêter. */
 const PIED = 14.9;
-/** Écrit sur la photo, le texte et le pied prennent au plus la moitié du
-    flyer : le haut de la photo reste entier. */
-const PART_DU_TEXTE_DESSUS = 0.5;
-/** Une photo au moins 1,2 fois plus haute que large est « en hauteur » :
-    elle remplit le flyer, le texte dessus (une 4:5 y perd 17 % de sa
-    largeur, une 5:6 20 %). Moins haute, elle garde la bande dessous. */
-const EN_HAUTEUR = 1.2;
+/** La forme de la photo, sur tous les flyers : celle de South Garden,
+    4:3 (1200 × 900), de toute la largeur (le client, 15.12.2026 : « garder
+    strictement le layout du flyer de South Garden pour tous les flyers
+    suivants »). Même mesure dans css/flyer.css (aspect-ratio). */
+export const PHOTO = Object.freeze({ largeur: 4, hauteur: 3 });
 
 /* La chasse des capitales d’Archivo (graisse 900, interlettrage de 0,02
    compris), en cadratins, mesurée lettre par lettre dans le navigateur le
@@ -327,12 +332,33 @@ function placeDeLaBande(lignesDuNom, lignes, taille) {
 }
 
 /**
- * La hauteur de la photo pour une largeur, ou 1 si on ne la connaît pas.
+ * Le cadre de la photo sur le flyer, en pixels de l’image d’origine : la
+ * forme de celle de South Garden (PHOTO, 4:3), la plus grande possible
+ * dans le recadrage choisi dans Sanity (toute l’image sans recadrage),
+ * centrée sur le point d’intérêt choisi dans Sanity ; sans point, le haut
+ * de l’image (un visage y est plus souvent qu’en bas), au milieu (le
+ * client, 15.12.2026 : « c'est important que je puisse croper l'image
+ * manuellement au cas où la machine à flyer sort automatiquement un truc
+ * mal foutu »). Null si on ne connaît pas les mesures de l’image.
  * @param {Image} image
- * @returns {number}
+ * @returns {Cadre | null}
  */
-function rapportDe(image) {
-  return image.largeur && image.hauteur ? image.hauteur / image.largeur : 1;
+export function cadreDeLaPhoto(image) {
+  const zone = image.cadre ?? (image.largeur && image.hauteur ? { x: 0, y: 0, largeur: image.largeur, hauteur: image.hauteur } : null);
+  if (!zone || zone.largeur <= 0 || zone.hauteur <= 0) return null;
+  const rapport = PHOTO.hauteur / PHOTO.largeur;
+  const borne = (/** @type {number} */ v, /** @type {number} */ min, /** @type {number} */ max) => Math.min(Math.max(v, min), max);
+  if (zone.hauteur / zone.largeur > rapport) {
+    /* Plus haute : toute la largeur, le haut ou autour du point. */
+    const hauteur = Math.min(zone.hauteur, Math.round(zone.largeur * rapport));
+    const y = image.point ? borne(Math.round(image.point.y - hauteur / 2), zone.y, zone.y + zone.hauteur - hauteur) : zone.y;
+    return { x: zone.x, y, largeur: zone.largeur, hauteur };
+  }
+  /* Plus large : toute la hauteur, le milieu ou autour du point. */
+  const largeur = Math.min(zone.largeur, Math.round(zone.hauteur / rapport));
+  const centre = image.point ? image.point.x : zone.x + zone.largeur / 2;
+  const x = borne(Math.round(centre - largeur / 2), zone.x, zone.x + zone.largeur - largeur);
+  return { x, y: zone.y, largeur, hauteur: zone.hauteur };
 }
 
 /**
@@ -355,22 +381,19 @@ function auCentieme(n) {
 
 /**
  * Ce que la machine fait d’un flyer :
- * - sa forme : toujours 2:3, comme une affiche de film ;
+ * - sa forme : toujours 2:3, comme une affiche de film, la photo en haut
+ *   en 4:3 (PHOTO, voir cadreDeLaPhoto), comme celle de South Garden ;
  * - les lignes du nom (lignesDuNom) : une s’il tient de bout en bout à 7 %
  *   au moins, sinon deux ou trois (voir leNom) ;
  * - la taille de tout le texte, le nom compris (taille, en pour cent de la
- *   largeur) : 83 % de celle où le nom va de bout en bout, chaque mot
- *   tenant dans la largeur ; sous la photo, celle où le texte s’arrête
- *   au-dessus du pied (PIED), le nom n’allant jamais plus loin que de bout
- *   en bout ;
- * - où va le texte (dessus) : sous la photo, sur la bande de couleur ; ou,
- *   sur une photo en hauteur où il n’y tient pas, écrit sur la photo, en
- *   bas, la photo remplissant tout le flyer.
- * La photo a toujours toute la largeur du flyer.
+ *   largeur) : celle où le texte s’arrête au-dessus du pied (PIED), sous
+ *   la photo ; 83 % de celle où le nom va de bout en bout pour le texte de
+ *   South Garden ; jamais plus que de bout en bout, chaque mot tenant
+ *   dans la largeur.
  * @param {Image | null} image
  * @param {string} nom             La première ligne, collée au bord de la photo.
  * @param {string[]} lignesBande   Les autres lignes, dessous.
- * @returns {{ format: FormatCase, lignesDuNom: string[], taille: number, dessus: boolean }}
+ * @returns {{ format: FormatCase, lignesDuNom: string[], taille: number }}
  */
 export function ceQueFaitLaMachine(image, nom, lignesBande) {
   const place = 100 - 2 * AIR;
@@ -380,50 +403,33 @@ export function ceQueFaitLaMachine(image, nom, lignesBande) {
     TAILLE_MIN,
     auCentieme(Math.min(deBoutEnBout * RESPIRATION, place / (plusLongMot(lignesBande) + JEU)))
   );
-  const forme = (/** @type {number} */ t, /** @type {boolean} */ dessus) => ({
+  const forme = (/** @type {number} */ t) => ({
     format: /** @type {FormatCase} */ ("23"),
     lignesDuNom,
     taille: t,
-    dessus,
   });
   if (!image) {
     /* Sans photo, le texte remplit le flyer ; il ne doit pas en sortir. */
     while (taille > TAILLE_MIN && hauteurDuTexte(n, lignesBande, taille) > HAUTEUR) taille = dixiemeEnDessous(taille);
-    return forme(taille, false);
+    return forme(taille);
   }
 
-  /* Le vert sous la photo, quand elle a toute la largeur. */
-  const sousLaPhoto = HAUTEUR - rapportDe(image) * 100;
+  /* Le vert sous la photo, en 4:3 de toute la largeur : 75 % de la largeur. */
+  const sousLaPhoto = HAUTEUR - (100 * PHOTO.hauteur) / PHOTO.largeur;
   /** Le texte, à cette taille, tient-il entre la photo et le pied ? */
   const tient = (/** @type {number} */ t) => placeDeLaBande(n, lignesBande, t) - AIR + PIED <= sousLaPhoto + 1e-9;
-  /* Sous la photo, au-dessus du pied : le texte rapetisse pour y tenir,
-     jusqu’à 7 % au plus bas sous une photo en hauteur, autant qu’il faut
-     sous une photo carrée ou en largeur (South Garden, en 4:3 : 8,35 %,
-     le nom à 83 % de la largeur ; Borat, carré : 4,88 %). */
-  const plancher = rapportDe(image) < EN_HAUTEUR ? TAILLE_MIN : Math.min(taille, TAILLE_UNE_LIGNE);
-  let dessous = taille;
-  while (dessous > plancher && !tient(dessous)) dessous = Math.max(plancher, dixiemeEnDessous(dessous));
-  if (tient(dessous)) {
-    /* Le pied bloqué : s’il reste plus de vert que sous South Garden, le
-       texte grandit jusqu’à s’y arrêter, le nom jusqu’à aller de bout en
-       bout au plus, chaque mot tenant dans la largeur. */
-    const plafond = Math.min(deBoutEnBout, auCentieme(place / (plusLongMot(lignesBande) + JEU)));
-    for (const pas of [1, 0.1, 0.01])
-      while (dessous + pas <= plafond + 1e-9 && tient(auCentieme(dessous + pas + 1e-6))) dessous = auCentieme(dessous + pas + 1e-6);
-    return forme(dessous, false);
-  }
-  /* Même au plus petit, il ne tient pas au-dessus du pied, sous une photo
-     carrée ou en largeur : le pied rétrécit (jusqu’à la marge, --air)
-     plutôt que le texte ne s’écrive sur la photo. */
-  if (rapportDe(image) < EN_HAUTEUR && placeDeLaBande(n, lignesBande, TAILLE_MIN) <= sousLaPhoto + 1e-9) return forme(TAILLE_MIN, false);
-
-  /* Il n’y tient pas : la photo remplit le flyer jusqu’au pied et le
-     texte s’écrit dessus, en bas, posé sur le pied, à sa taille ; avec le
-     pied, sur la moitié du flyer au plus. Si, à cette taille, il tient
-     sous la photo, il y va. */
-  while (taille > TAILLE_MIN && hauteurDuTexte(n, lignesBande, taille) - AIR + PIED > HAUTEUR * PART_DU_TEXTE_DESSUS)
-    taille = dixiemeEnDessous(taille);
-  return forme(taille, !tient(taille));
+  /* Avec beaucoup de lignes, le texte rapetisse pour tenir au-dessus du
+     pied (South Garden : 8,35 %, le nom à 83 % de la largeur). Même au
+     plus petit (4 %), s’il n’y tient pas, le pied rétrécit. */
+  while (taille > TAILLE_MIN && !tient(taille)) taille = Math.max(TAILLE_MIN, dixiemeEnDessous(taille));
+  if (!tient(taille)) return forme(TAILLE_MIN);
+  /* Le pied bloqué : avec peu de lignes, le texte grandit jusqu’à s’y
+     arrêter, le nom jusqu’à aller de bout en bout au plus, chaque mot
+     tenant dans la largeur. */
+  const plafond = Math.min(deBoutEnBout, auCentieme(place / (plusLongMot(lignesBande) + JEU)));
+  for (const pas of [1, 0.1, 0.01])
+    while (taille + pas <= plafond + 1e-9 && tient(auCentieme(taille + pas + 1e-6))) taille = auCentieme(taille + pas + 1e-6);
+  return forme(taille);
 }
 
 /* ---------- Le bord gauche ----------

@@ -119,10 +119,13 @@
      Depuis le 15.12.2026, quatre couleurs fluo au choix dans Sanity (le
      client : « C'est bien les 4 couleurs », js/flyer-couleurs.js) ; le
      vert reste celle de départ. L'orange, d'abord #ff5a1f, est plus
-     orange et plus clair (« là il est trop proche du rouge »). Texte noir
-     dessus : 14:1 sur le vert, 6,8:1 sur le rose, 9,9:1 sur l'orange,
-     13,2:1 sur le bleu. */
+     orange et plus clair (« là il est trop proche du rouge »). Le soir,
+     le jaune fluo en plus (« qu'on aie toute la gamme des stabiloboss »),
+     et « Au hasard » pour une nouvelle fiche. Texte noir dessus : 14:1
+     sur le vert, 17,7:1 sur le jaune, 6,8:1 sur le rose, 9,9:1 sur
+     l'orange, 13,2:1 sur le bleu. */
   --vert-flyer: #a8e61d;
+  --jaune-flyer: #fff01f;
   --rose-flyer: #ff48b0;
   --orange-flyer: #ff9a1f;
   --bleu-flyer: #1fe0ff;

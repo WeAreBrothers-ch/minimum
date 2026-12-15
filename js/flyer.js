@@ -3,8 +3,15 @@
    revu le 04.12.2026 avec celui de South Garden ; mise en page revue les
    13 et 14.12.2026). Le site compose le flyer tout seul.
 
-   - La photo, entière, à sa forme, en haut : jamais rognée (le client,
-     13.12.2026 : « il ne faut pas croper les photos »). Dessous, la bande
+   - La photo en haut, de toute la largeur, en 4:3, comme sur le flyer de
+     South Garden, pour toutes les photos (le client, 15.12.2026 au soir :
+     « garder strictement le layout du flyer de South Garden pour tous
+     les flyers suivants ») : recadrée d’après le recadrage et le point
+     d’intérêt choisis dans Sanity, sinon en gardant le haut (« c'est
+     important que je puisse croper l'image manuellement »). Du 13 au
+     15.12.2026, elle restait entière, à sa forme (« il ne faut pas croper
+     les photos »), et le texte s’écrivait sur une photo en hauteur.
+     Dessous, la bande
      de couleur, avec tout le texte, en noir. En premier le nom, de bout en
      bout (le client, 14.12.2026 : « SOUTH GARDEN doit prendre toute la
      largeur » ; Eliott, le même jour : « mets south garden encore plus
@@ -15,15 +22,17 @@
      collés dessous, qui et d’où, « @MINIMUM », le jour, les heures et le
      prix (le client, 14.12.2026 : « merci de coller le texte (pas
      d’espace entre @minimum et vendredi) ») : le vert qui reste est en
-     bas.
+     bas, le pied, toujours le même (« le pied de page bloqué à 25mm »).
      Le flyer est en 2:3 comme une affiche de cinéma, toujours (le client,
      13.12.2026 : « que les flyers aient la même taille que les images de
      cinéma ») : la bande complète le format. Sans photo, la bande fait
      tout le flyer, le nom en haut.
-   - Une seule couleur, le vert acide (le client, 13.12.2026 : « un vert
-     plus acide, moins garden center »). Le rose fluo en alternance, ajouté
-     le même jour, est retiré le soir même (Eliott : « pour l’instant laisse
-     une couleur pour les flyers »).
+   - Le vert acide (le client, 13.12.2026 : « un vert plus acide, moins
+     garden center »), ou, depuis le 15.12.2026, au choix dans Sanity, un
+     jaune, un rose, un orange ou un bleu fluo, ou au hasard, toujours le
+     texte en noir (js/flyer-couleurs.js). Le rose fluo en alternance,
+     ajouté le 13.12.2026, était retiré le soir même (Eliott : « pour
+     l’instant laisse une couleur pour les flyers »).
    - Tout le texte en capitales (le client, 12.12.2026 : « il faut que les
      caractères soient tous de la même taille sur les flyers et tous en
      majuscules », redit le 14.12.2026 : « et tous les caractères de la
@@ -46,7 +55,8 @@
    noir et blanc ; l’affiche d’une soirée garde ses couleurs. */
 
 import { echapper } from "./format.js";
-import { approcheGauche, ceQueFaitLaMachine } from "./flyer-forme.js";
+import { couleurDuFlyer } from "./flyer-couleurs.js";
+import { approcheGauche, cadreDeLaPhoto, ceQueFaitLaMachine } from "./flyer-forme.js";
 import { dateLongueFlyer, heuresFlyer, heuresLues, jourEtDateFlyer } from "./flyer-heures.js";
 import { sourcesImage } from "./images.js";
 
@@ -72,7 +82,7 @@ const LIEU = "@Minimum";
  * @typedef {Object} Contenu
  * @property {Image | null} image
  * @property {boolean} noirEtBlanc   Le portrait d’un live : en noir et blanc.
- * @property {CouleurFlyer} fond     Vert acide, ou rose, orange ou bleu fluo (js/flyer-couleurs.js).
+ * @property {CouleurFlyer} fond     Vert acide, ou jaune, rose, orange ou bleu fluo (js/flyer-couleurs.js).
  * @property {string} nom            En grand.
  * @property {string[]} presentation Sous le nom : qui, d’où.
  * @property {string} date           AAAA-MM-JJ
@@ -106,19 +116,24 @@ function ligneHTML(ligne) {
 }
 
 /**
- * La photo du flyer, entière. Ses mesures (width, height) donnent sa forme
- * avant qu’elle n’arrive : la mise en page ne saute pas.
+ * La photo du flyer, en 4:3 comme celle de South Garden : une image de
+ * Sanity arrive déjà recadrée (cadreDeLaPhoto, le paramètre rect) ; une
+ * image du site, la case la recadre (css/flyer.css, en gardant le haut).
+ * Ses mesures (width, height) donnent sa forme avant qu’elle n’arrive :
+ * la mise en page ne saute pas.
  * @param {Image} photo
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
  * @returns {string}
  */
 function photoHTML(photo, racine, reglages) {
-  const { src, srcset, sizes } = sourcesImage(photo, racine, [320, 480, 720, 1080], reglages.tailles ?? "(min-width: 56rem) 25vw, 50vw");
+  const cadre = cadreDeLaPhoto(photo);
+  const recadree = cadre ? { ...photo, cadre, largeur: cadre.largeur, hauteur: cadre.hauteur } : photo;
+  const { src, srcset, sizes } = sourcesImage(recadree, racine, [320, 480, 720, 1080], reglages.tailles ?? "(min-width: 56rem) 25vw, 50vw");
   const variantes = srcset ? ` srcset="${echapper(srcset)}" sizes="${echapper(sizes)}"` : "";
   return (
     `<span class="flyer__photo">` +
-    `<img class="flyer__image" src="${echapper(src)}"${variantes} width="${photo.largeur ?? 480}" height="${photo.hauteur ?? 720}"` +
+    `<img class="flyer__image" src="${echapper(src)}"${variantes} width="${recadree.largeur ?? 480}" height="${recadree.hauteur ?? 360}"` +
     ` alt="" decoding="async"` +
     `${reglages.prioritaire ? ' fetchpriority="high"' : ""}>` +
     `</span>`
@@ -153,11 +168,10 @@ function mesuresHTML(forme) {
 }
 
 /**
- * Un flyer, en lien : la photo en haut, de toute la largeur, la bande de
- * couleur dessous avec tout le texte, le nom en premier, collé au bord de
- * la photo ; ou, si le texte n’y tient pas, écrit sur la photo, en bas,
- * chaque ligne sur sa bande de vert ; en 2:3, comme une affiche de film
- * (flyer-forme.js).
+ * Un flyer, en lien, celui de South Garden pour toutes les photos : la
+ * photo en haut, de toute la largeur, en 4:3, la bande de couleur dessous
+ * avec tout le texte, le nom en premier, collé au bord de la photo ; en
+ * 2:3, comme une affiche de film (flyer-forme.js).
  * @param {Contenu} contenu
  * @param {string} racine
  * @param {ReglagesFlyer} reglages
@@ -170,7 +184,6 @@ function composer(contenu, racine, reglages) {
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
-  if (image && forme.dessus) classes.push("flyer--dessus");
   if (contenu.fond !== "vert") classes.push(`flyer--${contenu.fond}`);
   /* Sur la bande, le nom, puis, collés dessous, qui et où, le jour, les
      heures et le prix. */
@@ -207,7 +220,7 @@ function contenuLive(live) {
   return {
     image: live.visuel,
     noirEtBlanc: !live.couleur,
-    fond: live.couleurDuFlyer ?? "vert",
+    fond: couleurDuFlyer(live.couleurDuFlyer, live.id),
     nom: live.accroche ?? live.titre,
     presentation,
     date: live.date,
@@ -235,7 +248,7 @@ function contenuSoiree(soiree) {
   return {
     image: soiree.affiche,
     noirEtBlanc: false,
-    fond: soiree.couleurDuFlyer ?? "vert",
+    fond: couleurDuFlyer(soiree.couleurDuFlyer, soiree.id),
     nom: soiree.accroche ?? soiree.titre,
     presentation,
     date: soiree.date,
@@ -270,11 +283,9 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
 }
 
 /**
- * La forme d’un flyer : 2:3, les lignes du nom, la taille de tout le texte
- * (en pour cent de sa largeur), et la part de la largeur que garde sa
- * photo (1 : toute ; moins : elle a rapetissé pour laisser sa place au
- * texte).
- * @typedef {{ format: FormatCase, lignesDuNom: string[], taille: number, dessus: boolean }} Forme
+ * La forme d’un flyer : 2:3, les lignes du nom et la taille de tout le
+ * texte (en pour cent de sa largeur).
+ * @typedef {{ format: FormatCase, lignesDuNom: string[], taille: number }} Forme
  */
 
 /**

@@ -17,46 +17,47 @@
    le client : « merci de coller le texte (pas d'espace entre @minimum et
    vendredi) et tous les caractères de la même taille merci »).
 
-   - La photo, entière, à sa forme, en haut, de toute la largeur, toujours :
-     jamais de bord de couleur à côté d'elle (Eliott, 15.12.2026 : « l'image
-     ne doit pas avoir de bord chelou »).
+   - La photo en haut, de toute la largeur, en 4:3 comme celle de South
+     Garden, pour tous les flyers (le client, 15.12.2026 au soir : « garder
+     strictement le layout du flyer de South Garden pour tous les flyers
+     suivants ») : recadrée d'après le recadrage et le point d'intérêt
+     choisis dans Sanity (js/flyer-forme.js, cadreDeLaPhoto), sinon en
+     gardant le haut. Jamais de bord de couleur à côté d'elle (Eliott,
+     15.12.2026 : « l'image ne doit pas avoir de bord chelou »).
    - Dessous, la bande de couleur, avec tout le texte, en noir : le nom en
      premier, de bout en bout ; puis, collés dessous, qui et où, le jour,
      les heures et le prix ; dessous, le pied, toujours le même : le
      vert sous le texte de South Garden (le client, 15.12.2026 : « le pied
      de page bloqué à 25mm »), le texte rapetissant ou grandissant pour
      s'y arrêter (js/flyer-forme.js, PIED). Elle prend toute
-     la place que la photo laisse : le flyer garde sa forme, 2:3 comme une
+     la place que la photo laisse : le flyer est en 2:3 comme une
      affiche de film, de la taille des affiches du mur (le client,
      13.12.2026).
    - La morsure : la bande remonte sur la photo juste assez pour que le
      haut des capitales du nom touche le bord de la photo, sans mordre
      dessus, comme le titre du Temps (le client, 14.12.2026 : « le haut du
      texte collé à la limite de l'image »). La bande elle-même est
-     transparente. Le texte fait 83 % de la taille où le nom irait de bout
-     en bout, « que ça respire mieux », sous une photo en 4:3 (South
-     Garden) ; sous une photo carrée, moins, sous une photo en largeur,
-     plus, pour que le pied reste le même.
-   - Une photo en hauteur remplit le flyer jusqu'au pied et le texte
-     s'écrit dessus, en bas (flyer--dessus), comme le client l'avait écrit
-     (« si l'image est en portrait : on écrit dessus ») : chaque ligne sur
-     sa bande de vert, collée au bord gauche, la dernière posée sur le
-     pied, le même que sous South Garden (le client, 15.12.2026). Pas en 2:3, elle est
-     un peu recadrée (les côtés ; le bas d'une story, sous le texte) :
-     jamais de grande bande verte sous elle (Eliott, 15.12.2026).
+     transparente. Le texte de South Garden fait 83 % de la taille où le
+     nom irait de bout en bout, « que ça respire mieux » ; avec plus de
+     lignes, il rapetisse, avec moins, il grandit, pour que le pied reste
+     le même. Jamais de texte écrit sur la photo (du 13 au 15.12.2026, une
+     photo en hauteur remplissait le flyer et le texte s'écrivait dessus,
+     « ça redonne des stickers », a dit le client).
    - Sans image, la bande fait tout le flyer, en 2:3, le nom en haut.
    - Une couleur en grand aplat : le vert acide, ou, au choix dans Sanity
-     depuis le 15.12.2026, un rose, un orange ou un bleu fluo (le client :
-     « C'est bien les 4 couleurs » ; le rose fluo en alternance, essayé le
-     13.12.2026, était retiré le soir même). Tout en
+     depuis le 15.12.2026, un jaune, un rose, un orange ou un bleu fluo, ou
+     au hasard (le client : « C'est bien les 4 couleurs », puis « en
+     changeant juste de manière aléatoire à chaque flyer le bandeau de
+     couleur » et « le jaune fluo à choix » ; le rose fluo en alternance,
+     essayé le 13.12.2026, était retiré le soir même). Tout en
      capitales, tout à la même taille (le client, 12 et 14.12.2026) : celle
      où le nom va de bout en bout.
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
    colonne du mur et sur la page Musique. js/flyer-forme.js calcule la
-   taille du texte et dit s'il s'écrit sur la photo ; js/flyer.js les écrit
-   en attributs (data-taille-*, un chiffre chacun) et en classe
-   (flyer--dessus).
+   taille du texte et le cadre de la photo ; js/flyer.js les écrit en
+   attributs (data-taille-*, un chiffre chacun) et dans l'adresse de la
+   photo.
    Les autres mesures (--air, --pied, l'interligne, la morsure) sont
    aussi dans flyer-forme.js : elles doivent rester les mêmes. Au survol,
    rien. */
@@ -94,6 +95,10 @@
 
 /* La couleur choisie dans Sanity (« Couleur du flyer », js/flyer-couleurs.js) ;
    sinon, le vert acide. */
+.flyer--jaune {
+  --fond-flyer: var(--jaune-flyer);
+}
+
 .flyer--rose {
   --fond-flyer: var(--rose-flyer);
 }
@@ -157,26 +162,29 @@
 [data-taille-c="9"] { --taille-c: 9; }
 
 /* ---------- La photo ---------- */
-/* De toute la largeur, à sa hauteur ; jamais rognée (contain), calée en
-   haut à gauche. Si la bande demande un peu plus que prévu, la photo
-   rapetisse, sans que le texte soit coupé. */
+/* De toute la largeur, en 4:3, celle de South Garden (PHOTO dans
+   js/flyer-forme.js). Une image de Sanity arrive déjà recadrée ; une image
+   du site, la case la recadre en gardant le haut, au milieu. Si la bande
+   demande un peu plus que prévu, la photo perd un peu de hauteur, sans
+   que le texte soit coupé. */
 .flyer__photo {
   position: relative;
-  display: flex;
+  display: block;
   flex: 0 1 auto;
-  flex-direction: column;
   width: 100%;
   min-height: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
 }
 
 .flyer__image {
+  position: absolute;
+  inset: 0;
   display: block;
-  flex: 1 1 auto;
   width: 100%;
-  height: auto;
-  min-height: 0;
-  object-fit: contain;
-  object-position: left top;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .flyer--noir-et-blanc .flyer__image {
@@ -213,46 +221,6 @@
 
 .flyer--sans-image .flyer__bande {
   margin-top: 0;
-}
-
-/* ---------- Écrit sur la photo ---------- */
-/* Une photo en hauteur : elle remplit le flyer jusqu'au pied (recadrée au
-   centre sur les côtés, en haut pour une story), et le texte s'écrit
-   dessus, en bas, chaque ligne sur sa bande de couleur, collée au bord
-   gauche ; la dernière se pose sur le pied, de la même hauteur que sous
-   South Garden (le client, 15.12.2026 : « quelle que soit l'image »).
-   La photo se voit autour, et le texte se lit sur n'importe quelle
-   photo. */
-.flyer--dessus .flyer__photo {
-  position: absolute;
-  inset: 0 0 calc(var(--pied) - var(--air)) 0;
-}
-
-.flyer--dessus .flyer__image {
-  flex: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
-.flyer--dessus .flyer__bande {
-  flex: 0 0 auto;
-  margin-top: auto;
-  padding: 0 0 calc(var(--pied) - var(--air));
-}
-
-.flyer--dessus .flyer__nom > span,
-.flyer--dessus .flyer__lignes > span {
-  padding-right: calc(var(--air) * 0.75);
-  background: var(--fond-flyer);
-}
-
-.flyer--dessus .flyer__nom > span:first-child {
-  padding-top: calc(var(--air) * 0.5);
-}
-
-.flyer--dessus .flyer__lignes > span:last-child {
-  padding-bottom: var(--air);
 }
 
 /* ---------- Le texte ---------- */

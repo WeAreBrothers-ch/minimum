@@ -16,7 +16,9 @@ const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|
    affiches des films ; vert acide ; tout le texte à la même taille. Le
    14.12.2026 : le nom de bout en bout, en noir, coupé en haut par la
    photo, et le texte plus grand ; le soir, tout le texte collé, à la
-   taille du nom. Les
+   taille du nom. Le 15.12.2026 au soir : la mise en page du flyer de South
+   Garden pour tous (la photo recadrée en 4:3, d'après le recadrage et le
+   point d'intérêt de l'image), la couleur au hasard ou choisie. Les
    lignes du flyer
    (accroche, qui et d'où, formule, prix) suivent le texte du client pour
    South Garden, le 04.12.2026 :
@@ -66,7 +68,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul (rien à choisir). Le flyer est toujours en 2:3, de la taille des affiches de film, et la photo y a toujours toute la largeur, sans bord à côté. Une photo carrée ou en largeur est en haut, entière ; dessous, la bande de couleur qui complète le flyer, avec tout le texte en noir : le nom en premier, presque de bout en bout, le haut de ses lettres collé au bord de la photo, puis le reste, collé dessous, à la même taille. Le texte s'arrête toujours à la même hauteur, au-dessus du même pied que sur le flyer de South Garden : il rapetisse sous une photo carrée, grandit sous une photo en largeur. Une photo en hauteur remplit le flyer jusqu'au pied, un peu recadrée si elle n'est pas en 2:3 (sur les côtés ; le bas d'une story), et le texte s'écrit dessus, en bas, chaque ligne sur sa bande de couleur, posé sur le pied. Tout en capitales ; un nom trop long passe sur deux lignes. Le flyer est vert acide, ou rose, orange ou bleu fluo (« Couleur du flyer »). L'onglet « Flyer » le montre pendant que vous remplissez. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage (pour le post Instagram). Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul, toujours avec la mise en page de celui de South Garden : en 2:3, de la taille des affiches de film ; la photo en haut, de toute la largeur, en 4:3 ; dessous, la bande de couleur avec tout le texte en noir (le nom presque de bout en bout, le haut de ses lettres collé au bord de la photo, puis le reste, collé dessous, à la même taille), au-dessus du même pied. Une photo d'une autre forme est recadrée : en hauteur ou carrée, on en garde le haut ; en largeur, le milieu. Pour choisir ce qu'on en garde : le crayon de l'image, puis le recadrage, ou le point d'intérêt (le cercle), autour duquel la photo est centrée. Tout en capitales ; un nom trop long passe sur deux lignes. La couleur du flyer est tirée au hasard, ou choisie (« Couleur du flyer »). L'onglet « Flyer » le montre pendant que vous remplissez. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage (pour le flyer et le post Instagram). Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",

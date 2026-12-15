@@ -119,46 +119,25 @@ export async function flyerEnJpeg(html) {
     ctx.fillStyle = style.backgroundColor;
     ctx.fillRect(0, 0, toile.width, toile.height);
 
-    /* La photo : entière (contain), calée en haut à gauche de sa case ; ou,
-       en hauteur, remplissant le flyer. */
+    /* La photo : sa case de 4:3, remplie (cover), comme css/flyer.css :
+       une image de Sanity y arrive déjà recadrée ; une autre garde son
+       haut, au milieu. */
     const photo = flyer.querySelector(".flyer__image");
     if (photo instanceof HTMLImageElement) {
       const image = await chargerImage(laPlusGrandeSource(photo));
       const caseP = photo.getBoundingClientRect();
       const x = Math.round((caseP.left - cadre.left) * k);
       const y = Math.round((caseP.top - cadre.top) * k);
-      let l, h;
-      if (flyer.classList.contains("flyer--dessus")) {
-        /* Une photo en hauteur remplit le flyer jusqu’au pied (cover),
-           recadrée au centre sur les côtés, en haut pour une story. */
-        const echelle = Math.max(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
-        const sl = caseP.width / echelle;
-        const sh = caseP.height / echelle;
-        l = Math.round(caseP.width * k);
-        h = Math.round(caseP.height * k);
-        ctx.drawImage(image, (image.naturalWidth - sl) / 2, 0, sl, sh, x, y, l, h);
-      } else {
-        const echelle = Math.min(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
-        l = Math.round(image.naturalWidth * echelle * k);
-        h = Math.round(image.naturalHeight * echelle * k);
-        ctx.drawImage(image, x, y, l, h);
-      }
+      const echelle = Math.max(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
+      const sl = caseP.width / echelle;
+      const sh = caseP.height / echelle;
+      const l = Math.round(caseP.width * k);
+      const h = Math.round(caseP.height * k);
+      ctx.drawImage(image, (image.naturalWidth - sl) / 2, 0, sl, sh, x, y, l, h);
       if (flyer.classList.contains("flyer--noir-et-blanc") && l > 0 && h > 0) enNoirEtBlanc(ctx, x, y, l, h);
     }
 
-    /* Écrit sur la photo (flyer--dessus), chaque ligne a sa bande de
-       couleur : on les pose d’abord, toutes, puis les lettres. */
     const lignes = [...flyer.querySelectorAll(".flyer__nom > span, .flyer__lignes > span")];
-    for (const ligne of lignes) {
-      const fond = getComputedStyle(ligne).backgroundColor;
-      if (!fond || fond === "transparent" || /^rgba\(.*,\s*0\)$/.test(fond)) continue;
-      const r = ligne.getBoundingClientRect();
-      ctx.fillStyle = fond;
-      /* Arrondies vers l’extérieur : pas de fil de photo entre deux bandes. */
-      const x = Math.floor((r.left - cadre.left) * k);
-      const y = Math.floor((r.top - cadre.top) * k);
-      ctx.fillRect(x, y, Math.ceil((r.right - cadre.left) * k) - x, Math.ceil((r.bottom - cadre.top) * k) - y);
-    }
 
     /* Le texte, lettre par lettre, là où la page l’a posé. */
     const range = document.createRange();

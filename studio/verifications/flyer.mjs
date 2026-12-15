@@ -112,7 +112,7 @@ verifier('son accroche', soiree.searchParams.get('accroche'), '#southgardenloves
 verifier('ses lignes', soiree.searchParams.getAll('ligne'), ['DJ collective', 'Neuchâtel'])
 verifier('son prix', soiree.searchParams.get('entree'), 'Entrée libre')
 verifier('pas de formule pour une soirée', soiree.searchParams.has('formule'), false)
-verifier('le vert, la couleur de départ : rien dans l’adresse', soiree.searchParams.has('fond'), false)
+verifier('sans choix (le vert acide) : rien dans l’adresse', soiree.searchParams.has('fond'), false)
 verifier(
   'une couleur inconnue : rien dans l’adresse',
   new URL(adresseDuFlyer('soiree', {title: 'X', couleurDuFlyer: 'violet'})).searchParams.has('fond'),
@@ -124,12 +124,65 @@ verifier(
   'rose',
 )
 
+/* ---- Au hasard (le client, 15.12.2026 : « de manière aléatoire à chaque flyer ») ---- */
+const hasard = new URL(adresseDuFlyer('soiree', {_id: 'drafts.abc-123', title: 'X', couleurDuFlyer: 'hasard'}))
+verifier('au hasard : dit dans l’adresse', hasard.searchParams.get('fond'), 'hasard')
+verifier('au hasard : l’identifiant, sans « drafts. »', hasard.searchParams.get('id'), 'abc-123')
+verifier('le jaune fluo', new URL(adresseDuFlyer('emission', {couleurDuFlyer: 'jaune'})).searchParams.get('fond'), 'jaune')
+
+const couleursStudio = await chargerModule('../sanity/minimum/flyer/couleurs.ts')
+const couleursSite = await chargerModule('../../js/flyer-couleurs.js')
+verifier('les mêmes couleurs, dans le même ordre', couleursStudio.COULEURS_FLYER.map((c) => c.value), [...couleursSite.COULEURS_FLYER])
+const ids = ['soiree-2026-12-18-south-garden', '25a06734-969b-48e7-b2c5-69612d5a61e0', 'drafts.x', 'versions.r1.x', 'x', '', 'émission-été']
+for (let i = 0; i < 60; i += 1) ids.push(`fiche-${i}-${(i * 7919).toString(36)}`)
+verifier(
+  'au hasard : le Studio tire la même couleur que le site',
+  ids.map((id) => couleursStudio.couleurAuHasard(id)),
+  ids.map((id) => couleursSite.couleurAuHasard(id)),
+)
+verifier('au hasard : le brouillon a la couleur de la fiche', couleursSite.couleurAuHasard('drafts.x'), couleursSite.couleurAuHasard('x'))
+verifier(
+  'au hasard : toutes les couleurs sortent',
+  new Set(ids.map((id) => couleursSite.couleurAuHasard(id))).size,
+  couleursSite.COULEURS_FLYER.length,
+)
+verifier('sans choix : le vert acide', [couleursSite.couleurDuFlyer(undefined, 'x'), couleursStudio.couleurDuFlyer(null, 'x')], ['vert', 'vert'])
+verifier('le fond au hasard, en hexadécimal', couleursStudio.fondDuFlyer('hasard', 'x'), couleursStudio.COULEURS_FLYER.find((c) => c.value === couleursSite.couleurAuHasard('x')).hex)
+
+/* ---- Le recadrage et le point d'intérêt (« c'est important que je puisse croper l'image manuellement ») ---- */
+const {recadrageDe} = await chargerModule('../sanity/minimum/flyer/adresse.ts')
+const {lireImage} = await chargerModule('../../js/sanity.js')
+const {cadreDeLaPhoto} = await chargerModule('../../js/flyer-forme.js')
+/* Borat, le 15.12.2026 : un carré recadré en bas, le cercle ajusté par le Studio au recadrage. */
+const borat = {
+  crop: {top: 0, bottom: 0.13728501347079955, left: 0, right: 0},
+  hotspot: {x: 0.5, y: 0.4266535372713775, width: 1, height: 0.853307074542755},
+}
+verifier('Borat : le recadrage, en pixels', recadrageDe(borat, 447, 447), {cadre: [0, 0, 447, 386], point: null})
+const boratSite = lireImage({url: 'https://cdn.sanity.io/images/p/d/a-447x447.jpg', alt: '', largeur: 447, hauteur: 447, ...borat})
+verifier('Borat : le site lit le même recadrage', [boratSite.cadre, boratSite.point ?? null, boratSite.largeur, boratSite.hauteur], [{x: 0, y: 0, largeur: 447, hauteur: 386}, null, 447, 386])
+verifier('Borat : sur le flyer, le haut en 4:3', cadreDeLaPhoto(boratSite), {x: 0, y: 0, largeur: 447, hauteur: 335})
+const point = {hotspot: {x: 0.3, y: 0.7, width: 0.2, height: 0.2}}
+verifier('un point d’intérêt, en pixels', recadrageDe(point, 1000, 2000), {cadre: null, point: [300, 1400]})
+const enHauteur = lireImage({url: 'u', alt: '', largeur: 1000, hauteur: 2000, ...point})
+verifier('le site lit le même point', enHauteur.point, {x: 300, y: 1400})
+verifier('une photo en hauteur : 4:3 autour du point', cadreDeLaPhoto(enHauteur), {x: 0, y: 1025, largeur: 1000, hauteur: 750})
+verifier('une photo en hauteur sans point : le haut', cadreDeLaPhoto({url: 'u', alt: '', largeur: 1000, hauteur: 2000}), {x: 0, y: 0, largeur: 1000, hauteur: 750})
+verifier('une photo en largeur sans point : le milieu', cadreDeLaPhoto({url: 'u', alt: '', largeur: 1920, hauteur: 1080}), {x: 240, y: 0, largeur: 1440, hauteur: 1080})
+verifier('une photo en 4:3 : entière', cadreDeLaPhoto({url: 'u', alt: '', largeur: 2000, hauteur: 1500}), {x: 0, y: 0, largeur: 2000, hauteur: 1500})
+verifier('sans mesures : pas de cadre', cadreDeLaPhoto({url: 'u', alt: ''}), null)
+verifier('le cercle de départ : pas de point', recadrageDe({hotspot: {x: 0.5, y: 0.5, width: 1, height: 1}}, 100, 100).point, null)
+const recadree = new URL(
+  adresseDuFlyer('soiree', {_id: 'b', title: 'Borat', couleurDuFlyer: 'hasard', affiche: {asset: {_ref: 'image-abc-447x447-jpg'}, crop: borat.crop, hotspot: {x: 0.2, y: 0.3, width: 0.1, height: 0.1}}}),
+)
+verifier('l’onglet donne le recadrage et le point', [recadree.searchParams.get('cadre'), recadree.searchParams.get('point')], ['0,0,447,386', '89,134'])
+
 /* ---- Une fiche toute neuve : une adresse quand même ---- */
 verifier('une fiche vide', new URL(adresseDuFlyer('emission', undefined)).searchParams.get('titre'), '')
 
 /* ---- La page du site lit chacun des réglages de l'onglet ---- */
 const page = readFileSync(new URL('../../js/pages/machine.js', import.meta.url), 'utf8')
-const reglages = new Set([...live.searchParams.keys(), ...soiree.searchParams.keys()])
+const reglages = new Set([...live.searchParams.keys(), ...soiree.searchParams.keys(), ...recadree.searchParams.keys()])
 for (const nom of reglages) {
   const lu = page.includes(`"${nom}"`)
   verifier(`la page du site lit « ${nom} »`, lu, true)
