@@ -17,6 +17,7 @@ const PAGES = {
   cinema: () => import("./pages/cinema.js").then((m) => m.initCinema),
   musique: () => import("./pages/musique.js").then((m) => m.initMusique),
   agenda: () => import("./pages/agenda.js").then((m) => m.initAgenda),
+  infos: () => import("./pages/infos.js").then((m) => m.initInfos),
   film: () => import("./pages/film.js").then((m) => m.initFilm),
   soiree: () => import("./pages/soiree.js").then((m) => m.initSoiree),
   billet: () => import("./pages/billet.js").then((m) => m.initBillet),

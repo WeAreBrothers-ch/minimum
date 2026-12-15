@@ -37,6 +37,12 @@
   container-type: inline-size;
 }
 
+/* Un lot de briques que le site redessine d'après Sanity (les tarifs, les
+   crédits) : il ne compte pas dans la grille, ses briques si. */
+.briques__lot {
+  display: contents;
+}
+
 .brique--m2 { grid-column: span 2; }
 .brique--m3 { grid-column: span 3; }
 .brique--m4 { grid-column: span 4; }

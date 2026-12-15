@@ -32,7 +32,7 @@ export const abonnements = defineType({
       type: "array",
       group: "formules",
       description:
-        "Une carte par formule, dans l'ordre d'affichage. Glissez pour réordonner, cliquez sur la croix pour supprimer.",
+        "Une carte par formule, dans l'ordre d'affichage. Glissez pour réordonner, cliquez sur la croix pour supprimer. La première est la case « Carte de membre de soutien » de la page Infos : son nom, son prix (le montant « CHF … » surligné en vert), son texte en petit.",
       of: [
         {
           type: "object",
@@ -88,7 +88,7 @@ export const abonnements = defineType({
       title: "IBAN",
       type: "string",
       group: "paiement",
-      description: "Ex. CH79 0900 0000 1725 7734 1. Vérifiez chiffre par chiffre.",
+      description: "La case « IBAN, carte de membre » de la page Infos. Ex. CH79 0900 0000 1725 7734 1. Vérifiez chiffre par chiffre.",
     }),
     defineField({
       name: "ccp",

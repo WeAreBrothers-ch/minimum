@@ -1,5 +1,8 @@
 import { defineField, defineType } from "sanity";
 
+import { ReprendreLeTexteDuSite } from "../minimum/infos/ReprendreLeTexteDuSite";
+import { TEXTES_DU_SITE } from "../minimum/infos/textes-du-site";
+
 
 /* ============================================================
    Les réglages du cinéma : ce qui ne change presque jamais, mais
@@ -19,7 +22,11 @@ export const siteSettings = defineType({
   type: "document",
   groups: [
     { name: "identite", title: "Identité", default: true },
-    { name: "pratique", title: "Infos pratiques" },
+    /* « Page Infos » : tout ce que la page Infos du site écrit, sauf les
+       tarifs (onglet suivant) et la carte de membre et l'IBAN (rubrique
+       Membership). Le client, 15.12.2026 : « Pour modifier ces textes, je
+       les trouve où dans Sanity ? » */
+    { name: "pratique", title: "Page Infos" },
     { name: "tarifs", title: "Tarifs & salles" },
     { name: "reseaux", title: "Réseaux & référencement" },
     { name: "musique", title: "Radio & Instagram" },
@@ -46,15 +53,25 @@ export const siteSettings = defineType({
       rows: 2,
       group: "pratique",
       description:
-        "La rue, puis le code postal et la ville. Ex.\nQuai Philippe-Godet 20\n2000 Neuchâtel\nSert aussi au lien « Ouvrir le plan » de la page Infos.",
+        "La rue, puis le code postal et la ville. Ex.\nQuai Philippe-Godet 20\n2000 Neuchâtel\nEn grand en haut de la page Infos ; le plan Google Maps se place d'après elle.",
       validation: (Rule) => Rule.required().error("L'adresse est obligatoire."),
+    }),
+    defineField({
+      name: "adresseDetail",
+      title: "Sous l'adresse",
+      type: "text",
+      rows: 2,
+      group: "pratique",
+      placeholder: TEXTES_DU_SITE.adresseDetail,
+      description: "La phrase en petit sous l'adresse, sur la page Infos.",
+      components: { input: ReprendreLeTexteDuSite },
     }),
     defineField({
       name: "phone",
       title: "Téléphone du cinéma",
       type: "string",
       group: "pratique",
-      description: "Le numéro que le public appelle. Ex. 032 545 37 37.",
+      description: "Le numéro que le public appelle : la case « Cinéma » de la page Infos. Ex. 032 545 37 37.",
       validation: (Rule) => Rule.required().error("Le téléphone est obligatoire."),
     }),
     defineField({
@@ -62,14 +79,14 @@ export const siteSettings = defineType({
       title: "Téléphone du bureau",
       type: "string",
       group: "pratique",
-      description: "Facultatif. N'apparaît sur le site que s'il est rempli.",
+      description: "La case « Bureau » de la page Infos. Ex. 076 567 12 91.",
     }),
     defineField({
       name: "email",
       title: "E-mail principal",
       type: "string",
       group: "pratique",
-      description: "Celui affiché sur la page Infos et dans le pied de page.",
+      description: "La case « E-mail » de la page Infos.",
       validation: (Rule) =>
         Rule.required()
           .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, { name: "adresse e-mail" })
@@ -80,6 +97,9 @@ export const siteSettings = defineType({
       title: "Horaires",
       type: "array",
       group: "pratique",
+      /* Repris de Zinéma ; la page Infos de Minimum n'a pas d'horaires :
+         caché, pour qu'on ne remplisse pas une case que le site ne lit pas. */
+      hidden: ({ value }) => !value,
       description:
         "Une ligne par période. À gauche les jours, à droite l'horaire. Ex. « Lundi au samedi » / « 15h30 – 24h00 ».",
       of: [
@@ -112,8 +132,67 @@ export const siteSettings = defineType({
       type: "array",
       of: [{ type: "block" }],
       group: "pratique",
+      /* Repris de Zinéma ; pas sur le site de Minimum (voir les horaires). */
+      hidden: ({ value }) => !value,
       description:
         "Transports publics, arrêt le plus proche, parking, accès en fauteuil roulant. Affiché sur la page Infos.",
+    }),
+    defineField({
+      name: "billets",
+      title: "Billets",
+      type: "text",
+      rows: 3,
+      group: "pratique",
+      placeholder: TEXTES_DU_SITE.billets,
+      description: "La case « Billets » de la page Infos : où et comment acheter sa place.",
+      components: { input: ReprendreLeTexteDuSite },
+    }),
+    defineField({
+      name: "projectionPrivee",
+      title: "Projection privée",
+      type: "object",
+      group: "pratique",
+      description: "La case « Projection privée » de la page Infos.",
+      components: { input: ReprendreLeTexteDuSite },
+      fields: [
+        defineField({
+          name: "prix",
+          title: "Prix",
+          type: "string",
+          placeholder: TEXTES_DU_SITE.projectionPrivee.prix,
+          description: "En grand. Le montant « CHF … » se surligne en vert tout seul. Ex. Dès CHF 25.–",
+        }),
+        defineField({
+          name: "detail",
+          title: "En petit dessous",
+          type: "string",
+          placeholder: TEXTES_DU_SITE.projectionPrivee.detail,
+        }),
+      ],
+    }),
+    defineField({
+      name: "locationSalle",
+      title: "Location de la salle",
+      type: "object",
+      group: "pratique",
+      description: "La case « Location de la salle » de la page Infos.",
+      components: { input: ReprendreLeTexteDuSite },
+      fields: [
+        defineField({
+          name: "texte",
+          title: "Texte",
+          type: "text",
+          rows: 2,
+          placeholder: TEXTES_DU_SITE.locationSalle.texte,
+        }),
+        defineField({
+          name: "contact",
+          title: "À qui s'adresser",
+          type: "string",
+          placeholder: TEXTES_DU_SITE.locationSalle.contact,
+          description: "En petit dessous. Un numéro de téléphone s'y appelle d'un clic.",
+        }),
+      ],
     }),
     defineField({
       name: "remerciements",
@@ -121,7 +200,7 @@ export const siteSettings = defineType({
       type: "array",
       group: "pratique",
       description:
-        "Celles et ceux que le cinéma remercie : institutions, soutiens, personnes. Une brique par nom, toutes à la même taille, sur le mur de la page Merci — on y entre par la case « Merci » de la page Infos, à côté de « Notre histoire » ; la page ne répète pas le mot, elle ne montre que les noms. Les noms s'affichent tout seuls par ordre alphabétique, quel que soit l'ordre de saisie ; la couleur de chaque brique est tirée au hasard à chaque visite. Sans aucun nom, la case et la page n'apparaissent pas du tout sur le site.",
+        "La liste « Merci » de la page Infos : un nom par ligne, dans l'ordre de cette liste (glissez une ligne pour la déplacer). Avec un lien, le nom devient cliquable.",
       of: [
         {
           type: "object",
@@ -155,10 +234,32 @@ export const siteSettings = defineType({
       ],
     }),
     defineField({
+      name: "credits",
+      title: "Architecture, design, graphisme",
+      type: "array",
+      group: "pratique",
+      description:
+        "Les cases du bas de la page Infos, avant « Site web » : un intitulé (Architecture, Design, Graphisme) et qui l'a fait. Glissez-les pour changer l'ordre. La page est dessinée pour trois cases.",
+      components: { input: ReprendreLeTexteDuSite },
+      of: [
+        {
+          type: "object",
+          name: "credit",
+          fields: [
+            defineField({ name: "titre", title: "Intitulé", type: "string", validation: (Rule) => Rule.required() }),
+            defineField({ name: "texte", title: "Qui", type: "text", rows: 2, validation: (Rule) => Rule.required() }),
+          ],
+          preview: { select: { title: "titre", subtitle: "texte" } },
+        },
+      ],
+    }),
+    defineField({
       name: "mapUrl",
       title: "Lien Google Maps particulier",
       type: "url",
       group: "pratique",
+      /* Repris de Zinéma ; le plan de Minimum se place d'après l'adresse. */
+      hidden: ({ value }) => !value,
       description:
         "À laisser vide presque toujours : la carte et le lien « Voir sur Google Maps » sont construits automatiquement à partir de l'adresse ci-dessus. À remplir seulement pour pointer vers la fiche Google du cinéma (avec avis et photos).",
     }),
@@ -172,7 +273,7 @@ export const siteSettings = defineType({
       type: "array",
       group: "tarifs",
       description:
-        "Les tarifs des séances. Attention : ces chiffres sont ceux réellement facturés par la caisse en ligne. Les codes « ordinaire », « avs » et « soutien » doivent rester : la caisse s'en sert pour reconnaître chaque tarif.",
+        "Les tarifs des séances, sur la page Infos (« Tarif ordinaire »…) et à la caisse. Attention : ces chiffres sont ceux réellement facturés par la caisse en ligne. Les codes « ordinaire », « avs » et « soutien » doivent rester : la caisse s'en sert pour reconnaître chaque tarif.",
       of: [{ type: "tarif" }],
       initialValue: [
         { _type: "tarif", _key: "ordinaire", cle: "ordinaire", libelle: "Ordinaire", prix: 16 },
@@ -194,6 +295,35 @@ export const siteSettings = defineType({
             ? `Il manque le tarif dont le code est « ${manquantes.join(" », « ")} ».`
             : true;
         }),
+    }),
+    defineField({
+      name: "autresTarifs",
+      title: "Autres tarifs, affichés seulement",
+      type: "array",
+      group: "tarifs",
+      description:
+        "Les tarifs que la page Infos affiche après ceux du cinéma, mais qui ne se vendent pas en ligne. Ex. AG culturel, CHF 0. Les tarifs du cinéma s'y écrivent « Tarif ordinaire », « Tarif réduit »… ; ceux-ci, tels quels.",
+      components: { input: ReprendreLeTexteDuSite },
+      of: [
+        {
+          type: "object",
+          name: "tarifAffiche",
+          fields: [
+            defineField({ name: "libelle", title: "Nom", type: "string", validation: (Rule) => Rule.required() }),
+            defineField({
+              name: "prix",
+              title: "Prix (CHF)",
+              type: "number",
+              validation: (Rule) => Rule.required().min(0),
+            }),
+            defineField({ name: "detail", title: "À qui il s'adresse (facultatif)", type: "string" }),
+          ],
+          preview: {
+            select: { title: "libelle", prix: "prix" },
+            prepare: ({ title, prix }) => ({ title, subtitle: typeof prix === "number" ? `CHF ${prix}.–` : "" }),
+          },
+        },
+      ],
     }),
     defineField({
       name: "placesCinema",

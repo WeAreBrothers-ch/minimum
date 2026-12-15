@@ -34,7 +34,11 @@
   <link rel="stylesheet" href="../css/animations.css" />
   <!-- modules : npm run precharger -->
   <link rel="modulepreload" href="../js/main.js" />
+  <link rel="modulepreload" href="../js/pages/infos.js" />
   <link rel="modulepreload" href="../js/navigation.js" />
+  <link rel="modulepreload" href="../js/config.js" />
+  <link rel="modulepreload" href="../js/format.js" />
+  <link rel="modulepreload" href="../js/sanity.js" />
   <!-- /modules -->
 </head>
 <body data-page="infos" data-racine="../">
@@ -47,27 +51,28 @@
 
     <div class="briques">
       <section class="brique brique--m6 brique--o7" aria-label="Adresse">
-        <p class="brique__valeur brique__valeur--grand">Quai Philippe&#8209;Godet&nbsp;20<br />2000 Neuchâtel</p>
-        <p class="brique__detail">Cinéma Minimum, salle Anaïs Emery, à La Case à Chocs, ancienne Brasserie Müller.</p>
+        <p class="brique__valeur brique__valeur--grand" data-infos="adresse">Quai Philippe&#8209;Godet&nbsp;20<br />2000 Neuchâtel</p>
+        <p class="brique__detail" data-infos="adresse-detail">Cinéma Minimum, salle Anaïs Emery, à La Case à Chocs, ancienne Brasserie Müller.</p>
       </section>
       <figure class="brique brique--photo brique--m4 brique--o5"><img src="../assets/img/salle.jpg" width="603" height="401" alt="La salle Anaïs Emery : des rangées de fauteuils rouges face à l’écran" decoding="async" /></figure>
       <figure class="brique brique--carte brique--m2 brique--o12">
-        <iframe class="brique__carte" src="https://www.google.com/maps?q=Cin%C3%A9ma%20Minimum%2C%20Quai%20Philippe-Godet%2020%2C%202000%20Neuch%C3%A2tel&amp;hl=fr&amp;z=16&amp;output=embed" title="Plan : le Cinéma Minimum, quai Philippe-Godet 20 à Neuchâtel, sur Google Maps" loading="lazy" allowfullscreen></iframe>
+        <iframe class="brique__carte" data-infos="carte" src="https://www.google.com/maps?q=Cin%C3%A9ma%20Minimum%2C%20Quai%20Philippe-Godet%2020%2C%202000%20Neuch%C3%A2tel&amp;hl=fr&amp;z=16&amp;output=embed" title="Plan : le Cinéma Minimum, quai Philippe-Godet 20 à Neuchâtel, sur Google Maps" loading="lazy" allowfullscreen></iframe>
       </figure>
 
-      <a class="brique brique--lien brique--m3 brique--o3" href="tel:+41765671291">
+      <a class="brique brique--lien brique--m3 brique--o3" href="tel:+41765671291" data-infos="bureau">
         <span class="brique__terme">Bureau</span>
         <span class="brique__valeur brique__chiffres">076&nbsp;567&nbsp;12&nbsp;91</span>
       </a>
-      <a class="brique brique--lien brique--m3 brique--o3" href="tel:+41325453737">
+      <a class="brique brique--lien brique--m3 brique--o3" href="tel:+41325453737" data-infos="cinema">
         <span class="brique__terme">Cinéma</span>
         <span class="brique__valeur brique__chiffres">032&nbsp;545&nbsp;37&nbsp;37</span>
       </a>
-      <a class="brique brique--lien brique--m6 brique--o6" href="mailto:cineminimum@gmail.com">
+      <a class="brique brique--lien brique--m6 brique--o6" href="mailto:cineminimum@gmail.com" data-infos="email">
         <span class="brique__terme">E-mail</span>
         <span class="brique__valeur brique__valeur--minuscules">cineminimum@<wbr />gmail.com</span>
       </a>
 
+      <div class="briques__lot" data-infos="tarifs">
       <div class="brique brique--m3 brique--o3">
         <p class="brique__terme">Tarif ordinaire</p>
         <p class="brique__valeur"><span class="brique__prix">CHF&nbsp;16.–</span></p>
@@ -82,31 +87,32 @@
         <p class="brique__valeur"><span class="brique__prix">CHF&nbsp;10.–</span></p>
         <p class="brique__detail">Membres de soutien, abonné.e.s au journal Le Courrier, étudiant.e.s, carte Culture Caritas</p>
       </div>
-      <div class="brique brique--m2 brique--o2">
+      <div class="brique brique--m2 brique--o2" data-infos-autre>
         <p class="brique__terme">AG culturel</p>
         <p class="brique__valeur"><span class="brique__prix">CHF&nbsp;0.–</span></p>
+      </div>
       </div>
 
       <section class="brique brique--m6 brique--o6" aria-labelledby="b-billets">
         <h2 class="brique__terme" id="b-billets">Billets</h2>
-        <p class="brique__texte">En ligne, par carte, sur la fiche de chaque film. À la buvette, 15 minutes avant chaque séance, en espèces ou par TWINT.</p>
+        <p class="brique__texte" data-infos="billets">En ligne, par carte, sur la fiche de chaque film. À la buvette, 15 minutes avant chaque séance, en espèces ou par TWINT.</p>
       </section>
-      <section class="brique brique--m3 brique--o4" aria-labelledby="b-membre">
+      <section class="brique brique--m3 brique--o4" aria-labelledby="b-membre" data-infos="membre">
         <h2 class="brique__terme" id="b-membre">Carte de membre de soutien</h2>
         <p class="brique__valeur"><span class="brique__prix">CHF&nbsp;60.–</span> par an</p>
         <p class="brique__detail">Avec une boisson sans alcool offerte à chaque projection.</p>
       </section>
 
-      <section class="brique brique--m3 brique--o3" aria-labelledby="b-privee">
+      <section class="brique brique--m3 brique--o3" aria-labelledby="b-privee" data-infos="privee">
         <h2 class="brique__terme" id="b-privee">Projection privée</h2>
         <p class="brique__valeur">Dès <span class="brique__prix">CHF&nbsp;25.–</span></p>
         <p class="brique__detail">Par personne, à la demande, de 6 à 40 personnes.</p>
       </section>
       <div class="brique brique--m6 brique--o4">
         <p class="brique__terme">IBAN, carte de membre</p>
-        <p class="brique__valeur brique__chiffres">CH47&nbsp;0900&nbsp;0000 1439&nbsp;0316&nbsp;5</p>
+        <p class="brique__valeur brique__chiffres" data-infos="iban">CH47&nbsp;0900&nbsp;0000 1439&nbsp;0316&nbsp;5</p>
       </div>
-      <section class="brique brique--m6 brique--o5" aria-labelledby="b-location">
+      <section class="brique brique--m6 brique--o5" aria-labelledby="b-location" data-infos="location">
         <h2 class="brique__terme" id="b-location">Location de la salle</h2>
         <p class="brique__texte">Soirées privées, événements, anniversaires, workshops ou projections.</p>
         <p class="brique__detail">Laurent Toplitsch, <a href="tel:+41765671291">076&nbsp;567&nbsp;12&nbsp;91</a></p>
@@ -114,7 +120,7 @@
 
       <section class="brique brique--m6 brique--o12 merci" aria-labelledby="b-merci">
         <h2 class="brique__terme" id="b-merci">Merci</h2>
-        <ul class="merci__liste">
+        <ul class="merci__liste" data-infos="merci">
           <li>Delphine Jeanneret</li>
           <li>Auriol Zima</li>
           <li>Mélanie Courvoisier</li>
@@ -141,6 +147,7 @@
         </ul>
       </section>
 
+      <div class="briques__lot" data-infos="credits">
       <section class="brique brique--m6 brique--o5" aria-labelledby="b-architecture">
         <h2 class="brique__terme" id="b-architecture">Architecture</h2>
         <p class="brique__detail">Laurent Toplitsch, maître d’ouvrage, Lausanne ; Patrick Aiassa, maître d’ouvrage, Neuchâtel ; Sibylle Koessler, architecte, Lausanne</p>
@@ -153,6 +160,7 @@
         <h2 class="brique__terme" id="b-graphisme">Graphisme</h2>
         <p class="brique__detail">Karen Ichters, Lausanne</p>
       </section>
+      </div>
       <a class="brique brique--lien brique--m6 brique--o2" href="https://wearebrothers.ch/" rel="noopener" aria-labelledby="b-site">
         <h2 class="brique__terme" id="b-site">Site web</h2>
         <span class="brique__detail">WeAreBrothers</span>
