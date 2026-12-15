@@ -58,7 +58,7 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 | 2 | Chaque monde a sa surface | D1 | Savoir où l'on est sans lire | D1 | Nuit sur fond noir, Cinéma sur fond blanc |
 | 3 | Les séparations sont des traits, jamais des ombres ni des arrondis | R1 | Une page qui se lit comme un programme imprimé | D2 | Traits de 2 px partout (`--trait`), au lieu des 4 px de Zinéma (demande d'Eliott : plus fin, mais le même tableau de cases). Aucun arrondi, pastilles comprises (demande d'Eliott, 17.11.2026) |
 | 4 | La signature vient du lieu | D2 | Reconnaître Minimum, pas un gabarit | D2 | La ligne de tirets du programme de 2009 sépare les blocs et porte le lecteur radio |
-| 5 | La fiche d'un film se lit comme un tableau | R1 | Tout voir d'un coup, chaque info à sa place | D4 | Fiche film et fiche soirée en cases jointes d'un trait, d'un bord à l'autre de l'écran (demande d'Eliott, 16.11.2026) : retour, titre et case Billets verte ; affiche et repères (Durée, Version, Âge, Genre, Année, Pays) ; séances ; texte. La caisse s'ouvre en fenêtre (18.11.2026). La surface reste celle de Minimum : Archivo, noir et blanc, pastilles, tirets |
+| 5 | La fiche d'un film se lit comme un tableau | R1 | Tout voir d'un coup, chaque info à sa place | D4 | Fiche film et fiche soirée en cases jointes d'un trait, d'un bord à l'autre de l'écran (demande d'Eliott, 16.11.2026) : titre et case Billets verte (plus de « Tous les films » au-dessus depuis le 15.12.2026 : toute la case du titre ramène à Cinéma) ; affiche et repères (Durée, Version, Âge, Genre, Année, Pays) ; séances ; texte. La caisse s'ouvre en fenêtre (18.11.2026). La surface reste celle de Minimum : Archivo, noir et blanc, pastilles, tirets |
 
 ### Tensions tranchées
 - Plus d'air, mais pas dans les colonnes : les affiches restent serrées
@@ -727,8 +727,9 @@ tomate.
   Nuit rose, Radio bleu, Agenda et Infos cadrés d'un trait. Il sert de légende au code.
   La page où l'on est porte un anneau noir détaché de sa pastille, et la
   couleur ne change pas. La barre « en cases » reprise de Zinéma (R1) disparaît.
-- Les liens de retour (« Tous les films » ; « Toutes les soirées » jusqu'au
-  13.12.2026) restent du texte souligné.
+- Plus de lien de retour écrit sur les fiches (« Toutes les soirées »
+  jusqu'au 13.12.2026, « Tous les films » jusqu'au 15.12.2026, à la demande
+  du cinéma) : toute la case du titre ramène à Cinéma ou à Musique.
 - Bouton indisponible (« Écouter » sans son) : contour pointillé de sa couleur,
   fond vide, texte lisible.
 - Forme : tout est à angle droit, pastilles et messages de problème compris

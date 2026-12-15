@@ -24,7 +24,7 @@ import { chargerProgrammeComplet, estAnnonce, filmParId, seancesAVenir } from ".
 import { duree, echapper, heureCourte, jourCourt, jourLong, jourLongMajuscule } from "../format.js";
 import { bandeAnnonceHTML } from "./bande-annonce.js";
 import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
-import { caseBilletsHTML, faitsHTML, retourHTML } from "./detail-cases.js";
+import { caseBilletsHTML, faitsHTML } from "./detail-cases.js";
 import { liensHTML, photosHTML } from "./film-commun.js";
 
 /** @typedef {import("../types.js").Film} Film */
@@ -47,12 +47,16 @@ function presenceHTML(film) {
 
 /**
  * La case du titre : le film, qui l’a fait, s’il est à l’affiche.
+ * Plus de « Tous les films » au-dessus (le cinéma, 15.12.2026 : « tu veux
+ * pas mettre juste cinéma ou rien du tout ? ») : toute la case ramène à la
+ * page Cinéma, comme celle d’une soirée ramène à la page Musique.
  * @param {Film} film
  * @param {Programme} programme
  * @param {OptionsPanneau} options
  * @returns {string}
  */
 function teteHTML(film, programme, options) {
+  const racine = document.body.dataset.racine ?? "";
   /* Comme sur le mur et la page Cinéma (js/donnees.js) : annoncé, même avec ses séances, jusqu’à sa sortie. */
   const etat = estAnnonce(film, programme.aujourdhui)
     ? film.sortie
@@ -63,6 +67,7 @@ function teteHTML(film, programme, options) {
       : "Pas de séance prévue";
   return (
     `<header class="detail__tete">` +
+    `<a class="detail__retour" href="${echapper(racine)}cinema/"><span class="visuellement-cache">Retour à la page Cinéma</span></a>` +
     `<h1 class="page__titre"><span class="masque"><span>${echapper(film.titre)}</span></span></h1>` +
     (film.titreOriginal ? `<p class="detail__original">${echapper(film.titreOriginal)}</p>` : "") +
     `<p class="detail__ligne">Un film de ${echapper(film.realisation)}</p>` +
@@ -106,13 +111,11 @@ function texteHTML(film) {
  * @returns {string}
  */
 function ficheHTML(film, programme, options) {
-  const racine = document.body.dataset.racine ?? "";
   const vide = estAnnonce(film, programme.aujourdhui)
     ? "Les séances seront annoncées ici."
     : "Pas de séance prévue pour l’instant.";
   return (
-    `<article class="detail">${retourHTML(`${racine}cinema/`, "Tous les films")}` +
-    `${teteHTML(film, programme, options)}${caseBilletsHTML(options, sansVente(options))}` +
+    `<article class="detail">${teteHTML(film, programme, options)}${caseBilletsHTML(options, sansVente(options))}` +
     `<div class="detail__affiche">${afficheHTML(film.affiche, film.titre, { detail: true })}</div>` +
     faitsHTML([
       ["Durée", duree(film.duree)],

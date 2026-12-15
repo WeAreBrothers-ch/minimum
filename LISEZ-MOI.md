@@ -76,7 +76,7 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   chez Zinéma, la page Films montre aussi les films sans séance.
 - Fiches détaillées : `film/?id=…` et `soiree/?id=…` (une seule page chacune,
   remplie selon l'adresse), en cases jointes d'un trait, sur le modèle de la
-  fiche Zinéma : le retour, le titre et la case Billets verte ; l'affiche et
+  fiche Zinéma : le titre et la case Billets verte ; l'affiche et
   ses repères ; les séances (une case chacune) ; le texte. Deux colonnes sur
   téléphone ; sur ordinateur, quatre colonnes alignées sur la barre du haut,
   l'affiche, les repères et le texte sur une rangée, les séances dessous. Un clic sur

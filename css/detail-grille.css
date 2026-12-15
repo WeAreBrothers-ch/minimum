@@ -40,9 +40,7 @@
 }
 
 /* Ordinateur : quatre colonnes, sur les quarts de la barre du haut.
-     ┌────────────────────────────────────────┐
-     │ retour                                  │
-     ├──────────────────────────────┬─────────┤
+     ┌──────────────────────────────┬─────────┐
      │ TITRE                         │ BILLETS │
      │                               │ (vert)  │
      ├─────────┬─────────┬───────────┴─────────┤
@@ -52,9 +50,9 @@
      ├─────────┴─────────┴─────────────────────┤
      │ SÉANCES : une case par séance           │
      └─────────────────────────────────────────┘
-   Le retour court sur toute la largeur : le trait sous lui est continu,
-   d'un bord à l'autre (demande du cinéma, 15.12.2026), et la case Billets
-   commence à la hauteur du titre.
+   Plus de case « Tous les films » au-dessus du titre (le cinéma,
+   15.12.2026) : la fiche commence par le titre et la case Billets, et le
+   trait sous eux va d'un bord à l'autre.
    La rangée du milieu a la hauteur exacte de l'affiche : les repères
    s'étirent, la bande-annonce prend la place qui reste. Pas de grand blanc. */
 @media (min-width: 56rem) {
@@ -63,34 +61,29 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .detail > .detail__retour {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
   .detail > .detail__tete {
     grid-column: 1 / 4;
-    grid-row: 2;
+    grid-row: 1;
   }
 
   .detail > .detail__acheter {
     grid-column: 4;
-    grid-row: 2;
+    grid-row: 1;
   }
 
   .detail > .detail__affiche {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 2;
   }
 
   .detail > .detail__faits {
     grid-column: 2;
-    grid-row: 3;
+    grid-row: 2;
   }
 
   .detail > .detail__texte {
     grid-column: 3 / -1;
-    grid-row: 3;
+    grid-row: 2;
   }
 
   /* Pas de texte (une soirée sans description) : les repères s'élargissent. */

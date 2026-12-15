@@ -3,25 +3,24 @@
    achat.css, la bande-annonce et les images dans fiche-medias.css, le
    line-up dans line-up.css. */
 
-/* ---------- Le retour : une case-lien au-dessus du titre ---------- */
-.detail__retour a {
-  display: flex;
-  align-items: center;
-  min-height: var(--cible);
-  padding-inline: var(--marge-case);
-  font-size: 0.75rem;
-  font-weight: var(--graisse-nom);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: var(--interlettre-capitales);
-  color: var(--encre);
+/* ---------- Le retour : toute la case du titre ---------- */
+/* Plus de case « Tous les films » au-dessus du titre (le cinéma,
+   15.12.2026) : un lien sans texte visible couvre la case du titre et
+   ramène à la page Cinéma, comme sur la fiche d'une soirée (soiree.css). */
+.detail__tete:has(> .detail__retour) {
+  position: relative;
   transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 
-.detail__retour a:focus-visible {
-  outline: none;
-  color: var(--fond);
-  background: var(--encre);
+.detail__retour {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.detail__retour:focus-visible {
+  outline: var(--trait) solid var(--encre);
+  outline-offset: calc(var(--trait) * -3);
 }
 
 /* ---------- Le titre ---------- */
@@ -341,9 +340,15 @@ button.seance:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .detail__retour a:hover {
+  .detail > .detail__tete:has(> .detail__retour:hover) {
     color: var(--fond);
     background: var(--encre);
+  }
+
+  /* La pastille noire ne se perd pas dans le noir : elle s'inverse aussi. */
+  .detail__tete:has(> .detail__retour:hover) .pastille--etat {
+    color: var(--noir);
+    background: var(--blanc);
   }
 
   .lien-sortie:hover {

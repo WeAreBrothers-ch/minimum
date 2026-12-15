@@ -54,13 +54,3 @@ export function faitsHTML(lignes) {
     .join("");
   return `<dl class="detail__faits">${cases}</dl>`;
 }
-
-/**
- * Le chemin de retour, en case au-dessus du titre.
- * @param {string} href
- * @param {string} texte
- * @returns {string}
- */
-export function retourHTML(href, texte) {
-  return `<p class="detail__retour"><a href="${echapper(href)}">${echapper(texte)}</a></p>`;
-}
