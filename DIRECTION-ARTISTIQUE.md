@@ -298,9 +298,12 @@ Cette section remplace ce qui la contredit plus bas.
     sur la photo ;
   - **toujours en 2:3, de la taille des affiches de film** (le soir, le
     client veut « que les flyers aient la même taille que les images de
-    cinéma »), la bande complétant la forme. Une photo en hauteur rapetisse
-    un peu pour laisser sa place au texte, calée en haut à gauche : la
-    couleur l'entoure à droite et dessous. L'après-midi, une photo bien
+    cinéma »), la bande complétant la forme. Jusqu'au 15.12.2026, une photo
+    en hauteur rapetissait pour laisser sa place au texte, calée en haut à
+    gauche, la couleur l'entourant à droite et dessous ; depuis (Eliott :
+    « l'image ne doit pas avoir de bord chelou »), la photo a toujours
+    toute la largeur et le texte qui ne tient pas dessous s'écrit dessus,
+    en bas, chaque ligne sur sa bande de vert. L'après-midi, une photo bien
     plus large que haute faisait encore un flyer **carré** (« c'est les
     photos que les djays nous envoient qui déterminent la forme du
     flyer ») : sur le mur et la page Musique, il était plus petit que les

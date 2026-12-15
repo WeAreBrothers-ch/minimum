@@ -113,8 +113,13 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   coupé en haut par le bord de la photo comme un titre du Temps, puis le
   reste. Le flyer
   est toujours en 2:3, de la taille des affiches de film (le client,
-  13.12.2026 au soir), la bande complétant la forme ; une photo en hauteur
-  rapetisse un peu, calée en haut à gauche (`js/flyer-forme.js`). Les flyers sont vert acide, tous (une seule couleur pour
+  13.12.2026 au soir), la bande complétant la forme. La photo y a
+  toujours toute la largeur, sans bord de couleur à côté (Eliott,
+  15.12.2026) ; quand le texte ne tient pas dessous (une photo en hauteur,
+  ou carrée avec beaucoup de lignes), il s'écrit dessus, en bas, chaque
+  ligne sur sa bande de vert (`flyer--dessus`, `js/flyer-forme.js`), comme
+  le client l'avait écrit (« si l'image est en portrait : on écrit
+  dessus »). Les flyers sont vert acide, tous (une seule couleur pour
   l'instant). Tout en capitales, tout à la même taille, les lignes
   collées les unes aux autres (le client, 14.12.2026 au soir) : celle
   où le nom va de bout en bout (trop long, il passe sur deux lignes),

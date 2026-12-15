@@ -17,10 +17,9 @@
    le client : « merci de coller le texte (pas d'espace entre @minimum et
    vendredi) et tous les caractères de la même taille merci »).
 
-   - La photo, entière, à sa forme, en haut, de toute la largeur ; jamais
-     rognée. Trop haute pour laisser sa place au texte (une photo en
-     hauteur), elle rapetisse et reste calée en haut à gauche : la couleur
-     l'entoure à droite et dessous.
+   - La photo, entière, à sa forme, en haut, de toute la largeur, toujours :
+     jamais de bord de couleur à côté d'elle (Eliott, 15.12.2026 : « l'image
+     ne doit pas avoir de bord chelou »).
    - Dessous, la bande de couleur, avec tout le texte, en noir : le nom en
      premier, de bout en bout ; puis, collés dessous, qui et où, le jour,
      les heures et le prix ; le vert qui reste est en bas. Elle prend toute
@@ -33,6 +32,12 @@
      texte collé à la limite de l'image »). La bande elle-même est
      transparente. Le texte fait 83 % de la taille où le nom irait de bout
      en bout, « que ça respire mieux » ; le vert du bas grandit d'autant.
+   - Quand le texte ne tient pas sous la photo (une photo en hauteur, ou
+     carrée avec beaucoup de lignes), il s'écrit dessus, en bas du flyer
+     (flyer--dessus), comme le client l'avait écrit (« si l'image est en
+     portrait : on écrit dessus ») : chaque ligne sur sa bande de vert,
+     collée au bord gauche et au bas du flyer. Une photo plus haute que le
+     flyer a le bas caché sous le texte.
    - Sans image, la bande fait tout le flyer, en 2:3, le nom en haut.
    - Une seule couleur en grand aplat, le vert acide (le rose fluo en
      alternance, essayé le 13.12.2026, est retiré le soir même). Tout en
@@ -41,9 +46,9 @@
 
    Les tailles suivent la largeur du flyer (cqi) : il se lit pareil dans une
    colonne du mur et sur la page Musique. js/flyer-forme.js calcule la
-   taille du texte et la part de la largeur que garde la photo ;
-   js/flyer.js les écrit en attributs (data-taille-*, data-photo-*), un
-   chiffre chacun.
+   taille du texte et dit s'il s'écrit sur la photo ; js/flyer.js les écrit
+   en attributs (data-taille-*, un chiffre chacun) et en classe
+   (flyer--dessus).
    Les autres mesures (--air, l'interligne, la morsure) sont
    aussi dans flyer-forme.js : elles doivent rester les mêmes. Au survol,
    rien. */
@@ -68,9 +73,6 @@
     0.5625rem,
     calc((var(--taille-u, 7) + var(--taille-d, 0) / 10 + var(--taille-c, 0) / 100) * 1cqi)
   );
-  /* La part de la largeur que garde la photo, en pour cent (toute, sans
-     les attributs). */
-  --part-photo: calc((var(--photo-d, 10) * 10 + var(--photo-u, 0)) * 1%);
   /* De combien la bande remonte sur la photo : la marge, et le haut de la
      ligne jusqu'au haut des capitales (0,16 de sa taille) : elles touchent
      le bord de la photo. Avant le 14.12.2026 à midi, 0,34 : il les coupait. */
@@ -126,36 +128,17 @@
 [data-taille-c="7"] { --taille-c: 7; }
 [data-taille-c="8"] { --taille-c: 8; }
 [data-taille-c="9"] { --taille-c: 9; }
-[data-photo-d="2"] { --photo-d: 2; }
-[data-photo-d="3"] { --photo-d: 3; }
-[data-photo-d="4"] { --photo-d: 4; }
-[data-photo-d="5"] { --photo-d: 5; }
-[data-photo-d="6"] { --photo-d: 6; }
-[data-photo-d="7"] { --photo-d: 7; }
-[data-photo-d="8"] { --photo-d: 8; }
-[data-photo-d="9"] { --photo-d: 9; }
-[data-photo-u="0"] { --photo-u: 0; }
-[data-photo-u="1"] { --photo-u: 1; }
-[data-photo-u="2"] { --photo-u: 2; }
-[data-photo-u="3"] { --photo-u: 3; }
-[data-photo-u="4"] { --photo-u: 4; }
-[data-photo-u="5"] { --photo-u: 5; }
-[data-photo-u="6"] { --photo-u: 6; }
-[data-photo-u="7"] { --photo-u: 7; }
-[data-photo-u="8"] { --photo-u: 8; }
-[data-photo-u="9"] { --photo-u: 9; }
 
 /* ---------- La photo ---------- */
-/* À sa largeur (toute, ou moins si elle a dû rapetisser), à sa hauteur ;
-   jamais rognée (contain), calée en haut à gauche. Si la bande demande un
-   peu plus que prévu, la photo rapetisse encore, sans que le texte soit
-   coupé. */
+/* De toute la largeur, à sa hauteur ; jamais rognée (contain), calée en
+   haut à gauche. Si la bande demande un peu plus que prévu, la photo
+   rapetisse, sans que le texte soit coupé. */
 .flyer__photo {
   position: relative;
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
-  width: var(--part-photo);
+  width: 100%;
   min-height: 0;
 }
 
@@ -202,6 +185,42 @@
 
 .flyer--sans-image .flyer__bande {
   margin-top: 0;
+}
+
+/* ---------- Écrit sur la photo ---------- */
+/* Le texte ne tient pas sous la photo : la photo garde toute la largeur
+   (plus haute que le flyer, elle a le bas caché sous le texte), et le
+   texte s'écrit dessus, en bas, chaque ligne sur sa bande de vert, collée
+   au bord gauche ; la dernière touche le bas du flyer. La photo se voit
+   autour, et le texte se lit sur n'importe quelle photo. */
+.flyer--dessus .flyer__photo {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.flyer--dessus .flyer__image {
+  flex: none;
+  height: auto;
+}
+
+.flyer--dessus .flyer__bande {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 0;
+}
+
+.flyer--dessus .flyer__nom > span,
+.flyer--dessus .flyer__lignes > span {
+  padding-right: calc(var(--air) * 0.75);
+  background: var(--fond-flyer);
+}
+
+.flyer--dessus .flyer__nom > span:first-child {
+  padding-top: calc(var(--air) * 0.5);
+}
+
+.flyer--dessus .flyer__lignes > span:last-child {
+  padding-bottom: var(--air);
 }
 
 /* ---------- Le texte ---------- */

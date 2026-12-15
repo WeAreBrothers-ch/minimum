@@ -140,26 +140,21 @@ function lignesDu(contenu) {
 /**
  * Les attributs qui disent à css/flyer.css la taille du texte (en pour
  * cent de la largeur du flyer, au centième : 10,07 → « 10 », « 0 » et
- * « 7 ») et la part de la largeur que garde la photo (en pour cent, quand
- * elle a rapetissé). Des attributs et non un style : la politique de
- * sécurité du site (.htaccess) refuse les attributs style.
- * @param {{ taille: number, largeur: number }} forme
+ * « 7 »). Des attributs et non un style : la politique de sécurité du site
+ * (.htaccess) refuse les attributs style.
+ * @param {{ taille: number }} forme
  * @returns {string}
  */
 function mesuresHTML(forme) {
   const centiemes = Math.round(forme.taille * 100);
-  let attributs = ` data-taille-u="${Math.floor(centiemes / 100)}" data-taille-d="${Math.floor(centiemes / 10) % 10}" data-taille-c="${centiemes % 10}"`;
-  if (forme.largeur < 1) {
-    const pourCent = Math.max(20, Math.floor(forme.largeur * 100));
-    attributs += ` data-photo-d="${Math.floor(pourCent / 10)}" data-photo-u="${pourCent % 10}"`;
-  }
-  return attributs;
+  return ` data-taille-u="${Math.floor(centiemes / 100)}" data-taille-d="${Math.floor(centiemes / 10) % 10}" data-taille-c="${centiemes % 10}"`;
 }
 
 /**
- * Un flyer, en lien : la photo entière en haut, la bande de couleur
- * dessous avec tout le texte, le nom en premier, de bout en bout, coupé
- * par le bord de la photo ; en 2:3, comme une affiche de film
+ * Un flyer, en lien : la photo en haut, de toute la largeur, la bande de
+ * couleur dessous avec tout le texte, le nom en premier, collé au bord de
+ * la photo ; ou, si le texte n’y tient pas, écrit sur la photo, en bas,
+ * chaque ligne sur sa bande de vert ; en 2:3, comme une affiche de film
  * (flyer-forme.js).
  * @param {Contenu} contenu
  * @param {string} racine
@@ -173,6 +168,7 @@ function composer(contenu, racine, reglages) {
   const classes = ["flyer"];
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
+  if (image && forme.dessus) classes.push("flyer--dessus");
   /* Sur la bande, le nom, puis, collés dessous, qui et où, le jour, les
      heures et le prix. */
   const nom = forme.lignesDuNom.map(ligneHTML).join("");
@@ -273,7 +269,7 @@ export function flyerSoireeHTML(soiree, racine, reglages) {
  * (en pour cent de sa largeur), et la part de la largeur que garde sa
  * photo (1 : toute ; moins : elle a rapetissé pour laisser sa place au
  * texte).
- * @typedef {{ format: FormatCase, lignesDuNom: string[], taille: number, largeur: number }} Forme
+ * @typedef {{ format: FormatCase, lignesDuNom: string[], taille: number, dessus: boolean }} Forme
  */
 
 /**

@@ -56,7 +56,11 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   (Instagram, Facebook) sont les carrés de l'accueil : Instagram du violet à l'orange, Facebook bleu.
 - **La machine à flyers** (demande du client, 09–10.12.2026) : sur un live
   ou une soirée, on met une photo et le texte (nom, accroche, présentation,
-  entrée, et la formule d'un live), et le site fait le flyer tout seul,
+  entrée, et la formule d'un live), et le site fait le flyer tout seul.
+  Aujourd'hui (15.12.2026) : toujours en 2:3, la photo de toute la
+  largeur ; le texte sur la bande verte dessous, ou, s'il n'y tient pas
+  (une photo en hauteur), écrit sur la photo, en bas, chaque ligne sur sa
+  bande de vert (voir LISEZ-MOI.md à la racine). Avant :
   selon le format de la photo, lu tout seul : en hauteur, un flyer en 2:3,
   la forme d'une affiche de film, la photo le remplit et tout le texte
   s'écrit dessus, en bas ; carrée ou en largeur, un flyer carré, la photo

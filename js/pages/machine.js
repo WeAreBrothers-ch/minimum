@@ -6,9 +6,10 @@
 
    - Quatre photos : le même texte sur une photo en hauteur, une carrée,
      une en 4:3 et une en largeur, pour
-     voir d'un coup d'œil ce que fait la machine : la photo jamais rognée,
-     la bande de couleur qui complète le format (revu avec le client le
-     13.12.2026), le nom en noir, de bout en bout, coupé en haut par le
+     voir d'un coup d'œil ce que fait la machine : la photo de toute la
+     largeur, la bande de couleur qui complète le format (revu avec le
+     client le 13.12.2026), le texte écrit sur la photo quand il ne tient
+     pas dessous (15.12.2026), le nom en noir, de bout en bout, coupé en haut par le
      bord de la photo, et tout le texte collé, à la même taille
      (14.12.2026).
    - Essayer : une photo de son ordinateur (elle ne quitte pas le
@@ -64,9 +65,9 @@ const PHOTOS = Object.freeze([
  * @returns {string}
  */
 function miseEnPage(forme) {
-  if (forme.largeur >= 0.99)
-    return "un flyer en 2:3, comme une affiche de film : la photo entière en haut ; dessous, la bande de couleur complète le format, avec tout le texte ; le bord de la photo coupe le haut du nom, de bout en bout.";
-  return "un flyer en 2:3, comme une affiche de film : la photo, entière, rapetisse un peu pour laisser sa place au texte ; la couleur l’entoure à droite et dessous, et le bord de la photo coupe le haut du nom, de bout en bout.";
+  if (!forme.dessus)
+    return "un flyer en 2:3, comme une affiche de film : la photo de toute la largeur, en haut ; dessous, la bande de couleur complète le format, avec tout le texte, le haut du nom collé au bord de la photo.";
+  return "un flyer en 2:3, comme une affiche de film : la photo de toute la largeur ; le texte ne tient pas dessous, il s’écrit donc sur la photo, en bas, chaque ligne sur sa bande de couleur.";
 }
 
 /**
@@ -77,7 +78,7 @@ function miseEnPage(forme) {
  */
 function regleDe(image, forme) {
   if (!image) return "Pas encore de photo : le flyer n’a que le texte, sur la couleur.";
-  return `Avec cette photo : ${miseEnPage(forme)} Elle n’est jamais rognée.`;
+  return `Avec cette photo : ${miseEnPage(forme)}`;
 }
 
 /**
@@ -150,14 +151,14 @@ function pageHTML(racine) {
     `<div class="machine__texte">` +
     `<p>Dans Sanity, sur une fiche « Soirée » ou « Live de la radio », on met <strong>une photo</strong> et <strong>le texte</strong>. ` +
     `Le site fait le flyer tout seul : personne ne le dessine.</p>` +
-    `<p>La photo n’est <strong>jamais rognée</strong> : elle est en haut, entière, à sa forme. Dessous, une bande de couleur ` +
+    `<p>La photo est en haut, <strong>de toute la largeur</strong>, à sa forme. Dessous, une bande de couleur ` +
     `avec tout le texte, en noir : le nom, de bout en bout, puis, collés dessous, qui et d’où, «\u00a0@Minimum\u00a0», le jour, les heures et le prix. ` +
-    `<strong>Le bord de la photo coupe le haut du nom</strong>, comme un titre du Temps : la photo et la bande font un tout.</p>` +
+    `<strong>Le haut du nom touche le bord de la photo</strong>, comme un titre du Temps : la photo et la bande font un tout.</p>` +
     `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
-    `Une photo en hauteur rapetisse un peu pour laisser sa place au texte : la couleur l’entoure à droite et dessous.</p>` +
+    `Quand le texte ne tient pas sous la photo (une photo en hauteur, ou beaucoup de lignes), <strong>il s’écrit dessus</strong>, en bas, ` +
+    `chaque ligne sur sa bande de couleur.</p>` +
     `<p>Tout est en capitales, <strong>à la même taille</strong> : celle où le nom va de bout en bout. ` +
-    `Trop long pour une ligne, le nom passe sur deux. Si la photo devait y perdre de la place (une photo en hauteur, beaucoup de lignes), ` +
-    `tout le texte rapetisse ensemble.</p>` +
+    `Trop long pour une ligne, le nom passe sur deux. Pour tenir sous la photo, tout le texte rapetisse ensemble, un peu.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +

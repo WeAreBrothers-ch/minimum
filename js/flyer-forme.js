@@ -46,9 +46,16 @@
      la même taille merci ») : le vert qui reste est en bas ;
      le flyer est toujours en 2:3, la forme d’une affiche de film, comme
      les affiches des films à côté de lui : la bande complète le format.
-     Une photo trop haute pour laisser sa place au texte (une photo en
-     hauteur) rapetisse, sans être rognée : elle reste calée en haut à
-     gauche, la bande l’entoure à droite et dessous.
+   La photo a toujours toute la largeur du flyer : jamais de bord de
+   couleur à côté d’elle (Eliott, 15.12.2026, sur un flyer où une photo en
+   2:3 avait rapetissé : « l’image ne doit pas avoir de bord chelou »).
+   Quand le texte ne tient pas dessous (une photo en hauteur, ou carrée
+   avec beaucoup de lignes), il s’écrit dessus, en bas du flyer, comme le
+   client l’avait écrit (« si l’image est en portrait : on écrit
+   dessus ») : chaque ligne sur sa bande de vert, que la photo se voie
+   autour et que le texte se lise sur n’importe quelle photo. Une photo
+   plus haute que le flyer (plus haute que 2:3) a le bas caché : c’est la
+   place du texte.
    Sans photo, la bande fait tout le flyer, le nom en noir en haut.
 
    Du 13 au 14.12.2026, tout le texte était en noir, à 7 % de la largeur au
@@ -71,12 +78,15 @@
    d’une photo carrée ou en 4:3 : la photo de South Garden en perdait le
    bas (« on dirait qu’ils présentent des cartons à chaussures »).
 
-   Ici, on calcule les lignes du nom, la taille du texte et la part de la
-   largeur que garde la photo ; js/flyer.js les écrit sur le flyer
-   (data-taille-*, data-photo-*) et css/flyer.css fait la mise en page
-   avec les mêmes mesures. Si la
-   prévision se trompe un peu, c’est la photo qui rapetisse, jamais le
-   texte qui est coupé. */
+   Du 13 au 15.12.2026, une photo trop haute pour laisser sa place au texte
+   rapetissait, calée en haut à gauche, la couleur l’entourant à droite et
+   dessous.
+
+   Ici, on calcule les lignes du nom, la taille du texte et si le texte
+   tient sous la photo ou s’écrit dessus ; js/flyer.js les écrit sur le
+   flyer (data-taille-*, flyer--dessus) et css/flyer.css fait la mise en
+   page avec les mêmes mesures. Si la prévision se trompe un peu, c’est la
+   photo qui rapetisse, jamais le texte qui est coupé. */
 
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
@@ -127,6 +137,9 @@ const ESPACE = 0.2;
 const JEU = 0.05;
 /** La hauteur du flyer, en largeurs (2:3). */
 const HAUTEUR = 100 * PROPORTIONS["23"];
+/** Écrit sur la photo, le texte prend au plus la moitié du flyer : le haut
+    de la photo reste entier. */
+const PART_DU_TEXTE_DESSUS = 0.5;
 
 /* La chasse des capitales d’Archivo (graisse 900, interlettrage de 0,02
    compris), en cadratins, mesurée lettre par lettre dans le navigateur le
@@ -326,13 +339,14 @@ function auCentieme(n) {
  *   au moins, sinon deux ou trois (voir leNom) ;
  * - la taille de tout le texte, le nom compris (taille, en pour cent de la
  *   largeur) : 83 % de celle où le nom va de bout en bout, chaque mot
- *   tenant dans la largeur, tant que la photo n’y perd rien (voir plus bas) ;
- * - la part de la largeur que garde la photo (largeur ; 1 : toute ; moins :
- *   elle a rapetissé pour laisser sa place à la bande).
+ *   tenant dans la largeur ;
+ * - où va le texte (dessus) : sous la photo, sur la bande de couleur ; ou,
+ *   s’il n’y tient pas, écrit sur la photo, en bas du flyer.
+ * La photo a toujours toute la largeur du flyer.
  * @param {Image | null} image
- * @param {string} nom             La première ligne, coupée en haut par le bord de la photo.
+ * @param {string} nom             La première ligne, collée au bord de la photo.
  * @param {string[]} lignesBande   Les autres lignes, dessous.
- * @returns {{ format: FormatCase, lignesDuNom: string[], taille: number, largeur: number }}
+ * @returns {{ format: FormatCase, lignesDuNom: string[], taille: number, dessus: boolean }}
  */
 export function ceQueFaitLaMachine(image, nom, lignesBande) {
   const place = 100 - 2 * AIR;
@@ -342,26 +356,35 @@ export function ceQueFaitLaMachine(image, nom, lignesBande) {
     TAILLE_MIN,
     auCentieme(Math.min(deBoutEnBout * RESPIRATION, place / (plusLongMot(lignesBande) + JEU)))
   );
-  const forme = (/** @type {number} */ largeur) => ({ format: /** @type {FormatCase} */ ("23"), lignesDuNom, taille, largeur });
+  const forme = (/** @type {number} */ t, /** @type {boolean} */ dessus) => ({
+    format: /** @type {FormatCase} */ ("23"),
+    lignesDuNom,
+    taille: t,
+    dessus,
+  });
   if (!image) {
     /* Sans photo, le texte remplit le flyer ; il ne doit pas en sortir. */
     while (taille > TAILLE_MIN && hauteurDuTexte(n, lignesBande, taille) > HAUTEUR) taille = dixiemeEnDessous(taille);
-    return forme(1);
+    return forme(taille, false);
   }
 
-  const photo = rapportDe(image) * 100;
-  /** La part de la largeur que garde la photo, avec le texte à cette taille. */
-  const partDeLaPhoto = (/** @type {number} */ t) => Math.min(1, (HAUTEUR - placeDeLaBande(n, lignesBande, t)) / photo);
-  /* Le texte ne grandit que dans le vert qui resterait vide : la photo
-     garde au moins la place qu’elle avait avec tout le texte à 7 % (le
-     flyer du 13.12.2026). Une photo en 4:3 ou plus large garde toute la
-     largeur, et le nom va de bout en bout (South Garden : 10 % de la
-     largeur, et la bande tient sous la photo). Une photo plus haute
-     laisse moins de place : tout le texte rapetisse ensemble, jusqu’à 7 %
-     au plus bas, et le nom ne va plus tout à fait de bout en bout. */
-  const cible = partDeLaPhoto(Math.min(taille, TAILLE_UNE_LIGNE)) - 1e-9;
-  while (taille > TAILLE_MIN && partDeLaPhoto(taille) < cible) taille = dixiemeEnDessous(taille);
-  return forme(Math.max(0.2, partDeLaPhoto(taille)));
+  /* Le vert sous la photo, quand elle a toute la largeur. */
+  const sousLaPhoto = HAUTEUR - rapportDe(image) * 100;
+  const tient = (/** @type {number} */ t) => placeDeLaBande(n, lignesBande, t) <= sousLaPhoto + 1e-9;
+  /* Sous la photo : le texte rapetisse, jusqu’à 7 % au plus bas, pour y
+     tenir. Une photo en 4:3 ou plus large le garde à sa taille (South
+     Garden : 10 % de la largeur, le nom de bout en bout). */
+  const plancher = Math.min(taille, TAILLE_UNE_LIGNE);
+  let dessous = taille;
+  while (dessous > plancher && !tient(dessous)) dessous = Math.max(plancher, dixiemeEnDessous(dessous));
+  if (tient(dessous)) return forme(dessous, false);
+
+  /* Il n’y tient pas : écrit sur la photo, en bas, à sa taille, sur la
+     moitié du flyer au plus. Si, à cette taille, il tient sous la photo
+     (beaucoup de lignes sous une photo en 4:3), il y va. */
+  while (taille > TAILLE_MIN && hauteurDuTexte(n, lignesBande, taille) > HAUTEUR * PART_DU_TEXTE_DESSUS)
+    taille = dixiemeEnDessous(taille);
+  return forme(taille, !tient(taille));
 }
 
 /* ---------- Le bord gauche ----------

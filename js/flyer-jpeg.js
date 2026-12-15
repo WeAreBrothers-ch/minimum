@@ -119,7 +119,9 @@ export async function flyerEnJpeg(html) {
     ctx.fillStyle = style.backgroundColor;
     ctx.fillRect(0, 0, toile.width, toile.height);
 
-    /* La photo : entière (contain), calée en haut à gauche de sa case. */
+    /* La photo : entière (contain), calée en haut à gauche de sa case ; plus
+       haute que le flyer, son bas sort de la toile, comme il est caché sur
+       le flyer. */
     const photo = flyer.querySelector(".flyer__image");
     if (photo instanceof HTMLImageElement) {
       const image = await chargerImage(laPlusGrandeSource(photo));
@@ -133,9 +135,23 @@ export async function flyerEnJpeg(html) {
       if (flyer.classList.contains("flyer--noir-et-blanc") && l > 0 && h > 0) enNoirEtBlanc(ctx, x, y, l, h);
     }
 
+    /* Écrit sur la photo (flyer--dessus), chaque ligne a sa bande de
+       couleur : on les pose d’abord, toutes, puis les lettres. */
+    const lignes = [...flyer.querySelectorAll(".flyer__nom > span, .flyer__lignes > span")];
+    for (const ligne of lignes) {
+      const fond = getComputedStyle(ligne).backgroundColor;
+      if (!fond || fond === "transparent" || /^rgba\(.*,\s*0\)$/.test(fond)) continue;
+      const r = ligne.getBoundingClientRect();
+      ctx.fillStyle = fond;
+      /* Arrondies vers l’extérieur : pas de fil de photo entre deux bandes. */
+      const x = Math.floor((r.left - cadre.left) * k);
+      const y = Math.floor((r.top - cadre.top) * k);
+      ctx.fillRect(x, y, Math.ceil((r.right - cadre.left) * k) - x, Math.ceil((r.bottom - cadre.top) * k) - y);
+    }
+
     /* Le texte, lettre par lettre, là où la page l’a posé. */
     const range = document.createRange();
-    for (const ligne of flyer.querySelectorAll(".flyer__nom > span, .flyer__lignes > span")) {
+    for (const ligne of lignes) {
       const texte = ligne.firstChild;
       if (!texte || texte.nodeType !== Node.TEXT_NODE) continue;
       const s = getComputedStyle(ligne);
