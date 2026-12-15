@@ -77,6 +77,7 @@ const live = new URL(
     duree: 180,
     formule: 'Set+stream',
     entree: 'Entrée libre',
+    couleurDuFlyer: 'bleu',
   }),
 )
 verifier('la page de la machine, sur le site', live.origin + live.pathname, `${SITE}machine/`)
@@ -87,6 +88,7 @@ verifier('les lignes, sans la vide', live.searchParams.getAll('ligne'), ['DJ col
 verifier('la formule, intacte (le + aussi)', live.searchParams.get('formule'), 'Set+stream')
 verifier('les heures', [live.searchParams.get('heure'), live.searchParams.get('fin')], ['18:00', '21:00'])
 verifier('les couleurs gardées', live.searchParams.get('couleur'), '1')
+verifier('la couleur du flyer', live.searchParams.get('fond'), 'bleu')
 verifier('les mesures de la photo', [live.searchParams.get('largeur'), live.searchParams.get('hauteur')], ['578', '388'])
 
 /* ---- L'adresse d'une soirée : ouverture et fermeture, son affiche, le
@@ -110,6 +112,17 @@ verifier('son accroche', soiree.searchParams.get('accroche'), '#southgardenloves
 verifier('ses lignes', soiree.searchParams.getAll('ligne'), ['DJ collective', 'Neuchâtel'])
 verifier('son prix', soiree.searchParams.get('entree'), 'Entrée libre')
 verifier('pas de formule pour une soirée', soiree.searchParams.has('formule'), false)
+verifier('le vert, la couleur de départ : rien dans l’adresse', soiree.searchParams.has('fond'), false)
+verifier(
+  'une couleur inconnue : rien dans l’adresse',
+  new URL(adresseDuFlyer('soiree', {title: 'X', couleurDuFlyer: 'violet'})).searchParams.has('fond'),
+  false,
+)
+verifier(
+  'une soirée rose',
+  new URL(adresseDuFlyer('soiree', {title: 'X', couleurDuFlyer: 'rose'})).searchParams.get('fond'),
+  'rose',
+)
 
 /* ---- Une fiche toute neuve : une adresse quand même ---- */
 verifier('une fiche vide', new URL(adresseDuFlyer('emission', undefined)).searchParams.get('titre'), '')

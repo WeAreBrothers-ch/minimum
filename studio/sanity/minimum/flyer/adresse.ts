@@ -9,6 +9,7 @@
    exactement le flyer du site. */
 
 import { JEU, PROJET } from "../../projet";
+import { lireCouleurFlyer } from "./couleurs";
 
 /** Le site, là où il est en ce moment : l'aperçu sur GitHub Pages. */
 export const SITE = "https://wearebrothers-ch.github.io/minimum/";
@@ -81,6 +82,9 @@ export function adresseDuFlyer(type: string, fiche: Fiche | null | undefined): s
   const lignes = Array.isArray(f.presentation) ? f.presentation : [];
   for (const ligne of lignes) if (texte(ligne)) p.append("ligne", texte(ligne));
   p.set("entree", texte(f.entree));
+  /* La couleur du flyer : rien pour le vert acide, celle de départ. */
+  const fond = lireCouleurFlyer(f.couleurDuFlyer);
+  if (fond && fond !== "vert") p.set("fond", fond);
   if (type !== "soiree") {
     p.set("formule", texte(f.formule));
     if (f.couleur === true) p.set("couleur", "1");

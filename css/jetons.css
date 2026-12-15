@@ -114,10 +114,18 @@
 
   /* Les flyers (12.12.2026, le client : « pas le rose, qui est une des
      trois couleurs du lieu : essaie avec le vert et des grands aplats » ;
-     13.12.2026 : « un vert plus acide, moins garden center »). Une seule
-     couleur pour l'instant : le rose fluo en alternance est retiré le
-     13.12.2026 au soir (Eliott). Texte noir dessus : 14:1 (paires.txt). */
+     13.12.2026 : « un vert plus acide, moins garden center »). Le rose fluo
+     en alternance, essayé le 13.12.2026, est retiré le soir même (Eliott).
+     Depuis le 15.12.2026, quatre couleurs fluo au choix dans Sanity (le
+     client : « C'est bien les 4 couleurs », js/flyer-couleurs.js) ; le
+     vert reste celle de départ. L'orange, d'abord #ff5a1f, est plus
+     orange et plus clair (« là il est trop proche du rouge »). Texte noir
+     dessus : 14:1 sur le vert, 6,8:1 sur le rose, 9,9:1 sur l'orange,
+     13,2:1 sur le bleu. */
   --vert-flyer: #a8e61d;
+  --rose-flyer: #ff48b0;
+  --orange-flyer: #ff9a1f;
+  --bleu-flyer: #1fe0ff;
 
   /* Les carrés unis de l'accueil (le client, 12.12.2026 : « des carrés
      unis : jaune, rose, rouge et grenat, bleu pour FB et orange/violet

@@ -54,6 +54,7 @@ import { sourcesImage } from "./images.js";
 /** @typedef {import("./types.js").Image} Image */
 /** @typedef {import("./types.js").Soiree} Soiree */
 /** @typedef {import("./types.js").FormatCase} FormatCase */
+/** @typedef {import("./types.js").CouleurFlyer} CouleurFlyer */
 
 /** Où tout se passe : la ligne « @MINIMUM » de chaque flyer. */
 const LIEU = "@Minimum";
@@ -71,6 +72,7 @@ const LIEU = "@Minimum";
  * @typedef {Object} Contenu
  * @property {Image | null} image
  * @property {boolean} noirEtBlanc   Le portrait d’un live : en noir et blanc.
+ * @property {CouleurFlyer} fond     Vert acide, ou rose, orange ou bleu fluo (js/flyer-couleurs.js).
  * @property {string} nom            En grand.
  * @property {string[]} presentation Sous le nom : qui, d’où.
  * @property {string} date           AAAA-MM-JJ
@@ -169,6 +171,7 @@ function composer(contenu, racine, reglages) {
   if (!image) classes.push("flyer--sans-image");
   if (image && contenu.noirEtBlanc) classes.push("flyer--noir-et-blanc");
   if (image && forme.dessus) classes.push("flyer--dessus");
+  if (contenu.fond !== "vert") classes.push(`flyer--${contenu.fond}`);
   /* Sur la bande, le nom, puis, collés dessous, qui et où, le jour, les
      heures et le prix. */
   const nom = forme.lignesDuNom.map(ligneHTML).join("");
@@ -204,6 +207,7 @@ function contenuLive(live) {
   return {
     image: live.visuel,
     noirEtBlanc: !live.couleur,
+    fond: live.couleurDuFlyer ?? "vert",
     nom: live.accroche ?? live.titre,
     presentation,
     date: live.date,
@@ -231,6 +235,7 @@ function contenuSoiree(soiree) {
   return {
     image: soiree.affiche,
     noirEtBlanc: false,
+    fond: soiree.couleurDuFlyer ?? "vert",
     nom: soiree.accroche ?? soiree.titre,
     presentation,
     date: soiree.date,

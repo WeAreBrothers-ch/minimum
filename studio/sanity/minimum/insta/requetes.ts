@@ -15,7 +15,7 @@ import {
 
 const IMAGE = '{"url": asset->url, "fx": hotspot.x, "fy": hotspot.y, "largeur": asset->metadata.dimensions.width}';
 const ARTISTE = `{nom, role, instagram, bio, origine, styles, "photo": photo${IMAGE}}`;
-const SOIREE = `{title, accroche, presentation, entree, date, ouverture, fin, age, genreMusical, description, status, "affiche": affiche${IMAGE},
+const SOIREE = `{title, accroche, presentation, entree, couleurDuFlyer, date, ouverture, fin, age, genreMusical, description, status, "affiche": affiche${IMAGE},
   "lineUp": lineUp[]{debut, precision, "artiste": artiste->${ARTISTE}}, "tarifs": tarifs[]{libelle, prix}}`;
 
 /* Les cases « Où en est ce film ? » : la liste « statuts », ou l'ancien champ « status »
@@ -23,7 +23,7 @@ const SOIREE = `{title, accroche, presentation, entree, date, ouverture, fin, ag
 const FILM = `{title, director, year, country, duration, language, "typeDeFilm": coalesce(typeDeFilm, array::join(genres, " · ")), synopsis,
   "statuts": coalesce(statuts, [status]), releaseDate, presence, ageRating, "poster": poster${IMAGE}, "photo": stillImages[0]${IMAGE},
   "seances": *[_type == "screening" && film._ref == ^._id && date >= $jour && status != "annule"] | order(date asc, time asc)[0...12]{date, time, versionNote}}`;
-const LIVE = `{title, accroche, presentation, formule, entree, couleur, date, heure, duree, description, video, "visuel": visuel${IMAGE}, "artiste": artiste->${ARTISTE}}`;
+const LIVE = `{title, accroche, presentation, formule, entree, couleur, couleurDuFlyer, date, heure, duree, description, video, "visuel": visuel${IMAGE}, "artiste": artiste->${ARTISTE}}`;
 const EVENEMENT = `{title, typeEvenement, dateDebut, dateFin, excerpt, "image": coalesce(imageAccueil, image)${IMAGE}}`;
 
 const REQUETES: Record<string, string> = {

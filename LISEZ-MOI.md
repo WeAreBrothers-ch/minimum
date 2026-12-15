@@ -121,8 +121,13 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   comme le client l'avait écrit (« si l'image est en portrait : on écrit
   dessus ») ; jamais de grande bande verte sous elle (Eliott, 15.12.2026).
   Sous une photo carrée ou en largeur, le texte rapetisse autant qu'il
-  faut pour tenir dans la bande. Les flyers sont vert acide, tous (une seule couleur pour
-  l'instant). Tout en capitales, tout à la même taille, les lignes
+  faut pour tenir dans la bande : c'est la forme de la photo qui décide
+  du flyer (le client, 15.12.2026 : « j'aime l'idée que ça soit la taille
+  de l'image qui détermine le flyer »). Les flyers sont vert acide, ou,
+  au choix dans Sanity (« Couleur du flyer », sur une soirée et un live),
+  rose, orange ou bleu fluo (le client, 15.12.2026 : « C'est bien les 4
+  couleurs ») : `js/flyer-couleurs.js`, les classes `flyer--rose`,
+  `flyer--orange`, `flyer--bleu`. Tout en capitales, tout à la même taille, les lignes
   collées les unes aux autres (le client, 14.12.2026 au soir) : celle
   où le nom va de bout en bout (trop long, il passe sur deux lignes),
   tant que la photo n'y perd rien. `js/flyer-forme.js` calcule cette

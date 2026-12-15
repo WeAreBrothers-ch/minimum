@@ -97,6 +97,22 @@
   accent-color: var(--encre);
 }
 
+/* La couleur du flyer : quatre choix côte à côte, sans cadre. */
+.machine__couleurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.machine__couleurs legend {
+  padding: 0;
+  font-size: var(--taille-petite);
+  margin-bottom: var(--espace-1);
+}
+
 .machine__flyer {
   max-width: 28rem;
 }

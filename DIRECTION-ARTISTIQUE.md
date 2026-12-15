@@ -82,6 +82,32 @@ mécanique se reprend, la surface (police, couleurs, épaisseurs) vient de Minim
 
 ## Système
 
+### Retours du client du 15.12.2026 (Laurent, par message, relayé par Eliott)
+Cette section remplace ce qui la contredit plus bas.
+
+- **Les flyers en quatre couleurs, au choix** (« il faudrait que je puisse
+  choisir entre 3 ou 4 couleurs », « une palette de 3-4 couleurs fluo » ;
+  sur les essais : « C'est bien les 4 couleurs (le orange un peu plus
+  orange plus clair : là il est trop proche du rouge) »). Le vert acide
+  (#a8e61d) reste la couleur de départ ; « Couleur du flyer », sur une
+  soirée et sur un live, propose aussi le rose fluo (#ff48b0), l'orange
+  fluo (#ff9a1f, d'abord #ff5a1f, trop rouge) et le bleu fluo (#1fe0ff).
+  Texte noir sur les quatre : 6,8:1 au moins. `js/flyer-couleurs.js`,
+  `--rose-flyer`, `--orange-flyer`, `--bleu-flyer` (`css/jetons.css`),
+  `flyer--rose`, `flyer--orange`, `flyer--bleu` (`css/flyer.css`) ; le
+  visuel Instagram du Studio prend la même couleur.
+- **La forme de la photo décide du flyer, pas un modèle unique.** Sur le
+  flyer de Borat (photo carrée), le client avait d'abord écrit
+  « faudrait qu'il ait le même layout que l'autre » (South Garden) ;
+  pendant une heure, la photo carrée était recadrée en bas pour que le
+  texte garde la taille de celui de South Garden. À Eliott qui lui
+  demandait si tous les flyers devaient avoir la même mise en page :
+  « non pas forcément, j'aime l'idée que ça soit la taille de l'image qui
+  détermine le flyer ». Retour à la règle d'avant : la photo carrée ou
+  en largeur, entière, en haut, et le texte dessous, plus petit s'il le
+  faut (écrit dessus seulement s'il n'y tient pas, même à 4 % de la
+  largeur : une dizaine de lignes et plus).
+
 ### Retours du client du 14.12.2026 (Laurent, par message)
 Cette section remplace ce qui la contredit plus bas, y compris les retours
 du 13.12.2026.
@@ -313,7 +339,7 @@ Cette section remplace ce qui la contredit plus bas.
   - plus de texte blanc sur un voile sombre.
 - **Le vert des flyers, plus acide** : `--vert-flyer` #a8e61d (« plus
   acide, moins garden center »), texte noir 14:1. **Une seule couleur pour
-  l'instant.** Le client voulait aussi un rose fluo de réserve (#ff48b0,
+  l'instant** (quatre au choix depuis le 15.12.2026, voir plus haut). Le client voulait aussi un rose fluo de réserve (#ff48b0,
   « pour pas que les flyers soient tous de la même couleur, ce qui est
   boring a bit », la pochette de Songs About Fucking de Big Black en
   modèle) : en ligne le 13.12.2026 en alternance avec le vert, retiré le

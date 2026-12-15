@@ -27,6 +27,7 @@ import { echapper } from "../format.js";
 import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "../flyer.js";
 import { zoneAremplir } from "./commun.js";
 import { boutonFlyerHTML, brancherSurDemande } from "../flyer-jpeg.js";
+import { COULEURS_FLYER, NOMS_DES_COULEURS, lireCouleurFlyer } from "../flyer-couleurs.js";
 
 /** @typedef {import("../types.js").Emission} Emission */
 /** @typedef {import("../types.js").Soiree} Soiree */
@@ -90,7 +91,7 @@ function live(visuel) {
   return { id: "machine", enDirect: false, video: null, couleur: true, ...EXEMPLE, visuel };
 }
 
-/** @typedef {Pick<Emission, "accroche" | "formule" | "entree" | "fin">} Facultatif */
+/** @typedef {Pick<Emission, "accroche" | "formule" | "entree" | "fin" | "couleurDuFlyer">} Facultatif */
 
 /**
  * Les lignes facultatives d'un flyer, seulement celles qui sont remplies.
@@ -104,19 +105,24 @@ function facultatif(texte) {
   if (texte("formule")) lignes.formule = texte("formule");
   if (texte("entree")) lignes.entree = texte("entree");
   if (HEURE.test(texte("fin"))) lignes.fin = texte("fin");
+  const fond = lireCouleurFlyer(texte("fond"));
+  if (fond) lignes.couleurDuFlyer = fond;
   return lignes;
 }
 
 /**
- * Le texte facultatif du flyer d’une soirée : l’accroche et le prix.
+ * Le texte facultatif du flyer d’une soirée : l’accroche, le prix et la
+ * couleur.
  * @param {(nom: string) => string} texte
- * @returns {Pick<Soiree, "accroche" | "entree">}
+ * @returns {Pick<Soiree, "accroche" | "entree" | "couleurDuFlyer">}
  */
 function texteDeSoiree(texte) {
-  /** @type {Pick<Soiree, "accroche" | "entree">} */
+  /** @type {Pick<Soiree, "accroche" | "entree" | "couleurDuFlyer">} */
   const lignes = {};
   if (texte("accroche")) lignes.accroche = texte("accroche");
   if (texte("entree")) lignes.entree = texte("entree");
+  const fond = lireCouleurFlyer(texte("fond"));
+  if (fond) lignes.couleurDuFlyer = fond;
   return lignes;
 }
 
@@ -157,6 +163,7 @@ function pageHTML(racine) {
     `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
     `Une photo en hauteur <strong>remplit tout le flyer</strong> (un peu recadrée si elle n’est pas en 2:3) et le texte <strong>s’écrit dessus</strong>, en bas, ` +
     `chaque ligne sur sa bande de couleur.</p>` +
+    `<p>Le fond est <strong>vert acide</strong>, ou, au choix, <strong>rose, orange ou bleu fluo</strong>.</p>` +
     `<p>Tout est en capitales, <strong>à la même taille</strong> : celle où le nom va de bout en bout. ` +
     `Trop long pour une ligne, le nom passe sur deux. Pour tenir sous la photo, tout le texte rapetisse ensemble, un peu.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
@@ -179,6 +186,7 @@ function pageHTML(racine) {
       ["Qui, d’où", "une ligne par case, sous le nom : « DJ collective », « Neuchâtel ». « @Minimum » s’ajoute tout seul."],
       ["Photo du flyer", "sa forme décide de celle du flyer, comme plus haut."],
       ["Garder les couleurs", "sinon un portrait passe en noir et blanc."],
+      ["Couleur du flyer", "vert acide, rose, orange ou bleu fluo."],
       ["Jour, heure, durée", "« Vendredi 18 décembre 2026 », « 18H00–21H00 »."],
       ["Formule", "« Set+stream », sous le jour. Facultatif."],
       ["Prix", "« Entrée libre », ou le prix."],
@@ -220,6 +228,12 @@ function formulaireHTML() {
     champ("formule", "Formule", "") +
     champ("entree", "Prix", EXEMPLE.entree) +
     `<label class="machine__coche"><input name="couleur" type="checkbox" checked> <span>Garder les couleurs de la photo</span></label>` +
+    `<fieldset class="machine__couleurs"><legend>Couleur du flyer</legend>` +
+    COULEURS_FLYER.map(
+      (c, rang) =>
+        `<label class="machine__coche"><input name="fond" type="radio" value="${c}"${rang === 0 ? " checked" : ""}> <span>${NOMS_DES_COULEURS[c]}</span></label>`
+    ).join("") +
+    `</fieldset>` +
     `</form>`
   );
 }
@@ -386,6 +400,12 @@ function apercuHTML(p, racine) {
   const pourquoi = [regleDe(image, forme)];
   if (!soiree && image && texte("couleur") !== "1")
     pourquoi.push("En noir et blanc : cochez « Garder les couleurs de l’image » pour la garder en couleur.");
+  const fond = lireCouleurFlyer(texte("fond"));
+  pourquoi.push(
+    fond && fond !== "vert"
+      ? `${NOMS_DES_COULEURS[fond]} : la couleur choisie dans « Couleur du flyer ».`
+      : "Vert acide : dans « Couleur du flyer », vous pouvez aussi choisir le rose, l’orange ou le bleu fluo."
+  );
   if (!texte("accroche"))
     pourquoi.push(
       `En tête, ${soiree ? "le nom de la soirée" : "le nom de l’artiste"}. Pour écrire autre chose (par exemple « #southgardenlovesyou »), remplissez « Accroche ».`

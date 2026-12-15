@@ -14,6 +14,7 @@
 
 import { decalerDate, isoLocal } from "./format.js";
 import { completerFilm } from "./catalogue.js";
+import { lireCouleurFlyer } from "./flyer-couleurs.js";
 import { lireFiche, lireImage, lireTexte, lireAdresseWeb, requeteSanity } from "./sanity.js";
 
 /** @typedef {import("./types.js").Programme} Programme */
@@ -71,7 +72,7 @@ const REQUETE = `{
   },
   "tarifsCinema": *[_id == "reglagesMinimum"][0].tarifsCinema[]{cle, libelle, detail, prix},
   "soirees": *[_type == "soiree" && defined(date) && defined(ouverture) && date >= $depuis]{
-    "id": _id, "titre": title, date, ouverture, fin, description, age, status, accroche, presentation, entree,
+    "id": _id, "titre": title, date, ouverture, fin, description, age, status, accroche, presentation, entree, couleurDuFlyer,
     "lineUp": lineUp[]{debut, precision, "nom": artiste->nom, "instagram": artiste->instagram, "liens": artiste->liens[]{label, url}},
     "tarifs": tarifs[]{cle, libelle, detail, prix},
     ${image("affiche", "affiche", '"Affiche de la soirée " + ^.title')}
@@ -79,7 +80,7 @@ const REQUETE = `{
   "fermetures": *[_type == "sansFilm" && libelle in $fermetures && defined(date) && date >= $depuis]{date, libelle},
   "privees": *[_type == "sansFilm" && !(libelle in $fermetures) && defined(libelle) && defined(date) && date >= $depuis]{date, libelle, "heure": time, "salle": room},
   "emissions": *[_type == "emission" && defined(date) && defined(heure) && (date >= $depuis || defined(video))]{
-    "id": _id, "titre": title, date, heure, duree, video, couleur, accroche, presentation, formule, entree,
+    "id": _id, "titre": title, date, heure, duree, video, couleur, accroche, presentation, formule, entree, couleurDuFlyer,
     ${image("visuel", "visuel", '"Portrait de " + ^.title')}
   }
 }`;
@@ -130,16 +131,18 @@ function lireTextes(valeur) {
  * Les champs facultatifs du flyer, seulement s’ils sont remplis : les
  * types les veulent absents, pas vides.
  * @param {Record<string, unknown>} ligne
- * @returns {{ accroche?: string, presentation?: string[], entree?: string }}
+ * @returns {{ accroche?: string, presentation?: string[], entree?: string, couleurDuFlyer?: import("./types.js").CouleurFlyer }}
  */
 function texteDuFlyer(ligne) {
   const accroche = lireTexte(ligne.accroche);
   const presentation = lireTextes(ligne.presentation);
   const entree = lireTexte(ligne.entree);
+  const couleurDuFlyer = lireCouleurFlyer(ligne.couleurDuFlyer);
   return {
     ...(accroche ? { accroche } : {}),
     ...(presentation.length ? { presentation } : {}),
     ...(entree ? { entree } : {}),
+    ...(couleurDuFlyer ? { couleurDuFlyer } : {}),
   };
 }
 

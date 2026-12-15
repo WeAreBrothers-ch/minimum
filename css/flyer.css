@@ -39,8 +39,10 @@
      un peu recadrée (les côtés ; le bas d'une story, sous le texte) :
      jamais de grande bande verte sous elle (Eliott, 15.12.2026).
    - Sans image, la bande fait tout le flyer, en 2:3, le nom en haut.
-   - Une seule couleur en grand aplat, le vert acide (le rose fluo en
-     alternance, essayé le 13.12.2026, est retiré le soir même). Tout en
+   - Une couleur en grand aplat : le vert acide, ou, au choix dans Sanity
+     depuis le 15.12.2026, un rose, un orange ou un bleu fluo (le client :
+     « C'est bien les 4 couleurs » ; le rose fluo en alternance, essayé le
+     13.12.2026, était retiré le soir même). Tout en
      capitales, tout à la même taille (le client, 12 et 14.12.2026) : celle
      où le nom va de bout en bout.
 
@@ -77,6 +79,20 @@
      ligne jusqu'au haut des capitales (0,16 de sa taille) : elles touchent
      le bord de la photo. Avant le 14.12.2026 à midi, 0,34 : il les coupait. */
   --morsure: calc(var(--air) + var(--taille-texte) * 0.16);
+}
+
+/* La couleur choisie dans Sanity (« Couleur du flyer », js/flyer-couleurs.js) ;
+   sinon, le vert acide. */
+.flyer--rose {
+  --fond-flyer: var(--rose-flyer);
+}
+
+.flyer--orange {
+  --fond-flyer: var(--orange-flyer);
+}
+
+.flyer--bleu {
+  --fond-flyer: var(--bleu-flyer);
 }
 
 /* Les chiffres, un par attribut. Des attributs et non un style : la

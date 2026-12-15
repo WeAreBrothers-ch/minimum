@@ -61,7 +61,11 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   largeur ; carrée ou en largeur, le texte sur la bande verte dessous ; en
   hauteur, la photo remplit le flyer (un peu recadrée si elle n'est pas en
   2:3) et le texte s'écrit dessus, en bas, chaque ligne sur sa bande de
-  vert (voir LISEZ-MOI.md à la racine). Avant :
+  vert (voir LISEZ-MOI.md à la racine). Le fond est vert acide, ou rose,
+  orange ou bleu fluo : la case « Couleur du flyer » (15.12.2026,
+  `minimum/flyer/couleurs.ts`, `champCouleurFlyer` dans
+  `minimum/schema/commun.ts`) ; l'onglet « Flyer » et le visuel Instagram
+  la reprennent. Avant :
   selon le format de la photo, lu tout seul : en hauteur, un flyer en 2:3,
   la forme d'une affiche de film, la photo le remplit et tout le texte
   s'écrit dessus, en bas ; carrée ou en largeur, un flyer carré, la photo
@@ -70,7 +74,7 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   d'une photo carrée (13.12.2026, comme le client l'a écrit ; du 12 au
   13.12.2026, tous les flyers étaient en 2:3 ; le cadre dessiné du
   09.12.2026 est retiré depuis le 11.12.2026). Le Studio en ligne a ces
-  aides depuis son redéploiement du 13.12.2026 (demandé par Eliott). Les champs l'expliquent
+  aides depuis son redéploiement du 15.12.2026 (demandé par Eliott). Les champs l'expliquent
   (« Photo du flyer » sur un live, « Affiche » sur une soirée), et
   l'**onglet « Flyer »** d'une fiche montre le flyer pendant qu'on la
   remplit, même avant de publier, et à côté, en clair, pourquoi il a

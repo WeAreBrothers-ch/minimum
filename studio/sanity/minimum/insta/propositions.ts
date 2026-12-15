@@ -5,6 +5,7 @@
 import { aujourdhui, jourEnLettres } from "../dates";
 import { heureFlyer } from "./rendu";
 import type { ImageVisuel, Visuel } from "./rendu";
+import { fondDuFlyer } from "../flyer/couleurs";
 
 export interface Proposition {
   cle: string;
@@ -72,6 +73,8 @@ export interface SoireeLue {
   presentation?: string[] | null;
   /** « Entrée libre ». */
   entree?: string | null;
+  /** Le fond du flyer : vert, rose, orange ou bleu (flyer/couleurs.ts). */
+  couleurDuFlyer?: string | null;
 }
 
 export interface FilmLu {
@@ -106,6 +109,8 @@ export interface EmissionLue {
   entree?: string | null;
   /** L'image garde ses couleurs (sinon : noir et blanc). */
   couleur?: boolean | null;
+  /** Le fond du flyer : vert, rose, orange ou bleu (flyer/couleurs.ts). */
+  couleurDuFlyer?: string | null;
   date?: string | null;
   heure?: string | null;
   duree?: number | null;
@@ -243,9 +248,10 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
       fichier: fichier(soiree.date, titre),
       conseils,
       visuel: {
-        /* Le flyer de la soirée, comme sur le site (js/flyer.js) : sur l'aplat vert l'accroche ou le nom, qui
+        /* Le flyer de la soirée, comme sur le site (js/flyer.js) : sur l'aplat (vert, ou la couleur choisie) l'accroche ou le nom, qui
            et d'où, « @Minimum » ; sur l'affiche, en couleur, le jour, les heures, le prix. Sans étiquette. */
         gabarit: "flyer",
+        fond: fondDuFlyer(soiree.couleurDuFlyer),
         etiquette: etatSoiree(soiree),
         image: affiche,
         titre: texte(soiree.accroche) ?? titre,
@@ -291,6 +297,7 @@ export function propositionsSoiree(soiree: SoireeLue, reglages: Reglages, prefix
         /* Le flyer d'un passage : le nom de l'artiste, la soirée (ou d'où il vient), « @Minimum » ; sur la
            photo, le jour, le type de passage (« DJ set ») et l'heure, comme la formule d'un live. */
         gabarit: "flyer",
+        fond: fondDuFlyer(soiree.couleurDuFlyer),
         etiquette: etatSoiree(soiree),
         image: photo ?? affiche,
         titre: nom,
@@ -437,7 +444,7 @@ export function heureDeFin(heure: unknown, duree: unknown): string | null {
   return `${String(Math.floor(fin / 60)).padStart(2, "0")}:${String(fin % 60).padStart(2, "0")}`;
 }
 
-/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : sur l'aplat vert le nom ou l'accroche, qui
+/** Le flyer d'un live, tel que le site le compose (js/flyer.js) : sur l'aplat (vert, ou la couleur choisie) le nom ou l'accroche, qui
     et d'où, « @Minimum » ; sur l'image, le jour, la formule et les heures, le prix. Tout à une seule taille. */
 export function propositionsEmission(live: EmissionLue, reglages: Reglages): Proposition[] {
   const artiste = live.artiste ?? {};
@@ -453,7 +460,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
   /* Comme sur le site : un portrait en noir et blanc ; une image de l'artiste (« couleur ») garde ses couleurs. */
   const visuel = live.visuel?.url ? image(live.visuel, "couvrir", !live.couleur) : portrait(artiste.photo);
   const conseils: string[] = [];
-  if (!visuel) conseils.push("Sans portrait, le flyer n'est que l'aplat vert et le texte : ajoutez le portrait de l'artiste.");
+  if (!visuel) conseils.push("Sans portrait, le flyer n'est que l'aplat de couleur et le texte : ajoutez le portrait de l'artiste.");
   if (!jour) conseils.push("Le live n'a pas encore de date.");
   conseils.push(...conseilNettete(live.visuel ?? artiste.photo, "Le portrait"));
   if (passe && !aRevoir) conseils.push("Ce live est passé et n'a pas d'adresse YouTube : le post l'annonce encore comme à venir.");
@@ -465,6 +472,7 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
       conseils,
       visuel: {
         gabarit: "flyer",
+        fond: fondDuFlyer(live.couleurDuFlyer),
         /* Comme sur le site : pas d'étiquette « Live YouTube » ; seulement « À revoir » une fois le live passé. */
         etiquette: aRevoir ? { texte: "À revoir", teinte: "musique" } : null,
         image: visuel,

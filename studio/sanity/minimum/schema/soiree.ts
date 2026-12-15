@@ -2,7 +2,7 @@ import { MoonIcon } from "@sanity/icons";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
 import { jourEnLettres } from "../dates";
-import { ETATS_VENTE, FIELDSET_ADRESSE, champAdresse, heureValide } from "./commun";
+import { ETATS_VENTE, FIELDSET_ADRESSE, champAdresse, champCouleurFlyer, heureValide } from "./commun";
 
 export const soiree = defineType({
   name: "soiree",
@@ -32,7 +32,7 @@ export const soiree = defineType({
       type: "string",
       group: "soiree",
       placeholder: "#southgardenlovesyou",
-      description: "Écrite sur le flyer à la place du nom, presque de bout en bout, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et tout le texte avec elle : il est à la même taille).",
+      description: "Écrite sur le flyer à la place du nom (le nom n'y est alors plus), presque de bout en bout : un mot ou deux, pas une phrase, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et tout le texte avec elle : il est à la même taille).",
       validation: (rule) => rule.max(40).warning("Très long : tout le texte du flyer rapetisse pour que ce mot tienne dans la largeur."),
     }),
     defineField({
@@ -52,8 +52,9 @@ export const soiree = defineType({
       type: "imageMinimum",
       group: "soiree",
       description:
-        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul (rien à choisir). Le flyer est toujours en 2:3, de la taille des affiches de film, et la photo y a toujours toute la largeur, sans bord à côté. Une photo carrée ou en largeur est en haut, entière ; dessous, la bande verte qui complète le flyer, avec tout le texte en noir : le nom en premier, presque de bout en bout, le haut de ses lettres collé au bord de la photo, puis le reste, collé dessous, à la même taille (il rapetisse s'il y a beaucoup de lignes). Une photo en hauteur remplit tout le flyer, un peu recadrée si elle n'est pas en 2:3 (sur les côtés ; le bas d'une story), et le texte s'écrit dessus, en bas, chaque ligne sur sa bande verte. Tout en capitales ; un nom trop long passe sur deux lignes. Les flyers sont vert acide. L'onglet « Flyer » le montre pendant que vous remplissez. Le flyer écrit le nom (ou l'accroche), qui et d'où, « @Minimum », le jour, les heures et le prix. Sans affiche, le flyer n'a que le texte.",
+        "Le flyer de la soirée, sur le mur Musique de l'accueil et sur la page Musique ; l'affiche elle-même sur la fiche de la soirée et les posts Instagram. Une photo et le texte, et le site fait le flyer tout seul (rien à choisir). Le flyer est toujours en 2:3, de la taille des affiches de film, et la photo y a toujours toute la largeur, sans bord à côté. Une photo carrée ou en largeur est en haut, entière ; dessous, la bande de couleur qui complète le flyer, avec tout le texte en noir : le nom en premier, presque de bout en bout, le haut de ses lettres collé au bord de la photo, puis le reste, collé dessous, à la même taille (il rapetisse s'il y a beaucoup de lignes). Une photo en hauteur remplit tout le flyer, un peu recadrée si elle n'est pas en 2:3 (sur les côtés ; le bas d'une story), et le texte s'écrit dessus, en bas, chaque ligne sur sa bande de couleur. Tout en capitales ; un nom trop long passe sur deux lignes. Le flyer est vert acide, ou rose, orange ou bleu fluo (« Couleur du flyer »). L'onglet « Flyer » le montre pendant que vous remplissez. Le flyer écrit le nom (ou l'accroche), qui et d'où, « @Minimum », le jour, les heures et le prix. Sans affiche, le flyer n'a que le texte.",
     }),
+    champCouleurFlyer("soiree"),
     defineField({
       name: "date",
       title: "Date",

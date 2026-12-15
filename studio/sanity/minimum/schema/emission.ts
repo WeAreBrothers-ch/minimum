@@ -2,7 +2,7 @@ import { PlayIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 import { jourEnLettres } from "../dates";
-import { heureValide } from "./commun";
+import { champCouleurFlyer, heureValide } from "./commun";
 
 /** Reconnaît une adresse YouTube : youtube.com/live/…, watch?v=…, youtu.be/… */
 const YOUTUBE = /^https:\/\/(www\.|m\.)?(youtube\.com\/(live\/|watch\?|embed\/)|youtu\.be\/)/;
@@ -48,7 +48,7 @@ export const emission = defineType({
       title: "Accroche (facultatif)",
       type: "string",
       placeholder: "#southgardenlovesyou",
-      description: "Écrite sur le flyer à la place du nom, presque de bout en bout, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et tout le texte avec elle : il est à la même taille).",
+      description: "Écrite sur le flyer à la place du nom (le nom n'y est alors plus), presque de bout en bout : un mot ou deux, pas une phrase, ex. « #southgardenlovesyou ». Laissez vide pour écrire le nom. Plus elle est longue, plus elle est petite (et tout le texte avec elle : il est à la même taille).",
       validation: (rule) => rule.max(40).warning("Très long : tout le texte du flyer rapetisse pour que ce mot tienne dans la largeur."),
     }),
     defineField({
@@ -66,7 +66,7 @@ export const emission = defineType({
       title: "Photo du flyer",
       type: "imageMinimum",
       description:
-        "Une photo et le texte, et le site fait le flyer tout seul (rien à choisir). Le flyer est toujours en 2:3, de la taille des affiches de film, et la photo y a toujours toute la largeur, sans bord à côté. Une photo carrée ou en largeur est en haut, entière ; dessous, la bande verte qui complète le flyer, avec tout le texte en noir : le nom en premier, presque de bout en bout, le haut de ses lettres collé au bord de la photo, puis le reste, collé dessous, à la même taille (il rapetisse s'il y a beaucoup de lignes). Une photo en hauteur remplit tout le flyer, un peu recadrée si elle n'est pas en 2:3 (sur les côtés ; le bas d'une story), et le texte s'écrit dessus, en bas, chaque ligne sur sa bande verte. Tout en capitales ; un nom trop long passe sur deux lignes. Les flyers sont vert acide. L'onglet « Flyer » le montre pendant que vous remplissez. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage (pour le post Instagram). Sans photo, le flyer n'a que le texte.",
+        "Une photo et le texte, et le site fait le flyer tout seul (rien à choisir). Le flyer est toujours en 2:3, de la taille des affiches de film, et la photo y a toujours toute la largeur, sans bord à côté. Une photo carrée ou en largeur est en haut, entière ; dessous, la bande de couleur qui complète le flyer, avec tout le texte en noir : le nom en premier, presque de bout en bout, le haut de ses lettres collé au bord de la photo, puis le reste, collé dessous, à la même taille (il rapetisse s'il y a beaucoup de lignes). Une photo en hauteur remplit tout le flyer, un peu recadrée si elle n'est pas en 2:3 (sur les côtés ; le bas d'une story), et le texte s'écrit dessus, en bas, chaque ligne sur sa bande de couleur. Tout en capitales ; un nom trop long passe sur deux lignes. Le flyer est vert acide, ou rose, orange ou bleu fluo (« Couleur du flyer »). L'onglet « Flyer » le montre pendant que vous remplissez. Un portrait passe en noir et blanc (voir la case suivante). Réglez le point d'intérêt sur le visage (pour le post Instagram). Sans photo, le flyer n'a que le texte.",
     }),
     defineField({
       name: "couleur",
@@ -76,6 +76,7 @@ export const emission = defineType({
       description:
         "Un portrait passe en noir et blanc. Cochez pour une image de l'artiste qui garde ses couleurs (un flyer, un dessin, la photo de groupe de South Garden).",
     }),
+    champCouleurFlyer(),
     defineField({
       name: "date",
       title: "Jour",

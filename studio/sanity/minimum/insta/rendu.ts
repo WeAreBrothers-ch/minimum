@@ -10,7 +10,8 @@
      texte à une seule taille, en capitales. Pas d'étiquette, sauf un état
      (« À revoir », « Complet », « Annulée »), en noir, à la même taille.
      Le portrait d'un artiste est en noir et blanc, l'affiche d'une soirée
-     en couleur. Sans image : l'aplat vert fait tout le visuel.
+     en couleur. Sans image : l'aplat vert fait tout le visuel. L'aplat prend la couleur choisie sur la fiche
+     (« Couleur du flyer » : vert acide, rose, orange ou bleu fluo, le client, 15.12.2026).
 
    - « fiche », pour le cinéma et les événements : fond blanc, l'affiche
      entière, l'étiquette rouge du cinéma, le titre, la ligne de tirets,
@@ -52,6 +53,8 @@ export interface Visuel {
   blocs?: { qui: string[]; quand: string[]; entree: string | null } | null;
   /** Fiche : à droite du nom du lieu, en bas, le compte Instagram ou le lieu. Le flyer n'a pas de pied : « @MINIMUM » est dans son texte. */
   pied: string;
+  /** Flyer : son fond, la couleur choisie sur la fiche (flyer/couleurs.ts) ; sans elle, le vert acide. */
+  fond?: string | null;
 }
 
 export const FORMATS: Record<Format, { nom: string; largeur: number; hauteur: number; haut: number; bas: number }> = {
@@ -356,7 +359,8 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
   /* La ligne de base d'une ligne de texte, dans sa hauteur d'interligne (line-height: 1.05 d'Archivo). */
   const base = taille * 0.86;
 
-  ctx.fillStyle = VERT_FLYER;
+  const fond = visuel.fond ?? VERT_FLYER;
+  ctx.fillStyle = fond;
   ctx.fillRect(0, 0, largeur, hauteur);
 
   let encrePhoto = NOIR;
@@ -380,7 +384,7 @@ function dessinerFlyer(ctx: CanvasRenderingContext2D, visuel: Visuel, format: Fo
       const marge = Math.round(taille * 0.18);
       ctx.fillStyle = NOIR;
       ctx.fillRect(air - marge, y, ctx.measureText(ligne).width + 2 * marge, interligne);
-      ctx.fillStyle = VERT_FLYER;
+      ctx.fillStyle = fond;
     } else {
       ctx.fillStyle = NOIR;
     }
