@@ -22,7 +22,10 @@
      ne doit pas avoir de bord chelou »).
    - Dessous, la bande de couleur, avec tout le texte, en noir : le nom en
      premier, de bout en bout ; puis, collés dessous, qui et où, le jour,
-     les heures et le prix ; le vert qui reste est en bas. Elle prend toute
+     les heures et le prix ; dessous, le pied, toujours le même : le
+     vert sous le texte de South Garden (le client, 15.12.2026 : « le pied
+     de page bloqué à 25mm »), le texte rapetissant ou grandissant pour
+     s'y arrêter (js/flyer-forme.js, PIED). Elle prend toute
      la place que la photo laisse : le flyer garde sa forme, 2:3 comme une
      affiche de film, de la taille des affiches du mur (le client,
      13.12.2026).
@@ -31,11 +34,14 @@
      dessus, comme le titre du Temps (le client, 14.12.2026 : « le haut du
      texte collé à la limite de l'image »). La bande elle-même est
      transparente. Le texte fait 83 % de la taille où le nom irait de bout
-     en bout, « que ça respire mieux » ; le vert du bas grandit d'autant.
-   - Une photo en hauteur remplit tout le flyer et le texte s'écrit dessus,
-     en bas (flyer--dessus), comme le client l'avait écrit (« si l'image
-     est en portrait : on écrit dessus ») : chaque ligne sur sa bande de
-     vert, collée au bord gauche et au bas du flyer. Pas en 2:3, elle est
+     en bout, « que ça respire mieux », sous une photo en 4:3 (South
+     Garden) ; sous une photo carrée, moins, sous une photo en largeur,
+     plus, pour que le pied reste le même.
+   - Une photo en hauteur remplit le flyer jusqu'au pied et le texte
+     s'écrit dessus, en bas (flyer--dessus), comme le client l'avait écrit
+     (« si l'image est en portrait : on écrit dessus ») : chaque ligne sur
+     sa bande de vert, collée au bord gauche, la dernière posée sur le
+     pied, le même que sous South Garden (le client, 15.12.2026). Pas en 2:3, elle est
      un peu recadrée (les côtés ; le bas d'une story, sous le texte) :
      jamais de grande bande verte sous elle (Eliott, 15.12.2026).
    - Sans image, la bande fait tout le flyer, en 2:3, le nom en haut.
@@ -51,7 +57,7 @@
    taille du texte et dit s'il s'écrit sur la photo ; js/flyer.js les écrit
    en attributs (data-taille-*, un chiffre chacun) et en classe
    (flyer--dessus).
-   Les autres mesures (--air, l'interligne, la morsure) sont
+   Les autres mesures (--air, --pied, l'interligne, la morsure) sont
    aussi dans flyer-forme.js : elles doivent rester les mêmes. Au survol,
    rien. */
 
@@ -68,6 +74,11 @@
   container-type: inline-size;
   --fond-flyer: var(--vert-flyer);
   --air: 4cqi;
+  /* Le pied : le vert sous la dernière ligne du texte, toujours le même,
+     celui de South Garden (le client, 15.12.2026 : « quelle que soit
+     l'image merci de faire en sorte que le pied de page soit bloqué à
+     25mm ») ; PIED dans js/flyer-forme.js. */
+  --pied: 14.9cqi;
   /* La taille de tout le texte, le nom compris : les unités, les dixièmes
      et les centièmes, en pour cent de la largeur du flyer
      (js/flyer-forme.js) ; 7 % sans eux. */
@@ -176,7 +187,8 @@
 /* Toute la place que la photo laisse, jamais moins que son texte. Elle
    remonte sur la photo (--morsure) et passe devant ; sans fond, seul son
    texte mord sur l'image. Le texte se suit, sans écart : le vert qui reste
-   est en bas. Sans photo, elle fait tout le flyer. */
+   est en bas, le pied, de la même hauteur sous toutes les photos. Sans
+   photo, elle fait tout le flyer. */
 .flyer__bande {
   position: relative;
   z-index: 1;
@@ -204,14 +216,16 @@
 }
 
 /* ---------- Écrit sur la photo ---------- */
-/* Une photo en hauteur : elle remplit tout le flyer (recadrée au centre
-   sur les côtés, en haut pour une story), et le texte s'écrit dessus, en
-   bas, chaque ligne sur sa bande de vert, collée au bord gauche ; la
-   dernière touche le bas du flyer. La photo se voit autour, et le texte
-   se lit sur n'importe quelle photo. */
+/* Une photo en hauteur : elle remplit le flyer jusqu'au pied (recadrée au
+   centre sur les côtés, en haut pour une story), et le texte s'écrit
+   dessus, en bas, chaque ligne sur sa bande de couleur, collée au bord
+   gauche ; la dernière se pose sur le pied, de la même hauteur que sous
+   South Garden (le client, 15.12.2026 : « quelle que soit l'image »).
+   La photo se voit autour, et le texte se lit sur n'importe quelle
+   photo. */
 .flyer--dessus .flyer__photo {
   position: absolute;
-  inset: 0;
+  inset: 0 0 calc(var(--pied) - var(--air)) 0;
 }
 
 .flyer--dessus .flyer__image {
@@ -224,7 +238,7 @@
 .flyer--dessus .flyer__bande {
   flex: 0 0 auto;
   margin-top: auto;
-  padding: 0;
+  padding: 0 0 calc(var(--pied) - var(--air));
 }
 
 .flyer--dessus .flyer__nom > span,

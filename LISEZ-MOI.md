@@ -115,15 +115,21 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   est toujours en 2:3, de la taille des affiches de film (le client,
   13.12.2026 au soir), la bande complétant la forme. La photo y a
   toujours toute la largeur, sans bord de couleur à côté (Eliott,
-  15.12.2026) ; une photo en hauteur remplit tout le flyer (un peu
-  recadrée si elle n'est pas en 2:3) et le texte s'écrit dessus, en bas,
-  chaque ligne sur sa bande de vert (`flyer--dessus`, `js/flyer-forme.js`),
+  15.12.2026) ; une photo en hauteur remplit le flyer jusqu'au pied (un
+  peu recadrée si elle n'est pas en 2:3) et le texte s'écrit dessus, en
+  bas, posé sur le pied, chaque ligne sur sa bande de vert (`flyer--dessus`,
+  `js/flyer-forme.js`),
   comme le client l'avait écrit (« si l'image est en portrait : on écrit
   dessus ») ; jamais de grande bande verte sous elle (Eliott, 15.12.2026).
-  Sous une photo carrée ou en largeur, le texte rapetisse autant qu'il
-  faut pour tenir dans la bande : c'est la forme de la photo qui décide
-  du flyer (le client, 15.12.2026 : « j'aime l'idée que ça soit la taille
-  de l'image qui détermine le flyer »). Les flyers sont vert acide, ou,
+  Sous une photo carrée ou en largeur, le texte s'arrête toujours à la
+  même hauteur, au-dessus du même pied de vert que sur le flyer de South
+  Garden (`PIED`, `js/flyer-forme.js` ; le client, 15.12.2026 : « quelle
+  que soit l'image merci de faire en sorte que le pied de page soit
+  bloqué à 25mm ») : il rapetisse sous une photo carrée, grandit sous
+  une photo en largeur (le nom jusqu'à aller de bout en bout, au plus).
+  C'est la forme de la photo qui décide du flyer (le client, 15.12.2026 :
+  « j'aime l'idée que ça soit la taille de l'image qui détermine le
+  flyer »). Les flyers sont vert acide, ou,
   au choix dans Sanity (« Couleur du flyer », sur une soirée et un live),
   rose, orange ou bleu fluo (le client, 15.12.2026 : « C'est bien les 4
   couleurs ») : `js/flyer-couleurs.js`, les classes `flyer--rose`,

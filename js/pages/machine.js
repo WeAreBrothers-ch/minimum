@@ -68,7 +68,7 @@ const PHOTOS = Object.freeze([
 function miseEnPage(forme) {
   if (!forme.dessus)
     return "un flyer en 2:3, comme une affiche de film : la photo de toute la largeur, en haut ; dessous, la bande de couleur complète le format, avec tout le texte, le haut du nom collé au bord de la photo.";
-  return "un flyer en 2:3, comme une affiche de film : la photo, en hauteur, remplit tout le flyer (un peu recadrée si elle n’est pas en 2:3), et le texte s’écrit dessus, en bas, chaque ligne sur sa bande de couleur.";
+  return "un flyer en 2:3, comme une affiche de film : la photo, en hauteur, remplit le flyer jusqu’au pied (un peu recadrée si elle n’est pas en 2:3), et le texte s’écrit dessus, en bas, chaque ligne sur sa bande de couleur, posé sur le pied.";
 }
 
 /**
@@ -161,11 +161,11 @@ function pageHTML(racine) {
     `avec tout le texte, en noir : le nom, de bout en bout, puis, collés dessous, qui et d’où, «\u00a0@Minimum\u00a0», le jour, les heures et le prix. ` +
     `<strong>Le haut du nom touche le bord de la photo</strong>, comme un titre du Temps : la photo et la bande font un tout.</p>` +
     `<p>Le flyer est toujours <strong>en 2:3</strong>, de la taille des affiches de film à côté de lui. La bande complète la forme. ` +
-    `Une photo en hauteur <strong>remplit tout le flyer</strong> (un peu recadrée si elle n’est pas en 2:3) et le texte <strong>s’écrit dessus</strong>, en bas, ` +
+    `Une photo en hauteur <strong>remplit le flyer</strong> jusqu’au pied (un peu recadrée si elle n’est pas en 2:3) et le texte <strong>s’écrit dessus</strong>, en bas, ` +
     `chaque ligne sur sa bande de couleur.</p>` +
     `<p>Le fond est <strong>vert acide</strong>, ou, au choix, <strong>rose, orange ou bleu fluo</strong>.</p>` +
     `<p>Tout est en capitales, <strong>à la même taille</strong> : celle où le nom va de bout en bout. ` +
-    `Trop long pour une ligne, le nom passe sur deux. Pour tenir sous la photo, tout le texte rapetisse ensemble, un peu.</p>` +
+    `Trop long pour une ligne, le nom passe sur deux. Le texte s’arrête toujours à la même hauteur, au-dessus du même pied que sur le flyer de South Garden : sous une photo carrée, il rapetisse ; sous une photo en largeur, il grandit, le nom jusqu’à aller de bout en bout ; sur une photo en hauteur, il se pose sur le pied.</p>` +
     `<p>Le même texte, sur quatre photos :</p>` +
     `</div>` +
     `<ul class="machine__formats">${formats}</ul>` +

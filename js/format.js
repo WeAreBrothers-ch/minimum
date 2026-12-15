@@ -51,6 +51,15 @@ export function jourLongMajuscule(iso) {
   return texte.charAt(0).toUpperCase() + texte.slice(1);
 }
 
+/**
+ * « Jeudi 1er avril 2027 » : le jour, avec l’année.
+ * @param {string} iso
+ * @returns {string}
+ */
+export function jourLongAvecAnnee(iso) {
+  return `${jourLongMajuscule(iso)} ${lireDate(iso).getFullYear()}`;
+}
+
 const JOURS_COURTS = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
 const MOIS_COURTS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 

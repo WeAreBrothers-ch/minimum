@@ -129,8 +129,8 @@ export async function flyerEnJpeg(html) {
       const y = Math.round((caseP.top - cadre.top) * k);
       let l, h;
       if (flyer.classList.contains("flyer--dessus")) {
-        /* Une photo en hauteur remplit le flyer (cover), recadrée au centre
-           sur les côtés, en haut pour une story. */
+        /* Une photo en hauteur remplit le flyer jusqu’au pied (cover),
+           recadrée au centre sur les côtés, en haut pour une story. */
         const echelle = Math.max(caseP.width / image.naturalWidth, caseP.height / image.naturalHeight);
         const sl = caseP.width / echelle;
         const sh = caseP.height / echelle;

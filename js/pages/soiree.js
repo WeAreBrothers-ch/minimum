@@ -23,7 +23,7 @@
 import { caisseHTML } from "../billetterie/panneau-html.js";
 import { monterPanneau } from "../billetterie/panneau.js";
 import { chargerProgramme, soireeParId } from "../donnees.js";
-import { echapper, heureCourte, jourCourt, jourLongMajuscule } from "../format.js";
+import { echapper, heureCourte, jourCourt, jourLongAvecAnnee, jourLongMajuscule } from "../format.js";
 import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { heureFlyer } from "../flyer-heures.js";
 import { flyerSoireeHTML } from "../flyer.js";
@@ -52,7 +52,9 @@ const PLAN = GOOGLE_MAPS.lien;
  * dessous, serrés contre lui, le jour puis le prix d’entrée (le client,
  * 14.12.2026 : « réduire l’espace entre SOUTH GARDEN et VENDREDI 18
  * DÉCEMBRE et rajouter une 3e ligne avec ENTRÉE LIBRE (c’est une
- * information importante pour tous nos amis crevards) »). Le prix, c’est
+ * information importante pour tous nos amis crevards) »), avec l’année
+ * (le client, 15.12.2026, sur la soirée du 1er avril 2027 : « ici ça
+ * serait bien que l'année soit indiquée directement »). Le prix, c’est
  * la case « Entrée » de la fiche dans Sanity ; vide, la ligne saute.
  * Toute la case ramène à la page Musique (Eliott, 14.12.2026 : « et ça,
  * ça doit faire retourner à la page musique ») : un lien qui la couvre
@@ -67,7 +69,7 @@ function teteHTML(soiree) {
     `<header class="detail__tete">` +
     `<a class="soiree__retour" href="${echapper(racine)}musique/"><span class="visuellement-cache">Retour à la page Musique</span></a>` +
     `<h1 class="page__titre"><span class="masque"><span>${echapper(soiree.titre)}</span></span></h1>` +
-    `<div class="soiree__lignes"><p class="soiree__jour">${echapper(jourLongMajuscule(soiree.date))}</p>${entree}</div></header>`
+    `<div class="soiree__lignes"><p class="soiree__jour">${echapper(jourLongAvecAnnee(soiree.date))}</p>${entree}</div></header>`
   );
 }
 

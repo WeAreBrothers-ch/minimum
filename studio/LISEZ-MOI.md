@@ -59,9 +59,11 @@ adaptée le moins possible. Ce qui est propre à Minimum est dans
   entrée, et la formule d'un live), et le site fait le flyer tout seul.
   Aujourd'hui (15.12.2026) : toujours en 2:3, la photo de toute la
   largeur ; carrée ou en largeur, le texte sur la bande verte dessous ; en
-  hauteur, la photo remplit le flyer (un peu recadrée si elle n'est pas en
-  2:3) et le texte s'écrit dessus, en bas, chaque ligne sur sa bande de
-  vert (voir LISEZ-MOI.md à la racine). Le fond est vert acide, ou rose,
+  hauteur, la photo remplit le flyer jusqu'au pied (un peu recadrée si
+  elle n'est pas en 2:3) et le texte s'écrit dessus, en bas, chaque ligne
+  sur sa bande de vert ; le texte s'arrête toujours à la même hauteur,
+  au-dessus du même pied que sur le flyer de South Garden (voir
+  LISEZ-MOI.md à la racine). Le fond est vert acide, ou rose,
   orange ou bleu fluo : la case « Couleur du flyer » (15.12.2026,
   `minimum/flyer/couleurs.ts`, `champCouleurFlyer` dans
   `minimum/schema/commun.ts`) ; l'onglet « Flyer » et le visuel Instagram

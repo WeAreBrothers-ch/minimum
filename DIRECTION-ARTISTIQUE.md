@@ -107,6 +107,27 @@ Cette section remplace ce qui la contredit plus bas.
   en largeur, entière, en haut, et le texte dessous, plus petit s'il le
   faut (écrit dessus seulement s'il n'y tient pas, même à 4 % de la
   largeur : une dizaine de lignes et plus).
+- **Le pied du flyer bloqué, quelle que soit la photo** (« quelle que soit
+  l'image merci de faire en sorte que le pied de page soit bloqué à 25mm
+  comme sur le flyer de South Garden (c'est plus beau) », sur une photo
+  de la page Musique où le texte de Borat descendait presque au bas du
+  flyer). Le vert sous la dernière ligne a partout la hauteur de celui de
+  South Garden : 14,9 % de la largeur, le dixième du bas du flyer
+  (`PIED`, `js/flyer-forme.js`). Le texte prend la taille qui l'y arrête :
+  South Garden (4:3) ne change pas, 8,35 % ; Borat (carré) passe de
+  6,3 % à 4,88 % ; sous une photo en 3:2, il grandit (9,51 %) ; sous
+  une photo plus large encore, le nom va de bout en bout et n'ira pas
+  plus loin : le pied y reste un peu plus grand (21 % en 16:9). Si
+  beaucoup de lignes ne tiennent pas au-dessus du pied même à 4 %, sous
+  une photo carrée, le pied rétrécit plutôt que le texte ne passe sur la
+  photo. Sur une photo en hauteur (le nouveau Borat, en 2:3, « BORAT LIVE
+  SURPRISE »), la photo remplit le flyer jusqu'au pied et le texte écrit
+  dessus se pose sur le pied : son bas est aligné sur celui des autres
+  flyers du mur (`--pied`, `css/flyer.css`).
+- **L'année sur la fiche d'une soirée** (« ici ça serait bien que l'année
+  soit indiquée directement », sur la tête de la fiche de Borat,
+  « JEUDI 1ER AVRIL ») : la tête écrit « JEUDI 1ER AVRIL 2027 »
+  (`jourLongAvecAnnee`, `js/format.js`).
 
 ### Retours du client du 14.12.2026 (Laurent, par message)
 Cette section remplace ce qui la contredit plus bas, y compris les retours
@@ -331,7 +352,8 @@ Cette section remplace ce qui la contredit plus bas.
     toute la largeur ; une photo en hauteur remplit le flyer (un peu
     recadrée si elle n'est pas en 2:3) et le texte s'écrit dessus, en bas,
     chaque ligne sur sa bande de vert (« les grosses bandes comme ça
-    jamais, on dirait un bug »). L'après-midi, une photo bien
+    jamais, on dirait un bug ») ; depuis le soir du 15.12.2026, jusqu'au
+    pied, le même sous tous les flyers. L'après-midi, une photo bien
     plus large que haute faisait encore un flyer **carré** (« c'est les
     photos que les djays nous envoient qui déterminent la forme du
     flyer ») : sur le mur et la page Musique, il était plus petit que les
