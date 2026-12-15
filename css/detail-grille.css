@@ -40,9 +40,11 @@
 }
 
 /* Ordinateur : quatre colonnes, sur les quarts de la barre du haut.
-     ┌──────────────────────────────┬─────────┐
-     │ retour                        │ BILLETS │
-     │ TITRE                         │ (vert)  │
+     ┌────────────────────────────────────────┐
+     │ retour                                  │
+     ├──────────────────────────────┬─────────┤
+     │ TITRE                         │ BILLETS │
+     │                               │ (vert)  │
      ├─────────┬─────────┬───────────┴─────────┤
      │ AFFICHE │ repères │ synopsis            │
      │         │         │ ▶ bande-annonce     │
@@ -50,6 +52,9 @@
      ├─────────┴─────────┴─────────────────────┤
      │ SÉANCES : une case par séance           │
      └─────────────────────────────────────────┘
+   Le retour court sur toute la largeur : le trait sous lui est continu,
+   d'un bord à l'autre (demande du cinéma, 15.12.2026), et la case Billets
+   commence à la hauteur du titre.
    La rangée du milieu a la hauteur exacte de l'affiche : les repères
    s'étirent, la bande-annonce prend la place qui reste. Pas de grand blanc. */
 @media (min-width: 56rem) {
@@ -59,7 +64,7 @@
   }
 
   .detail > .detail__retour {
-    grid-column: 1 / 4;
+    grid-column: 1 / -1;
     grid-row: 1;
   }
 
@@ -70,7 +75,7 @@
 
   .detail > .detail__acheter {
     grid-column: 4;
-    grid-row: 1 / 3;
+    grid-row: 2;
   }
 
   .detail > .detail__affiche {
