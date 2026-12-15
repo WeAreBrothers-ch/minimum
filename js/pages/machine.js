@@ -125,10 +125,8 @@ function texteDeSoiree(texte) {
   const lignes = {};
   if (texte("accroche")) lignes.accroche = texte("accroche");
   if (texte("entree")) lignes.entree = texte("entree");
-  /* Annulée ou complète dans Sanity (« État de la vente ») : « ANNULÉ » ou
-     « COMPLET » sur la photo. */
-  const etat = texte("etat");
-  if (etat === "annule" || etat === "complet") lignes.etat = etat;
+  /* Annulée dans Sanity (« État de la vente ») : « ANNULÉ » sur la photo. */
+  if (texte("etat") === "annule") lignes.etat = "annule";
   const fond = lireChoixDeCouleur(texte("fond"));
   if (fond) lignes.couleurDuFlyer = fond;
   return lignes;
@@ -448,8 +446,6 @@ function apercuHTML(p, racine) {
   if (!texte("entree")) pourquoi.push("Pas de prix en bas : la case « Prix » est vide (par exemple « Entrée libre »).");
   if (soiree && texte("etat") === "annule")
     pourquoi.push("« ANNULÉ » sur la photo : la soirée est annulée (« État de la vente »). Le flyer reste sur le site jusqu’au jour de la soirée.");
-  if (soiree && texte("etat") === "complet")
-    pourquoi.push("« COMPLET » sur la photo : la soirée est complète (« État de la vente »).");
   if (manque.length) pourquoi.push(`Pas encore rempli : ${manque.join(", ")}. Le flyer met un exemple à la place.`);
 
   return (

@@ -182,19 +182,15 @@ verifier('l’onglet donne le recadrage et le point', [recadree.searchParams.get
 /* ---- Une soirée annulée : « ANNULÉ » sur la photo (le client, 15.12.2026) ---- */
 const annulee = new URL(adresseDuFlyer('soiree', {_id: 'b', title: 'Borat', status: 'annule', date: '2027-04-01'}))
 verifier('l’onglet dit qu’une soirée est annulée', annulee.searchParams.get('etat'), 'annule')
-verifier('des places disponibles : rien', new URL(adresseDuFlyer('soiree', {title: 'B', status: 'disponible'})).searchParams.has('etat'), false)
+verifier('une soirée complète : rien', new URL(adresseDuFlyer('soiree', {title: 'B', status: 'complet'})).searchParams.has('etat'), false)
 verifier('un live n’a pas d’état', new URL(adresseDuFlyer('emission', {title: 'L', status: 'annule'})).searchParams.has('etat'), false)
 const flyerSite = await chargerModule('../../js/flyer.js')
 const soireeAnnulee = {id: 'b', titre: 'Borat', date: '2027-04-01', heure: '22:00', fin: '02:00', description: null, lineUp: [], age: null, tarifs: [], affiche: {url: 'https://cdn.sanity.io/images/hvxsup1j/production/abc-447x447.jpg', alt: '', largeur: 447, hauteur: 447}, etat: 'annule'}
 const htmlAnnule = flyerSite.flyerSoireeHTML(soireeAnnulee, '../', {lien: '#'})
-verifier('le flyer du site écrit « Annulé » dans la photo', /<span class="flyer__photo">.*<span class="flyer__etat flyer__etat--annule" aria-hidden="true">Annulé<\/span><\/span>/.test(htmlAnnule), true)
+verifier('le flyer du site écrit « Annulé » dans la photo', /<span class="flyer__photo">.*<span class="flyer__annule" aria-hidden="true">Annulé<\/span><\/span>/.test(htmlAnnule), true)
 verifier('… et le dit aux lecteurs d’écran', htmlAnnule.includes('aria-label="Annulé : Borat'), true)
-verifier('une soirée ouverte : pas de « Annulé »', flyerSite.flyerSoireeHTML({...soireeAnnulee, etat: undefined}, '../', {lien: '#'}).includes('flyer__etat'), false)
-verifier('sans photo : « Annulé » en haut de la bande', flyerSite.flyerSoireeHTML({...soireeAnnulee, affiche: null}, '../', {lien: '#'}).includes('<span class="flyer__bande" aria-hidden="true"><span class="flyer__etat flyer__etat--annule"'), true)
-const htmlComplet = flyerSite.flyerSoireeHTML({...soireeAnnulee, etat: 'complet'}, '../', {lien: '#'})
-verifier('une soirée complète : « Complet » dans la photo', htmlComplet.includes('<span class="flyer__etat flyer__etat--complet" aria-hidden="true">Complet</span></span>'), true)
-verifier('… et le dit aux lecteurs d’écran', htmlComplet.includes('aria-label="Complet : Borat'), true)
-verifier('l’onglet dit qu’une soirée est complète', new URL(adresseDuFlyer('soiree', {_id: 'b', title: 'Borat', status: 'complet', date: '2027-04-01'})).searchParams.get('etat'), 'complet')
+verifier('une soirée ouverte : pas de « Annulé »', flyerSite.flyerSoireeHTML({...soireeAnnulee, etat: undefined}, '../', {lien: '#'}).includes('flyer__annule'), false)
+verifier('sans photo : « Annulé » en haut de la bande', flyerSite.flyerSoireeHTML({...soireeAnnulee, affiche: null}, '../', {lien: '#'}).includes('<span class="flyer__bande" aria-hidden="true"><span class="flyer__annule"'), true)
 
 /* ---- Le post Instagram : le flyer, avec le recadrage, l'état et le jour comme sur le site ---- */
 const insta = await chargerModule('../sanity/minimum/insta/propositions.ts')

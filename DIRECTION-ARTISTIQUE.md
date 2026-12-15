@@ -154,12 +154,11 @@ de l'après-midi.
   Eliott, « fais juste moitié moitié ». Sur ordinateur comme sur téléphone,
   deux moitiés dans le même ordre, sur toute la largeur ; sur ordinateur,
   chacune couvre deux colonnes de films (`css/cinema.css`).
-- **« COMPLET » sur le flyer d'une soirée complète** (« si j'annonce que la
-  soirée Borat est complète j'ai l'impression que ça ne change rien sur le
-  site ») : comme « ANNULÉ », en blanc, de bout en bout sur le bas de la
-  photo (18,25 % de la largeur, `.flyer__etat--complet`). La case Billets
-  de la fiche dit « Complet » ou « Annulée » au lieu de « Pas de vente en
-  ligne ».
+- **Une soirée complète : « Complet » dans la case Billets** (« si
+  j'annonce que la soirée Borat est complète j'ai l'impression que ça ne
+  change rien sur le site ») : la case dit « Complet » ou « Annulée » au
+  lieu de « Pas de vente en ligne ». Pas sur le flyer (Eliott : « je veux
+  pas que ce soit sur le flyer ») : seul « ANNULÉ » y va.
 - **Infos : la case « IBAN »** (avant « IBAN, carte de membre », « tu peux
   enlever Carte de membre après IBAN »).
 
