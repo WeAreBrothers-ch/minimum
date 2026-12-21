@@ -36,14 +36,19 @@ export function useDeplacementSeances(onFait: () => void, historique: Historique
       setSeanceGlissee(null)
       if (!portee) return
 
-      const deplacements: Deplacement[] = [{id: portee._id, vers: creneau}]
+      /* Chacune prend la place de l'autre telle quelle, heure choisie à la
+         main comprise ; posée sur une case libre, elle reprend l'heure
+         ordinaire de la case. */
+      const deplacements: Deplacement[] = [
+        {id: portee._id, vers: {...creneau, caseHoraire: occupant?.caseHoraire ?? null}},
+      ]
       if (occupant) {
         /* L'échange est un seul mouvement : les deux séances passent par
            l'instant où leurs horaires se croisent sans jamais rester à
            moitié permutées. */
         deplacements.push({
           id: occupant._id,
-          vers: {date: portee.date, heure: portee.heure, salle: portee.salle},
+          vers: {date: portee.date, heure: portee.heure, salle: portee.salle, caseHoraire: portee.caseHoraire ?? null},
         })
       }
 

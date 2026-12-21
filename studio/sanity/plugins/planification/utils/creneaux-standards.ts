@@ -28,6 +28,16 @@
    quart d'heure suivant, 21 h 30. L'heure réelle de chaque case se
    calcule dans enchainement.ts.
 
+   UNE HEURE CHOISIE À LA MAIN. Si le film d'avant est court, la
+   séance suivante peut partir plus tôt que sa vague : Islande finit à
+   16 h 17, Orwell peut commencer à 16 h 30 au lieu de 17 h (demande du
+   cinéma, 21 décembre 2026 : « une option pour volontairement changer
+   l'horaire, sans que cela soit considéré comme une séance spéciale »).
+   Par l'heure seule, 16 h 30 tomberait dans la tranche de 15 h, déjà
+   prise, et la séance filerait dans les « Séances particulières ». La
+   séance garde donc sa case dans « caseHoraire » (l'heure de sa vague,
+   « 17:00 ») : voir vagueChoisie, et heure-choisie.ts.
+
    Le Hall-Bar ne fait pas partie de cette grille : on n'y joue que
    pour un événement particulier, quelques fois par an. Ses séances
    apparaissent sous la grille du jour, mais aucun assistant ne va en
@@ -119,6 +129,43 @@ export const CRENEAUX_PAR_SEMAINE = DUREE_SEMAINE_JOURS * VAGUES_EN_SEMAINE.leng
 /** Une séance hors de la grille ordinaire : ni première, ni seconde vague. */
 export const HORS_GRILLE = -1
 
+/** Ce qu'il faut savoir d'une séance pour la ranger dans sa case. */
+export interface SeanceARanger {
+  date: string
+  heure: string
+  salle: string
+  /** La case gardée par une heure choisie à la main : l'heure de sa vague (« 17:00 »). */
+  caseHoraire?: string | null
+}
+
+/**
+ * Les heures entre lesquelles une séance peut partir sans quitter la case
+ * de cette vague, en minutes, bornes EXCLUES : après le départ de la vague
+ * d'avant, avant celui de la vague d'après. Une séance de la case de 17 h,
+ * un dimanche d'hiver, part entre 15:01 et 18:59.
+ */
+export function plageDeLaVague(vague: number, date: string): {apres: number; avant: number} {
+  const vagues = vaguesDuJour(date)
+  const precedente = vague > 0 ? heureEnMinutes(vagues[vague - 1]?.heureAuPlusTot ?? '') : null
+  const suivante = heureEnMinutes(vagues[vague + 1]?.heureAuPlusTot ?? '')
+  return {apres: precedente ?? -1, avant: suivante ?? 24 * 60}
+}
+
+/**
+ * La vague que la séance a gardée en choisissant son heure à la main, ou
+ * null. « caseHoraire » ne compte que si cette vague existe ce jour-là et
+ * que l'heure de la séance reste dans sa plage : une heure retapée plus
+ * tard dans la fiche, hors de la plage, se range de nouveau par l'heure.
+ */
+export function vagueChoisie(seance: SeanceARanger): number | null {
+  if (!seance.caseHoraire || !SALLES_STANDARD.includes(seance.salle as NomDeSalle)) return null
+  const vague = vaguesDuJour(seance.date).findIndex((v) => v.heureAuPlusTot === seance.caseHoraire)
+  const minutes = heureEnMinutes(seance.heure)
+  if (vague === -1 || minutes === null) return null
+  const {apres, avant} = plageDeLaVague(vague, seance.date)
+  return minutes > apres && minutes < avant ? vague : null
+}
+
 /**
  * À quelle vague appartient une séance ?
  *
@@ -128,9 +175,14 @@ export const HORS_GRILLE = -1
  * tranche : à partir de 19 h la première, à partir de 21 h la seconde
  * (17 h et 19 h le dimanche). Avant la première — une avant-première à
  * 18 h en semaine — on est hors grille.
+ *
+ * Sauf une séance dont l'heure a été choisie à la main : elle reste dans
+ * la case qu'elle a gardée (vagueChoisie), même partie avant sa vague.
  */
-export function vagueDeLaSeance(seance: {date: string; heure: string; salle: string}): number {
+export function vagueDeLaSeance(seance: SeanceARanger): number {
   if (!SALLES_STANDARD.includes(seance.salle as NomDeSalle)) return HORS_GRILLE
+  const choisie = vagueChoisie(seance)
+  if (choisie !== null) return choisie
   const minutes = heureEnMinutes(seance.heure)
   if (minutes === null) return HORS_GRILLE
   const vagues = vaguesDuJour(seance.date)
@@ -159,11 +211,7 @@ export function clefCreneau(creneau: CreneauOrdinaire): string {
 }
 
 /** La case sur laquelle tombe une séance existante. */
-export function creneauDeLaSeance(seance: {
-  date: string
-  heure: string
-  salle: string
-}): CreneauOrdinaire {
+export function creneauDeLaSeance(seance: SeanceARanger): CreneauOrdinaire {
   return {date: seance.date, salle: seance.salle, vague: vagueDeLaSeance(seance)}
 }
 

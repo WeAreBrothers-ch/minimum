@@ -39,6 +39,7 @@ import {AssistantsDeLaSemaine} from './AssistantsDeLaSemaine'
 import {BarreSemaine, type DialogOuvert} from './BarreSemaine'
 import {CompteurFilms} from './CompteurFilms'
 import {DialogFilmDuCreneau} from './DialogFilmDuCreneau'
+import {DialogHeureDeSeance} from './DialogHeureDeSeance'
 import {DialogSupprimerSeance} from './DialogSupprimerSeance'
 import {GrilleSemaine} from './GrilleSemaine'
 
@@ -55,6 +56,7 @@ export function PlanificationTool(): React.JSX.Element {
   const [dialogOuvert, setDialogOuvert] = useState<DialogOuvert>(null)
   const [choixDeFilm, setChoixDeFilm] = useState<ChoixDeFilm>(null)
   const [seanceASupprimer, setSeanceASupprimer] = useState<SeancePlanning | null>(null)
+  const [heureAChoisir, setHeureAChoisir] = useState<SeancePlanning | null>(null)
   const [suppressionEnCours, setSuppressionEnCours] = useState(false)
 
   const finSemaine = useMemo(() => finDeSemaine(debutSemaine), [debutSemaine])
@@ -84,6 +86,7 @@ export function PlanificationTool(): React.JSX.Element {
     () => ({
       onSupprimer: setSeanceASupprimer,
       onChangerFilm: (seance) => setChoixDeFilm({seance}),
+      onChangerHeure: setHeureAChoisir,
       onChangerDeSalle: (seance) => void changerDeSalle(seance),
       onAjouter: (creneau) => setChoixDeFilm({creneau}),
       onRetirerCaseSansFilm: (caseSansFilm) => void retirerCaseSansFilm(caseSansFilm),
@@ -165,7 +168,7 @@ export function PlanificationTool(): React.JSX.Element {
             cliquez une case vide pour la remplir — d'un film, ou de « Vacances », « Fermé pour
             travaux », « Joyeux Noël », « Bonne année », « Projection privée » (tous sauf la
             projection privée ferment la journée : l'agenda du site annonce « Cinéma fermé »). Les soirées du Club se créent dans Musique › « Soirées à venir » et
-            apparaissent ici à leur jour, sous « Club » ; un clic ouvre leur fiche. Menu ⋮ d'une séance pour changer son film. Tout est publié immédiatement sur
+            apparaissent ici à leur jour, sous « Club » ; un clic ouvre leur fiche. Menu ⋮ d'une séance pour changer son film, ou son heure : « Changer l'heure… » la fait partir plus tôt (ou plus tard) sans quitter sa case — après un film court, par exemple. Tout est publié immédiatement sur
             le site.
           </Text>
         </Stack>
@@ -184,6 +187,14 @@ export function PlanificationTool(): React.JSX.Element {
             films={films}
             cible={choixDeFilm}
             onFermer={fermerChoixDeFilm}
+            onFait={rafraichir}
+          />
+        )}
+        {heureAChoisir && (
+          <DialogHeureDeSeance
+            seance={heureAChoisir}
+            seances={seances}
+            onFermer={() => setHeureAChoisir(null)}
             onFait={rafraichir}
           />
         )}

@@ -28,6 +28,10 @@ export function recopier(seance: SeancePlanning, decalage: number): SeanceCandid
     date: ajouterJours(seance.date, decalage * 7),
     heure: seance.heure,
     salle: seance.salle,
+    /* Recopiée telle quelle, une heure choisie à la main garde sa case :
+       sans elle, Orwell à 16:30 derrière Islande tomberait la semaine
+       d'après dans les « Séances particulières ». */
+    ...(seance.caseHoraire ? {caseHoraire: seance.caseHoraire} : {}),
   }
 }
 

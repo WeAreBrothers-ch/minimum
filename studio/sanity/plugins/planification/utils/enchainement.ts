@@ -28,6 +28,11 @@
    qui n'était plus là : après avoir dupliqué une semaine et échangé
    des films, « Kalari Kid » restait à 21:15 derrière un film fini à
    20:26 (signalé par le cinéma, 29 septembre 2026).
+
+   Une séance dont l'heure a été choisie à la main (caseHoraire, voir
+   heure-choisie.ts) garde cette heure : on ne la ramène pas à celle de
+   sa vague. Seul un film d'avant qui déborderait sur elle la repousse,
+   au quart d'heure qui suit sa fin — elle reste alors « choisie ».
    ============================================================ */
 import {heureEnMinutes} from '../../../salles'
 import {DUREE_PAR_DEFAUT_MIN} from './conflits'
@@ -36,6 +41,7 @@ import {
   NOMBRE_DE_VAGUES,
   SALLES_STANDARD,
   heureDeLaVague,
+  vagueChoisie,
   vagueDeLaSeance,
 } from './creneaux-standards'
 import {formatJourCourt} from './dates'
@@ -61,6 +67,8 @@ export interface SeanceEnGrille {
   filmTitre: string
   /** Une avant-première ou une première : son heure est celle de la fiche du film. */
   evenement?: string | null
+  /** L'heure a été choisie à la main, pour la case de cette vague (« 17:00 »). */
+  caseHoraire?: string | null
 }
 
 /** « 21:15 » depuis 1275 minutes. Renvoie null si la séance déborde sur le lendemain. */
@@ -74,6 +82,16 @@ function finEnMinutes(seance: {heure: string; filmDuree: number | null}): number
   const debut = heureEnMinutes(seance.heure)
   if (debut === null) return null
   return debut + (seance.filmDuree ?? DUREE_PAR_DEFAUT_MIN)
+}
+
+/**
+ * Le plus tôt où une séance peut suivre celle-ci : le quart d'heure qui
+ * suit la fin du film (16:17 donne 16:30). Null si le film déborde sur le
+ * lendemain ou si son heure est illisible.
+ */
+export function heureApres(precedente: {heure: string; filmDuree: number | null}): string | null {
+  const fin = finEnMinutes(precedente)
+  return fin === null ? null : heureDepuisMinutes(auQuartDHeureSuivant(fin))
 }
 
 /**
@@ -154,7 +172,10 @@ export function recalagesNecessaires(seances: readonly SeanceEnGrille[]): Recala
          et sur le site : on ne la change pas en douce. Si le film d'avant
          déborde, la grille le montre en rouge. */
       if (estTenueParLaFiche(suivante)) continue
-      const attendue = heureDeDepart(vague, suivante.date, precedente)
+      const attendue =
+        vagueChoisie(suivante) === null
+          ? heureDeDepart(vague, suivante.date, precedente)
+          : heureChoisieTenable(suivante, precedente)
       const actuelle = heureEnMinutes(suivante.heure)
       const voulue = heureEnMinutes(attendue)
       if (actuelle === null || voulue === null || actuelle === voulue) continue
@@ -169,6 +190,20 @@ export function recalagesNecessaires(seances: readonly SeanceEnGrille[]): Recala
     }
   }
   return recalages
+}
+
+/**
+ * Une heure choisie à la main reste, sauf si le film d'avant n'est pas
+ * fini : la séance part alors au quart d'heure qui suit sa fin.
+ */
+function heureChoisieTenable(
+  seance: SeanceEnGrille,
+  precedente: {heure: string; filmDuree: number | null},
+): string {
+  const fin = finEnMinutes(precedente)
+  const debut = heureEnMinutes(seance.heure)
+  if (fin === null || debut === null || fin <= debut) return seance.heure
+  return heureDepuisMinutes(auQuartDHeureSuivant(fin)) ?? seance.heure
 }
 
 /** Une séance ramenée plus tôt, ou repoussée plus tard ? */

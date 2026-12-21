@@ -17,6 +17,8 @@ export interface Destination {
   date: string
   heure: string
   salle: string
+  /** L'heure de la place est choisie à la main, pour la case de cette vague (« 17:00 »). Absente : une heure ordinaire. */
+  caseHoraire?: string | null
 }
 
 /** Une séance et sa nouvelle place. */
@@ -56,8 +58,12 @@ export async function deplacerSeances(
     const publie = id.replace(/^drafts\./, '')
     for (const version of [publie, `drafts.${publie}`]) {
       if (!existants.includes(version)) continue
+      /* Une séance déplacée prend l'heure de sa nouvelle place, et ce qui
+         va avec : choisie à la main si la place l'était, ordinaire sinon. */
       transaction.patch(version, (patch) =>
-        patch.set({date: vers.date, time: vers.heure, room: vers.salle}),
+        vers.caseHoraire
+          ? patch.set({date: vers.date, time: vers.heure, room: vers.salle, caseHoraire: vers.caseHoraire})
+          : patch.set({date: vers.date, time: vers.heure, room: vers.salle}).unset(['caseHoraire']),
       )
     }
   }

@@ -1,6 +1,8 @@
 /**
  * Une séance dans la grille : heure, film, salle, alerte de conflit
- * et menu d'actions (ouvrir la fiche, changer le film, supprimer).
+ * et menu d'actions (changer l'heure, changer le film, ouvrir la fiche,
+ * supprimer). Une heure choisie à la main porte la pastille « Heure
+ * choisie » (voir utils/heure-choisie.ts).
  *
  * La carte s'attrape à la souris : on la prend et on la pose sur une
  * autre case. Le navigateur s'en charge tout seul (glisser-déposer
@@ -13,6 +15,7 @@
  * règle (jour, heure, salle). Une seule source pour son horaire.
  */
 import {
+  ClockIcon,
   DragHandleIcon,
   EditIcon,
   EllipsisVerticalIcon,
@@ -78,6 +81,10 @@ export function CarteSeance({
 
   const demanderSuppression = useCallback(
     () => actions.onSupprimer(seance),
+    [actions, seance],
+  )
+  const demanderChangementDHeure = useCallback(
+    () => actions.onChangerHeure(seance),
     [actions, seance],
   )
   const demanderChangementDeFilm = useCallback(
@@ -149,6 +156,15 @@ export function CarteSeance({
                 {projection}
               </Badge>
             )}
+            {!projection && seance.caseHoraire && (
+              <Badge
+                tone="default"
+                fontSize={0}
+                title={`Heure choisie à la main : la séance reste dans la case de ${seance.caseHoraire.replace(':00', ' h')}.`}
+              >
+                Heure choisie
+              </Badge>
+            )}
             {fin && (
               <Text size={0} muted>
                 → {fin.heure}
@@ -177,6 +193,11 @@ export function CarteSeance({
               </Menu>
             ) : (
               <Menu>
+                <MenuItem
+                  icon={ClockIcon}
+                  text="Changer l'heure…"
+                  onClick={demanderChangementDHeure}
+                />
                 <MenuItem
                   icon={TransferIcon}
                   text="Changer le film…"

@@ -24,7 +24,8 @@ const CHAMPS_SEANCE = `{
   "filmId": film._ref,
   "filmTitre": coalesce(film->title, "Film supprimé"),
   "filmDuree": film->duration,
-  "evenement": evenementDuFilm
+  "evenement": evenementDuFilm,
+  caseHoraire
 }`
 
 /**
@@ -103,6 +104,7 @@ export async function creerSeances(
       time: seance.heure,
       room: seance.salle,
       status: 'disponible',
+      ...(seance.caseHoraire ? {caseHoraire: seance.caseHoraire} : {}),
     })
   }
   await transaction.commit()

@@ -36,6 +36,8 @@ export interface SeancePlanning {
   /* « avant-premiere », « premiere » ou « projection-extraordinaire »
      quand la séance est tenue par la fiche du film (voir utils/projection-de-la-fiche.ts), sinon absent. */
   evenement?: string | null
+  /** L'heure a été choisie à la main, pour la case de cette vague (« 17:00 ») : voir utils/heure-choisie.ts. */
+  caseHoraire?: string | null
 }
 
 /**
@@ -73,6 +75,8 @@ export interface NouvelleSeance {
   date: string
   heure: string
   salle: string
+  /** Recopiée d'une séance à l'heure choisie à la main (« Dupliquer la semaine »). */
+  caseHoraire?: string | null
 }
 
 /** Une séance candidate à la création, avec les infos du film pour vérifier les conflits. */
@@ -114,6 +118,8 @@ import type {CreneauDate} from './utils/creneaux-standards'
 export interface ActionsPlanning {
   onSupprimer: (seance: SeancePlanning) => void
   onChangerFilm: (seance: SeancePlanning) => void
+  /** Ouvre le choix de l'heure de cette séance, sans qu'elle quitte sa case. */
+  onChangerHeure: (seance: SeancePlanning) => void
   /** Fait passer le film de cette séance dans l'autre salle, pour toute la semaine. */
   onChangerDeSalle: (seance: SeancePlanning) => void
   onAjouter: (creneau: CreneauDate) => void

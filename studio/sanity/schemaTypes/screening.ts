@@ -165,6 +165,18 @@ export const screening = defineType({
       description:
         "S'affiche à côté de l'heure sur l'agenda. Ex. « Séance suivie d'une rencontre », « Ciné-goûter dès 6 ans », « Copie restaurée ». Laissez vide pour une séance normale.",
     }),
+    /* Posée par la Planification (menu ⋮ › « Changer l'heure… »), jamais
+       à la main : l'heure de la séance a été choisie, et la séance garde sa
+       case de la grille. Voir plugins/planification/utils/heure-choisie.ts. */
+    defineField({
+      name: "caseHoraire",
+      title: "Heure choisie à la main, dans la case de",
+      type: "string",
+      readOnly: true,
+      hidden: ({ document }) => !document?.caseHoraire,
+      description:
+        "L'heure de cette séance a été choisie dans la Planification (menu ⋮ › « Changer l'heure… ») : elle reste dans cette case de la grille, n'est pas remise à l'heure habituelle et ne devient pas une séance particulière. Pour revenir à l'heure habituelle : même menu, « Remettre l'heure habituelle ».",
+    }),
     /* Posée par la publication de la fiche du film, jamais à la main :
        c'est elle qui fait de cette séance l'avant-première ou la
        première du film. Voir plugins/planification/utils/
