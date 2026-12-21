@@ -38,6 +38,8 @@ function soude(texte) {
 
 /**
  * La ligne du haut de la case de titre : la prochaine séance, ou la sortie.
+ * Un film à l’affiche entre deux séances dit qu’il n’en a pas de prévue,
+ * comme sa fiche.
  * @param {Film} film
  * @param {Programme} programme
  * @returns {string}
@@ -45,8 +47,8 @@ function soude(texte) {
 function statut(film, programme) {
   const prochaine = seancesAVenir(programme, film.id)[0];
   if (prochaine) return soude(`${jourCourt(prochaine.date)}, ${heureCourte(prochaine.heure)}`);
-  if (film.sortie) return soude(`Dès le ${jourCourt(film.sortie).toLowerCase()}`);
-  return estAnnonce(film, programme.aujourdhui) ? "Date à venir" : "";
+  if (!estAnnonce(film, programme.aujourdhui)) return "Pas de séance prévue";
+  return film.sortie ? soude(`Dès le ${jourCourt(film.sortie).toLowerCase()}`) : "Date à venir";
 }
 
 /**

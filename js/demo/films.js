@@ -30,7 +30,7 @@ export const TARIFS_CINEMA_DEMO = [
  */
 function film(film) {
   return {
-    avec: null, mention: null, bandeAnnonce: null, liens: [], prochainement: false, sortie: null, affiche: null,
+    avec: null, mention: null, bandeAnnonce: null, liens: [], aLAffiche: false, prochainement: false, sortie: null, affiche: null,
     titreOriginal: null, presence: null, presenceJour: null, photos: [],
     ...film,
   };

@@ -64,7 +64,8 @@ const REQUETE = `{
   },
   "films": *[_type == "film" && (
     _id in *[_type == "screening" && defined(date) && date >= $depuis].film._ref ||
-    "prochainement" in coalesce(statuts, [status])
+    "prochainement" in coalesce(statuts, [status]) ||
+    "a-laffiche" in coalesce(statuts, [status])
   )]{
     "id": ${ID_FILM}, "titre": title, director, duration, year, country, language, subtitles, ageRating,
     typeDeFilm, genres, synopsis, trailerUrl, presence, presenceDate, releaseDate,
@@ -207,6 +208,7 @@ function lireFilm(ligne) {
     mention: null,
     bandeAnnonce: lireAdresseWeb(ligne.trailerUrl),
     liens: [],
+    aLAffiche: statuts.includes("a-laffiche"),
     prochainement,
     sortie: prochainement ? lireDateIso(ligne.releaseDate) : null,
     affiche: null,

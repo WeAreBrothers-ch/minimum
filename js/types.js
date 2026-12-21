@@ -41,6 +41,9 @@
  * @property {string | null} mention      « Meilleur documentaire, Oscar 2026 »…
  * @property {string | null} bandeAnnonce Adresse YouTube ou Vimeo.
  * @property {Lien[]} liens
+ * @property {boolean} aLAffiche  La case « À l’affiche » cochée dans le Studio de MINIMUM (celle de Zinéma ne
+ *   compte pas : un film arrivé de Zinéma arrive « pas à l’affiche »). Un film coché se montre, même sans
+ *   séance à venir (voir estALAffiche, js/donnees.js).
  * @property {boolean} prochainement  La case « Prochainement » cochée dans le Studio de MINIMUM (pas celle de
  *   Zinéma) et pas « Terminé ». Un film annoncé se montre sans séance (voir estAnnonce, js/donnees.js).
  * @property {string | null} sortie   Date de sortie AAAA-MM-JJ (« releaseDate »), lue seulement si

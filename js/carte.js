@@ -26,9 +26,10 @@ import { sourcesImage } from "./images.js";
 /** @typedef {import("./types.js").Carte} Carte */
 /** @typedef {import("./types.js").Emission} Emission */
 /**
- * Le mur Cinéma : les films à l’affiche, du plus proche au plus lointain,
- * puis les films annoncés (« Prochainement »), avec ou sans séance, par date
- * de sortie. Un film sans séance et pas annoncé n’y est pas (js/donnees.js).
+ * Le mur Cinéma : les films à l’affiche, du plus proche au plus lointain
+ * (ceux sans séance prévue après les autres), puis les films annoncés
+ * (« Prochainement »), avec ou sans séance, par date de sortie. Un film sans
+ * séance, ni annoncé ni à l’affiche, n’y est pas (js/donnees.js).
  * @param {Programme} programme
  * @returns {Carte[]}
  */
@@ -42,8 +43,8 @@ export function cartesCinema(programme) {
   const aLAffiche = filmsALAffiche(programme)
     .map((film) => ({ film, seance: prochaine(film.id) }))
     .sort((a, b) =>
-      ((a.seance?.date ?? "") + (a.seance?.heure ?? "")).localeCompare(
-        (b.seance?.date ?? "") + (b.seance?.heure ?? "")
+      (a.seance ? a.seance.date + a.seance.heure : "9999").localeCompare(
+        b.seance ? b.seance.date + b.seance.heure : "9999"
       )
     )
     .map(({ film, seance }) => ({
@@ -52,7 +53,7 @@ export function cartesCinema(programme) {
       titre: film.titre,
       lien: `film/?id=${encodeURIComponent(film.id)}`,
       image: film.affiche,
-      ligne: seance ? `${jourLongMajuscule(seance.date)}, ${heureCourte(seance.heure)}` : film.realisation,
+      ligne: seance ? `${jourLongMajuscule(seance.date)}, ${heureCourte(seance.heure)}` : "Pas de séance prévue",
       etat: "À l’affiche",
       format: "23",
     }));

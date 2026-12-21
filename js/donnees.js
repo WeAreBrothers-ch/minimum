@@ -97,14 +97,30 @@ export function estAnnonce(film, aujourdhui) {
 }
 
 /**
- * Les films que le public peut voir (Eliott, 10.12.2026) :
+ * Le film est-il « À l’affiche » dans le Studio de MINIMUM aujourd’hui ?
+ * La case est cochée, ou le film annoncé est sorti (comme dans le Studio,
+ * « Prochainement » devient « À l’affiche » le jour de la sortie).
+ * @param {Film} film
+ * @param {string} aujourdhui
+ * @returns {boolean}
+ */
+export function estALAffiche(film, aujourdhui) {
+  return film.aLAffiche || (film.prochainement && !estAnnonce(film, aujourdhui));
+}
+
+/**
+ * Les films que le public peut voir :
  *   - ceux qui ont au moins une séance à venir, non annulée, dans la
- *     Planification de Minimum ;
+ *     Planification de Minimum (Eliott, 10.12.2026) ;
  *   - ceux que Minimum annonce (« Prochainement », voir estAnnonce), même
- *     sans séance : on les annonce justement avant de les programmer.
- * Tout autre film (arrivé de Zinéma, « À l’affiche » sans séance, sorti
- * sans être programmé…) n’est nulle part sur le site. Rien ne s’achète sans
- * séance : un film annoncé se montre, il ne se vend pas.
+ *     sans séance : on les annonce justement avant de les programmer ;
+ *   - ceux que Minimum a mis « À l’affiche » (estALAffiche), même sans
+ *     séance à venir (le cinéma, 21.12.2026 : Orwell, à l’affiche, avait
+ *     disparu du site entre deux séances). Pour qu’un film quitte le site,
+ *     on le passe « Terminé ».
+ * Tout autre film (arrivé de Zinéma et pas mis à l’affiche, « Terminé »…)
+ * n’est nulle part sur le site. Rien ne s’achète sans séance : un film sans
+ * séance se montre, il ne se vend pas.
  * @param {Programme} programme
  * @returns {Film[]}
  */
@@ -112,7 +128,9 @@ function filmsVisibles(programme) {
   const avecSeance = new Set(
     programme.seances.filter((s) => s.date >= programme.aujourdhui && s.etat !== "annule").map((s) => s.filmId)
   );
-  return programme.films.filter((f) => avecSeance.has(f.id) || estAnnonce(f, programme.aujourdhui));
+  return programme.films.filter(
+    (f) => avecSeance.has(f.id) || estAnnonce(f, programme.aujourdhui) || estALAffiche(f, programme.aujourdhui)
+  );
 }
 
 /**
@@ -161,8 +179,8 @@ export function soireeParId(programme, id) {
 /**
  * Retrouve un film par son identifiant. Sa fiche s’ouvre s’il a eu au moins
  * une séance dans la Planification de Minimum (même passée, pour les liens
- * déjà donnés) ou s’il est annoncé. Sinon elle dit « Film introuvable »
- * (voir filmsVisibles).
+ * déjà donnés), s’il est annoncé ou s’il est à l’affiche. Sinon elle dit
+ * « Film introuvable » (voir filmsVisibles).
  * @param {Programme} programme
  * @param {string} id
  * @returns {Film | undefined}
@@ -171,5 +189,7 @@ export function filmParId(programme, id) {
   const film = programme.films.find((f) => f.id === id);
   if (!film) return undefined;
   const aEuUneSeance = programme.seances.some((s) => s.filmId === id);
-  return aEuUneSeance || estAnnonce(film, programme.aujourdhui) ? film : undefined;
+  return aEuUneSeance || estAnnonce(film, programme.aujourdhui) || estALAffiche(film, programme.aujourdhui)
+    ? film
+    : undefined;
 }
