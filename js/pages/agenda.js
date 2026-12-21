@@ -28,6 +28,9 @@ import { decalerDate, echapper, heureCourte, jourCourt, jourLongMajuscule, lireD
 import { afficherErreur, zoneAremplir } from "./commun.js";
 import { lienFilm } from "./film-commun.js";
 
+/** Les jours fermés qui ne sont qu'un vœu : le libellé fait le titre. */
+const VOEUX = ["Joyeux Noël", "Bonne année"];
+
 /** @typedef {import("../types.js").Programme} Programme */
 
 /** @typedef {"cinema" | "musique"} Monde */
@@ -112,8 +115,11 @@ function rendezVous(programme) {
       monde: "musique",
     });
   }
+  /* Un vœu (« Joyeux Noël », « Bonne année ») s'écrit seul, en grand, sans
+     « Cinéma fermé » (le client, 21.12.2026). */
   for (const f of programme.fermetures) {
-    liste.push({ date: f.date, heure: "", titre: "Cinéma fermé", sous: f.libelle, lien: "", monde: "cinema" });
+    const voeu = VOEUX.includes(f.libelle);
+    liste.push({ date: f.date, heure: "", titre: voeu ? f.libelle : "Cinéma fermé", sous: voeu ? "" : f.libelle, lien: "", monde: "cinema" });
   }
   /* Une projection privée : la salle est prise, rien à voir ni à acheter.
      Le Club se nomme ; la salle de cinéma va de soi. */
