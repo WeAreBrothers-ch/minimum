@@ -43,6 +43,7 @@ const VOEUX = ["Joyeux Noël", "Bonne année"];
  * @property {string} titre
  * @property {string} sous     Une ligne de plus : réalisation, horaires, live.
  * @property {string} lien     Vide pour un jour de fermeture ou une projection privée : la ligne ne mène nulle part.
+ * @property {boolean} [voeu] Un jour fermé qui n’est qu’un vœu (« Joyeux Noël », « Bonne année ») : titre en noir.
  * @property {Monde} monde
  */
 
@@ -119,7 +120,7 @@ function rendezVous(programme) {
      « Cinéma fermé » (le client, 21.12.2026). */
   for (const f of programme.fermetures) {
     const voeu = VOEUX.includes(f.libelle);
-    liste.push({ date: f.date, heure: "", titre: voeu ? f.libelle : "Cinéma fermé", sous: voeu ? "" : f.libelle, lien: "", monde: "cinema" });
+    liste.push({ date: f.date, heure: "", titre: voeu ? f.libelle : "Cinéma fermé", sous: voeu ? "" : f.libelle, lien: "", monde: "cinema", voeu });
   }
   /* Une projection privée : la salle est prise, rien à voir ni à acheter.
      Le Club se nomme ; la salle de cinéma va de soi. */
@@ -143,7 +144,7 @@ function ligneHTML(r, racine) {
      ligne simple (sans heure pour un jour fermé). */
   const ouverture = r.lien
     ? `<a class="rdv rdv--${r.monde}" href="${echapper(racine + r.lien)}">`
-    : `<div class="rdv rdv--${r.monde} rdv--ferme">`;
+    : `<div class="rdv rdv--${r.monde} rdv--ferme${r.voeu ? " rdv--voeu" : ""}">`;
   const fermeture = r.lien ? "</a>" : "</div>";
   return (
     `<li>${ouverture}` +

@@ -183,6 +183,11 @@
   color: var(--gris-filtre);
 }
 
+/* « Joyeux Noël », « Bonne année » : en noir, comme un titre (le client, 21.12.2026). */
+.rdv--voeu .rdv__titre {
+  color: var(--encre);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .rdv:not(.rdv--ferme):hover {
     color: var(--fond);
