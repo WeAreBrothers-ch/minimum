@@ -163,8 +163,8 @@ export function PlanificationTool(): React.JSX.Element {
           <Text size={1} muted>
             Glissez une séance pour la déplacer (sur une case occupée, les deux films échangent),
             cliquez une case vide pour la remplir — d'un film, ou de « Vacances », « Fermé pour
-            travaux », « Projection privée » (les deux premiers ferment la journée : l'agenda du
-            site annonce « Cinéma fermé »). Les soirées du Club se créent dans Musique › « Soirées à venir » et
+            travaux », « Joyeux Noël », « Bonne année », « Projection privée » (tous sauf la
+            projection privée ferment la journée : l'agenda du site annonce « Cinéma fermé »). Les soirées du Club se créent dans Musique › « Soirées à venir » et
             apparaissent ici à leur jour, sous « Club » ; un clic ouvre leur fiche. Menu ⋮ d'une séance pour changer son film. Tout est publié immédiatement sur
             le site.
           </Text>

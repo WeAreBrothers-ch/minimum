@@ -31,7 +31,7 @@ import { lireFiche, lireImage, lireTexte, lireAdresseWeb, requeteSanity } from "
     de la Planification (« Pas de film »). La même liste que dans le Studio
     (studio/sanity/casesSansFilm.ts, toutLeJour) :
     studio/verifications/cases-sans-film.mjs vérifie qu’elles s’accordent. */
-export const LIBELLES_FERMETURE = ["Vacances", "Fermé pour travaux"];
+export const LIBELLES_FERMETURE = ["Vacances", "Fermé pour travaux", "Joyeux Noël", "Bonne année"];
 
 /** Jusqu’où remonter dans le passé : assez pour qu’un lien vers une séance
     ou une soirée récente s’ouvre encore, sans tout l’historique. */

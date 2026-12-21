@@ -27,12 +27,12 @@ export const sansFilm = defineType({
       title: "Quoi ?",
       type: "string",
       description:
-        "« Vacances » et « Fermé pour travaux » ferment toute la journée : l'agenda du site annonce « Cinéma fermé » ce jour-là, sans heure ni salle. « Projection privée » s'affiche à son heure, dans sa salle.",
+        "« Vacances », « Fermé pour travaux », « Joyeux Noël » et « Bonne année » ferment toute la journée : l'agenda du site annonce « Cinéma fermé » ce jour-là, sans heure ni salle. « Projection privée » s'affiche à son heure, dans sa salle.",
       options: {
         list: LIBELLES_SANS_FILM.map((libelle) => ({ title: libelle, value: libelle })),
         layout: "radio",
       },
-      validation: (Rule) => Rule.required().error("Choisissez « Projection privée », « Vacances » ou « Fermé pour travaux »."),
+      validation: (Rule) => Rule.required().error("Choisissez « Projection privée », « Vacances », « Fermé pour travaux », « Joyeux Noël » ou « Bonne année »."),
     }),
     defineField({
       name: "date",
@@ -45,7 +45,7 @@ export const sansFilm = defineType({
       name: "time",
       title: "Heure",
       type: "string",
-      description: "Sur 24 heures, avec deux points. Ex. 19:00. Pour les vacances ou les travaux, elle ne s'affiche pas.",
+      description: "Sur 24 heures, avec deux points. Ex. 19:00. Pour un jour fermé (vacances, travaux, Noël, Nouvel An), elle ne s'affiche pas.",
       validation: (Rule) =>
         Rule.required()
           .regex(/^([01]\d|2[0-3]):[0-5]\d$/, { name: "heure (HH:MM)" })
@@ -55,7 +55,7 @@ export const sansFilm = defineType({
       name: "room",
       title: "Salle",
       type: "string",
-      description: "Pour les vacances ou les travaux, elle ne s'affiche pas : tout le cinéma est fermé.",
+      description: "Pour un jour fermé (vacances, travaux, Noël, Nouvel An), elle ne s'affiche pas : tout le cinéma est fermé.",
       options: { list: listeDesSalles, layout: "radio" },
       initialValue: SALLES[0],
       validation: (Rule) => Rule.required(),
@@ -66,7 +66,7 @@ export const sansFilm = defineType({
       type: "boolean",
       initialValue: true,
       description:
-        "Cochée, le jour s'y écrit « Fermé pour travaux » (ou « Vacances »), à sa place dans le programme, comme un jour de séances ; une « Projection privée » y prend sa ligne, à son heure, dans sa salle. Décochée, seuls la grille et l'agenda du site le disent.",
+        "Cochée, le jour s'y écrit « Fermé pour travaux » (ou « Vacances », « Joyeux Noël », « Bonne année »), à sa place dans le programme, comme un jour de séances ; une « Projection privée » y prend sa ligne, à son heure, dans sa salle. Décochée, seuls la grille et l'agenda du site le disent.",
     }),
   ],
   orderings: [

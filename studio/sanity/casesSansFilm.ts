@@ -13,7 +13,7 @@
    fermetures.ts) et les projections privées (le client, 15.12.2026 ;
    voir newsletter/privees.ts).
 
-   Trois genres :
+   Cinq genres :
      - « Projection privée » tient sa salle, à son heure, comme
        un film le ferait ;
      - « Vacances » et « Fermé pour travaux » (demande du cinéma,
@@ -23,6 +23,10 @@
        dans aucune salle, et l'agenda du site l'annonce une seule
        fois, sans heure ni salle : « Cinéma fermé — Fermé pour
        travaux ».
+
+     - « Joyeux Noël » et « Bonne année » (le client, 21.12.2026 :
+       « je veux juste pouvoir souhaiter joyeux noël en guise de
+       fermeture ») ferment la journée comme « Vacances ».
 
    Pour en ajouter un, une ligne ici suffit côté Studio. Côté site,
    js/programme-sanity.js tient la liste des genres qui prennent
@@ -41,6 +45,8 @@ export const GENRES_SANS_FILM = [
   {libelle: 'Projection privée', toutLeJour: false},
   {libelle: 'Vacances', toutLeJour: true},
   {libelle: 'Fermé pour travaux', toutLeJour: true},
+  {libelle: 'Joyeux Noël', toutLeJour: true},
+  {libelle: 'Bonne année', toutLeJour: true},
 ] as const satisfies readonly GenreSansFilm[]
 
 export type LibelleSansFilm = (typeof GENRES_SANS_FILM)[number]['libelle']
