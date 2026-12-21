@@ -20,7 +20,7 @@
 import { caisseHTML, seancesHTML } from "../billetterie/panneau-html.js";
 import { monterPanneau } from "../billetterie/panneau.js";
 import { chargerProgrammeComplet, estAnnonce, filmParId, seancesAVenir } from "../donnees.js";
-import { duree, echapper, heureCourte, jourCourt, jourLong, jourLongMajuscule } from "../format.js";
+import { duree, echapper, heureCourte, jourCourt, jourLong, jourLongAvecAnnee, jourLongMajuscule } from "../format.js";
 import { bandeAnnonceHTML } from "./bande-annonce.js";
 import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { caseBilletsHTML, faitsHTML } from "./detail-cases.js";
@@ -34,14 +34,57 @@ import { liensHTML, photosHTML } from "./film-commun.js";
 const ETATS = /** @type {const} */ ({ complet: "Complet", annule: "Annulée" });
 
 /**
- * L’invité·e, avec son jour s’il ne vient qu’à une séance.
+ * La première (ou l’avant-première) du film, si elle est encore à venir.
  * @param {Film} film
+ * @param {string} aujourdhui
+ */
+function projectionAVenir(film, aujourdhui) {
+  const p = film.projection;
+  return p && (!p.date || p.date >= aujourdhui) ? p : null;
+}
+
+/**
+ * Ce que la tête de la fiche dit de la première et de l’invité·e, comme le
+ * cinéma le veut (21.12.2026) : « Première en présence de … », puis le jour
+ * et l’heure en dessous, ensemble (plus d’invité·e d’un côté et de jour
+ * tout en bas de l’autre).
+ * @param {Film} film
+ * @param {Programme} programme
+ * @returns {{ titre: string, quand: string } | null}
+ */
+function rendezVous(film, programme) {
+  const projection = projectionAVenir(film, programme.aujourdhui);
+  const invite = film.presence;
+  if (!projection && !invite) return null;
+  const memeJour = Boolean(projection && (!film.presenceJour || film.presenceJour === projection.date));
+  const titre = projection
+    ? memeJour && invite
+      ? `${projection.nom} en présence de ${invite}`
+      : projection.nom
+    : `En présence de ${invite}`;
+  const jour = projection ? projection.date : film.presenceJour;
+  const seance = jour ? seancesAVenir(programme, film.id).find((s) => s.date === jour) : undefined;
+  const heure = (projection && projection.heure) || seance?.heure || null;
+  const quand = jour ? `${jourLongAvecAnnee(jour)}${heure ? `, ${heureCourte(heure)}` : ""}` : "";
+  const suite =
+    projection && invite && !memeJour
+      ? ` · En présence de ${invite}${film.presenceJour ? `, ${jourLong(film.presenceJour)}` : ""}`
+      : "";
+  return { titre: titre + suite, quand };
+}
+
+/**
+ * @param {Film} film
+ * @param {Programme} programme
  * @returns {string}
  */
-function presenceHTML(film) {
-  if (!film.presence) return "";
-  const jour = film.presenceJour ? `, ${jourLong(film.presenceJour)}` : "";
-  return `<p class="detail__mention">En présence de ${echapper(film.presence)}${echapper(jour)}</p>`;
+function presenceHTML(film, programme) {
+  const rdv = rendezVous(film, programme);
+  if (!rdv) return "";
+  return (
+    `<p class="detail__mention">${echapper(rdv.titre)}</p>` +
+    (rdv.quand ? `<p class="detail__mention">${echapper(rdv.quand)}</p>` : "")
+  );
 }
 
 /**
@@ -57,7 +100,10 @@ function presenceHTML(film) {
 function teteHTML(film, programme, options) {
   const racine = document.body.dataset.racine ?? "";
   /* Comme sur le mur et la page Cinéma (js/donnees.js) : annoncé, même avec ses séances, jusqu’à sa sortie. */
-  const etat = estAnnonce(film, programme.aujourdhui)
+  const projection = projectionAVenir(film, programme.aujourdhui);
+  const etat = projection
+    ? projection.nom
+    : estAnnonce(film, programme.aujourdhui)
     ? film.sortie
       ? `Sortie le ${jourLong(film.sortie)}`
       : "Prochainement"
@@ -72,7 +118,7 @@ function teteHTML(film, programme, options) {
     `<p class="detail__ligne">Un film de ${echapper(film.realisation)}</p>` +
     `<p class="detail__etat"><span class="pastille pastille--etat">${echapper(etat)}</span>` +
     (film.mention ? `<span class="detail__mention">${echapper(film.mention)}</span>` : "") +
-    `</p>${presenceHTML(film)}</header>`
+    `</p>${presenceHTML(film, programme)}</header>`
   );
 }
 
@@ -130,6 +176,21 @@ function ficheHTML(film, programme, options) {
 }
 
 /**
+ * La séance de la première dit « Première en présence de … » ; l’invité·e
+ * d’un autre jour, « En présence de … ».
+ * @param {Film} film
+ * @param {string} date
+ * @param {string} aujourdhui
+ * @returns {string | null}
+ */
+function mentionDeLaSeance(film, date, aujourdhui) {
+  const projection = projectionAVenir(film, aujourdhui);
+  const invite = film.presence && (!film.presenceJour || film.presenceJour === date) ? film.presence : null;
+  if (projection && projection.date === date) return invite ? `${projection.nom} en présence de ${invite}` : projection.nom;
+  return invite && film.presenceJour === date ? `En présence de ${invite}` : null;
+}
+
+/**
  * @param {Film} film
  * @param {Seance[]} seances
  * @param {Programme} programme
@@ -145,7 +206,7 @@ function optionsAchat(film, seances, programme) {
       court: jourCourt(s.date),
       heure: heureCourte(s.heure),
       indisponible: s.etat ? ETATS[s.etat] : null,
-      mention: film.presence && film.presenceJour === s.date ? `En présence de ${film.presence}` : null,
+      mention: mentionDeLaSeance(film, s.date, programme.aujourdhui),
     })),
     choisi: new URLSearchParams(location.search).get("seance"),
     tarifs: programme.tarifsCinema,

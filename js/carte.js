@@ -54,7 +54,11 @@ export function cartesCinema(programme) {
       lien: `film/?id=${encodeURIComponent(film.id)}`,
       image: film.affiche,
       ligne: seance ? `${jourLongMajuscule(seance.date)}, ${heureCourte(seance.heure)}` : "Pas de séance prévue",
-      etat: "À l’affiche",
+      /* Une première à venir se dit « Première », pas « À l’affiche » (le cinéma, 21.12.2026). */
+      etat:
+        film.projection && (!film.projection.date || film.projection.date >= programme.aujourdhui)
+          ? film.projection.nom
+          : "À l’affiche",
       format: "23",
     }));
 

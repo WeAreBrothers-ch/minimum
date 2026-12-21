@@ -76,14 +76,15 @@ export function jourCourt(iso) {
 }
 
 /**
- * « 19 h », « 21 h 30 »
+ * « 19h00 », « 21h30 »
  * @param {string} heure HH:MM
  * @returns {string}
  */
 export function heureCourte(heure) {
   const [h, m] = heure.split(":");
-  const heures = String(Number(h));
-  return m && m !== "00" ? `${heures} h ${m}` : `${heures} h`;
+  /* « 19h00 » partout, minutes comprises (le cinéma, 21.12.2026 : « merci
+     de mettre partout 19H00 ou 19h00 pour unifier »). */
+  return `${Number(h)}h${m ?? "00"}`;
 }
 
 /**

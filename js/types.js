@@ -54,6 +54,15 @@
  *                                          « la réalisatrice Jeanne Dupont ».
  * @property {string | null} presenceJour   AAAA-MM-JJ. null : présent·e à toutes les séances.
  * @property {Image[]} photos               Images tirées du film.
+ * @property {Projection | null} [projection]  Une avant-première, une première ou une projection
+ *   extraordinaire cochée dans la fiche, avec son jour et son heure.
+ */
+
+/**
+ * @typedef {Object} Projection
+ * @property {string} nom     « Première », « Avant-première », « Projection extraordinaire ».
+ * @property {string | null} date   AAAA-MM-JJ
+ * @property {string | null} heure  HH:MM
  */
 
 /**

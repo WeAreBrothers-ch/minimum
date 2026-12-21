@@ -48,7 +48,7 @@ function statut(film, programme) {
   const prochaine = seancesAVenir(programme, film.id)[0];
   if (prochaine) return soude(`${jourCourt(prochaine.date)}, ${heureCourte(prochaine.heure)}`);
   if (!estAnnonce(film, programme.aujourdhui)) return "Pas de séance prévue";
-  return film.sortie ? soude(`Dès le ${jourCourt(film.sortie).toLowerCase()}`) : "Date à venir";
+  return film.sortie ? soude(`Sortie le ${jourCourt(film.sortie).toLowerCase()}`) : "Date à venir";
 }
 
 /**

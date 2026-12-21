@@ -68,7 +68,7 @@ const REQUETE = `{
     "a-laffiche" in coalesce(statuts, [status])
   )]{
     "id": ${ID_FILM}, "titre": title, director, duration, year, country, language, subtitles, ageRating,
-    typeDeFilm, genres, synopsis, trailerUrl, presence, presenceDate, releaseDate,
+    typeDeFilm, genres, synopsis, trailerUrl, presence, presenceDate, releaseDate, projectionDate, projectionHeure,
     "statuts": coalesce(statuts, [status]),
     ${image("affiche", "poster", '"Affiche du film " + ^.title')},
     "titreOriginal": originalTitle, "presse": presseUrl,
@@ -181,6 +181,38 @@ function lireTarifs(valeur) {
   return tarifs;
 }
 
+/* L'avant-première, la première, la projection extraordinaire : cochées dans
+   la fiche du film, avec leur jour et leur heure (le cinéma, 21.12.2026 : une
+   première ne doit plus se dire « À l'affiche »). */
+const PROJECTIONS = /** @type {const} */ ([
+  ["premiere", "Première"],
+  ["avant-premiere", "Avant-première"],
+  ["projection-extraordinaire", "Projection extraordinaire"],
+]);
+
+/**
+ * L’invité·e, sans le « (Première) en présence de » que le site écrit déjà,
+ * s’il a été tapé dans la case.
+ * @param {unknown} valeur
+ * @returns {string | null}
+ */
+function lireInvite(valeur) {
+  const texte = lireTexte(valeur);
+  if (!texte) return null;
+  return texte.replace(/^\s*(?:(?:avant-)?premi[eè]re\s+|projection extraordinaire\s+)?en pr[eé]sence d(?:e\s+|’|')/i, "").trim() || null;
+}
+
+/**
+ * @param {string[]} statuts
+ * @param {Record<string, unknown>} ligne
+ * @returns {import("./types.js").Projection | null}
+ */
+function lireProjection(statuts, ligne) {
+  const trouvee = PROJECTIONS.find(([cle]) => statuts.includes(cle));
+  if (!trouvee) return null;
+  return { nom: trouvee[1], date: lireDateIso(ligne.projectionDate), heure: lireHeure(ligne.projectionHeure) };
+}
+
 /**
  * @param {Record<string, unknown>} ligne
  * @returns {Film | null}
@@ -213,9 +245,10 @@ function lireFilm(ligne) {
     sortie: prochainement ? lireDateIso(ligne.releaseDate) : null,
     affiche: null,
     titreOriginal: null,
-    presence: lireTexte(ligne.presence),
+    presence: lireInvite(ligne.presence),
     presenceJour: lireDateIso(ligne.presenceDate),
     photos: [],
+    projection: lireProjection(statuts, ligne),
   };
   /* L’affiche, le titre original, les images et l’article de presse se
      lisent comme le catalogue les lit (sanity.js, catalogue.js). */
