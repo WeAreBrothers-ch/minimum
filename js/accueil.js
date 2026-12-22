@@ -241,7 +241,7 @@ function poserEntreAffiches(colonne, carre, depuis = 1) {
  * @returns {Carte[]}
  */
 function flyersDeLAccueil(musique) {
-  const soirees = musique.filter((c) => c.genre === "soiree");
+  const soirees = musique.filter((c) => c.genre === "soiree" || c.genre === "evenement");
   const premier =
     (FLYER_DE_L_ACCUEIL ? soirees.find((c) => c.soiree?.date === FLYER_DE_L_ACCUEIL) : undefined) ??
     soirees[0] ??

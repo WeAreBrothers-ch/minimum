@@ -80,6 +80,11 @@
   height: var(--hauteur-carre, auto);
 }
 
+/* L'affiche d'un événement en 3:4 (22.12.2026) : entière, pas rognée. */
+.moitie__colonne [data-format="34"] {
+  height: var(--hauteur-34, auto);
+}
+
 /* La case Budgette : son logo en bande (14.12.2026). */
 .moitie__colonne [data-format="bande"] {
   height: var(--hauteur-bande, auto);

@@ -488,3 +488,38 @@
     grid-row: 2 / -1;
   }
 }
+
+/* ---------- La page d'un événement (js/pages/evenement.js) ----------
+   Les mêmes cases, sans la case Billets. */
+.evenement__genre {
+  margin-top: var(--espace-2);
+  font-weight: var(--graisse-nom);
+  line-height: 1.15;
+}
+
+/* Le lien du cinéma prend la hauteur qui reste, comme le bouton du flyer. */
+.soiree__suite > .evenement__lien {
+  flex: 1 0 auto;
+}
+
+@media (min-width: 56rem) {
+  .detail.detail--evenement:not(.detail--paysage) {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .detail.detail--evenement:not(.detail--paysage) > .soiree__reperes {
+    grid-row: 2;
+  }
+
+  .detail.detail--evenement:not(.detail--paysage) > .soiree__suite {
+    grid-row: 3;
+  }
+
+  .detail.detail--evenement:not(.detail--paysage, :has(> .soiree__suite)) > .soiree__reperes {
+    grid-row: 2 / -1;
+  }
+
+  .detail.detail--evenement.detail--paysage > .detail__tete {
+    grid-column: 1 / -1;
+  }
+}

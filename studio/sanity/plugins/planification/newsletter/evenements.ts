@@ -51,6 +51,8 @@ export const REQUETE_EVENEMENTS = `*[_type == "evenement"
     "resume": excerpt,
     dateDebut,
     dateFin,
+    heureDebut,
+    heureFin,
     "rappel": rappelNewsletter == true,
     "imageRef": coalesce(imageAccueil.asset._ref, image.asset._ref),
     "rendezVous": rendezVous[defined(date)]{date, heure, salle}
@@ -106,6 +108,13 @@ export function evenementsAnnonces(
   )
 }
 
+/** Ses soirées notées ; sans elles, son premier jour à l'heure de début. */
+function soireesDe(evenement: EvenementNewsletter): DateDeRendezVous[] {
+  const notees = datesNotees(evenement)
+  if (notees.length || !evenement.dateDebut || !evenement.heureDebut) return notees
+  return [{date: evenement.dateDebut, heure: evenement.heureDebut, salle: null}]
+}
+
 /**
  * Les soirées des événements entre deux jours, en lignes du programme. Une
  * soirée sans heure n'y entre pas : la grille se lit à l'heure. Le type de
@@ -117,7 +126,7 @@ export function soireesEntre(
   fin: string,
 ): SeanceProgramme[] {
   return evenements.flatMap((evenement) =>
-    datesNotees(evenement)
+    soireesDe(evenement)
       .filter((rdv) => rdv.date >= debut && rdv.date <= fin && Boolean(rdv.heure?.trim()))
       .map((rdv) => ({
         date: rdv.date,

@@ -20,6 +20,7 @@ const PAGES = {
   infos: () => import("./pages/infos.js").then((m) => m.initInfos),
   film: () => import("./pages/film.js").then((m) => m.initFilm),
   soiree: () => import("./pages/soiree.js").then((m) => m.initSoiree),
+  evenement: () => import("./pages/evenement.js").then((m) => m.initEvenement),
   billet: () => import("./pages/billet.js").then((m) => m.initBillet),
   machine: () => import("./pages/machine.js").then((m) => m.initMachine),
 };

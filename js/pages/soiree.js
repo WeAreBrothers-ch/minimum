@@ -24,7 +24,7 @@ import { caisseHTML } from "../billetterie/panneau-html.js";
 import { monterPanneau } from "../billetterie/panneau.js";
 import { chargerProgramme, soireeParId } from "../donnees.js";
 import { echapper, heureCourte, jourCourt, jourLongAvecAnnee, jourLongMajuscule } from "../format.js";
-import { afficheHTML, afficherErreur, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
+import { afficheHTML, afficherErreur, ajusterTitre, allerALAncre, appliquerProportions, nommerPage, zoneAremplir } from "./commun.js";
 import { heureFlyer } from "../flyer-heures.js";
 import { flyerSoireeHTML } from "../flyer.js";
 import { boutonFlyerHTML, brancherFlyerJpeg } from "../flyer-jpeg.js";
@@ -213,39 +213,6 @@ function ficheHTML(soiree, options) {
     (suite ? `<section class="soiree__suite">${suite}</section>` : "") +
     `</article>${caisseHTML(options)}`
   );
-}
-
-/**
- * Le titre remplit sa case (css/soiree.css) ; si un mot est plus long
- * qu’elle (« ANNIVERSAIRE »), il rétrécit juste assez pour tenir, au lieu
- * d’être coupé au milieu. Refait quand la case change de largeur.
- * @param {HTMLElement} zone
- * @param {AbortSignal} signal
- */
-function ajusterTitre(zone, signal) {
-  const titre = zone.querySelector(".detail--soiree .page__titre");
-  const tete = titre?.parentElement;
-  if (!(titre instanceof HTMLElement) || !tete) return;
-  let largeur = -1;
-  const regler = () => {
-    titre.style.fontSize = "";
-    const place = titre.clientWidth;
-    const besoin = titre.scrollWidth;
-    if (place > 0 && besoin > place) {
-      const taille = Number.parseFloat(getComputedStyle(titre).fontSize);
-      titre.style.fontSize = `${Math.floor((taille * place) / besoin)}px`;
-    }
-  };
-  regler();
-  document.fonts?.ready.then(() => !signal.aborted && regler());
-  if (!("ResizeObserver" in window)) return;
-  const observateur = new ResizeObserver(() => {
-    if (tete.clientWidth === largeur) return;
-    largeur = tete.clientWidth;
-    regler();
-  });
-  observateur.observe(tete);
-  signal.addEventListener("abort", () => observateur.disconnect());
 }
 
 /**

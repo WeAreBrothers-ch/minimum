@@ -17,6 +17,7 @@
    hauteur entière en pixels (colonne.js). */
 
 import { filmsALAffiche, filmsAnnonces } from "./donnees.js";
+import { evenementsVisibles, heuresDeLEvenement, joursDeLEvenement } from "./evenements.js";
 import { echapper, heureCourte, jourLong, jourLongMajuscule } from "./format.js";
 import { locationHTML, promoHTML, reseauHTML, rubriqueHTML } from "./carte-boutons.js";
 import { flyerHTML, flyerSoireeHTML, formeDuFlyerLive, formeDuFlyerSoiree } from "./flyer.js";
@@ -74,11 +75,38 @@ export function cartesCinema(programme) {
     format: "23",
   }));
 
-  return [...aLAffiche, ...annonces];
+  return [...cartesEvenements(programme, true), ...aLAffiche, ...annonces];
 }
 
 /**
- * Le mur Musique : les soirées à venir et les flyers des lives (celui en
+ * Les événements du lieu, leur affiche telle quelle (le cinéma, 22.12.2026 :
+ * HOLD UP « n’apparaît pas sur la page d’accueil »). Dans le mur Cinéma s’il
+ * est relié à des films, sinon dans le mur Musique.
+ * @param {Programme} programme
+ * @param {boolean} avecFilms
+ * @returns {Carte[]}
+ */
+function cartesEvenements(programme, avecFilms) {
+  return evenementsVisibles(programme)
+    .filter((e) => e.films.length > 0 === avecFilms)
+    .map((e) => {
+      const { largeur = 2, hauteur = 3 } = e.affiche ?? {};
+      return {
+        genre: "evenement",
+        id: e.id,
+        titre: e.titre,
+        lien: `evenement/?id=${encodeURIComponent(e.id)}`,
+        image: e.affiche,
+        ligne: [joursDeLEvenement(e), heuresDeLEvenement(e)].filter(Boolean).join(", "),
+        etat: "Événement",
+        /* La forme la plus proche de l’affiche, pour la rogner le moins possible. */
+        format: largeur / hauteur > 0.7 ? "34" : "23",
+      };
+    });
+}
+
+/**
+ * Le mur Musique : les événements, puis les soirées à venir et les flyers des lives (celui en
  * cours, puis ceux à venir), mêlés un à un pour que la radio ne disparaisse
  * pas sous les affiches.
  * @param {Programme} programme
@@ -119,7 +147,7 @@ export function cartesMusique(programme) {
     }));
 
   /** @type {Carte[]} */
-  const melange = [];
+  const melange = cartesEvenements(programme, false);
   for (let i = 0; i < Math.max(soirees.length, lives.length); i++) {
     const soiree = soirees[i];
     const live = lives[i];

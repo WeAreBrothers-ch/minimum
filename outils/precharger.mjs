@@ -21,6 +21,7 @@ const PAGES = {
   "infos/index.html": "js/pages/infos.js",
   "film/index.html": "js/pages/film.js",
   "soiree/index.html": "js/pages/soiree.js",
+  "evenement/index.html": "js/pages/evenement.js",
   "billet/index.html": "js/pages/billet.js",
   "machine/index.html": "js/pages/machine.js",
 };

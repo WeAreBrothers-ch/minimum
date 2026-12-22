@@ -107,13 +107,35 @@ export const evenement = defineType({
       initialValue: AUJOURDHUI,
       validation: (Rule) => Rule.required().error("Indiquez le premier jour."),
     }),
+    /* Demande du cinéma (22 décembre 2026), pour HOLD UP : « j'aimerais
+       bien pouvoir préciser les heures : heure de début (14h00) / heure de
+       fin (05h00) ». */
+    defineField({
+      name: "heureDebut",
+      title: "Heure de début",
+      type: "string",
+      placeholder: "14:00",
+      description: "Facultatif. Le site l'affiche sur l'accueil, dans l'agenda et sur la page de l'événement.",
+      validation: (Rule) =>
+        Rule.regex(HEURE_VALIDE, { name: "heure (HH:MM)" }).error("Écrivez l'heure sous la forme 14:00."),
+    }),
+    defineField({
+      name: "heureFin",
+      title: "Heure de fin",
+      type: "string",
+      placeholder: "05:00",
+      description:
+        "Facultatif. Si l'événement finit après minuit, écrivez simplement l'heure du matin : 05:00.",
+      validation: (Rule) =>
+        Rule.regex(HEURE_VALIDE, { name: "heure (HH:MM)" }).error("Écrivez l'heure sous la forme 05:00."),
+    }),
     defineField({
       name: "dateFin",
       title: "Dernier jour",
       type: "date",
       options: { dateFormat: "dddd D MMMM YYYY" },
       description:
-        "Le jour où l'événement se termine. Passé ce jour, il quitte automatiquement les pages publiques. Pour un événement d'un seul jour, remettez la même date qu'au-dessus. Pour un événement en plusieurs soirs, mettez le dernier soir. Laissé vide, l'événement reste en ligne jusqu'à ce qu'on le supprime : à réserver aux informations sans fin prévue.",
+        "Le jour où l'événement se termine. Passé ce jour, il quitte automatiquement les pages publiques. Pour un événement d'un seul jour, ou d'une seule nuit, remettez la même date qu'au-dessus. Pour un événement en plusieurs soirs, mettez le dernier soir. Laissé vide, l'événement reste en ligne jusqu'à ce qu'on le supprime : à réserver aux informations sans fin prévue.",
       validation: (Rule) =>
         Rule.custom((fin, contexte) => {
           const debut = (contexte.document as { dateDebut?: string } | undefined)?.dateDebut;
@@ -210,7 +232,7 @@ export const evenement = defineType({
       type: "array",
       of: [{ type: "block" }],
       description:
-        "Facultatif. Le détail de l'événement : programme, invités, conditions. Vous pouvez mettre en gras, en italique et faire des listes.",
+        "Facultatif. Le détail de l'événement : programme, invités, conditions.",
     }),
 
     defineField({

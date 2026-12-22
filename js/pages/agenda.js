@@ -24,6 +24,7 @@
    l’agenda général »). */
 
 import { chargerProgramme, filmParId } from "../donnees.js";
+import { datesDansLAgenda, evenementsVisibles, sousEvenement } from "../evenements.js";
 import { decalerDate, echapper, heureCourte, jourCourt, jourLongMajuscule, lireDate } from "../format.js";
 import { afficherErreur, zoneAremplir } from "./commun.js";
 import { lienFilm } from "./film-commun.js";
@@ -105,6 +106,20 @@ function rendezVous(programme) {
       lien: `soiree/?id=${encodeURIComponent(s.id)}`,
       monde: "musique",
     });
+  }
+  /* Un événement du lieu : avec le cinéma s’il est relié à des films, sinon
+     avec la musique, comme sur l’accueil. */
+  for (const e of evenementsVisibles(programme)) {
+    for (const d of datesDansLAgenda(e, programme.aujourdhui)) {
+      liste.push({
+        date: d.date,
+        heure: d.heure ?? "",
+        titre: e.titre,
+        sous: sousEvenement(e, d),
+        lien: `evenement/?id=${encodeURIComponent(e.id)}`,
+        monde: e.films.length > 0 ? "cinema" : "musique",
+      });
+    }
   }
   for (const e of programme.emissions) {
     liste.push({

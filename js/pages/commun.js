@@ -92,3 +92,36 @@ export function afficherErreur(zone, erreur) {
   zone.innerHTML =
     '<p class="avis message-probleme">Le programme n’a pas pu être chargé. Rechargez la page dans un instant.</p>';
 }
+
+/**
+ * Le titre remplit sa case (css/soiree.css) ; si un mot est plus long
+ * qu’elle (« ANNIVERSAIRE »), il rétrécit juste assez pour tenir, au lieu
+ * d’être coupé au milieu. Refait quand la case change de largeur.
+ * @param {HTMLElement} zone
+ * @param {AbortSignal} signal
+ */
+export function ajusterTitre(zone, signal) {
+  const titre = zone.querySelector(".detail--soiree .page__titre");
+  const tete = titre?.parentElement;
+  if (!(titre instanceof HTMLElement) || !tete) return;
+  let largeur = -1;
+  const regler = () => {
+    titre.style.fontSize = "";
+    const place = titre.clientWidth;
+    const besoin = titre.scrollWidth;
+    if (place > 0 && besoin > place) {
+      const taille = Number.parseFloat(getComputedStyle(titre).fontSize);
+      titre.style.fontSize = `${Math.floor((taille * place) / besoin)}px`;
+    }
+  };
+  regler();
+  document.fonts?.ready.then(() => !signal.aborted && regler());
+  if (!("ResizeObserver" in window)) return;
+  const observateur = new ResizeObserver(() => {
+    if (tete.clientWidth === largeur) return;
+    largeur = tete.clientWidth;
+    regler();
+  });
+  observateur.observe(tete);
+  signal.addEventListener("abort", () => observateur.disconnect());
+}

@@ -83,6 +83,14 @@ const REQUETE = `{
   },
   "fermetures": *[_type == "sansFilm" && libelle in $fermetures && defined(date) && date >= $depuis]{date, libelle},
   "privees": *[_type == "sansFilm" && !(libelle in $fermetures) && defined(libelle) && defined(date) && date >= $depuis]{date, libelle, "heure": time, "salle": room},
+  "evenements": *[_type == "evenement" && defined(title) && defined(dateDebut) && (!defined(dateFin) || dateFin >= $aujourdhui)] | order(dateDebut asc){
+    "id": coalesce(slug.current, _id), "titre": title, typeEvenement, dateDebut, dateFin, heureDebut, heureFin,
+    "dates": rendezVous[]{date, heure, "lieu": salle}, "resume": excerpt,
+    "texte": body[_type == "block"]{"ligne": pt::text(@)}.ligne, linkUrl, linkLabel,
+    "films": films[]->{"id": ${ID_FILM}}.id,
+    ${image("visuel", "image", "^.title")},
+    ${image("vertical", "imageAccueil", "^.title")}
+  },
   "emissions": *[_type == "emission" && defined(date) && defined(heure) && (date >= $depuis || defined(video))]{
     "id": _id, "titre": title, date, heure, duree, video, couleur, accroche, presentation, formule, entree, couleurDuFlyer,
     ${image("visuel", "visuel", '"Portrait de " + ^.title')}
@@ -427,6 +435,42 @@ function lirePrivees(valeur) {
 }
 
 /**
+ * @param {Record<string, unknown>} ligne
+ * @returns {import("./types.js").EvenementDuLieu | null}
+ */
+function lireEvenement(ligne) {
+  const id = lireTexte(ligne.id);
+  const titre = lireTexte(ligne.titre);
+  const dateDebut = lireDateIso(ligne.dateDebut);
+  if (!id || !titre || !dateDebut) return null;
+  /** @type {import("./types.js").DateDEvenement[]} */
+  const dates = [];
+  for (const d of lignes(ligne.dates)) {
+    const date = lireDateIso(d.date);
+    if (date) dates.push({ date, heure: lireHeure(d.heure), lieu: lireTexte(d.lieu) });
+  }
+  const url = lireAdresseWeb(ligne.linkUrl);
+  const visuel = lireImage(ligne.visuel);
+  const vertical = lireImage(ligne.vertical);
+  return {
+    id,
+    titre,
+    genre: lireTexte(ligne.typeEvenement),
+    dateDebut,
+    dateFin: lireDateIso(ligne.dateFin),
+    heureDebut: lireHeure(ligne.heureDebut),
+    heureFin: lireHeure(ligne.heureFin),
+    dates,
+    resume: lireTexte(ligne.resume),
+    texte: lireTextes(ligne.texte),
+    films: lireTextes(ligne.films),
+    lien: url ? { genre: "Lien", source: lireTexte(ligne.linkLabel) ?? "En savoir plus", url } : null,
+    visuel: visuel ?? vertical,
+    affiche: vertical ?? visuel,
+  };
+}
+
+/**
  * Le programme du lieu, tel qu’il est publié dans Sanity.
  * @param {Date} [maintenant]
  * @returns {Promise<Programme>}
@@ -436,6 +480,7 @@ export async function programmeDeSanity(maintenant = new Date()) {
   const brut = await requeteSanity(REQUETE, {
     depuis: decalerDate(aujourdhui, -JOURS_PASSES),
     fermetures: LIBELLES_FERMETURE,
+    aujourdhui,
   });
   if (!brut || typeof brut !== "object") throw new Error("Sanity n’a pas renvoyé de programme.");
   const r = /** @type {Record<string, unknown>} */ (brut);
@@ -456,6 +501,9 @@ export async function programmeDeSanity(maintenant = new Date()) {
       .filter((e) => e !== null),
     fermetures: lireFermetures(r.fermetures),
     privees: lirePrivees(r.privees),
+    evenements: lignes(r.evenements)
+      .map(lireEvenement)
+      .filter((e) => e !== null),
     aujourdhui,
   };
 }

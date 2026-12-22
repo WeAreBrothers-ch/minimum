@@ -2,7 +2,7 @@
    Pour lancer :  npm test */
 import {spawnSync} from 'node:child_process'
 
-const FICHIERS = ['une-salle.mjs', 'projection.mjs', 'banque.mjs', 'historique.mjs', 'impression.mjs', 'actions-studio.mjs', 'flyer.mjs', 'cases-sans-film.mjs', 'infos.mjs', 'heure-choisie.mjs']
+const FICHIERS = ['une-salle.mjs', 'projection.mjs', 'banque.mjs', 'historique.mjs', 'impression.mjs', 'actions-studio.mjs', 'flyer.mjs', 'cases-sans-film.mjs', 'infos.mjs', 'heure-choisie.mjs', 'evenements.mjs']
 let echecs = 0
 for (const fichier of FICHIERS) {
   const chemin = new URL(fichier, import.meta.url).pathname

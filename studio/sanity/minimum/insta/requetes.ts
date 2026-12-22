@@ -26,7 +26,7 @@ const FILM = `{title, director, year, country, duration, language, "typeDeFilm":
   "statuts": coalesce(statuts, [status]), releaseDate, presence, ageRating, "poster": poster${IMAGE}, "photo": stillImages[0]${IMAGE},
   "seances": *[_type == "screening" && film._ref == ^._id && date >= $jour && status != "annule"] | order(date asc, time asc)[0...12]{date, time, versionNote}}`;
 const LIVE = `{_id, title, accroche, presentation, formule, entree, couleur, couleurDuFlyer, date, heure, duree, description, video, "visuel": visuel${IMAGE}, "artiste": artiste->${ARTISTE}}`;
-const EVENEMENT = `{title, typeEvenement, dateDebut, dateFin, excerpt, "image": coalesce(imageAccueil, image)${IMAGE}}`;
+const EVENEMENT = `{title, typeEvenement, dateDebut, dateFin, heureDebut, heureFin, excerpt, "image": coalesce(imageAccueil, image)${IMAGE}}`;
 
 const REQUETES: Record<string, string> = {
   soiree: `*[_type == "soiree" && _id == $id][0]${SOIREE}`,

@@ -17,7 +17,7 @@
  *   └─────────────────────────────────────────┘
  */
 import {libelleDuTypeEvenement} from '../../../typesEvenement'
-import {formatJourLong} from '../utils/dates'
+import {ajouterJours, formatJourLong} from '../utils/dates'
 import {
   ENCRE, PAPIER, ROUGE, SITE, TAILLE,
   bandeau, capitales, cellule, echapper, paragraphes, tableau,
@@ -41,6 +41,8 @@ export interface EvenementNewsletter {
   resume: string | null
   dateDebut: string | null
   dateFin: string | null
+  heureDebut?: string | null
+  heureFin?: string | null
   /** Le visuel vertical de l'accueil s'il existe, sinon le visuel de l'événement. */
   imageRef: string | null
   rendezVous: DateDeRendezVous[] | null
@@ -81,8 +83,7 @@ const LARGEUR_VISUEL = 180
 /** L'adresse de la page de l'événement sur le site, ou null. */
 export function adresseDeLEvenement(slug: string | null | undefined): string | null {
   const propre = String(slug ?? '').trim()
-  /* Le site de Minimum n'a pas de page par événement : le lien mène à l'agenda. */
-  return propre ? `${SITE}/agenda/` : null
+  return propre ? `${SITE}/evenement/?id=${encodeURIComponent(propre)}` : null
 }
 
 function lienDeLEvenement(slug: string | null): string | null {
@@ -98,13 +99,28 @@ function lienDeLEvenement(slug: string | null): string | null {
 export function periodeEnClair(evenement: EvenementNewsletter, envoi: string): string | null {
   if ((evenement.rendezVous ?? []).length || !evenement.dateDebut) return null
   const {dateDebut, dateFin} = evenement
-  if (dateFin && dateFin !== dateDebut) {
+  const heures = heuresEnClair(evenement)
+  const avecHeures = (jours: string): string => (heures ? `${jours} · ${heures}` : jours)
+  if (dateFin && dateFin !== dateDebut && !uneNuit(evenement)) {
     return dateDebut <= envoi
       ? `Jusqu'au ${formatJourLong(dateFin)}`
       : `Du ${formatJourLong(dateDebut)} au ${formatJourLong(dateFin)}`
   }
   if (!dateFin && dateDebut < envoi) return null
-  return formatJourLong(dateDebut)
+  return avecHeures(formatJourLong(dateDebut))
+}
+
+/** « 14:00 – 05:00 », « 14:00 », ou rien. */
+export function heuresEnClair({heureDebut, heureFin}: EvenementNewsletter): string {
+  const debut = heureDebut?.trim()
+  const fin = heureFin?.trim()
+  return debut ? [debut, fin].filter(Boolean).join(' – ') : ''
+}
+
+/** De 14:00 à 05:00 le lendemain : une seule date, celle du début (comme js/evenements.js). */
+function uneNuit({dateDebut, dateFin, heureDebut, heureFin}: EvenementNewsletter): boolean {
+  if (!dateDebut || !dateFin || !heureDebut || !heureFin) return false
+  return heureFin.trim() <= heureDebut.trim() && dateFin === ajouterJours(dateDebut, 1)
 }
 
 /** Les lignes de dates sous le titre : les prochaines soirées, sinon la période. */

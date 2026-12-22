@@ -135,6 +135,8 @@ export interface EvenementLu {
   typeEvenement?: string | null;
   dateDebut?: string | null;
   dateFin?: string | null;
+  heureDebut?: string | null;
+  heureFin?: string | null;
   excerpt?: string | null;
   image?: ImageLue | null;
 }
@@ -540,7 +542,12 @@ export function propositionsEmission(live: EmissionLue, reglages: Reglages): Pro
 export function propositionsEvenement(evenement: EvenementLu, reglages: Reglages): Proposition[] {
   const titre = texte(evenement.title) ?? "Événement";
   const debut = jourEnLettres(evenement.dateDebut);
-  const fin = evenement.dateFin && evenement.dateFin !== evenement.dateDebut ? jourEnLettres(evenement.dateFin) : "";
+  const heures = heuresDe(evenement.heureDebut, evenement.heureFin);
+  /* De 14:00 à 05:00 : une seule nuit, écrite à la date où elle commence. */
+  const uneNuit =
+    Boolean(evenement.heureDebut && evenement.heureFin && evenement.heureFin <= evenement.heureDebut) &&
+    Date.parse(evenement.dateFin ?? "") - Date.parse(evenement.dateDebut ?? "") === 86_400_000;
+  const fin = evenement.dateFin && evenement.dateFin !== evenement.dateDebut && !uneNuit ? jourEnLettres(evenement.dateFin) : "";
   const dates = debut && fin ? `Du ${debut} au ${fin}` : majuscule(debut);
   /* Sur le visuel, une période s'écrit en court pour tenir sur une ligne. */
   const datesCourtes = debut && fin ? `Du ${jourEnLettres(evenement.dateDebut, true)} au ${jourEnLettres(evenement.dateFin, true)}` : dates;
@@ -556,11 +563,11 @@ export function propositionsEvenement(evenement: EvenementLu, reglages: Reglages
         image: image(evenement.image, "couvrir"),
         titre,
         sousTitre: null,
-        lignes: datesCourtes ? [datesCourtes] : [],
+        lignes: [datesCourtes, heures].filter((l): l is string => Boolean(l)),
         quand: null,
         pied: pied(reglages),
       },
-      legende: legende([titre.toLocaleUpperCase("fr"), dates, LIEU].filter(Boolean).join("\n"), texte(evenement.excerpt), hashtags(reglages)),
+      legende: legende([titre.toLocaleUpperCase("fr"), dates, heures, LIEU].filter(Boolean).join("\n"), texte(evenement.excerpt), hashtags(reglages)),
     },
   ];
 }

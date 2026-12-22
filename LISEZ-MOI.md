@@ -74,6 +74,8 @@ node ~/.claude/skills/principes/scripts/verifier.mjs tout . --paires paires.txt 
   sorti sans être programmé) n'apparaît nulle part : rien ne s'achète qui
   ne passe pas à Minimum. C'est la règle du mur de Zinéma, en plus strict :
   chez Zinéma, la page Films montre aussi les films sans séance.
+- Événements du Studio (`js/evenements.js`, page `evenement/?id=…`) : sur l'accueil et
+  dans l'agenda, jusqu'à leur dernier jour, avec leurs heures de début et de fin.
 - Fiches détaillées : `film/?id=…` et `soiree/?id=…` (une seule page chacune,
   remplie selon l'adresse), en cases jointes d'un trait, sur le modèle de la
   fiche Zinéma : le titre et la case Billets verte ; l'affiche et

@@ -116,7 +116,7 @@
     en carré (le client, 14.12.2026 : « Budgette, va falloir l’ajuster à
     l’image »).
     @type {Readonly<Record<FormatCase, number>>} */
-export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, bande: 0.55 });
+export const PROPORTIONS = Object.freeze({ carre: 1, "23": 1.5, "34": 4 / 3, bande: 0.55 });
 
 /* Les mesures du texte, en pour cent de la largeur du flyer (cqi dans
    css/flyer.css) ; elles doivent rester les mêmes des deux côtés. */

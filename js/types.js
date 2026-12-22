@@ -152,7 +152,35 @@
  * @property {Emission[]} emissions
  * @property {Fermeture[]} fermetures  Les jours où le cinéma est fermé.
  * @property {ProjectionPrivee[]} privees  Les projections privées : la salle est prise.
+ * @property {EvenementDuLieu[]} evenements  Les événements saisis dans le Studio, par date.
  * @property {string} aujourdhui   La date de référence (AAAA-MM-JJ).
+ */
+
+/**
+ * Un événement du lieu (festival, fête, rencontre), saisi dans
+ * « Événements » du Studio. Rien ne s’y vend sur le site.
+ * @typedef {Object} EvenementDuLieu
+ * @property {string} id
+ * @property {string} titre
+ * @property {string | null} genre       « Festival », « Première »… écrit par le cinéma.
+ * @property {string} dateDebut          AAAA-MM-JJ.
+ * @property {string | null} dateFin     Vide : reste en ligne jusqu’à ce qu’on le supprime.
+ * @property {string | null} heureDebut  HH:MM.
+ * @property {string | null} heureFin    HH:MM ; plus petite que le début : le lendemain matin.
+ * @property {DateDEvenement[]} dates    Un événement en plusieurs soirs.
+ * @property {string | null} resume
+ * @property {string[]} texte            Les paragraphes du texte complet.
+ * @property {string[]} films            Les identifiants des films reliés.
+ * @property {Lien | null} lien
+ * @property {Image | null} visuel       Sur sa page.
+ * @property {Image | null} affiche      Sur l’accueil : le visuel vertical, sinon le visuel.
+ */
+
+/**
+ * @typedef {Object} DateDEvenement
+ * @property {string} date           AAAA-MM-JJ.
+ * @property {string | null} heure   HH:MM.
+ * @property {string | null} lieu
  */
 
 /**
@@ -179,7 +207,8 @@
  * Instagram, Facebook), 2:3 (une affiche, un flyer) ou une bande en
  * largeur (la case Budgette, son logo sans blanc autour, 14.12.2026).
  * colonne.js en tire des hauteurs en pixels entiers.
- * @typedef {"carre" | "23" | "bande"} FormatCase
+ * « 34 » : l’affiche d’un événement, souvent un flyer Instagram en 3:4.
+ * @typedef {"carre" | "23" | "34" | "bande"} FormatCase
  */
 
 /**
@@ -196,7 +225,7 @@
  * Une case du mur d’accueil : une affiche, un flyer, une rubrique du site,
  * un réseau ou la case Budgette (la location de la salle).
  * @typedef {Object} Carte
- * @property {"film" | "soiree" | "emission" | "rubrique" | "reseau" | "location" | "promo"} genre
+ * @property {"film" | "soiree" | "emission" | "evenement" | "rubrique" | "reseau" | "location" | "promo"} genre
  * @property {string} id
  * @property {string} titre
  * @property {string} lien        Adresse relative à la racine du site (ou complète, pour un réseau).
