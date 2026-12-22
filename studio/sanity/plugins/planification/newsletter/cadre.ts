@@ -18,51 +18,29 @@ import type {ReglagesNewsletter} from './types'
  * (22 septembre 2026) : l'ancienne version blanche sur l'encre ne passait
  * ni à l'écran ni à l'impression, où le fond noir sortait en gris.
  */
-/* Les trois logos de Minimum (le grand M au-dessus de INIMUM), côte à côte,
-   « full Portugal » : vert, vert et rouge, rouge (le client, 14.12.2026 à
-   midi : « je rétropédale sorry c'est moche le noir négatif avec le filet :
-   on va faire du full portugal M vert M bicolore M rouge »). Le matin, noir,
-   vert et rouge, négatif (« 3 logos alignés au lieu de un seul centré »).
-   Tirés des fichiers du client, mêmes dimensions (834 × 1028) et mêmes
-   couleurs (vert 0 152 75, rouge 215 26 33), et déposés
-   une fois dans le projet Sanity de Minimum : une adresse fixe, que toute
-   messagerie peut aller chercher, et qui ne dépend pas de la mise en ligne
-   du site. Les originaux sont dans assets/img/logos/. Avant, un seul logo
-   noir, au centre (f29a69ac…-604x745). Si la messagerie bloque les images,
-   « MINIMUM » s'écrit une fois, à la place du premier. */
+/* En tête, « INIMUM » seul, énorme, en bandeau sur toute la largeur, comme
+   sur le programme à imprimer (le client, 21.12.2026 : « merci d'unifier la
+   newsletter et le programme à imprimer en mettant INIMUM en énorme en
+   bandeau »). Le même fichier que la feuille imprimée (minimum/inimum.png,
+   2502 × 489), déposé une fois dans le projet Sanity de Minimum : une adresse
+   fixe, que toute messagerie peut aller chercher. Avant, trois logos (le
+   grand M au-dessus de INIMUM) côte à côte, vert, bicolore et rouge. Si la
+   messagerie bloque les images, « MINIMUM » s'écrit à sa place. */
 const CDN = 'https://cdn.sanity.io/images/hvxsup1j/production/'
-const LOGOS = [
-  /* Vert, bicolore, rouge (minimum-vert, -portugal, -rouge). */
-  {src: `${CDN}4e6e14d0a4bd3a03dde8230131943b81c3058e6e-834x1028.png?w=300`, alt: 'MINIMUM'},
-  {src: `${CDN}a21427b05c40fa8ca77538190f745beba64aca7a-834x1028.png?w=300`, alt: ''},
-  {src: `${CDN}26c0e4111d3a9d223b55569adc0b671c8f46bcf2-834x1028.png?w=300`, alt: ''},
-]
+const INIMUM = `${CDN}4afdb63e07160d0008f707440434d4b0936e3996-2502x489.png?w=1200`
 const MARGE_LOGO = 16
-/* Chaque logo est en hauteur : il garde une largeur de logo, 150 px au
-   plus ; sur un téléphone, les trois rapetissent ensemble, toujours sur une
-   ligne. */
-const LARGEUR_LOGO = 150
-/** L'écart entre deux logos. */
-const ECART_LOGOS = 12
+const LARGEUR_BANDEAU = LARGEUR - 2 * MARGE_LOGO
 
 /**
- * L'en-tête : les trois logos alignés, au centre, sur fond blanc. Chacun
- * mène au site.
+ * L'en-tête : « INIMUM » d'un bord à l'autre, sur fond blanc. Il mène au site.
  */
 export function entete(): string {
-  const logos = LOGOS.map(
-    (logo) =>
-      `<td width="33%" align="center" valign="top" style="padding:0 ${ECART_LOGOS / 2}px;">` +
-      `<a href="${SITE}" style="display:block;color:${ENCRE};text-decoration:none;">` +
-      `<img src="${logo.src}" width="${LARGEUR_LOGO}" alt="${logo.alt}" style="display:block;width:100%;` +
-      `max-width:${LARGEUR_LOGO}px;height:auto;border:0;margin:0 auto;color:${ENCRE};font-family:${POLICE};` +
-      `font-size:${TAILLE.titre};font-weight:bold;text-align:center;"></a></td>`,
-  ).join('')
   return `<tr>${cellule(
-    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" ` +
-      `style="width:100%;max-width:${LOGOS.length * (LARGEUR_LOGO + ECART_LOGOS)}px;margin:0 auto;` +
-      `border-collapse:collapse;"><tr>${logos}</tr></table>`,
-    `background-color:${BLANC};padding:${MARGE_LOGO + 8}px ${MARGE_LOGO - ECART_LOGOS / 2}px;text-align:center;`,
+    `<a href="${SITE}" style="display:block;color:${ENCRE};text-decoration:none;">` +
+      `<img src="${INIMUM}" width="${LARGEUR_BANDEAU}" alt="MINIMUM" style="display:block;width:100%;` +
+      `max-width:${LARGEUR_BANDEAU}px;height:auto;border:0;margin:0 auto;color:${ENCRE};font-family:${POLICE};` +
+      `font-size:${TAILLE.titre};font-weight:bold;text-align:center;"></a>`,
+    `background-color:${BLANC};padding:${MARGE_LOGO + 8}px ${MARGE_LOGO}px ${MARGE_LOGO}px;text-align:center;`,
     'align="center"',
   )}</tr>`
 }
